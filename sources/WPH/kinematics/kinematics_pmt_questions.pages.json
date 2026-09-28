@@ -1,0 +1,383 @@
+{
+"id": "kinematics_pmt_questions",
+"pages": [
+{
+"pdf": 1,
+"printed": null,
+"text": "Q1.\n\n2 (a) (i) Define displacement.\n\n(ii) Use your definition to explain how it is possible for a car to travel a certain distance and yet have zero displacement.\n\n(b) A car starts from rest and travels upwards along a straight road inclined at an angle of  $ 5.0^{\\circ} $ to the horizontal, as illustrated in Fig.2.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0001_img_in_image_box_314_566_891_718.jpg\" alt=\"Image\" width=\"47%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.1</div>\n\nThe length of the road is 450m and the car has mass 800kg. The speed of the car increases at a constant rate and is  $ 28 \\, m \\, s^{-1} $ at the top of the slope.\n\n(i) Determine, for this car travelling up the slope,\n\n1. its acceleration.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0001.jpg"
+},
+{
+"pdf": 2,
+"printed": null,
+"text": "2. the time taken to travel the length of the slope.\n\nQ2.\n\n3 A student has been asked to determine the linear acceleration of a toy car as it moves down a slope. He sets up the apparatus as shown in Fig. 3.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0002_img_in_image_box_313_676_890_827.jpg\" alt=\"Image\" width=\"47%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 3.1</div>\n\nThe time  $ t $ to move from rest through a distance  $ d $ is found for different values of  $ d $. A graph of  $ d $ (y-axis) is plotted against  $ t^2 $ (x-axis) as shown in Fig. 3.2.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0002.jpg"
+},
+{
+"pdf": 3,
+"printed": null,
+"text": "<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0003_img_in_chart_box_241_150_967_827.jpg\" alt=\"Image\" width=\"59%\" /></div>",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0003.jpg"
+},
+{
+"pdf": 4,
+"printed": null,
+"text": "(a) Theory suggests that the graph is a straight line through the origin. Name the feature on Fig. 3.2 that indicates the presence of\n\n(i) random error,\n\n(ii) systematic error.\n\n(b) (i) Determine the gradient of the line of the graph in Fig.3.2.\n\n(ii) Use your answer to (i) to calculate the acceleration of the toy down the slope. Explain your working.\n\nacceleration = m s^{-2} [3]\n\nQ3.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0004.jpg"
+},
+{
+"pdf": 5,
+"printed": null,
+"text": "4 (a) A stone of mass 56 g is thrown horizontally from the top of a cliff with a speed of  $ 18 \\, m \\, s^{-1} $, as illustrated in Fig. 4.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0005_img_in_image_box_361_219_855_479.jpg\" alt=\"Image\" width=\"40%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 4.1</div>\n\nThe initial height of the stone above the level of the sea is 16m. Air resistance may be neglected.\n\n(c) State the horizontal velocity of the stone as it hits the water.\n\n $$ h o r i z o n t a l v e l o c i t y= $$ \n\n(d) (i) On the grid of Fig.4.2, draw a vector diagram to represent the horizontal velocity and the resultant velocity of the stone as it hits the water. [1]",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0005.jpg"
+},
+{
+"pdf": 6,
+"printed": null,
+"text": "<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0006_img_in_image_box_349_161_866_679.jpg\" alt=\"Image\" width=\"42%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 4.2</div>\n\n(ii) Use your vector diagram to determine the angle with the horizontal at which the stone hits the water.\n\nangle =\n\nQ4.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0006.jpg"
+},
+{
+"pdf": 7,
+"printed": null,
+"text": "2 An experiment is conducted on the surface of the planet Mars.\n\nA sphere of mass 0.78kg is projected almost vertically upwards from the surface of the planet. The variation with time t of the vertical velocity v in the upward direction is shown in Fig. 2.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0007_img_in_chart_box_353_261_849_661.jpg\" alt=\"Image\" width=\"40%\" /></div>\n\nThe sphere lands on a small hill at time t = 4.0 s.\n\n(a) State the time t at which the sphere reaches its maximum height above the planet's surface.\n\n(b) Determine the vertical height above the point of projection at which the sphere finally comes to rest on the hill.\n\nQ5.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0007.jpg"
+},
+{
+"pdf": 8,
+"printed": null,
+"text": "2 (a) Complete Fig. 2.1 to show whether each of the quantities listed is a vector or a scalar.\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>vector / scalar</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>distance moved</td><td style='text-align: center; word-wrap: break-word;'>............</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>speed</td><td style='text-align: center; word-wrap: break-word;'>............</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>acceleration</td><td style='text-align: center; word-wrap: break-word;'>............</td></tr></table>\n\n<div style=\"text-align: center;\">Fig. 2.1</div>\n\n(b) A ball falls vertically in air from rest. The variation with time t of the distance d moved by the ball is shown in Fig. 2.2.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0008_img_in_chart_box_261_566_940_1130.jpg\" alt=\"Image\" width=\"55%\" /></div>",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0008.jpg"
+},
+{
+"pdf": 9,
+"printed": null,
+"text": "(i) By reference to Fig. 2.2, explain how it can be deduced that\n\n1. the ball is initially at rest.\n\n2. air resistance is not negligible.\n\n(ii) Use Fig. 2.2 to determine the speed of the ball at a time of 0.40s after it has been released.\n\n(iii) On Fig. 2.2, sketch a graph to show the variation with time t of the distance d moved by the ball for negligible air resistance. You are not expected to carry out any further calculations. [3]\n\nQ6.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0009.jpg"
+},
+{
+"pdf": 10,
+"printed": null,
+"text": "2 (a) The distance s moved by an object in time t may be given by the expression\n\n $$ s=\\tfrac{1}{2}at^{2} $$ \n\nwhere a is the acceleration of the object.\n\nState two conditions for this expression to apply to the motion of the object.\n\n1. .....\n\n2. .....[2]\n\n(b) A student takes a photograph of a steel ball of radius 5.0 cm as it falls from rest. The image of the ball is blurred, as illustrated in Fig. 2.1.\n\nThe image is blurred because the ball is moving while the photograph is being taken.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0010_img_in_image_box_362_612_878_1120.jpg\" alt=\"Image\" width=\"42%\" /></div>\n\nThe scale shows the distance fallen from rest by the ball. At time t = 0, the top of the ball is level with the zero mark on the scale. Air resistance is negligible.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0010.jpg"
+},
+{
+"pdf": 11,
+"printed": null,
+"text": "Calculate, to an appropriate number of significant figures,\n\n(i) the time the ball falls before the photograph is taken.\n\n(ii) the time interval during which the photograph is taken.\n\n(c) The student in (b) takes a second photograph starting at the same position on the scale. The ball has the same radius but is less dense, so that air resistance is not negligible.\n\nState and explain the changes that will occur in the photograph.\n\n[2]\n\nQ7.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0011.jpg"
+},
+{
+"pdf": 12,
+"printed": null,
+"text": "3 A cyclist is moving up a slope that has a constant gradient. The cyclist takes 8.0s to climb the slope.\n\nThe variation with time t of the speed v of the cyclist is shown in Fig. 3.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0012_img_in_chart_box_371_248_868_711.jpg\" alt=\"Image\" width=\"40%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 3.1</div>\n\n(a) Use Fig. 3.1 to determine the total distance moved up the slope.\n\nQ8.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0012.jpg"
+},
+{
+"pdf": 13,
+"printed": null,
+"text": "1 (a) Distinguish between scalar quantities and vector quantities.\n\n(b) In the following list, underline all the scalar quantities.\n\nacceleration force kinetic energy mass power weight [1]\n\n(c) A stone is thrown with a horizontal velocity of  $ 20 \\, m s^{-1} $ from the top of a cliff 15m high. The path of the stone is shown in Fig. 1.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0013_img_in_image_box_348_479_824_637.jpg\" alt=\"Image\" width=\"38%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 1.1</div>\n\nAir resistance is negligible.\n\nFor this stone.\n\n(i) calculate the time to fall 15 m.\n\n(ii) calculate the magnitude of the resultant velocity after falling 15m.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0013.jpg"
+},
+{
+"pdf": 14,
+"printed": null,
+"text": "(iii) describe the difference between the displacement of the stone and the distance that it travels.\n\nQ9.\n\n2 (a) A sphere of radius R is moving through a fluid with constant speed v. There is a frictional force F acting on the sphere, which is given by the expression\n\n $$ F=6\\pi D R v $$ \n\nwhere D depends on the fluid.\n\n(i) Show that the SI base units of the quantity  $ D $ are  $ kgm^{-1} s^{-1} $.\n\n[3]",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0014.jpg"
+},
+{
+"pdf": 15,
+"printed": null,
+"text": "(ii) A raindrop of radius 1.5mm falls vertically in air at a velocity of 3.7m s $ ^{-1} $. The value of D for air is  $ 6.6 \\times 10^{-4} $ kg m $ ^{-1} $ s $ ^{-1} $. The density of water is 1000kg m $ ^{-3} $.\n\nCalculate\n\n1. the magnitude of the frictional force F.\n\n $$ \\boldsymbol{F}= $$ \n\n2. the acceleration of the raindrop.\n\n(b) The variation with time t of the speed v of the raindrop in (a) is shown in Fig.2.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0015_img_in_chart_box_357_825_853_1180.jpg\" alt=\"Image\" width=\"40%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.1</div>",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0015.jpg"
+},
+{
+"pdf": 16,
+"printed": null,
+"text": "(i) State the variation with time of the acceleration of the raindrop.\n\n(ii) A second raindrop has a radius that is smaller than that given in (a). On Fig. 2.1, sketch the variation of speed with time for this second raindrop. [2]\n\nQ10.\n\n2 A ball is thrown vertically down towards the ground with an initial velocity of  $ 4.23 \\, m s^{-1} $. The ball falls for a time of  $ 1.51 \\, s $ before hitting the ground. Air resistance is negligible.\n\n(a) (i) Show that the downwards velocity of the ball when it hits the ground is  $ 19.0 \\, m s^{-1} $.\n\n(ii) Calculate, to three significant figures, the distance the ball falls to the ground.\n\ndistance =\n\nQ11.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0016.jpg"
+},
+{
+"pdf": 17,
+"printed": null,
+"text": "2 (a) A ball is thrown vertically down towards the ground and rebounds as illustrated in Fig. 2.1.\n\nball passing point A\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0017_img_in_image_box_290_245_938_486.jpg\" alt=\"Image\" width=\"52%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.1</div>\n\nAs the ball passes A, it has a speed of  $ 8.4 \\, m s^{-1} $. The height of A is 5.0m above the ground. The ball hits the ground and rebounds to B. Assume that air resistance is negligible.\n\n(i) Calculate the speed of the ball as it hits the ground.\n\n(ii) Show that the time taken for the ball to reach the ground is 0.47 s.\n\n[1]",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0017.jpg"
+},
+{
+"pdf": 18,
+"printed": null,
+"text": "(b) The ball rebounds vertically with a speed of  $ 4.2 \\, \\text{m s}^{-1} $ as it leaves the ground. The time the ball is in contact with the ground is 20 ms. The ball rebounds to a maximum height  $ h $.\n\nThe ball passes A at time  $ t = 0 $. On Fig. 2.2, plot a graph to show the variation with time  $ t $ of the velocity  $ v $ of the ball. Continue the graph until the ball has rebounded from the ground and reaches B.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0018_img_in_image_box_291_319_892_731.jpg\" alt=\"Image\" width=\"49%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.2</div>\n\nQ12.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0018.jpg"
+},
+{
+"pdf": 19,
+"printed": null,
+"text": "2 (a) A student walks from A to B along the path shown in Fig. 2.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0019_img_in_image_box_342_187_818_291.jpg\" alt=\"Image\" width=\"38%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.1</div>\n\nThe student takes time t to walk from A to B.\n\n(ii) State the quantity, apart from t, that must be measured in order to determine the average value of\n\n1. speed.\n\n2. velocity.\n\n(ii) Define acceleration.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0019.jpg"
+},
+{
+"pdf": 20,
+"printed": null,
+"text": "(b) A girl falls vertically onto a trampoline, as shown in Fig.2.2.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0020_img_in_image_box_371_196_802_503.jpg\" alt=\"Image\" width=\"35%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.2</div>\n\nThe trampoline consists of a central section supported by springy material. At time  $ t = 0 $ the girl starts to fall. The girl hits the trampoline and rebounds vertically. The variation with time t of velocity v of the girl is illustrated in Fig. 2.3.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0020_img_in_chart_box_276_690_870_1189.jpg\" alt=\"Image\" width=\"48%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.3</div>",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0020.jpg"
+},
+{
+"pdf": 21,
+"printed": null,
+"text": "For the motion of the girl, calculate\n\n(i) the distance fallen between time t = 0 and when she hits the trampoline.\n\n(ii) the average acceleration during the rebound.\n\n $$ \\mathrm{m s^{-2}} $$ \n\n(c) (i) Use Fig. 2.3 to compare, without calculation, the accelerations of the girl before and after the rebound. Explain your answer.\n\n(ii) Use Fig. 2.3 to compare, without calculation, the potential energy of the girl at t = 0 and t = 1.85 s. Explain your answer.\n\nQ13.\n\n3 A ball falls from rest onto a flat horizontal surface. Fig. 3.1 shows the variation with time t of the velocity v of the ball as it approaches and rebounds from the surface.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0021.jpg"
+},
+{
+"pdf": 22,
+"printed": null,
+"text": "<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0022_img_in_image_box_228_163_988_645.jpg\" alt=\"Image\" width=\"62%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 3.1</div>\n\nUse data from Fig. 3.1 to determine\n\n(a) the distance travelled by the ball during the first 0.40 s.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0022.jpg"
+},
+{
+"pdf": 23,
+"printed": null,
+"text": "(b) the change in momentum of the ball, of mass 45 g, during contact of the ball with the surface,\n\n(c) the average force acting on the ball during contact with the surface.\n\n $$  force= $$ \n\nQ14.\n\n1 (a) One of the equations of motion may be written as\n\n $$ v^{2}=u^{2}+2a s. $$ \n\n(i) Name the quantity represented by the symbol a.\n\n(ii) The quantity represented by the symbol a may be either positive or negative. State the significance of a negative value.\n\n(b) A student investigates the motion of a small polystyrene sphere as it falls from rest alongside a vertical scale marked in centimetres. To do this, a number of flash photographs of the sphere are taken at 0.1 s intervals, as shown in Fig. 1.1.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0023.jpg"
+},
+{
+"pdf": 24,
+"printed": null,
+"text": "<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0024_img_in_image_box_239_145_693_1079.jpg\" alt=\"Image\" width=\"37%\" /></div>\n\nThe first photograph is taken at time t = 0.\n\nBy reference to Fig. 1.1.\n\n(i) briefly explain how it can be deduced that the sphere reaches a constant speed.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0024.jpg"
+},
+{
+"pdf": 25,
+"printed": null,
+"text": "(ii) determine the distance that the sphere has fallen from rest during a time of\n\n1. 0.7s,\n\ndistance =\n\n2. 1.1 s.\n\n(c) The student repeats the experiment with a lead sphere that falls with constant acceleration and does not reach a constant speed.\n\nDetermine the number of flash photographs that will be observed against the 160 cm scale.\n\nInclude in your answer the photograph obtained at time t = 0.\n\nQ15.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0025.jpg"
+},
+{
+"pdf": 26,
+"printed": null,
+"text": "3 A girl stands at the top of a cliff and throws a ball vertically upwards with a speed of  $ 12 \\, m \\, s^{-1} $, as illustrated in Fig. 3.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0026_img_in_image_box_449_224_714_497.jpg\" alt=\"Image\" width=\"21%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 3.1</div>\n\nAt the time that the girl throws the ball, her hand is a height h above the horizontal ground at the base of the cliff.\n\nThe variation with time t of the speed v of the ball is shown in Fig. 3.2.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0026_img_in_chart_box_264_678_966_1372.jpg\" alt=\"Image\" width=\"57%\" /></div>",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0026.jpg"
+},
+{
+"pdf": 27,
+"printed": null,
+"text": "Speeds in the upward direction are shown as being positive. Speeds in the downward direction are negative.\n\n(a) State the feature of Fig. 3.2 that shows that the acceleration is constant.\n\n[1]\n\n(b) Use Fig. 3.2 to determine the time at which the ball\n\n(i) reaches maximum height.\n\n(ii) hits the ground at the base of the cliff.\n\n(c) Determine the maximum height above the base of the cliff to which the ball rises.\n\n(d) The ball has mass 250 g. Calculate the magnitude of the change in momentum of the ball between the time that it leaves the girl's hand to time t = 4.0 s.\n\nchange = ___ Ns [3]",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0027.jpg"
+},
+{
+"pdf": 28,
+"printed": null,
+"text": "(e) (i) State the principle of conservation of momentum.\n\n(ii) Comment on your answer to (d) by reference to this principle.\n\nQ16.\n\n3 A stone on a string is made to travel along a horizontal circular path, as shown in Fig. 3.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0028_img_in_image_box_297_674_898_999.jpg\" alt=\"Image\" width=\"49%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 3.1</div>\n\nThe stone has a constant speed.\n\n(a) Define acceleration.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0028.jpg"
+},
+{
+"pdf": 29,
+"printed": null,
+"text": "(b) Use your definition to explain whether the stone is accelerating.\n\nQ17.\n\n4 A trolley of mass 930 g is held on a horizontal surface by means of two springs, as shown in Fig.4.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0029_img_in_image_box_320_490_890_640.jpg\" alt=\"Image\" width=\"46%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 4.1</div>\n\nThe variation with time t of the speed v of the trolley for the first 0.60 s of its motion is shown in Fig. 4.2.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0029_img_in_chart_box_250_789_980_1260.jpg\" alt=\"Image\" width=\"59%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 4.2</div>",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0029.jpg"
+},
+{
+"pdf": 30,
+"printed": null,
+"text": "(a) Use Fig. 4.2 to determine\n\n(i) the initial acceleration of the trolley.\n\nacceleration =\n\n(ii) the distance moved during the first 0.60 s of its motion.\n\ndistance =\n\nQ18.\n\n2 A student investigates the speed of a trolley as it rolls down a slope, as illustrated in Fig.2.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0030_img_in_image_box_358_957_867_1207.jpg\" alt=\"Image\" width=\"41%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.1</div>\n\nThe speed v of the trolley is measured using a speed sensor for different values of the time t that the trolley has moved from rest down the slope.\n\nFig. 2.2 shows the variation with t of v.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0030.jpg"
+},
+{
+"pdf": 31,
+"printed": null,
+"text": "<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0031_img_in_chart_box_242_171_949_620.jpg\" alt=\"Image\" width=\"57%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.2</div>\n\n(a) Use Fig. 2.2 to determine the acceleration of the trolley at the point on the graph where t = 0.80 s.\n\n(b) (i) State whether the acceleration is increasing or decreasing for values of t greater than 0.6 s. Justify your answer by reference to Fig.2.2.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0031.jpg"
+},
+{
+"pdf": 32,
+"printed": null,
+"text": "(ii) Suggest an explanation for this change in acceleration.\n\n(c) Name the feature of Fig.2.2 that indicates the presence of\n\n(ii) systematic error.\n\n[1]\n\nQ19.\n\n2 A girl G is riding a bicycle at a constant velocity of  $ 3.5 \\, m s^{-1} $. At time t = 0, she passes a boy B sitting on a bicycle that is stationary, as illustrated in Fig. 2.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0032_img_in_image_box_500_726_701_869.jpg\" alt=\"Image\" width=\"16%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.1</div>\n\nAt time  $ t=0 $, the boy sets off to catch up with the girl. He accelerates uniformly from time  $ t=0 $ until he reaches a speed of  $ 5.6 \\, \\text{m s}^{-1} $ in a time of 5.0 s. He then continues at a constant speed of  $ 5.6 \\, \\text{m s}^{-1} $. At time  $ t=T $, the boy catches up with the girl.\n\nT is measured in seconds.\n\n(a) State, in terms of T, the distance moved by the girl before the boy catches up with her.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0032.jpg"
+},
+{
+"pdf": 33,
+"printed": null,
+"text": "(b) For the boy, determine\n\n(i) the distance moved during his acceleration.\n\n(ii) the distance moved during the time that he is moving at constant speed. Give your answer in terms of T.\n\n(c) Use your answers in (a) and (b) to determine the time T taken for the boy to catch up with the girl.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0033.jpg"
+},
+{
+"pdf": 34,
+"printed": null,
+"text": "(d) The boy and the bicycle have a combined mass of 67 kg.\n\n(i) Calculate the force required to cause the acceleration of the boy.\n\n(ii) At a speed of  $ 4.5 \\, m \\, s^{-1} $, the total resistive force acting on the boy and bicycle is 23N.\n\nDetermine the output power of the boy's legs at this speed\n\nDetermine the output power of the boy's legs at this speed.\n\nQ20.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0034.jpg"
+},
+{
+"pdf": 35,
+"printed": null,
+"text": "2 A car is travelling along a straight road at speed v. A hazard suddenly appears in front of the car. In the time interval between the hazard appearing and the brakes on the car coming into operation, the car moves forward a distance of 29.3 m. With the brakes applied, the front wheels of the car leave skid marks on the road that are 12.8 m long, as illustrated in Fig. 2.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0035_img_in_image_box_328_275_828_441.jpg\" alt=\"Image\" width=\"40%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.1</div>\n\nIt is estimated that, during the skid, the magnitude of the deceleration of the car is 0.85 g, where g is the acceleration of free fall.\n\n## (a) Determine\n\n(i) the speed v of the car before the brakes are applied.\n\n(ii) the time interval between the hazard appearing and the brakes being applied.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0035.jpg"
+},
+{
+"pdf": 36,
+"printed": null,
+"text": "(b) The legal speed limit on the road is 60 km per hour.\n\nUse both of your answers in (a) to comment on the standard of the driving of the car.\n\nQ21.\n\n2 A sky-diver jumps from a high-altitude balloon.  \n(a) Explain briefly why the acceleration of the sky-diver  \n(i) decreases with time.  \n[2]  \n(ii) is  $ 9.8 \\, \\text{m s}^{-2} $ at the start of the jump.  \n[1]",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0036.jpg"
+},
+{
+"pdf": 37,
+"printed": null,
+"text": "(b) The variation with time t of the vertical speed v of the sky-diver is shown in Fig. 2.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0037_img_in_chart_box_210_197_1024_662.jpg\" alt=\"Image\" width=\"66%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.1</div>\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'>Use Fig. 2.1 to determine the magnitude of the acceleration of the sky-diver at time t = 6.0 s.</td></tr></table>\n\n $$ ~acceleration~=~ $$ \n\n(c) The sky-diver and his equipment have a total mass of 90kg.\n\n(i) Calculate, for the sky-diver and his equipment.\n\n1. the total weight.\n\n $$  weight= $$",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0037.jpg"
+},
+{
+"pdf": 38,
+"printed": null,
+"text": "2. the accelerating force at time t = 6.0 s.\n\n(ii) Use your answers in (i) to determine the total resistive force acting on the sky-diver at time t = 6.0 s.\n\n $$ \\mathrm{f o r c e~}={} $$ \n\nQ22.\n\n3 A small ball is thrown horizontally with a speed of 4.0 m s $ ^{-1} $. It falls through a vertical height of 1.96 m before bouncing off a horizontal plate, as illustrated in Fig. 3.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0038_img_in_image_box_341_778_897_1033.jpg\" alt=\"Image\" width=\"45%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 3.1</div>\n\n(a) For the ball, as it hits the horizontal plate.\n\nAir resistance is negligible.\n\n(i) state the magnitude of the horizontal component of its velocity.\n\n $$  horizontal~velocity= $$",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0038.jpg"
+},
+{
+"pdf": 39,
+"printed": null,
+"text": "(ii) show that the vertical component of the velocity is  $ 6.2 \\, m s^{-1} $\n\n(b) The components of the velocity in (a) are both vectors.\n\n[1]\n\nComplete Fig. 3.2 to draw a vector diagram, to scale, to determine the velocity of the ball as it hits the horizontal plate.\n\n<div style=\"text-align: center;\">Fia.3.2</div>",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0039.jpg"
+},
+{
+"pdf": 40,
+"printed": null,
+"text": "velocity = m s^{-1}\n\nat .....  $ {}^{\\circ} $ to the vertical\n\n(c) After bouncing on the plate, the ball rises to a vertical height of 0.98 m.\n\n(i) Calculate the vertical component of the velocity of the ball as it leaves the plate.\n\n(ii) The ball of mass 34 g is in contact with the plate for a time of 0.12 s.\n\nUse your answer in (c)(i) and the data in (a)(ii) to calculate, for the ball as it bounces on the plate.\n\n1. the change in momentum.\n\nchange = ..... kg m s^{-1} [3]",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0040.jpg"
+},
+{
+"pdf": 41,
+"printed": null,
+"text": "2. the magnitude of the average force exerted by the plate on the ball due to this momentum change.\n\nQ23.\n\n2 A ball is thrown horizontally from the top of a building, as shown in Fig. 2.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0041_img_in_image_box_420_681_763_962.jpg\" alt=\"Image\" width=\"28%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.1</div>\n\nThe ball is thrown with a horizontal speed of  $ 8.2 \\, m \\, s^{-1} $. The side of the building is vertical. At point P on the path of the ball, the ball is distance x from the building and is moving at an angle of  $ 60^{\\circ} $ to the horizontal. Air resistance is negligible.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0041.jpg"
+},
+{
+"pdf": 42,
+"printed": null,
+"text": "(a) For the ball at point P,\n\n(i) show that the vertical component of its velocity is  $ 14.2 \\, m s^{-1} $,\n\n(ii) determine the vertical distance through which the ball has fallen.\n\ndistance = ..... m [2]",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0042.jpg"
+},
+{
+"pdf": 43,
+"printed": null,
+"text": "(iii) determine the horizontal distance x.\n\n(b) The path of the ball in (a), with an initial horizontal speed of  $ 8.2 \\, m s^{-1} $, is shown again in Fig. 2.2.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0043_img_in_image_box_433_450_795_745.jpg\" alt=\"Image\" width=\"29%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.2</div>\n\nOn Fig. 2.2, sketch the new path of the ball for the ball having an initial horizontal speed\n\n(i) greater than 8.2m s $ ^{-1} $ and with negligible air resistance (label this path G), [2]\n\n(ii) equal to 8.2 m s $ ^{-1} $ but with air resistance (label this path A).\n\nQ24.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0043.jpg"
+},
+{
+"pdf": 44,
+"printed": null,
+"text": "<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0044_img_in_image_box_392_369_804_595.jpg\" alt=\"Image\" width=\"33%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.1</div>\n\nThe initial velocity of the ball is 12.4 m s $ ^{-1} $ at an angle of  $ 36^{\\circ} $ to the horizontal.\n\nThe ball just passes over a wall of height h. The ball reaches the wall 0.17 s after it has been thrown.\n\n(a) Assuming air resistance to be negligible, calculate\n\n(i) the horizontal distance of point P from the wall.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0044.jpg"
+},
+{
+"pdf": 45,
+"printed": null,
+"text": "$$ h= $$ \n\n(b) A second ball is thrown from point P with the same velocity as the ball in (a). For this ball, air resistance is not negligible.\n\nThis ball hits the wall and rebounds.\n\nOn Fig. 2.1, sketch the path of this ball between point P and the point where it first hits the ground. [2]\n\nQ25.\n\n4 A student takes measurements to determine a value for the acceleration of free fall. Some of the apparatus used is illustrated in Fig. 4.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0045_img_in_image_box_425_753_788_1027.jpg\" alt=\"Image\" width=\"29%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 4.1</div>\n\nThe student measures the vertical distance d between the base of the electromagnet and the bench. The time t for an iron ball to fall from the electromagnet to the bench is also measured.\n\nCorresponding values of  $ t^{2} $ and d are shown in Fig. 4.2.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0045.jpg"
+},
+{
+"pdf": 46,
+"printed": null,
+"text": "<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0046_img_in_chart_box_240_147_1040_795.jpg\" alt=\"Image\" width=\"65%\" /></div>\n\n(a) On Fig. 4.2, draw the line of best fit for the points.\n\n(b) State and explain why there is a non-zero intercept on the graph of Fig. 4.2.\n\n(c) Determine the student's value for\n\n(i) the diameter of the ball.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0046.jpg"
+},
+{
+"pdf": 47,
+"printed": null,
+"text": "(ii) the acceleration of free fall.\n\nQ26.\n\n3 A ball is thrown against a vertical wall. The path of the ball is shown in Fig. 3.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0047_img_in_image_box_296_593_916_930.jpg\" alt=\"Image\" width=\"50%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 3.1 (not to scale)</div>\n\nThe ball is thrown from S with an initial velocity of  $ 15.0 \\, \\text{m} \\, \\text{s}^{-1} $ at  $ 60.0^\\circ $ to the horizontal. Assume that air resistance is negligible.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0047.jpg"
+},
+{
+"pdf": 48,
+"printed": null,
+"text": "(a) For the ball at S, calculate\n\n(i) its horizontal component of velocity.\n\nhorizontal component of velocity =\n\n(ii) its vertical component of velocity.\n\nvertical component of velocity =  $ \\ldots \\ldots \\ldots \\ldots $ m s $ ^{-1} $ [1]\n\n(b) The horizontal distance from S to the wall is 9.95m. The ball hits the wall at P with a velocity that is at right angles to the wall. The ball rebounds to a point F that is 6.15m from the wall.\n\nUsing your answers in (a),\n\n(i) calculate the vertical height gained by the ball when it travels from S to P.\n\n(ii) show that the time taken for the ball to travel from S to P is 1.33 s.\n\n(iii) show that the velocity of the ball immediately after rebounding from the wall is about  $ 4.6 \\, m s^{-1} $.\n\n[1]",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0048.jpg"
+},
+{
+"pdf": 49,
+"printed": null,
+"text": "(c) The mass of the ball is  $ 60 \\times 10^{-3} $ kg.\n\n(i) Calculate the change in momentum of the ball as it rebounds from the wall.\n\nchange in momentum =\n\n(ii) State and explain whether the collision is elastic or inelastic.\n\n[1]\n\nQ27.\n\n1 The variation with time t of the displacement s for a car is shown in Fig. 1.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0049_img_in_chart_box_294_733_925_1088.jpg\" alt=\"Image\" width=\"51%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 1.1</div>\n\n(a) Determine the magnitude of the average velocity between the times 5.0 s and 35.0 s.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0049.jpg"
+},
+{
+"pdf": 50,
+"printed": null,
+"text": "(b) On Fig. 1.2, sketch the variation with time t of the velocity v for the car.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0050_img_in_chart_box_285_187_906_591.jpg\" alt=\"Image\" width=\"50%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 1.2</div>\n\nQ28.\n\n2 The variation with time t of velocity v of a car is shown in Fig. 2.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0050_img_in_chart_box_217_790_1042_1093.jpg\" alt=\"Image\" width=\"67%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 2.1</div>",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0050.jpg"
+},
+{
+"pdf": 51,
+"printed": null,
+"text": "At time t = 0, the driver sees an obstacle in the road. A short time later, the driver applies the brakes. The car travels in two stages, as shown in Fig. 2.1.\n\n(a) Use Fig. 2.1 to describe the velocity of the car in\n\n1. stage 1.\n\n2. stage 2.  \n[1]\n\n(b) (i) Calculate the distance travelled by the car from t = 0 to t = 3.5 s.\n\n(ii) The car has a total mass of 1250kg. Determine the total resistive force acting on the car in stage 2.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0051.jpg"
+},
+{
+"pdf": 52,
+"printed": null,
+"text": "(c) For safety reasons drivers are asked to travel at lower speeds. For each stage, describe and explain the effect on the distance travelled for the same car and driver travelling at half the initial speed shown in Fig. 2.1.\n\n(i) stage 1:\n\n(ii) stage 2:\n\nQ29.\n\n1 (a) The drag force $D$ on an object of cross-sectional area $A$, moving with a speed $v$ through a fluid of density $\\rho$, is given by\n\n $$ D=\\frac{1}{2}C\\rho A v^{2} $$ \n\nwhere C is a constant.\n\nShow that C has no unit.\n\n[2]",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0052.jpg"
+},
+{
+"pdf": 53,
+"printed": null,
+"text": "(b) A raindrop falls vertically from rest. Assume that air resistance is negligible.\n\n(ii) On Fig. 1.1, sketch a graph to show the variation with time t of the velocity v of the raindrop for the first 1.0 s of the motion.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0053_img_in_chart_box_297_260_916_559.jpg\" alt=\"Image\" width=\"50%\" /></div>\n\n<div style=\"text-align: center;\">Fig. 1.1</div>\n\n(ii) Calculate the velocity of the raindrop after falling 1000m.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0053.jpg"
+},
+{
+"pdf": 54,
+"printed": null,
+"text": "(c) In practice, air resistance on raindrops is not negligible because there is a drag force. This drag force is given by the expression in (a).\n\n(i) State an equation relating the forces acting on the raindrop when it is falling at terminal velocity.\n\n(ii) The raindrop has mass  $ 1.4 \\times 10^{-5} $ kg and cross-sectional area  $ 7.1 \\times 10^{-6} $ m $ ^{2} $. The density of the air is  $ 1.2 $ kg m $ ^{-3} $ and the initial velocity of the raindrop is zero. The value of C is 0.60.\n\n1. Show that the terminal velocity of the raindrop is about  $ 7 \\, m s^{-1} $.\n\n2. The raindrop reaches terminal velocity after falling approximately 10m. On Fig. 1.1, sketch the variation with time t of velocity v for the raindrop. The sketch should include the first 5 s of the motion.\n\nQ30.\n\n3 (a) Define power.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0054.jpg"
+},
+{
+"pdf": 55,
+"printed": null,
+"text": "<div style=\"text-align: center;\">(b) A cyclist travels along a horizontal road. The variation with time f of speed v is shown in Fig. 3.1.</div>\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0055_img_in_chart_box_242_210_1016_822.jpg\" alt=\"Image\" width=\"63%\" /></div>\n\nThe cyclist maintains a constant power and after some time reaches a constant speed of  $ 12\\,m\\,s^{-1} $.\n\n(i) Describe and explain the motion of the cyclist.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0055_img_in_chart_box_281_965_1040_1192.jpg\" alt=\"Image\" width=\"62%\" /></div>",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0055.jpg"
+},
+{
+"pdf": 56,
+"printed": null,
+"text": "(ii) When the cyclist is moving at a constant speed of  $ 12 \\, m \\, s^{-1} $ the resistive force is 48N. Show that the power of the cyclist is about 600W. Explain your working.\n\n(iii) Use Fig. 3.1 to show that the acceleration of the cyclist when his speed is  $ 8.0 \\, m s^{-1} $ is about  $ 0.5 \\, m s^{-2} $.\n\n(iv) The total mass of the cyclist and bicycle is 80kg. Calculate the resistive force R acting on the cyclist when his speed is 8.0m s $ ^{-1} $. Use the value for the acceleration given in (iii).\n\n(v) Use the information given in (ii) and your answer to (iv) to show that, in this situation, the resistive force R is proportional to the speed v of the cyclist.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0056.jpg"
+},
+{
+"pdf": 57,
+"printed": null,
+"text": "(i) velocity,\n\n[1]\n\n(ii) acceleration.\n\n[1]\n\n(b) A car of mass 1500kg travels along a straight horizontal road. The variation with time f of the displacement x of the car is shown in Fig. 3.1.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_questions/p0057_img_in_chart_box_296_516_937_1216.jpg\" alt=\"Image\" width=\"52%\" /></div>",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0057.jpg"
+},
+{
+"pdf": 58,
+"printed": null,
+"text": "(i) Use Fig. 3.1 to describe qualitatively the velocity of the car during the first six seconds of the motion shown.\n\nGive reasons for your answers.\n\n[3]\n\n(ii) Calculate the average velocity during the time interval t = 0 to t = 1.5 s.\n\n $$ ms^{-1} $$ \n\n(iii) Show that the average acceleration between t = 1.5 s and t = 4.0 s is  $ -7.2 \\, m s^{-2} $.\n\n(iv) Calculate the average force acting on the car between  $ t = 1.5 \\, s $ and  $ t = 4.0 \\, s $.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0058.jpg"
+},
+{
+"pdf": 59,
+"printed": null,
+"text": "",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0059.jpg"
+},
+{
+"pdf": 60,
+"printed": null,
+"text": "",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0060.jpg"
+},
+{
+"pdf": 61,
+"printed": null,
+"text": "",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0061.jpg"
+},
+{
+"pdf": 62,
+"printed": null,
+"text": "",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0062.jpg"
+},
+{
+"pdf": 63,
+"printed": null,
+"text": "",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_questions/p0063.jpg"
+}
+]
+}
