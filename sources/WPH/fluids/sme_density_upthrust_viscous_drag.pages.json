@@ -1,0 +1,107 @@
+{
+"id": "sme_density_upthrust_viscous_drag",
+"pages": [
+{
+"pdf": 1,
+"printed": "1",
+"text": "# Edexcel International AS Physics\n\n## Density, Upthrust & Viscous Drag\n\n## Contents\n\n $ ^{*} $ Density\n\nUpthrust\n\nViscous Drag\n\n $ ^{*} $ Core Practical 2: Investigating Viscosity",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0001.jpg"
+},
+{
+"pdf": 2,
+"printed": "2",
+"text": "## Density\n\n## Density\n\n■ Density is the mass per unit volume of an object\n\nObjects made from low-density materials typically have a lower mass\n\nFor example, a balloon is less dense than a small bar of lead despite occupying a larger volume\n\nThe units of density depend on the units used for mass and volume:\n\n■ If the mass is measured in g and volume in cm³, then the density will be in g/cm³\n\n■ If the mass is measured in kg and volume in m³, then the density will be in kg / m³\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/fluids/imgs/sme_density_upthrust_viscous_drag/p0002_img_in_image_box_208_564_775_1140.jpg\" alt=\"Image\" width=\"47%\" /></div>\n\n## Gases are less dense than a solid\n\nThe volume of an object may not always be given directly, but can be calculated with the appropriate equation depending on the object's shape",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0002.jpg"
+},
+{
+"pdf": 3,
+"printed": "3",
+"text": "<div style=\"text-align: center;\"><img src=\"sources/WPH/fluids/imgs/sme_density_upthrust_viscous_drag/p0003_img_in_image_box_285_120_696_634.jpg\" alt=\"Image\" width=\"34%\" /></div>\n\n## Volumes of common 3D shapes\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/fluids/imgs/sme_density_upthrust_viscous_drag/p0003_img_in_image_box_123_767_177_817.jpg\" alt=\"Image\" width=\"4%\" /></div>\n\n## Worked Example\n\nA paving slab has a mass of 73 kg and dimensions 40 mm × 500 mm × 850 mm.\n\nCalculate the density, in kg m $ ^{-3} $ of the material from which the paving slab is made.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/fluids/imgs/sme_density_upthrust_viscous_drag/p0003_img_in_image_box_276_976_691_1104.jpg\" alt=\"Image\" width=\"34%\" /></div>\n\nAnswer:",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0003.jpg"
+},
+{
+"pdf": 4,
+"printed": "4",
+"text": "STEP 1\nEQUATION FOR DENSITY\n $ \\rho = \\frac{M}{V} $\nSTEP 2\nCALCULATE THE VOLUME\n $ V = 40 \\text{mm} \\times 500 \\text{mm} \\times 850 \\text{mm} = 1.7 \\times 10^{7} \\text{mm}^{3} $\nSTEP 3\nCONVERT  $ \\text{mm}^{3} $ TO  $ \\text{m}^{3} $\n $ 1 \\text{mm} = 0.001 \\text{m} = 1 \\times 10^{-3} \\text{m} $\n $ 1 \\text{mm}^{3} = (0.001)^{3} \\text{m}^{3} = (1 \\times 10^{-3})^{3} \\text{m}^{3} = 1 \\times 10^{-9} \\text{m}^{3} $\n $ V = 1.7 \\times 10^{7} \\times 1 \\times 10^{-9} = 1.7 \\times 10^{-2} \\text{m} $\nSTEP 4\nSUBSTITUTE MASS AND VOLUME INTO DENSITY EQUATION\n $ \\rho = \\frac{73 \\text{kg}}{1.7 \\times 10^{-2} \\text{m}^{3}} = 4300 \\text{kgm}^{-3} $ (2 s.f.)\n\n## 🔍\n\n## Examiner Tips and Tricks\n\nWhen converting a larger unit to a smaller one, you multiply  $ (x) $\n\nE.g. 125 m = 125 × 100 = 12500 cm\n\nWhen you convert a smaller unit to a larger one, you divide  $ \\div $\n\nE.g. 5g = 5/1000 = 0.005 or  $ 5 \\times 10^{-3} $kg\n\nWhen dealing with squared or cubic conversions, cube or square the conversion factor too\n\n $$  E.g.1mm^{3}=1/(1000)^{3}=1\\times10^{-9}m^{3} $$ \n\n $$ E.g.1cm^{3}=1/(100)^{3}=1\\times10^{-6}m^{3} $$",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0004.jpg"
+},
+{
+"pdf": 5,
+"printed": "5",
+"text": "## Upthrust\n\n## Upthrust\n\n■ Archimedes' principle states:\n\n## Archimedes' Principle\n\nAn object submerged in a fluid at rest has an upward buoyancy force (upthrust) equal to the weight of the fluid displaced by the object\n\nThe object sinks until the weight of the fluid displaced is equal to its own weight\n\nTherefore the object floats when the magnitude of the upthrust equals the weight of the object\n\nThe magnitude of upthrust can be calculated in steps by:\n\nFind the volume of the submerged object, which is also the volume of the displaced fluid\n\n☑ Find the weight of the displaced fluid\n\nSince $m=\\rho V$ (density $\\times$ volume), upthrust is equal to $F=mg$ which is the weight of the fluid displaced by the object\n\nArchimedes' Principle explains how ships float:\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/fluids/imgs/sme_density_upthrust_viscous_drag/p0005_img_in_image_box_105_830_868_1424.jpg\" alt=\"Image\" width=\"64%\" /></div>",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0005.jpg"
+},
+{
+"pdf": 6,
+"printed": "6",
+"text": "<div style=\"text-align: center;\"><img src=\"sources/WPH/fluids/imgs/sme_density_upthrust_viscous_drag/p0006_img_in_image_box_123_165_176_214.jpg\" alt=\"Image\" width=\"4%\" /></div>\n\n## Worked Example\n\nAtmospheric pressure at sea level has a value of 100 kPa. The density of sea water is 1020 kg m $ ^{-3} $.\n\nAt what depth in the sea would the total pressure be 250 kPa?\n\nA. 20 m\n\nB.9.5m\n\nC.18m\n\nD.15m\n\nANSWER: D\n\nSTEP 1\n\nSTEP 2\n\n $$ h=\\frac{250\\times10^{3}-100\\times10^{3}}{1020\\times9.81}=15m $$ \n\nCopyright © Save My Exams. All Rights Reserved\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/fluids/imgs/sme_density_upthrust_viscous_drag/p0006_img_in_image_box_124_978_176_1028.jpg\" alt=\"Image\" width=\"4%\" /></div>\n\n## Worked Example\n\nIcebergs typically float with a large volume of ice beneath the water. Ice has a density of 917 kg m $ ^{-3} $ and a volume of  $ V_i $.\n\nThe density of seawater is 1020 kg m^{-3}. What fraction of the iceberg is above the water?\n\nA. 0.10 V_{i}\n\nB. 0.90 V_{i}\n\nC. 0.97 V_{i}\n\nD. 0.20 V_{i}",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0006.jpg"
+},
+{
+"pdf": 7,
+"printed": "7",
+"text": "## ANSWER: A\n\n## STEP 1\n\nACCORDING TO ARCHIMEDES' PRINCIPLE, THE UPTHRUST IS EQUAL TO THE WEIGHT OF THE SEAWATER DISPLACED BY THE ICEBERG ICEBERG WEIGHT  $ W_{i}=m_{i}g $\n\nBUOYANCY FORCE IS THE WEIGHT OF THE DISPLACED WATER\n\n $$ W_{w}=m_{w}g $$ \n\n## STEP 2\n\nSINCE THE ICEBERG IS FLOATING, ITS WEIGHT IS EXACTLY EQUAL TO THE BUOYANCY FORCE\n\n $$ \\mathsf{W}_{\\mathrm{i}}=\\mathsf{W}_{\\mathrm{w}} $$ \n\n $$ m_{i}g=m_{w}g $$ \n\nCopyright © Save My Exams. All Rights Reserved\n\n## STEP 3\n\nREARRANGE DENSITY EQUATION FOR MASS\n\n $ m = \\rho V $\n\n $ \\rho_{i}V_{i}g = \\rho_{w}V_{w}g $\n\nSTEP 4\n\nCANCELLING a SHOWS THE FRACTION OF ICE UNDERWATER IS GIVEN BY RATIO OF DENSITIES\n\n $$ \\frac{V_{i}}{V_{w}}=\\frac{\\rho_{w}}{\\rho_{i}} $$ \n\nSTEP 5\n\nREARRANGE FOR  $ V_{w} $\n\n $$ V_{w}=\\frac{\\rho_{1}V_{1}}{\\rho_{w}} $$ \n\n $$ V_{w}=\\frac{917}{1020}V_{i}=0.9V_{i} $$ \n\nSTEP 6\n\nTHEREFORE 90% OF THE ICEBERG'S VOLUME IS SUBMERGED UNDERWATER\n\nTHIS MEANS THAT 1-0.9=0.1 V is ABOVE WATER\n\n## Examiner Tips and Tricks\n\nDon't get confused by the two step process to find upthrust.\n\nStep 1: You need the volume of the submerged object, but only because you want to know how much fluid was displaced\n\nYour notes",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0007.jpg"
+},
+{
+"pdf": 8,
+"printed": "8",
+"text": "Step 2: What you really want to know is the weight of the displaced fluid. A couple of familiar equations will help:\n\nm = ρV to get mass (and that's the V from step 1 out of the way), then\n\n■ W = mg to get weight\n\nIf you are feeling particularly mathematical, you can combine your equations, so that  $ W = \\rho V g $\n\nYour notes",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0008.jpg"
+},
+{
+"pdf": 9,
+"printed": "9",
+"text": "## Stoke's Law\n\n## Viscous drag\n\nViscous drag is defined as:\n\nThe frictional force between an object and a fluid which opposes the motion between the object and the fluid\n\nThe viscous drag on a small sphere can be calculated using Stokes' law:\n\n $$ F=6\\pi\\eta r v $$ \n\nF = viscous drag force (N)\n\nWhere\n\n $ \\eta = \\text{coefficient of viscosity of the fluid (N s m}^{-2}\\text{ or Pa s)} $\n\nv = velocity of the object (m s^{-1})\n\nr = radius of the object (m)\n\nThe viscosity of a fluid can be thought of as its thickness, or how much it resists flowing\n\n■ Fluids with low viscosity are easy to pour, while those with high viscosity are difficult to pour\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/fluids/imgs/sme_density_upthrust_viscous_drag/p0009_img_in_image_box_218_878_728_1145.jpg\" alt=\"Image\" width=\"42%\" /></div>\n\nThe coefficient of viscosity is a property of the fluid (at a given temperature) that indicates how much it will resist flow\n\nThe rate of flow of a fluid is inversely proportional to the coefficient of viscosity\n\n## Terminal velocity of a sphere in a fluid\n\nWhen an object falls through a fluid (e.g. a skydiver falling through the air), it reaches terminal velocity",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0009.jpg"
+},
+{
+"pdf": 10,
+"printed": "10",
+"text": "■ This occurs when the weight of the object balances with the upthrust and the viscous drag force\n\nweight = upthrust + viscous drag\n\n $$ W=U+F_{d} $$ \n\nForces acting on a sphere falling through a fluid\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/fluids/imgs/sme_density_upthrust_viscous_drag/p0010_img_in_image_box_354_335_613_721.jpg\" alt=\"Image\" width=\"21%\" /></div>\n\nAt terminal velocity, the forces on the sphere are balanced:  $ W(downwards) = F_{d} + U $ (upwards)\n\n■ Consider a small, solid sphere of radius $r$ moving slowly at terminal velocity through a fluid of viscosity $\\eta$\n\nThe upthrust U on the sphere is equal to the weight of the fluid displaced\n\n $$ W_{s}=W_{f}+6\\pi\\eta r v_{term} $$ \n\n $$ m_{s}g=m_{f}g+6\\pi\\eta r v_{term} $$ \n\nWhere\n\n $ m_{s} = \\text{mass of the sphere (kg)} $\n\n $ m_{f}= $ mass of the fluid displaced (kg)\n\n $ g = \\text{acceleration due to gravity (m s}^{-2}\\text{)} $\n\n $ v_{term} = \\text{terminal velocity of the sphere } (m s^{-1}) $\n\nUsing the density equation, the mass  $ m_{s} $ of the sphere is given by:\n\n $$ m_{s}=\\rho_{s}V=\\frac{4}{3}\\pi r^{3}\\rho_{s} $$ \n\nWhere:\n\nYour notes",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0010.jpg"
+},
+{
+"pdf": 11,
+"printed": "11",
+"text": "$ \\rho_{s} = \\text{density of the sphere (kg m}^{-3}\\text{)} $\n\nThe volume of displaced fluid is the same as the volume of the sphere.\n\nTherefore, the mass  $ m_{f} $ of displaced fluid is given by:\n\n $$ m_{f}=\\rho_{f}V=\\frac{4}{3}\\pi r^{3}\\rho_{f} $$ \n\nWhere:\n\n $ \\rho_{f}= $ density of the fluid (kg m $ ^{-3} $)\n\nSubstituting the expressions for mass back into the original equation:\n\n $$ \\bigg(\\frac{4}{3}\\pi r^{3}\\rho_{s}\\bigg)g=\\bigg(\\frac{4}{3}\\pi r^{3}\\rho_{f}\\bigg)g+6\\pi\\eta r v_{\\mathrm{t e r m}} $$ \n\nRearrange to make terminal velocity the subject of the equation\n\n $$ 6\\pi\\eta r v_{term}=\\frac{4}{3}\\pi r^{3}g\\big(\\rho_{s}-\\rho_{f}\\big) $$ \n\n $$ v_{term}=\\frac{\\frac{4}{3}\\pi r^{3}g(\\rho_{s}-\\rho_{f})}{6\\pi\\eta r} $$ \n\n $$ v_{term}=\\frac{2\\pi r^{3}g(\\rho_{s}-\\rho_{f})}{9\\pi\\eta r} $$ \n\nFinally, cancel out r from the top and bottom to find an expression for terminal velocity in terms of the radius of the sphere and the coefficient of viscosity\n\n $$ v_{term}=\\frac{2r^{2}g\\left(\\rho_{s}-\\rho_{f}\\right)}{9\\eta} $$ \n\nThis final equation shows that terminal velocity is:\n\n■ directly proportional to the square of the radius of the sphere\n\ninversely proportional to the viscosity of the fluid\n\n## Understanding Viscosity & Stoke's Law\n\n## Conditions for Stoke's Law Equation\n\nThe equation can only be used when certain conditions are met:\n\nThe flow is laminar\n\nThe object is small\n\nMotion between the sphere and the fluid is at a slow speed\n\nThe object is spherical",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0011.jpg"
+},
+{
+"pdf": 12,
+"printed": "12",
+"text": "## Laminar flow and turbulent flow\n\nAs an object moves through a fluid, or a fluid moves around an object, layers in the fluid are created\n\nThis tends to happen for slow-moving objects or slow-flowing liquids\n\nIn laminar flow, all the layers are moving in the same direction, and they do not mix.\n\nThe equation above only applies to laminar flow\n\nIn turbulent flow, the layers move in different directions, and the layers do mix.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/fluids/imgs/sme_density_upthrust_viscous_drag/p0012_img_in_image_box_144_761_840_1040.jpg\" alt=\"Image\" width=\"58%\" /></div>\n\n- Liquids are less viscous as the temperature increases\n\nCopyright © Save My Exams. All Rights Reserved\n\nGases get more viscous as the temperature increases\n\nViscosity is temperature-dependent\n\n## Changing viscosity",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0012.jpg"
+},
+{
+"pdf": 13,
+"printed": "13",
+"text": "## Worked Example\n\nA ball bearing of radius 5.0 mm falls at a constant speed of 0.030 m s $ ^{-1} $ through an oil which has a viscosity of 0.3 Pa s and a density of 900 kg m $ ^{-3} $.\n\nDetermine the viscous drag acting on the ball bearing.\n\nAnswer:\n\nStep 1: List the known quantities in SI units\n\nRadius of the sphere,  $ r_s = 5.0 \\, \\text{mm} = 5.0 \\times 10^{-3} \\, \\text{m} $\n\nTerminal velocity of the sphere,  $ v = 0.03 \\, m \\, s^{-1} $\n\nViscosity of oil,  $ \\eta = 0.3 $ Pa s\n\n■ Density of oil,  $ \\rho_f = 900 \\, kg \\, m^{-3} $\n\nStep 2: Sketch a free-body diagram to resolve the forces at constant speed\n\n $$ W_{s}=F_{d}+U $$ \n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/fluids/imgs/sme_density_upthrust_viscous_drag/p0013_img_in_image_box_417_656_568_997.jpg\" alt=\"Image\" width=\"12%\" /></div>\n\nStep 3: Calculate the value for viscous drag,  $ F_{d} $\n\n $$ F_{d}=6\\pi\\eta r v=6\\times\\pi\\times0.3\\times5.0\\times10^{-3}\\times0.03=0.008482 $$ \n\nStep 4: Write the complete answer to the correct significant figures and include units\n\nThe viscous drag,  $ F_d = 8.5 \\times 10^{-4} $ N\n\n## 🔍\n\n## Examiner Tips and Tricks\n\nYou may need to write out some or all of the derivation given in the first part above.",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0013.jpg"
+},
+{
+"pdf": 14,
+"printed": "14",
+"text": "It is really important to keep clear whether you are talking about the density of the sphere or the fluid, and the mass of the sphere or the fluid.\n\nPractice using subscripts, and do try this at home. It isn't one to do for the first time in an exam!\n\nDISPLACED FLUID\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/fluids/imgs/sme_density_upthrust_viscous_drag/p0014_img_in_image_box_141_267_361_497.jpg\" alt=\"Image\" width=\"18%\" /></div>\n\n $ p_{s} $, DENSITY OF SPHERE\n\nW_{s}, WEIGHT OF SPHERE\n\n $ r_s $, RADIUS OF SPHERE  $ \\left(\\therefore v_s = \\frac{4}{3} \\pi r_s^3\\right) $\n\n $ p_{f} $, DENSITY OF FLUID\n\nTHE RADIUS OF THE SPHERE IS THE SAME AS THE RADIUS OF THE DISPLACED FLUID\n\nYour notes",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0014.jpg"
+},
+{
+"pdf": 15,
+"printed": "15",
+"text": "# Core Practical 2: Investigating Viscosity of a Liquid\n\n## Aim of the experiment\n\nBy allowing small spherical objects of known weight to fall through a fluid until they reach terminal velocity, the viscosity of the fluid can be calculated\n\n## Variables\n\nIndependent variable: diameter of ball bearing\n\n■ Dependent variable: terminal velocity,  $ v_{term} $\n\n■ Control variables: fluid being tested, temperature\n\n## Equipment List\n\nLong measuring cylinder\n\nViscous liquid to be tested (thin oil of known density or washing up liquid)\n\nStand and clamp\n\nMetre rule\n\nRubber bands\n\nSteel ball bearings of different diameters\n\n■ Digital scales\n\nVernier calipers\n\n■ Digital stopwatch\n\n■ Magnet\n\n## Method\n\n1. Weigh the balls, measure their diameter using Vernier callipers, halve this to find the radius, and calculate their density\n\n2. Place three rubber bands around the tube. The highest should be far enough below the surface of the liquid to ensure the ball is travelling at terminal velocity when it reaches this band. The remaining two bands should be 10 – 15 cm apart so that time can be measured accurately.\n\n3. Release the ball and wait until it reaches the first rubber band. Start the timer at the first band, then use the lap timer to find the time to fall  $ d_{1} $ and also  $ d_{2} $",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0015.jpg"
+},
+{
+"pdf": 16,
+"printed": "16",
+"text": "1. If lap timing is not available, two stopwatches operated by different people should be used\n\n2. If the ball is still accelerating as it passes the markers, they need to be moved downwards until the ball has reached terminal velocity before passing the first mark.\n\n4. Measure and record the distances  $ d_{1} $ (between the highest and middle rubber band) and  $ d_{2} $ between the highest and lowest bands.\n\n5. Repeat at least three times for balls of this diameter and three times for each different diameter\n\n6. Ball bearings are removed from the bottom of the tube using the magnet against the outside wall of the measuring cylinder\n\n## Analysis\n\nTerminal velocity is used in this investigation since at terminal velocity the forces in each direction are balanced\n\n $$ W_{s}=F_{d}+U(equation1) $$ \n\nWhere:\n\n $ W_{s} $ = weight of the sphere\n\n $ F_{d} $ = the drag force (N)\n\nU = upthrust(N)\n\nThe weight of the sphere is found using volume, density and gravitational force\n\n $$ W_{s}=v_{s}\\rho_{s}g $$ \n\n $$ W_{s}=\\frac{4}{3}\\pi r^{3}\\rho_{s}g\\mathrm{(e q u a t i o n2)} $$ \n\n■ Where\n\n $ v_{s} $ = volume of the sphere ( $ m^{3} $)\n\n $ \\rho_{s} = \\text{density of the sphere (kg m}^{-3}\\text{)} $\n\ng = gravitational field strength (N kg^{-1})\n\nRecall Stokes' Law\n\n $$ F_{d}=6\\pi\\eta r v(equation3) $$ \n\nUpthrust equals the weight of the displaced fluid\n\nThe volume of displaced fluid is the same as the volume of the sphere.\n\nThe weight of the fluid is found from volume, density and gravitational force as above\n\n $$ U=\\frac{4}{3}\\pi r^{3}\\rho_{f}g\\left(\\mathrm{e q u a t i o n}4\\right) $$ \n\nYour notes",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0016.jpg"
+},
+{
+"pdf": 17,
+"printed": "17",
+"text": "Substitute equations 2, 3 and 4 into equation 1\n\n $$ \\frac{4}{3}\\pi r^{3}\\rho_{s}g=6\\pi\\eta r v+\\frac{4}{3}\\pi r^{3}\\rho_{f}g $$ \n\nRearrange to make viscosity  $ \\eta $ the subject of the equation\n\n $$ \\frac{4}{3}\\pi r^{3}\\rho_{s} g-\\frac{4}{3}\\pi r^{3}\\rho_{f} g=6\\pi\\eta r v $$ \n\n $$ \\eta=\\frac{4\\pi r^{3}g\\left(\\rho_{s}-\\rho_{f}\\right)}{3\\times6\\pi r v} $$ \n\n $$ \\eta=\\frac{2r^{2}g\\big(\\rho_{s}-\\rho_{f}\\big)}{9v} $$ \n\n## Evaluating the Experiment\n\nSystematic Errors:\n\nRuler must be clamped vertically and close to the tube to avoid parallax errors in measurement\n\nThe ball bearing must reach terminal velocity before the first marker\n\nThe cylinder must have a large diameter compared to the ball bearing to avoid the possibility of turbulent flow\n\nBall must fall in the centre of the tube to avoid pressure differences caused by being too close to the wall which will affect the velocity\n\nRandom errors:\n\n■ Reaction time when starting and stopping the stopwatch as the ball passes each marker – reduce this by repeating and averaging, or by using light gates or a video recording\n\n## Safety Considerations\n\nMeasuring cylinders are not stable and should be clamped into position at the top and bottom\n\n■ Spillages will be slippery and must be cleaned up immediately\n\nAvoid getting fluids in the eyes",
+"image": "sources/WPH/fluids/pages/sme_density_upthrust_viscous_drag/p0017.jpg"
+}
+]
+}
