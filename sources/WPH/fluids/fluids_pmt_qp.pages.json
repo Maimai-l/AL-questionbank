@@ -1,0 +1,29 @@
+{
+"id": "fluids_pmt_qp",
+"pages": [
+{
+"pdf": 1,
+"printed": null,
+"text": "Q1.\n\nA student carried out an experiment to determine the viscosity of washing up liquid using the apparatus shown.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/fluids/imgs/fluids_pmt_qp/p0001_img_in_image_box_396_347_814_618.jpg\" alt=\"Image\" width=\"34%\" /></div>\n\n(a) The student released the sphere at the top of the cylinder and made measurements, using a stopwatch and metre rule, so the terminal velocity of the sphere could be determined.\n\n(i) Describe a method that the student could use to determine an accurate value for the terminal velocity of the sphere. You may add to the diagram above.",
+"image": "sources/WPH/fluids/pages/fluids_pmt_qp/p0001.jpg"
+},
+{
+"pdf": 2,
+"printed": null,
+"text": "(ii) Explain why the use of a larger sphere would increase the percentage uncertainty in the calculated value of the terminal velocity.\n\n(b) (i) Complete the free-body force diagram for the sphere when travelling at terminal velocity.\n\n(ii) The student obtained a value of  $ 0.16 \\, m \\, s^{-1} $ for the terminal velocity of the sphere.\n\nCalculate the viscosity  $ \\eta $ of the washing up liquid in Pa s.\n\nradius of sphere =  $ 4.8 \\times 10^{-3} $ m\n\nweight of sphere =  $ 3.5 \\times 10^{-2} $ N\n\ndensity of washing up liquid =  $ 1.1 \\times 10^{3} $ kg m $ ^{-3} $",
+"image": "sources/WPH/fluids/pages/fluids_pmt_qp/p0002.jpg"
+},
+{
+"pdf": 3,
+"printed": null,
+"text": "Q2.\n\nAnswer the question with a cross in the box you think is correct ☐. If you change your mind about an answer, put a line through the box ☐ and then mark your new answer with a cross ☐.\n\nA sample of sea water is collected using a beaker. The sample contains some particles of sand which settle at the bottom of the beaker.\n\nWhich of the following would result in a decrease in the time taken for the sand to settle?\n\n☐ A smaller particles of sand\n\n☐ B lower temperature of the sea water\n\n☐ C smaller terminal velocity of sand particles\n\n☐ D lower viscosity of the sea water\n\n(Total for question = 1 mark)\n\nQ3.\n\nStokes' law can be used to determine the magnitude of the viscous drag for small, spherical objects moving through a fluid.\n\n(a) State one other condition that must be met in order for Stokes' law to apply to the moving object.\n\n(b) A sphere falls through water at a constant speed of 0.50 m s $ ^{-1} $.\n\nAssess whether Stokes' law can be applied to the falling sphere.\n\nYou should include calculations in your answer.\n\ndiameter of ball bearing =  $ 6.0 \\times 10^{-3} $ m\n\nmass of steel ball bearing =  $ 9.1 \\times 10^{-4} $ kg\n\nupthrust on ball bearing =  $ 1.1 \\times 10^{-3} $ N\n\nviscosity of water =  $ 8.9 \\times 10^{-4} $ Pa s",
+"image": "sources/WPH/fluids/pages/fluids_pmt_qp/p0003.jpg"
+},
+{
+"pdf": 4,
+"printed": null,
+"text": "(Total for question = 6 marks)\n\nStokes' law can be used to determine the frictional force on an object moving through a fluid.\n\nTo which of the following would Stokes' law best apply?\n\n☐ A A large sphere moving quickly through a fluid.\n\n☐ B A large sphere moving slowly through a fluid.\n\nC A small sphere moving quickly through a fluid.\n\n☐ D A small sphere moving slowly through a fluid.\n\n(Total for question = 1 mark)",
+"image": "sources/WPH/fluids/pages/fluids_pmt_qp/p0004.jpg"
+}
+]
+}
