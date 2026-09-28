@@ -1,0 +1,41 @@
+{
+"id": "photons_pmt_qp",
+"pages": [
+{
+"pdf": 1,
+"printed": null,
+"text": "# Photons - Questions by Topic\n\nQ1.\n\n*In 1921, Albert Einstein was awarded the Nobel Prize for Physics \"for his discovery of the law of the photoelectric effect\".\n\nTo explain this effect, Einstein proposed that electromagnetic radiation should be modelled as a particle rather than as a wave.\n\nExplain why, when considering the photoelectric effect, treating electromagnetic radiation as a particle is a more successful model than treating electromagnetic radiation as a wave.\n\n︻７７８８８ＡＤＤＡ",
+"image": "sources/WPH/waves_light/pages/photons_pmt_qp/p0001.jpg"
+},
+{
+"pdf": 2,
+"printed": null,
+"text": "Q2.\n\nThe diagram shows some of the energy levels for an atom of hydrogen.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/waves_light/imgs/photons_pmt_qp/p0002_img_in_image_box_425_198_790_564.jpg\" alt=\"Image\" width=\"29%\" /></div>\n\nDetermine the transition between energy levels that would result in the release of a photon with a frequency of  $ 7.48 \\times 10^{13} $ Hz.\n\n(Total for question = 3 marks)",
+"image": "sources/WPH/waves_light/pages/photons_pmt_qp/p0002.jpg"
+},
+{
+"pdf": 3,
+"printed": null,
+"text": "<div style=\"text-align: center;\">Q3.</div>\n\nIn 1857, Heinrich Geissler invented the first gas discharge tube. A sodium gas discharge tube is shown.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/waves_light/imgs/photons_pmt_qp/p0003_img_in_image_box_271_206_942_342.jpg\" alt=\"Image\" width=\"54%\" /></div>\n\nWhen a high potential difference is applied between the electrodes, electrons move through the sodium gas in the tube. The electrons collide with the sodium atoms. The tube then gives out visible light with a wavelength of 589 nm.\n\n(a) Describe the process by which visible light is emitted from the sodium atoms.\n\n(b) Calculate the energy, in eV, of a photon of visible light with a wavelength of 589 nm.\n\n(c) Light from the tube was directed through a diffraction grating, labelled as having\n\n300 lines per mm. The diffraction pattern produced was displayed on a flat screen. The student measured the distance s between the central maximum and the first-order maximum on the screen. He also measured the distance D from the diffraction grating to the screen.",
+"image": "sources/WPH/waves_light/pages/photons_pmt_qp/p0003.jpg"
+},
+{
+"pdf": 4,
+"printed": null,
+"text": "Determine whether the labelling of the diffraction grating as having 300 lines per mm was correct.\n\n $ s = 0.234 \\, m $\n\n $ D = 1.30 \\, m $\n\n $ \\lambda = 589 \\, nm $\n\n.....\n\n(Total for question = 9 marks)\n\nQ4.\n\nPhotocells make use of the photoelectric effect. The following circuit can be used to determine the work function of a metal used in a photocell.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/waves_light/imgs/photons_pmt_qp/p0004_img_in_image_box_160_942_716_1415.jpg\" alt=\"Image\" width=\"45%\" /></div>",
+"image": "sources/WPH/waves_light/pages/photons_pmt_qp/p0004.jpg"
+},
+{
+"pdf": 5,
+"printed": null,
+"text": "(a) State what is meant by the work function of a metal.\n\n.....\n\n(b) This photocell works with ultraviolet light but does not work with visible light.\n\nExplain why.\n\n.....\n\n(c) An experiment was carried out using this circuit. The potential difference applied to the photocell opposes the movement of the electrons through the photocell, reducing the current.\n\n(i) The variable power supply was initially set at 0 V and the reading on the ammeter was 2.4  $ \\mu $A.\n\nThe intensity of the ultraviolet light was then increased without changing the frequency.\n\nExplain what happened to the reading on the ammeter.\n\n.",
+"image": "sources/WPH/waves_light/pages/photons_pmt_qp/p0005.jpg"
+},
+{
+"pdf": 6,
+"printed": null,
+"text": "(ii) The variable power supply was adjusted until the reading on the ammeter became  $ 0\\ \\mu A $. The reading on the voltmeter was 3.59 V.\n\nCalculate the work function, in joules, of the metal used in the photocell.\n\nfrequency of ultraviolet used =  $ 2.00 \\times 10^{15} $ Hz\n\n(Total for question = 10 marks)\n\nQ5.\n\nWhen the photoelectric effect occurs, light incident on the surface of a metal releases electrons.\n\nWhich of the following is an experimental observation of the photoelectric effect?\n\n☐ A Electrons are only released after light has been incident for a long time.\n\n□ B Increasing the frequency of the light increases the maximum kinetic energy of the released electrons.\n\n□ C Increasing the intensity of the light increases the maximum kinetic energy of the released electrons.\n\n☐ D Only light with a wavelength above a threshold value releases electrons.\n\n(Total for question = 1 mark)",
+"image": "sources/WPH/waves_light/pages/photons_pmt_qp/p0006.jpg"
+}
+]
+}

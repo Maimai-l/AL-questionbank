@@ -1,0 +1,23 @@
+{
+"id": "diffraction_pmt_qp",
+"pages": [
+{
+"pdf": 1,
+"printed": null,
+"text": "# Diffraction - Questions by Topic\n\nQ1.\n\nIn an experiment, laser light is shone through a diffraction grating so that a series of bright dots appears on a screen. The equation  $ n\\lambda = d \\sin \\theta $ can be used to determine the wavelength of the laser light.\n\nWhich of the following is a correct description of how the experiment should be performed?\n\n☐ A The angle  $ \\theta $ is measured using a protractor.\n\n☐ B The diffraction grating is set up so that it is parallel to the laser light beam.\n\nC The diffraction grating is set up so that it is parallel to the screen.\n\n☐ D The distance between the bright dots is measured with a micrometer.\n\n(Total for question = 1 mark)\n\nQ2.\n\nWhen laser light is shone through a diffraction grating a series of maxima is formed on a screen.\n\nAssuming all other factors remain constant, which of the following changes would increase the distance between adjacent maxima?\n\n☐ A Decreasing the distance between the diffraction grating and the screen.\n\n☐ B Decreasing the distance between the lines on the diffraction grating.\n\nC Decreasing the intensity of the laser light used.\n\n☐ D Decreasing the wavelength of the laser light used.\n\n(Total for question = 1 mark)",
+"image": "sources/WPH/waves_light/pages/diffraction_pmt_qp/p0001.jpg"
+},
+{
+"pdf": 2,
+"printed": null,
+"text": "Q3.\n\nWhen laser light is directed through a small circular gap, a diffraction pattern can be observed on a screen as shown.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/waves_light/imgs/diffraction_pmt_qp/p0002_img_in_image_box_223_283_985_996.jpg\" alt=\"Image\" width=\"62%\" /></div>\n\n<div style=\"text-align: center;\">(Source: © GIPHOTOSTOCK/SCIENCE PHOTO LIBRARY)</div>\n\n<div style=\"text-align: center;\">(a) Explain, using Huygens' construction, how diffraction occurs as waves pass through a gap.</div>\n\n.\n\n(b) The diffraction pattern consists of a central bright spot surrounded by concentric circles of light of decreasing intensity. A close-up of the pattern is shown below.",
+"image": "sources/WPH/waves_light/pages/diffraction_pmt_qp/p0002.jpg"
+},
+{
+"pdf": 3,
+"printed": null,
+"text": "<div style=\"text-align: center;\"><img src=\"sources/WPH/waves_light/imgs/diffraction_pmt_qp/p0003_img_in_image_box_127_84_538_492.jpg\" alt=\"Image\" width=\"33%\" /></div>\n\n<div style=\"text-align: center;\">© KaiMartin</div>\n\nSketch a graph showing how the intensity of the light in the diffraction pattern on the screen varies along the line AB.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/waves_light/imgs/diffraction_pmt_qp/p0003_img_in_chart_box_331_671_880_941.jpg\" alt=\"Image\" width=\"44%\" /></div>\n\n<div style=\"text-align: center;\">(Total for question = 5 marks)</div>",
+"image": "sources/WPH/waves_light/pages/diffraction_pmt_qp/p0003.jpg"
+}
+]
+}

@@ -1,0 +1,47 @@
+{
+"id": "kinematics_pmt_qp",
+"pages": [
+{
+"pdf": 1,
+"printed": null,
+"text": "Q1.\n\nA student used a falling sphere to determine the acceleration of free fall.\n\nA camera produced images of the sphere at constant time intervals as it fell.\n\nThe positions of the sphere in the first two images are shown. Image 1 shows the sphere's position at the instant it was released.\n\n $$ \\begin{array}{c}\\text{△}\\\\ \\text{○}\\\\ \\text{○}\\\\ \\text{○}\\\\ \\text{○}\\\\ \\text{○}\\\\ \\text{○}\\\\ \\text{○}\\end{array}\\begin{array}{c}\\text{Image1}\\\\ \\text{○}\\\\ \\text{Image2}\\\\ \\text{○}\\\\ \\text{P}\\\\ \\text{○}\\\\ \\text{Q}\\\\ \\text{○}\\\\ \\text{R}\\\\ \\text{○}\\\\ \\text{S}\\end{array} $$ \n\nWhich of the positions P, Q, R or S will the sphere be at in Image 3?\n\n $$ \\begin{array}{l}\\�\\text{A}\\text{P}\\\\ \\text{✉}\\text{B}\\text{Q}\\\\ \\text{✉}\\text{C}\\text{R}\\\\ \\text{✉}\\text{D}\\text{S}\\end{array} $$ \n\n(Total for question = 1 mark)",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_qp/p0001.jpg"
+},
+{
+"pdf": 2,
+"printed": null,
+"text": "Q2.\n\nAnswer the question with a cross in the box you think is correct ☑. If you change your mind about an answer, put a line through the box ☒ and then mark your new answer with a cross ☒.\n\nA model rocket is launched and moves vertically upwards while still burning fuel to give a constant upwards thrust. The fuel runs out, and the rocket reaches the maximum height at time  $ T $ before falling back to the ground.\n\nWhich of the following graphs could show how the acceleration  $ \\alpha $ of the rocket varies with time t, if the decrease in mass as the fuel burns is neglected?\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_qp/p0002_img_in_image_box_191_432_362_621.jpg\" alt=\"Image\" width=\"13%\" /></div>\n\n☐ A\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_qp/p0002_img_in_image_box_415_432_588_621.jpg\" alt=\"Image\" width=\"14%\" /></div>\n\n☐ B\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_qp/p0002_img_in_image_box_643_432_815_620.jpg\" alt=\"Image\" width=\"14%\" /></div>\n\n<div style=\"text-align: center;\">☐ C</div>\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_qp/p0002_img_in_image_box_865_433_1037_621.jpg\" alt=\"Image\" width=\"14%\" /></div>\n\n☐ D\n\n(Total for question = 1 mark)\n\n<div style=\"text-align: center;\">Q3.</div>\n\nThe graph shows how the velocity of an object varies with time.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_qp/p0002_img_in_chart_box_337_903_875_1156.jpg\" alt=\"Image\" width=\"43%\" /></div>\n\nDescribe how the acceleration of the object varies with time. Your answer should include calculations.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_qp/p0002.jpg"
+},
+{
+"pdf": 3,
+"printed": null,
+"text": "Q4.\n\nA swimmer swims a 100 m race. A simplified displacement-time graph for the swimmer is shown.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_qp/p0003_img_in_chart_box_312_656_908_1043.jpg\" alt=\"Image\" width=\"48%\" /></div>\n\n(a) Draw a corresponding velocity-time graph for the motion of the swimmer on the axes below. Show all working in the space below.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_qp/p0003.jpg"
+},
+{
+"pdf": 4,
+"printed": null,
+"text": "<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_qp/p0004_img_in_chart_box_284_81_932_392.jpg\" alt=\"Image\" width=\"52%\" /></div>\n\n(b) To increase her initial speed, the swimmer began the race by gliding underwater for 15 m and then began to use her arms and legs. This was not represented on the simplified displacement-time graph.\n\n(i) Sketch onto the axes below to show the actual variation of displacement with time for the first 15 m of the race.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_qp/p0004_img_in_chart_box_418_684_793_1055.jpg\" alt=\"Image\" width=\"30%\" /></div>\n\n(ii) Explain one other way in which the motion of the swimmer has been simplified when drawing the displacement-time graph.",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_qp/p0004.jpg"
+},
+{
+"pdf": 5,
+"printed": null,
+"text": "Q5.\n\nAnswer the question with a cross in the box you think is correct ☑. If you change your mind about an answer, put a line through the box ☒ and then mark your new answer with a cross ☒.\n\nA ball rolls off a table with a horizontal velocity of  $ 1.2 \\, m s^{-1} $. The ball takes  $ 0.9 \\, s $ to reach the ground and lands a distance s from the table as shown.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_qp/p0005_img_in_image_box_428_324_786_510.jpg\" alt=\"Image\" width=\"29%\" /></div>\n\nWhich of the following expressions could be used to determine the value of s in metres?\n\nA  $ \\frac{1.2^{2}}{2\\times9.81} $\n\n☐ B 1.2 × 0.9\n\nC  $ \\frac{1}{2} \\times 9.81 \\times 0.9^{2} $\n\nD  $ (1.2 \\times 0.9) + \\left(\\frac{1}{2} \\times 9.81 \\times 0.9^{2}\\right) $\n\n(Total for question = 1 mark)\n\nQ6.\n\nA ball is thrown vertically upwards.\n\nWhich row of the table correctly describes the magnitude of the initial acceleration of the ball and the magnitude of the acceleration when it is at its maximum height?\n\n<table border=1 style='margin: auto; word-wrap: break-word;'><tr><td style='text-align: center; word-wrap: break-word;'></td><td style='text-align: center; word-wrap: break-word;'>Initial acceleration</td><td style='text-align: center; word-wrap: break-word;'>Acceleration at maximum height</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>☐ A</td><td style='text-align: center; word-wrap: break-word;'>0</td><td style='text-align: center; word-wrap: break-word;'>9.81ms^{-2}</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>☐ B</td><td style='text-align: center; word-wrap: break-word;'>9.81ms^{-2}</td><td style='text-align: center; word-wrap: break-word;'>0</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>☐ C</td><td style='text-align: center; word-wrap: break-word;'>9.81ms^{-2}</td><td style='text-align: center; word-wrap: break-word;'>9.81ms^{-2}</td></tr><tr><td style='text-align: center; word-wrap: break-word;'>☐ D</td><td style='text-align: center; word-wrap: break-word;'>0</td><td style='text-align: center; word-wrap: break-word;'>0</td></tr></table>\n\n(Total for question = 1 mark)",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_qp/p0005.jpg"
+},
+{
+"pdf": 6,
+"printed": null,
+"text": "Q7.\n\nThe photograph shows an area of land where golfers can practise their golf shots. Distances are marked out along the land in front of where the golfer stands, to measure the distance travelled by the ball.\n\nTwo levels are available. If the lower level is used, the ball lands at the same height from which it was hit. If the higher level is used, this enables the ball to be hit further.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_qp/p0006_img_in_image_box_384_334_831_571.jpg\" alt=\"Image\" width=\"36%\" /></div>\n\nSource: www.golfnews.co.uk\n\n(a) A ball is given an initial velocity of  $ 33 \\, m s^{-1} $ at an angle of  $ 28^{\\circ} $ to the horizontal.\n\nWhen hit from the lower level, this ball travels a horizontal distance of 92 m before landing. Use of the higher level increases the horizontal distance travelled before landing by 10 m.\n\nDeduce whether an upper level at a height of 4.5 m would be sufficient to produce this increase. You should ignore air resistance.\n\n……",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_qp/p0006.jpg"
+},
+{
+"pdf": 7,
+"printed": null,
+"text": "$ ^{*} $(b) Your answer to part (a) did not consider the effect of air resistance.\n\nThe trajectories of the motion of the golf ball with air resistance and without air resistance are shown.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/kinematics/imgs/kinematics_pmt_qp/p0007_img_in_image_box_222_244_658_359.jpg\" alt=\"Image\" width=\"35%\" /></div>\n\nTrajectory without air resistance\n\nTrajectory with air resistance ___\n\nExplain the differences between the two paths.\n\n<div style=\"text-align: center;\">(6)</div>\n\n……\n\n(Total for question = 11 marks)",
+"image": "sources/WPH/kinematics/pages/kinematics_pmt_qp/p0007.jpg"
+}
+]
+}
