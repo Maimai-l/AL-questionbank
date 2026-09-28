@@ -1,0 +1,125 @@
+{
+"id": "sme_work_energy_power",
+"pages": [
+{
+"pdf": 1,
+"printed": "1",
+"text": "# Edexcel International AS Physics\n\n## Work, Energy & Power\n\n## Contents\n\n $ ^{*} $Work\n\nKinetic Energy\n\nGravitational Potential Energy\n\n $ ^{*} $ The Principle of Conservation of Energy\n\n $ ^{*} $Power\n\n $ ^{*} $ Efficiency",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0001.jpg"
+},
+{
+"pdf": 2,
+"printed": "2",
+"text": "## Work\n\n## Work\n\nWork is defined as\n\nThe amount of energy transferred when an external force causes an object to move over a certain distance\n\nIf the force is parallel to the direction of the object's displacement, the work done can be calculated using the equation:\n\n $$ \\Delta W=F\\Delta s $$ \n\n☑ Where:\n\n $ \\Delta W = \\text{change in work done (J)} $\n\nF = average force applied in the direction of the motion (N)\n\ns = displacement(m)\n\n■ Force in the direction of the motion means that when a force is applied at an angle, the component in the direction of motion is used in the calculation\n\nIn the diagram below, the man's pushing force on the block is doing work as it is transferring energy to the block\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0002_img_in_image_box_201_828_791_1240.jpg\" alt=\"Image\" width=\"49%\" /></div>\n\nWork is done when a force is used to move an object over a distance\n\nWhen pushing a block, work is done against friction to give the box kinetic energy to move\n\nThe kinetic energy is transferred to other forms of energy, such as heat and sound",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0002.jpg"
+},
+{
+"pdf": 3,
+"printed": "3",
+"text": "Usually, if a force acts in the direction that an object is moving, then the object will gain energy\n\nIf the force acts in the opposite direction to the movement, then the object will lose energy\n\n## Calculating with Force at an Angle\n\nSometimes the direction of motion of an object is not parallel to the direction of the force\n\nIf the force is at an angle  $ \\theta $ to the object's displacement, the work done is calculated by:\n\n $ W = F s \\cos \\theta $\n\nor\n\n $$ W=F s\\sin\\theta $$ \n\n■ Where\n\n $ \\theta $ = the angle, in degrees, between the direction of the force and the motion\n\n■ When the angle is between the force and the horizontal, use cosine\n\n■ When the angle is between the force and the vertical, use sine\n\nThe component needed is the one that is parallel to the displacement\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0003_img_in_image_box_103_781_868_1171.jpg\" alt=\"Image\" width=\"64%\" /></div>\n\nWhen the force is at an angle, only the component of the force in the direction of motion is considered for the work done\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0003_img_in_image_box_123_1329_177_1379.jpg\" alt=\"Image\" width=\"4%\" /></div>\n\n## Worked Example\n\nThe diagram shows a barrel of weight  $ 2.5 \\times 10^{3} $ N on a frictionless slope inclined at  $ 40^{\\circ} $ to the horizontal.\n\nYour notes\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0003_img_in_image_box_940_96_1050_173.jpg\" alt=\"Image\" width=\"9%\" /></div>",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0003.jpg"
+},
+{
+"pdf": 4,
+"printed": "4",
+"text": "<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0004_img_in_image_box_349_109_597_285.jpg\" alt=\"Image\" width=\"20%\" /></div>\n\nA force is applied to the barrel to move it up the slope at a constant speed. The force is parallel to the slope.\n\nWhat is the work done in moving the barrel a distance of 6.0 m up the slope?\n\nAnswer:\n\nStep 1: Write the known values from the question\n\n■ Force acting downwards,  $ F = 2.5 \\times 10^{3} $ N\n\nAngle of the slope,  $ \\theta = 40^{\\circ} $\n\n■ Displacement, s = 6.0 m\n\nStep 2: Find the force in the direction of motion by resolving the forces\n\nDraw a diagram, showing the weight acting downwards\n\nResolve the weight into two components\n\nThe first component is parallel to the slope - the same as the direction of the motion; this is  $ W \\sin \\theta $\n\n■ The second is at right angles to the slope, showing the normal reaction force (this component,  $ W \\cos \\theta $ is not used in this answer)\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0004_img_in_image_box_269_874_701_1162.jpg\" alt=\"Image\" width=\"36%\" /></div>\n\nForce acting along the slope,  $ F = W \\sin 40^{\\circ} $\n\n $$ F=2.5\\times10^{3}\\times\\sin40^{\\circ}=1607N $$ \n\nStep 3: Write the equation for work done and substitute in the values\n\n $$ \\Delta W=F\\Delta s $$ \n\n $$ \\Delta W=1607\\times6.0=9642J $$ \n\nStep 4: Give the answer to the correct number of significant figures",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0004.jpg"
+},
+{
+"pdf": 5,
+"printed": "5",
+"text": "$$ \\Delta W=9600J or9.6\\times10^{3}J $$ \n\n## 🔍\n\n## Examiner Tips and Tricks\n\nA common exam mistake is choosing the incorrect force which is not parallel to the direction of movement of an object.\n\nYou may have to resolve the force vector first in order to find the correct, parallel component.\n\nThe applied force does not have to be in the same direction as the movement, as shown in the worked example. In fact, in most cases, we apply a force at an angle to move something, because it saves us having to lean down to the height of whatever we are pulling or pushing!",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0005.jpg"
+},
+{
+"pdf": 6,
+"printed": "6",
+"text": "## Kinetic Energy\n\n## Kinetic Energy\n\n■ Kinetic energy (usually written  $ E_{k} $ and sometimes KE) is the energy an object has due to its motion (or velocity)\n\nThe faster an object moves, the greater its kinetic energy\n\nWhen an object is falling, it is gaining kinetic energy since it is gaining speed\n\nAn object will maintain this kinetic energy unless its speed changes\n\nThis energy transferred from the gravitational potential energy it is losing\n\n■ Kinetic energy can be calculated using the following equation:\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0006_img_in_image_box_142_568_794_1122.jpg\" alt=\"Image\" width=\"54%\" /></div>\n\n## Derivation of Kinetic Energy Equation\n\nKinetic energy (KE): The energy an object has when it is moving\n\nA force can make an object accelerate; work is done by the force and energy is transferred to the object\n\nUsing this concept of work done and an equation of motion, the extra work done due to an object's speed can be derived\n\nThe derivation for this equation is shown below:",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0006.jpg"
+},
+{
+"pdf": 7,
+"printed": "7",
+"text": "CONSIDER A MASS m AT REST WHICH ACCELERATES TO A SPEED v OVER A DISTANCE d\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0007_img_in_image_box_385_348_576_448.jpg\" alt=\"Image\" width=\"16%\" /></div>\n\nWORK DONE IN ACCELERATING THE MASS\n\n $$ \\mathsf{W}=\\mathsf{F}\\times\\mathsf{d} $$ \n\nAND F = ma FROM NEWTON'S SECOND LAW\n\nRECALL THE SUVAT EQUATION\n\n $$ v^{2}=u^{2}+2\\cos $$ \n\nIF u = 0 AND s = d\n\n $$ \\mathbf{v}^{2}=2\\mathbf{a}\\mathbf{d} $$ \n\nREARRANGING FOR a\n\n $$ a=\\frac{v^{2}}{2d} $$ \n\nSUBSTITUTE BACK INTO F = ma\n\n $$ F=m a=\\frac{m v^{2}}{2d} $$ \n\nSUBSTITUTE THIS FORCE F INTO THE WORK DONE EQUATION\n\n $$ \\mathsf{W}=\\frac{\\mathsf{m}\\mathsf{v}^{2}}{2\\mathsf{d}}\\times\\mathsf{d}=\\frac{1}{2}\\mathsf{m}\\mathsf{v}^{2} $$ \n\nTHE MASS IS NOW ABLE TO DO EXTRA WORK =  $ \\frac{1}{2}mv^{2} $ DUE TO ITS SPEED\n\nIT HAS\n\nKINETIC ENERGY =  $ \\frac{1}{2}mv^{2} $",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0007.jpg"
+},
+{
+"pdf": 8,
+"printed": "8",
+"text": "## Worked Example\n\nA body travelling with a speed of  $ 12 \\, m s^{-1} $ has kinetic energy 1650 J.\n\nIf the speed of the body is increased to 45 m s $ ^{-1} $, estimate its new kinetic energy.\n\nAnswer:\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0008_img_in_image_box_299_375_667_522.jpg\" alt=\"Image\" width=\"30%\" /></div>\n\nSTEP 1 EQUATION FOR KINETIC ENERGY\n\n $$ E_{\\mathrm{k}}=\\frac{1}{2}\\mathrm{m v}^{2} $$ \n\nSTEP 2 MASS WILL NOT CHANGE, SO CAN BE CALCULATED FROM ITS INITIAL KINETIC ENERGY\n\nREARRANGE FOR MASS m\n\n $$ m=\\frac{2*KE}{v^{2}}=\\frac{2*1650}{12^{2}}=23kg $$ \n\nSTEP 3 SUBSTITUTE INTO KINETIC ENERGY EQUATION\n\nUSING VALUE OF MASS AND NEW VALUE OF VELOCITY\n\n $$ E_k=\\frac{1}{2}\\times23\\times45^{2}=23000J\\ (2s.f) $$ \n\n## 🔍\n\n## Examiner Tips and Tricks\n\nWhen using the kinetic energy equation, note that only the speed is squared, not the mass or the  $ \\frac{1}{2} $.\n\nIf a question asks about the ‘loss of kinetic energy’, remember not to include a negative sign since energy is a scalar quantity.",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0008.jpg"
+},
+{
+"pdf": 9,
+"printed": "9",
+"text": "## Gravitational Potential Energy\n\n## Gravitational Potential Energy\n\n■ Gravitational potential energy (usually written  $ E_{p} $, but sometimes GPE) is energy stored in a mass due to its position in a gravitational field\n\nIf a mass falls, it will lose  $ E_{p} $ (and be converted to other forms of energy)\n\nIf a mass is lifted up, it will gain  $ E_{p} $ (converted from other forms of energy)\n\nThe equation for gravitational potential energy for energy changes in a uniform gravitational field is:\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0009_img_in_image_box_150_500_821_1373.jpg\" alt=\"Image\" width=\"56%\" /></div>\n\nGravitational potential energy (GPE): The energy an object has when lifted up",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0009.jpg"
+},
+{
+"pdf": 10,
+"printed": "10",
+"text": "The potential energy on the Earth's surface at ground level is taken to be equal to 0\n\nThis equation is only relevant for energy changes in a uniform gravitational field (such as near the Earth's surface)\n\n## Derivation of GPE Equation\n\nWhen a heavy object is lifted, work is done since the object is provided with an upward force against the downward force of gravity\n\nTherefore, energy is transferred to the object\n\nThis equation can therefore be derived from the work done\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0010_img_in_image_box_181_471_254_533.jpg\" alt=\"Image\" width=\"6%\" /></div>\n\nDerivation of  $ E_{grav} = mgh $\n\n## CONSIDER A MASS m LIFTED THROUGH HEIGHT h\n\nTHE WEIGHT OF THE MASS IS mg WHERE g IS THE GRAVITATIONAL FIELD STRENGTH\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0010_img_in_image_box_282_708_575_889.jpg\" alt=\"Image\" width=\"24%\" /></div>\n\nDUE TO ITS NEW POSITION, THE BODY IS NOW ABLE TO DO EXTRA WORK EQUAL TO mgΔh\n\nCHANGE IN POTENTIAL ENERGY = mg $ \\Delta h $\n\nIF WE CONSIDER THE MASS TO HAVE 0 POTENTIAL ENERGY AT GROUND LEVEL\n\n\"△\" REFERS TO \"CHANGE IN\"\n\nCopyright © Save My Exams. All Rights Reserved\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0010_img_in_image_box_123_1352_177_1402.jpg\" alt=\"Image\" width=\"4%\" /></div>\n\n## Worked Example\n\nTo get to his apartment a man has to climb five flights of stairs.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0010_img_in_image_box_942_96_1050_173.jpg\" alt=\"Image\" width=\"9%\" /></div>\n\nYour notes",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0010.jpg"
+},
+{
+"pdf": 11,
+"printed": "11",
+"text": "The height of each flight is 3.7 m and the man has a mass of 74 kg.\n\nWhat is the approximate gain in the man's gravitational potential energy during the climb?\n\nA. 13000 J\n\nB.2700J\n\nC.1500J\n\nD.12500J\n\n<div style=\"text-align: center;\">ANSWER: A</div>\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0011_img_in_image_box_242_420_720_905.jpg\" alt=\"Image\" width=\"40%\" /></div>\n\n## 🔍\n\n## Examiner Tips and Tricks\n\nGravitational potential energy questions often use falling objects, where you are expected to realise that, since energy is conserved, the gravitational potential energy at the start is equal to the kinetic energy at the end.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0011_img_in_image_box_940_96_1052_174.jpg\" alt=\"Image\" width=\"9%\" /></div>",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0011.jpg"
+},
+{
+"pdf": 12,
+"printed": "12",
+"text": "## The Principle of Conservation of Energy\n\n## The Principle of Conservation of Energy\n\nThe principle of conservation of energy is a law of Physics which always applies to a closed system\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0012_img_in_image_box_142_341_777_585.jpg\" alt=\"Image\" width=\"53%\" /></div>\n\nCopyright © Save My Exams. All Rights Reserved\n\nTo apply conservation of energy, heat losses are usually ignored during the calculation stage\n\n☑ In reality there are always some energy losses from the system\n\nThese should be mentioned when comparing calculated, ideal values to real-life situations\n\nConservation of energy is often applied in questions about exchanges between kinetic energy and gravitational energy\n\nCommon examples include:\n\nA swinging pendulum\n\nObjects in free fall\n\n■ Sports such as skiing or skydiving where gravity is causing motion and few drag forces apply\n\nThe gravitational potential energy stored initially is transferred to kinetic energy, or vice versa\n\nThis allows either:\n\n☑ Final velocity to be found from the distance the object moved, or\n\nHeight of a drop from the final velocity",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0012.jpg"
+},
+{
+"pdf": 13,
+"printed": "13",
+"text": "## Worked Example\n\nThe diagram below shows a skier on a slope descending 750 m at an angle of  $ 25^{\\circ} $ to the horizontal.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0013_img_in_image_box_132_309_791_717.jpg\" alt=\"Image\" width=\"55%\" /></div>\n\nCalculate the final speed of the skier, assuming that he starts from rest and 15% of his initial gravitational potential energy is not transferred to kinetic energy.\n\n## Answer:\n\n<div style=\"text-align: center;\">Step 1: Write down the known quantities</div>\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0013_img_in_image_box_132_949_809_1363.jpg\" alt=\"Image\" width=\"56%\" /></div>\n\nVertical height, h = 750 sin  $ 25^{\\circ} $\n\n $ E_k = 0.85 E_p $",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0013.jpg"
+},
+{
+"pdf": 14,
+"printed": "14",
+"text": "Step 2: Equate the equations for  $ E_{k} $ and  $ E_{grav} $\n\n $$ E_{k}=0.85E_{grav} $$ \n\n $$ \\begin{aligned}\\frac{1}{2}mv^{2}=0.85\\times mgh\\end{aligned} $$ \n\nStep 3: Rearrange for final speed, v\n\n $$ \\frac{1}{2}mv^{2}=0.85\\times mgh $$ \n\n $$ v^{2}=0.85\\times2gh $$ \n\n $$ v=\\sqrt{0.85\\times2gh} $$ \n\nStep 4: Calculate the final speed, v\n\n $$ v=\\sqrt{0.85\\times2\\times9.81\\times750\\sin25^{\\circ}}=72.7 $$ \n\nFinal speed,  $ v = 73 \\, m \\, s^{-1} $\n\n## 🔍\n\n## Examiner Tips and Tricks\n\nGravitational energy:\n\nThis equation only works for objects close to the Earth's surface where we can consider the gravitational field to be uniform.\n\nKinetic energy:\n\n■ When using the kinetic energy equation, note that only the speed is squared, not the mass or the  $ \\frac{1}{2} $.\n\nIf a question asks about the ‘loss of kinetic energy’, remember not to include a negative sign since energy is a scalar quantity.",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0014.jpg"
+},
+{
+"pdf": 15,
+"printed": "15",
+"text": "## Power\n\n## Power\n\nThe power of a mechanical process is the rate at which energy is transferred\n\nSince work done is equal to the energy transferred, power can also be defined as the rate of doing work or the work done per unit time\n\nPower is measured in Watts (W)\n\nSince power is energy used per unit time,  $ 1W = 1Js^{-1} $\n\nPower can be calculated using the equation:\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0015_img_in_image_box_248_518_778_736.jpg\" alt=\"Image\" width=\"44%\" /></div>\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0015_img_in_image_box_122_873_177_924.jpg\" alt=\"Image\" width=\"4%\" /></div>\n\n## Worked Example\n\nA car engine exerts the following force for 1.0 km in 200 s.\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0015_img_in_image_box_219_1062_764_1231.jpg\" alt=\"Image\" width=\"45%\" /></div>\n\nDetermine what is the average power developed by the engine.\n\nAnswer:",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0015.jpg"
+},
+{
+"pdf": 16,
+"printed": "16",
+"text": "STEP 1\n\n $$ \\begin{array}{l}{{{\\mathrm{E Q U A T I O N~F O R~P O W E R}}}}\\\\ {{{\\mathrm{P O W E R}=\\displaystyle\\frac{\\mathrm{W O R K~D O N E}}{\\mathrm{T I M E}}}}}\\\\ \\end{array} $$ \n\nSTEP 2\n\n $$ \\begin{array}{l} \\text{CALCULATE}~~\\text{WORK}~~\\text{DONE} \\\\  W=F\\times d \\\\ \\qquad = 500 \\text{N} \\times 1.0 \\times 10^{3} \\text{m} \\\\ \\qquad = 5 \\times 10^{5} \\text{J} \\end{array} $$ \n\nSTEP 3\n\n $$ \\textit{SUBSTITUTE}\\text{ VALUES}\\textit{INTO}\\text{POWER}\\text{EQUATION} $$ \n\n $$  POWER=\\frac{5\\times10^{5}J}{200s}=2500W=2.5kW $$ \n\nCopyright © Save My Exams. All Rights Reserved\n\n## 🔍\n\n## Examiner Tips and Tricks\n\nPower is also used in electricity, with labels on lightbulbs which indicate their power, such as 60 W or 100 W, which indicate the amount of energy transferred by an electrical current rather than by a force doing work. Just remembering 'energy per unit time' will help, as it doesn't matter what kind of energy is being transferred.\n\nWhen working with power equations the numbers are often very large, so expect to see kW, MW and even GW in questions.\n\n(In case you forgot...  $ kW $ means  $ \\times 10^{3} $.  $ MW $ means  $ \\times 10^{6} $, and  $ GW $ means  $ \\times 10^{9} $. If you weren't sure, go and revise S.I. Units!)\n\nYour notes",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0016.jpg"
+},
+{
+"pdf": 17,
+"printed": "17",
+"text": "## Efficiency\n\n## Efficiency\n\nThe efficiency of a system is a measure of how well energy is transferred in a system\n\nEfficiency is defined as:\n\nThe ratio of the useful power or energy transfer output from a system to its total power or energy transfer input\n\nIf a system has high efficiency, this means most of the energy transferred is useful\n\nIf a system has low efficiency, this means most of the energy transferred is wasted\n\n■ Determining which type of energy is useful or wasted depends on the system\n\nWhen electrical energy is converted to light in a lightbulb, the light energy is useful and the heat energy produced is wasted\n\nWhen electrical energy is converted to heat for a heater, the heat energy is useful and the sound energy produced is wasted\n\nEfficiency can be given as a ratio (between 0 and 1) or a percentage (between 0 and 100%)\n\nSince efficiency is a ratio, it has no units\n\nCalculate energy efficiency and power efficiency in the same way, using one of the following equations:\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0017_img_in_image_box_109_909_867_1007.jpg\" alt=\"Image\" width=\"63%\" /></div>\n\nThe energy can be of any form e.g. gravitational potential energy, kinetic energy\n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0017_img_in_image_box_110_1158_867_1256.jpg\" alt=\"Image\" width=\"63%\" /></div>\n\n- Where power is defined as the energy transferred per unit of time\n\n $$  Power=\\frac{Energy~transferred}{Time}=\\frac{E}{t} $$",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0017.jpg"
+},
+{
+"pdf": 18,
+"printed": "18",
+"text": "<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0018_img_in_image_box_123_121_177_171.jpg\" alt=\"Image\" width=\"4%\" /></div>\n\n## Worked Example\n\nAn electric motor has an efficiency of 35%. It lifts a 7.2 kg load through a height of 5 m in 3 s.\n\nCalculate the power of the motor.\n\nStep 1: Write down the efficiency equation\n\nAnswer:\n\n $$  Efficiency=\\frac{Power~output}{Power~input}\\times100 $$ \n\n $$  Power input=\\frac{Power output\\times100}{Efficiency} $$ \n\n## Step 2: Rearrange for the power input\n\n## Step 3: Calculate the power output\n\nThe power output is equal to energy ÷ time\n\nThe electric motor transferred electric energy into gravitational potential energy to lift the load\n\nGravitational potential energy = mgh = 7.2 × 9.81 × 5 = 353.16 J\n\n $$ \\mathrm{P o w e r}=353.16\\div3=117.72\\mathrm{W} $$ \n\nStep 4: Substitute values into power input equation\n\n $$  Power input=\\frac{117.72\\times100}{35}=336W $$ \n\n<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0018_img_in_image_box_123_1116_176_1166.jpg\" alt=\"Image\" width=\"4%\" /></div>\n\nThe diagram shows a pump called a hydraulic ram.\n\n## Worked Example",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0018.jpg"
+},
+{
+"pdf": 19,
+"printed": "19",
+"text": "<div style=\"text-align: center;\"><img src=\"sources/WPH/work_energy/imgs/sme_work_energy_power/p0019_img_in_image_box_217_121_793_388.jpg\" alt=\"Image\" width=\"48%\" /></div>\n\nIn one such pump, the long approach pipe holds 700 kg of water. A valve shuts when the speed of this water reaches 3.5 m s $ ^{-1} $ and the kinetic energy of this water is used to lift a small quantity of water by height of 12m.\n\nThe efficiency of the pump is 20%.\n\nDetermine the mass of water which could be lifted 12 m\n\nAnswer:\n\nStep 1: Identify the energy conversions and write them in an equation\n\nThe kinetic energy of the moving water is converted to gravitational potential energy as it is lifted\n\nThe equation should be that:\n\n $$ initial E_{k}=final E_{grav}\\to\\frac{1}{2}mv^{2}=mg\\Delta h $$ \n\nStep 2: Include the efficiency in the equation\n\nEfficiency = 20% meaning 20% of the kinetic energy is converted;\n\n $$ 0.2\\times\\frac{1}{2}m v^{2}=m g\\Delta h $$ \n\nStep 3: Substitute in the values and calculate\n\n $$ 0.2\\times\\frac{1}{2}\\times700\\times(3.5^{2})=m\\times9.81\\times12 $$ \n\n $$ 857.5=117.72m $$ \n\n $$ m=7.284 $$ \n\nStep 4: Write the answer with the correct significant figures and units\n\nMass of water lifted,  $ m = 7.3 \\, kg $ (2 s.f.)",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0019.jpg"
+},
+{
+"pdf": 20,
+"printed": "20",
+"text": "## 🔍\n\n## Examiner Tips and Tricks\n\nIn efficiency calculations decide before starting where the energy is lost from the system.\n\nIn the example above, the pump is what converts the water's kinetic energy into gravitational potential energy, and it is the pump whose efficiency we are given. That means the losses are from the kinetic energy.\n\nDon't just calculate then deduct the efficiency at the end - this can lead to lots of work for no marks. Which isn't very efficient!",
+"image": "sources/WPH/work_energy/pages/sme_work_energy_power/p0020.jpg"
+}
+]
+}

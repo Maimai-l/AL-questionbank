@@ -1,0 +1,2695 @@
+{
+ "doc": "原始材料按页索引，由 pipeline/books/sources.py 生成;路径相对 data/",
+ "sources": [
+  {
+   "id": "sme_density_upthrust_viscous_drag",
+   "exam": "WPH",
+   "kind": "notes",
+   "title": "Density, Upthrust & Viscous Drag(Save My Exams 复习笔记，Edexcel International AS Physics)",
+   "added": "2026-12-02",
+   "dir": "sources/WPH/fluids",
+   "file": "sources/WPH/fluids/sme_density_upthrust_viscous_drag.pdf",
+   "pages": 17,
+   "printed_offset": 0,
+   "pages_json": "sources/WPH/fluids/sme_density_upthrust_viscous_drag.pages.json",
+   "no_text": [],
+   "sections": [
+    {
+     "kind": "section",
+     "title": "Density",
+     "from": 2,
+     "to": 4,
+     "printed_from": "2",
+     "printed_to": "4"
+    },
+    {
+     "kind": "worked_example",
+     "title": "Density",
+     "from": 3,
+     "to": 3,
+     "printed_from": "3",
+     "printed_to": "3"
+    },
+    {
+     "kind": "section",
+     "title": "Upthrust",
+     "from": 5,
+     "to": 8,
+     "printed_from": "5",
+     "printed_to": "8"
+    },
+    {
+     "kind": "worked_example",
+     "title": "Upthrust",
+     "from": 6,
+     "to": 6,
+     "printed_from": "6",
+     "printed_to": "6"
+    },
+    {
+     "kind": "section",
+     "title": "Viscous Drag",
+     "from": 9,
+     "to": 14,
+     "printed_from": "9",
+     "printed_to": "14"
+    },
+    {
+     "kind": "worked_example",
+     "title": "Viscous Drag",
+     "from": 13,
+     "to": 13,
+     "printed_from": "13",
+     "printed_to": "13"
+    },
+    {
+     "kind": "section",
+     "title": "Core Practical 2: Investigating Viscosity",
+     "from": 15,
+     "to": 17,
+     "printed_from": "15",
+     "printed_to": "17"
+    }
+   ]
+  },
+  {
+   "id": "sme_work_energy_power",
+   "exam": "WPH",
+   "kind": "notes",
+   "title": "Work, Energy & Power(Save My Exams 复习笔记，Edexcel International AS Physics)",
+   "added": "2026-12-02",
+   "dir": "sources/WPH/work_energy",
+   "file": "sources/WPH/work_energy/sme_work_energy_power.pdf",
+   "pages": 20,
+   "printed_offset": 0,
+   "pages_json": "sources/WPH/work_energy/sme_work_energy_power.pages.json",
+   "no_text": [],
+   "sections": [
+    {
+     "kind": "section",
+     "title": "Work",
+     "from": 2,
+     "to": 5,
+     "printed_from": "2",
+     "printed_to": "5"
+    },
+    {
+     "kind": "worked_example",
+     "title": "Work",
+     "from": 3,
+     "to": 3,
+     "printed_from": "3",
+     "printed_to": "3"
+    },
+    {
+     "kind": "section",
+     "title": "Kinetic Energy",
+     "from": 6,
+     "to": 8,
+     "printed_from": "6",
+     "printed_to": "8"
+    },
+    {
+     "kind": "worked_example",
+     "title": "Kinetic Energy",
+     "from": 8,
+     "to": 8,
+     "printed_from": "8",
+     "printed_to": "8"
+    },
+    {
+     "kind": "section",
+     "title": "Gravitational Potential Energy",
+     "from": 9,
+     "to": 11,
+     "printed_from": "9",
+     "printed_to": "11"
+    },
+    {
+     "kind": "worked_example",
+     "title": "Gravitational Potential Energy",
+     "from": 10,
+     "to": 10,
+     "printed_from": "10",
+     "printed_to": "10"
+    },
+    {
+     "kind": "section",
+     "title": "The Principle of Conservation of Energy",
+     "from": 12,
+     "to": 14,
+     "printed_from": "12",
+     "printed_to": "14"
+    },
+    {
+     "kind": "worked_example",
+     "title": "The Principle of Conservation of Energy",
+     "from": 13,
+     "to": 13,
+     "printed_from": "13",
+     "printed_to": "13"
+    },
+    {
+     "kind": "section",
+     "title": "Power",
+     "from": 15,
+     "to": 16,
+     "printed_from": "15",
+     "printed_to": "16"
+    },
+    {
+     "kind": "worked_example",
+     "title": "Power",
+     "from": 15,
+     "to": 15,
+     "printed_from": "15",
+     "printed_to": "15"
+    },
+    {
+     "kind": "section",
+     "title": "Efficiency",
+     "from": 17,
+     "to": 20,
+     "printed_from": "17",
+     "printed_to": "20"
+    },
+    {
+     "kind": "worked_example",
+     "title": "Efficiency",
+     "from": 18,
+     "to": 18,
+     "printed_from": "18",
+     "printed_to": "18"
+    }
+   ]
+  },
+  {
+   "id": "edx_ial_phy1",
+   "exam": "WPH",
+   "kind": "book",
+   "title": "Pearson Edexcel International AS/A Level Physics Student Book 1(Miles Hudson,2018;带手写批注的扫描本)",
+   "added": "2026-12-02",
+   "dir": "sources/WPH/student_book_1",
+   "file": null,
+   "pages": 228,
+   "printed_offset": 12,
+   "pages_json": "sources/WPH/student_book_1/edx_ial_phy1.pages.json",
+   "no_text": [],
+   "sections": [
+    {
+     "kind": "chapter",
+     "title": "Working as a physicist",
+     "from": 14,
+     "to": 19,
+     "printed_from": "2",
+     "printed_to": "7",
+     "chapter": 1
+    },
+    {
+     "kind": "section",
+     "title": "Working as a physicist 1 Standard Units in Physics",
+     "from": 16,
+     "to": 17,
+     "printed_from": "4",
+     "printed_to": "5"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "Working as a physicist 1 Standard Units in Physics",
+     "from": 17,
+     "to": 17,
+     "printed_from": "5",
+     "printed_to": "5"
+    },
+    {
+     "kind": "section",
+     "title": "Working as a physicist 2 Estimation",
+     "from": 18,
+     "to": 19,
+     "printed_from": "6",
+     "printed_to": "7"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "Working as a physicist 2 Estimation",
+     "from": 19,
+     "to": 19,
+     "printed_from": "7",
+     "printed_to": "7"
+    },
+    {
+     "kind": "worked_example",
+     "title": "Working as a physicist 2 Estimation",
+     "from": 19,
+     "to": 19,
+     "printed_from": "7",
+     "printed_to": "7"
+    },
+    {
+     "kind": "chapter",
+     "title": "1A Motion",
+     "from": 20,
+     "to": 45,
+     "printed_from": "8",
+     "printed_to": "33",
+     "chapter": 2
+    },
+    {
+     "kind": "section",
+     "title": "1A.1 Velocity and Acceleration",
+     "from": 22,
+     "to": 23,
+     "printed_from": "10",
+     "printed_to": "11"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "1A.1 Velocity and Acceleration",
+     "from": 23,
+     "to": 23,
+     "printed_from": "11",
+     "printed_to": "11"
+    },
+    {
+     "kind": "section",
+     "title": "1A.2 Motion Graphs",
+     "from": 24,
+     "to": 26,
+     "printed_from": "12",
+     "printed_to": "14"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "1A.2 Motion Graphs",
+     "from": 26,
+     "to": 26,
+     "printed_from": "14",
+     "printed_to": "14"
+    },
+    {
+     "kind": "section",
+     "title": "1A.3 Adding Forces",
+     "from": 27,
+     "to": 28,
+     "printed_from": "15",
+     "printed_to": "16"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "1A.3 Adding Forces",
+     "from": 28,
+     "to": 28,
+     "printed_from": "16",
+     "printed_to": "16"
+    },
+    {
+     "kind": "section",
+     "title": "1A.4 Moments",
+     "from": 29,
+     "to": 31,
+     "printed_from": "17",
+     "printed_to": "19"
+    },
+    {
+     "kind": "worked_example",
+     "title": "1A.4 Moments",
+     "from": 30,
+     "to": 30,
+     "printed_from": "18",
+     "printed_to": "18"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "1A.4 Moments",
+     "from": 31,
+     "to": 31,
+     "printed_from": "19",
+     "printed_to": "19"
+    },
+    {
+     "kind": "section",
+     "title": "1A.5 Newton's Laws of Motion",
+     "from": 32,
+     "to": 34,
+     "printed_from": "20",
+     "printed_to": "22"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "1A.5 Newton's Laws of Motion",
+     "from": 34,
+     "to": 34,
+     "printed_from": "22",
+     "printed_to": "22"
+    },
+    {
+     "kind": "section",
+     "title": "1A.6 Kinematics Equations",
+     "from": 35,
+     "to": 37,
+     "printed_from": "23",
+     "printed_to": "25"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "1A.6 Kinematics Equations",
+     "from": 37,
+     "to": 37,
+     "printed_from": "25",
+     "printed_to": "25"
+    },
+    {
+     "kind": "section",
+     "title": "1A.7 Resolving Vectors",
+     "from": 38,
+     "to": 39,
+     "printed_from": "26",
+     "printed_to": "27"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "1A.7 Resolving Vectors",
+     "from": 39,
+     "to": 39,
+     "printed_from": "27",
+     "printed_to": "27"
+    },
+    {
+     "kind": "section",
+     "title": "1A.8 Projectiles",
+     "from": 40,
+     "to": 41,
+     "printed_from": "28",
+     "printed_to": "29"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "1A.8 Projectiles",
+     "from": 41,
+     "to": 41,
+     "printed_from": "29",
+     "printed_to": "29"
+    },
+    {
+     "kind": "thinking_bigger",
+     "title": "1A Thinking Bigger",
+     "from": 42,
+     "to": 43,
+     "printed_from": "30",
+     "printed_to": "31"
+    },
+    {
+     "kind": "exam_practice",
+     "title": "1A Exam practice",
+     "from": 44,
+     "to": 45,
+     "printed_from": "32",
+     "printed_to": "33"
+    },
+    {
+     "kind": "chapter",
+     "title": "1B Energy",
+     "from": 46,
+     "to": 57,
+     "printed_from": "34",
+     "printed_to": "45",
+     "chapter": 3
+    },
+    {
+     "kind": "section",
+     "title": "1B.1 Gravitational Potential and Kinetic Energies",
+     "from": 48,
+     "to": 50,
+     "printed_from": "36",
+     "printed_to": "38"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "1B.1 Gravitational Potential and Kinetic Energies",
+     "from": 50,
+     "to": 50,
+     "printed_from": "38",
+     "printed_to": "38"
+    },
+    {
+     "kind": "section",
+     "title": "1B.2 Work and Power",
+     "from": 51,
+     "to": 53,
+     "printed_from": "39",
+     "printed_to": "41"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "1B.2 Work and Power",
+     "from": 53,
+     "to": 53,
+     "printed_from": "41",
+     "printed_to": "41"
+    },
+    {
+     "kind": "worked_example",
+     "title": "1B.2 Work and Power",
+     "from": 53,
+     "to": 53,
+     "printed_from": "41",
+     "printed_to": "41"
+    },
+    {
+     "kind": "thinking_bigger",
+     "title": "1B Thinking Bigger",
+     "from": 54,
+     "to": 55,
+     "printed_from": "42",
+     "printed_to": "43"
+    },
+    {
+     "kind": "exam_practice",
+     "title": "1B Exam practice",
+     "from": 56,
+     "to": 57,
+     "printed_from": "44",
+     "printed_to": "45"
+    },
+    {
+     "kind": "chapter",
+     "title": "1C Momentum",
+     "from": 58,
+     "to": 69,
+     "printed_from": "46",
+     "printed_to": "57",
+     "chapter": 4
+    },
+    {
+     "kind": "section",
+     "title": "1C.1 Momentum",
+     "from": 60,
+     "to": 61,
+     "printed_from": "48",
+     "printed_to": "49"
+    },
+    {
+     "kind": "worked_example",
+     "title": "1C.1 Momentum",
+     "from": 60,
+     "to": 60,
+     "printed_from": "48",
+     "printed_to": "48"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "1C.1 Momentum",
+     "from": 61,
+     "to": 61,
+     "printed_from": "49",
+     "printed_to": "49"
+    },
+    {
+     "kind": "section",
+     "title": "1C.2 Conservation of Linear Momentum",
+     "from": 62,
+     "to": 65,
+     "printed_from": "50",
+     "printed_to": "53"
+    },
+    {
+     "kind": "worked_example",
+     "title": "1C.2 Conservation of Linear Momentum",
+     "from": 63,
+     "to": 63,
+     "printed_from": "51",
+     "printed_to": "51"
+    },
+    {
+     "kind": "worked_example",
+     "title": "1C.2 Conservation of Linear Momentum",
+     "from": 64,
+     "to": 64,
+     "printed_from": "52",
+     "printed_to": "52"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "1C.2 Conservation of Linear Momentum",
+     "from": 65,
+     "to": 65,
+     "printed_from": "53",
+     "printed_to": "53"
+    },
+    {
+     "kind": "thinking_bigger",
+     "title": "1C Thinking Bigger",
+     "from": 66,
+     "to": 67,
+     "printed_from": "54",
+     "printed_to": "55"
+    },
+    {
+     "kind": "exam_practice",
+     "title": "1C Exam practice",
+     "from": 68,
+     "to": 69,
+     "printed_from": "56",
+     "printed_to": "57"
+    },
+    {
+     "kind": "chapter",
+     "title": "2A Fluids",
+     "from": 70,
+     "to": 85,
+     "printed_from": "58",
+     "printed_to": "73",
+     "chapter": 5
+    },
+    {
+     "kind": "section",
+     "title": "2A.1 Fluids, Density and Upthrust",
+     "from": 72,
+     "to": 74,
+     "printed_from": "60",
+     "printed_to": "62"
+    },
+    {
+     "kind": "worked_example",
+     "title": "2A.1 Fluids, Density and Upthrust",
+     "from": 72,
+     "to": 72,
+     "printed_from": "60",
+     "printed_to": "60"
+    },
+    {
+     "kind": "worked_example",
+     "title": "2A.1 Fluids, Density and Upthrust",
+     "from": 73,
+     "to": 73,
+     "printed_from": "61",
+     "printed_to": "61"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "2A.1 Fluids, Density and Upthrust",
+     "from": 74,
+     "to": 74,
+     "printed_from": "62",
+     "printed_to": "62"
+    },
+    {
+     "kind": "section",
+     "title": "2A.2 Fluid Movement",
+     "from": 75,
+     "to": 76,
+     "printed_from": "63",
+     "printed_to": "64"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "2A.2 Fluid Movement",
+     "from": 76,
+     "to": 76,
+     "printed_from": "64",
+     "printed_to": "64"
+    },
+    {
+     "kind": "section",
+     "title": "2A.3 Viscosity",
+     "from": 77,
+     "to": 78,
+     "printed_from": "65",
+     "printed_to": "66"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "2A.3 Viscosity",
+     "from": 78,
+     "to": 78,
+     "printed_from": "66",
+     "printed_to": "66"
+    },
+    {
+     "kind": "section",
+     "title": "2A.4 Terminal Velocity",
+     "from": 79,
+     "to": 81,
+     "printed_from": "67",
+     "printed_to": "69"
+    },
+    {
+     "kind": "worked_example",
+     "title": "2A.4 Terminal Velocity",
+     "from": 80,
+     "to": 80,
+     "printed_from": "68",
+     "printed_to": "68"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "2A.4 Terminal Velocity",
+     "from": 81,
+     "to": 81,
+     "printed_from": "69",
+     "printed_to": "69"
+    },
+    {
+     "kind": "thinking_bigger",
+     "title": "2A Thinking Bigger",
+     "from": 82,
+     "to": 83,
+     "printed_from": "70",
+     "printed_to": "71"
+    },
+    {
+     "kind": "exam_practice",
+     "title": "2A Exam practice",
+     "from": 84,
+     "to": 85,
+     "printed_from": "72",
+     "printed_to": "73"
+    },
+    {
+     "kind": "chapter",
+     "title": "2B Solid material properties",
+     "from": 86,
+     "to": 99,
+     "printed_from": "74",
+     "printed_to": "87",
+     "chapter": 6
+    },
+    {
+     "kind": "section",
+     "title": "2B.1 Hooke's Law",
+     "from": 88,
+     "to": 90,
+     "printed_from": "76",
+     "printed_to": "78"
+    },
+    {
+     "kind": "worked_example",
+     "title": "2B.1 Hooke's Law",
+     "from": 88,
+     "to": 88,
+     "printed_from": "76",
+     "printed_to": "76"
+    },
+    {
+     "kind": "worked_example",
+     "title": "2B.1 Hooke's Law",
+     "from": 89,
+     "to": 89,
+     "printed_from": "77",
+     "printed_to": "77"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "2B.1 Hooke's Law",
+     "from": 90,
+     "to": 90,
+     "printed_from": "78",
+     "printed_to": "78"
+    },
+    {
+     "kind": "section",
+     "title": "2B.2 Stress, Strain and the Young Modulus",
+     "from": 91,
+     "to": 92,
+     "printed_from": "79",
+     "printed_to": "80"
+    },
+    {
+     "kind": "worked_example",
+     "title": "2B.2 Stress, Strain and the Young Modulus",
+     "from": 91,
+     "to": 91,
+     "printed_from": "79",
+     "printed_to": "79"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "2B.2 Stress, Strain and the Young Modulus",
+     "from": 92,
+     "to": 92,
+     "printed_from": "80",
+     "printed_to": "80"
+    },
+    {
+     "kind": "worked_example",
+     "title": "2B.2 Stress, Strain and the Young Modulus",
+     "from": 92,
+     "to": 92,
+     "printed_from": "80",
+     "printed_to": "80"
+    },
+    {
+     "kind": "section",
+     "title": "2B.3 Stress-strain Graphs",
+     "from": 93,
+     "to": 95,
+     "printed_from": "81",
+     "printed_to": "83"
+    },
+    {
+     "kind": "worked_example",
+     "title": "2B.3 Stress-strain Graphs",
+     "from": 94,
+     "to": 94,
+     "printed_from": "82",
+     "printed_to": "82"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "2B.3 Stress-strain Graphs",
+     "from": 95,
+     "to": 95,
+     "printed_from": "83",
+     "printed_to": "83"
+    },
+    {
+     "kind": "thinking_bigger",
+     "title": "2B Thinking Bigger",
+     "from": 96,
+     "to": 97,
+     "printed_from": "84",
+     "printed_to": "85"
+    },
+    {
+     "kind": "exam_practice",
+     "title": "2B Exam practice",
+     "from": 98,
+     "to": 99,
+     "printed_from": "86",
+     "printed_to": "87"
+    },
+    {
+     "kind": "chapter",
+     "title": "3A Basic waves",
+     "from": 100,
+     "to": 111,
+     "printed_from": "88",
+     "printed_to": "99",
+     "chapter": 7
+    },
+    {
+     "kind": "section",
+     "title": "3A.1 Wave Basics",
+     "from": 102,
+     "to": 104,
+     "printed_from": "90",
+     "printed_to": "92"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "3A.1 Wave Basics",
+     "from": 104,
+     "to": 104,
+     "printed_from": "92",
+     "printed_to": "92"
+    },
+    {
+     "kind": "worked_example",
+     "title": "3A.1 Wave Basics",
+     "from": 104,
+     "to": 104,
+     "printed_from": "92",
+     "printed_to": "92"
+    },
+    {
+     "kind": "section",
+     "title": "3A.2 Wave Types",
+     "from": 105,
+     "to": 107,
+     "printed_from": "93",
+     "printed_to": "95"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "3A.2 Wave Types",
+     "from": 107,
+     "to": 107,
+     "printed_from": "95",
+     "printed_to": "95"
+    },
+    {
+     "kind": "thinking_bigger",
+     "title": "3A Thinking Bigger",
+     "from": 108,
+     "to": 109,
+     "printed_from": "96",
+     "printed_to": "97"
+    },
+    {
+     "kind": "exam_practice",
+     "title": "3A Exam practice",
+     "from": 110,
+     "to": 111,
+     "printed_from": "98",
+     "printed_to": "99"
+    },
+    {
+     "kind": "chapter",
+     "title": "3B The behaviour of waves",
+     "from": 112,
+     "to": 129,
+     "printed_from": "100",
+     "printed_to": "117",
+     "chapter": 8
+    },
+    {
+     "kind": "section",
+     "title": "3B.1 Wave Phase and Superposition",
+     "from": 114,
+     "to": 116,
+     "printed_from": "102",
+     "printed_to": "104"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "3B.1 Wave Phase and Superposition",
+     "from": 116,
+     "to": 116,
+     "printed_from": "104",
+     "printed_to": "104"
+    },
+    {
+     "kind": "section",
+     "title": "3B.2 Stationary Waves",
+     "from": 117,
+     "to": 119,
+     "printed_from": "105",
+     "printed_to": "107"
+    },
+    {
+     "kind": "worked_example",
+     "title": "3B.2 Stationary Waves",
+     "from": 118,
+     "to": 118,
+     "printed_from": "106",
+     "printed_to": "106"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "3B.2 Stationary Waves",
+     "from": 119,
+     "to": 119,
+     "printed_from": "107",
+     "printed_to": "107"
+    },
+    {
+     "kind": "worked_example",
+     "title": "3B.2 Stationary Waves",
+     "from": 119,
+     "to": 119,
+     "printed_from": "107",
+     "printed_to": "107"
+    },
+    {
+     "kind": "section",
+     "title": "3B.3 Diffraction",
+     "from": 120,
+     "to": 122,
+     "printed_from": "108",
+     "printed_to": "110"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "3B.3 Diffraction",
+     "from": 122,
+     "to": 122,
+     "printed_from": "110",
+     "printed_to": "110"
+    },
+    {
+     "kind": "section",
+     "title": "3B.4 Wave Interference",
+     "from": 123,
+     "to": 125,
+     "printed_from": "111",
+     "printed_to": "113"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "3B.4 Wave Interference",
+     "from": 125,
+     "to": 125,
+     "printed_from": "113",
+     "printed_to": "113"
+    },
+    {
+     "kind": "thinking_bigger",
+     "title": "3B Thinking Bigger",
+     "from": 126,
+     "to": 127,
+     "printed_from": "114",
+     "printed_to": "115"
+    },
+    {
+     "kind": "exam_practice",
+     "title": "3B Exam practice",
+     "from": 128,
+     "to": 129,
+     "printed_from": "116",
+     "printed_to": "117"
+    },
+    {
+     "kind": "chapter",
+     "title": "3C More wave properties of light",
+     "from": 130,
+     "to": 141,
+     "printed_from": "118",
+     "printed_to": "129",
+     "chapter": 9
+    },
+    {
+     "kind": "section",
+     "title": "3C.1 Refraction",
+     "from": 132,
+     "to": 133,
+     "printed_from": "120",
+     "printed_to": "121"
+    },
+    {
+     "kind": "worked_example",
+     "title": "3C.1 Refraction",
+     "from": 132,
+     "to": 132,
+     "printed_from": "120",
+     "printed_to": "120"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "3C.1 Refraction",
+     "from": 133,
+     "to": 133,
+     "printed_from": "121",
+     "printed_to": "121"
+    },
+    {
+     "kind": "section",
+     "title": "3C.2 Total Internal Reflection",
+     "from": 134,
+     "to": 135,
+     "printed_from": "122",
+     "printed_to": "123"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "3C.2 Total Internal Reflection",
+     "from": 135,
+     "to": 135,
+     "printed_from": "123",
+     "printed_to": "123"
+    },
+    {
+     "kind": "section",
+     "title": "3C.3 Polarisation",
+     "from": 136,
+     "to": 137,
+     "printed_from": "124",
+     "printed_to": "125"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "3C.3 Polarisation",
+     "from": 137,
+     "to": 137,
+     "printed_from": "125",
+     "printed_to": "125"
+    },
+    {
+     "kind": "thinking_bigger",
+     "title": "3C Thinking Bigger",
+     "from": 138,
+     "to": 139,
+     "printed_from": "126",
+     "printed_to": "127"
+    },
+    {
+     "kind": "exam_practice",
+     "title": "3C Exam practice",
+     "from": 140,
+     "to": 141,
+     "printed_from": "128",
+     "printed_to": "129"
+    },
+    {
+     "kind": "chapter",
+     "title": "3D Quantum physics",
+     "from": 142,
+     "to": 159,
+     "printed_from": "130",
+     "printed_to": "147",
+     "chapter": 10
+    },
+    {
+     "kind": "section",
+     "title": "3D.1 Wave-particle Duality",
+     "from": 144,
+     "to": 146,
+     "printed_from": "132",
+     "printed_to": "134"
+    },
+    {
+     "kind": "worked_example",
+     "title": "3D.1 Wave-particle Duality",
+     "from": 145,
+     "to": 145,
+     "printed_from": "133",
+     "printed_to": "133"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "3D.1 Wave-particle Duality",
+     "from": 146,
+     "to": 146,
+     "printed_from": "134",
+     "printed_to": "134"
+    },
+    {
+     "kind": "section",
+     "title": "3D.2 The Photoelectric Effect",
+     "from": 147,
+     "to": 149,
+     "printed_from": "135",
+     "printed_to": "137"
+    },
+    {
+     "kind": "worked_example",
+     "title": "3D.2 The Photoelectric Effect",
+     "from": 148,
+     "to": 148,
+     "printed_from": "136",
+     "printed_to": "136"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "3D.2 The Photoelectric Effect",
+     "from": 149,
+     "to": 149,
+     "printed_from": "137",
+     "printed_to": "137"
+    },
+    {
+     "kind": "section",
+     "title": "3D.3 Electron Diffraction and Interference",
+     "from": 150,
+     "to": 151,
+     "printed_from": "138",
+     "printed_to": "139"
+    },
+    {
+     "kind": "worked_example",
+     "title": "3D.3 Electron Diffraction and Interference",
+     "from": 150,
+     "to": 150,
+     "printed_from": "138",
+     "printed_to": "138"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "3D.3 Electron Diffraction and Interference",
+     "from": 151,
+     "to": 151,
+     "printed_from": "139",
+     "printed_to": "139"
+    },
+    {
+     "kind": "section",
+     "title": "3D.4 Atomic Electron Energies",
+     "from": 152,
+     "to": 155,
+     "printed_from": "140",
+     "printed_to": "143"
+    },
+    {
+     "kind": "worked_example",
+     "title": "3D.4 Atomic Electron Energies",
+     "from": 153,
+     "to": 153,
+     "printed_from": "141",
+     "printed_to": "141"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "3D.4 Atomic Electron Energies",
+     "from": 155,
+     "to": 155,
+     "printed_from": "143",
+     "printed_to": "143"
+    },
+    {
+     "kind": "worked_example",
+     "title": "3D.4 Atomic Electron Energies",
+     "from": 155,
+     "to": 155,
+     "printed_from": "143",
+     "printed_to": "143"
+    },
+    {
+     "kind": "thinking_bigger",
+     "title": "3D Thinking Bigger",
+     "from": 156,
+     "to": 157,
+     "printed_from": "144",
+     "printed_to": "145"
+    },
+    {
+     "kind": "exam_practice",
+     "title": "3D Exam practice",
+     "from": 158,
+     "to": 159,
+     "printed_from": "146",
+     "printed_to": "147"
+    },
+    {
+     "kind": "chapter",
+     "title": "4A Electrical quantities",
+     "from": 160,
+     "to": 183,
+     "printed_from": "148",
+     "printed_to": "171",
+     "chapter": 11
+    },
+    {
+     "kind": "section",
+     "title": "4A.1 Electric Current",
+     "from": 162,
+     "to": 164,
+     "printed_from": "150",
+     "printed_to": "152"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "4A.1 Electric Current",
+     "from": 164,
+     "to": 164,
+     "printed_from": "152",
+     "printed_to": "152"
+    },
+    {
+     "kind": "worked_example",
+     "title": "4A.1 Electric Current",
+     "from": 164,
+     "to": 164,
+     "printed_from": "152",
+     "printed_to": "152"
+    },
+    {
+     "kind": "section",
+     "title": "4A.2 Electrical Energy Transfer",
+     "from": 165,
+     "to": 167,
+     "printed_from": "153",
+     "printed_to": "155"
+    },
+    {
+     "kind": "worked_example",
+     "title": "4A.2 Electrical Energy Transfer",
+     "from": 166,
+     "to": 166,
+     "printed_from": "154",
+     "printed_to": "154"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "4A.2 Electrical Energy Transfer",
+     "from": 167,
+     "to": 167,
+     "printed_from": "155",
+     "printed_to": "155"
+    },
+    {
+     "kind": "section",
+     "title": "4A.3 Current and Voltage Relationships",
+     "from": 168,
+     "to": 170,
+     "printed_from": "156",
+     "printed_to": "158"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "4A.3 Current and Voltage Relationships",
+     "from": 170,
+     "to": 170,
+     "printed_from": "158",
+     "printed_to": "158"
+    },
+    {
+     "kind": "section",
+     "title": "4A.4 Resistivity",
+     "from": 171,
+     "to": 172,
+     "printed_from": "159",
+     "printed_to": "160"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "4A.4 Resistivity",
+     "from": 172,
+     "to": 172,
+     "printed_from": "160",
+     "printed_to": "160"
+    },
+    {
+     "kind": "section",
+     "title": "4A.5 Conduction and Resistance",
+     "from": 173,
+     "to": 175,
+     "printed_from": "161",
+     "printed_to": "163"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "4A.5 Conduction and Resistance",
+     "from": 175,
+     "to": 175,
+     "printed_from": "163",
+     "printed_to": "163"
+    },
+    {
+     "kind": "section",
+     "title": "4A.6 Semiconductors",
+     "from": 176,
+     "to": 179,
+     "printed_from": "164",
+     "printed_to": "167"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "4A.6 Semiconductors",
+     "from": 179,
+     "to": 179,
+     "printed_from": "167",
+     "printed_to": "167"
+    },
+    {
+     "kind": "worked_example",
+     "title": "4A.6 Semiconductors",
+     "from": 179,
+     "to": 179,
+     "printed_from": "167",
+     "printed_to": "167"
+    },
+    {
+     "kind": "thinking_bigger",
+     "title": "4A Thinking Bigger",
+     "from": 180,
+     "to": 181,
+     "printed_from": "168",
+     "printed_to": "169"
+    },
+    {
+     "kind": "exam_practice",
+     "title": "4A Exam practice",
+     "from": 182,
+     "to": 183,
+     "printed_from": "170",
+     "printed_to": "171"
+    },
+    {
+     "kind": "chapter",
+     "title": "4B Complete electrical circuits",
+     "from": 184,
+     "to": 205,
+     "printed_from": "172",
+     "printed_to": "193",
+     "chapter": 12
+    },
+    {
+     "kind": "section",
+     "title": "4B.1 Series and Parallel Circuits",
+     "from": 186,
+     "to": 189,
+     "printed_from": "174",
+     "printed_to": "177"
+    },
+    {
+     "kind": "worked_example",
+     "title": "4B.1 Series and Parallel Circuits",
+     "from": 187,
+     "to": 187,
+     "printed_from": "175",
+     "printed_to": "175"
+    },
+    {
+     "kind": "worked_example",
+     "title": "4B.1 Series and Parallel Circuits",
+     "from": 188,
+     "to": 188,
+     "printed_from": "176",
+     "printed_to": "176"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "4B.1 Series and Parallel Circuits",
+     "from": 189,
+     "to": 189,
+     "printed_from": "177",
+     "printed_to": "177"
+    },
+    {
+     "kind": "worked_example",
+     "title": "4B.1 Series and Parallel Circuits",
+     "from": 189,
+     "to": 189,
+     "printed_from": "177",
+     "printed_to": "177"
+    },
+    {
+     "kind": "section",
+     "title": "4B.2 Electrical Circuit Rules",
+     "from": 190,
+     "to": 191,
+     "printed_from": "178",
+     "printed_to": "179"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "4B.2 Electrical Circuit Rules",
+     "from": 191,
+     "to": 191,
+     "printed_from": "179",
+     "printed_to": "179"
+    },
+    {
+     "kind": "section",
+     "title": "4B.3 Potential Dividers",
+     "from": 192,
+     "to": 195,
+     "printed_from": "180",
+     "printed_to": "183"
+    },
+    {
+     "kind": "worked_example",
+     "title": "4B.3 Potential Dividers",
+     "from": 193,
+     "to": 193,
+     "printed_from": "181",
+     "printed_to": "181"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "4B.3 Potential Dividers",
+     "from": 195,
+     "to": 195,
+     "printed_from": "183",
+     "printed_to": "183"
+    },
+    {
+     "kind": "section",
+     "title": "4B.4 Emf and Internal Resistance",
+     "from": 196,
+     "to": 197,
+     "printed_from": "184",
+     "printed_to": "185"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "4B.4 Emf and Internal Resistance",
+     "from": 197,
+     "to": 197,
+     "printed_from": "185",
+     "printed_to": "185"
+    },
+    {
+     "kind": "section",
+     "title": "4B.5 Power in Electric Circuits",
+     "from": 198,
+     "to": 201,
+     "printed_from": "186",
+     "printed_to": "189"
+    },
+    {
+     "kind": "worked_example",
+     "title": "4B.5 Power in Electric Circuits",
+     "from": 198,
+     "to": 198,
+     "printed_from": "186",
+     "printed_to": "186"
+    },
+    {
+     "kind": "worked_example",
+     "title": "4B.5 Power in Electric Circuits",
+     "from": 199,
+     "to": 199,
+     "printed_from": "187",
+     "printed_to": "187"
+    },
+    {
+     "kind": "worked_example",
+     "title": "4B.5 Power in Electric Circuits",
+     "from": 200,
+     "to": 200,
+     "printed_from": "188",
+     "printed_to": "188"
+    },
+    {
+     "kind": "checkpoint",
+     "title": "4B.5 Power in Electric Circuits",
+     "from": 201,
+     "to": 201,
+     "printed_from": "189",
+     "printed_to": "189"
+    },
+    {
+     "kind": "thinking_bigger",
+     "title": "4B Thinking Bigger",
+     "from": 202,
+     "to": 203,
+     "printed_from": "190",
+     "printed_to": "191"
+    },
+    {
+     "kind": "exam_practice",
+     "title": "4B Exam practice",
+     "from": 204,
+     "to": 205,
+     "printed_from": "192",
+     "printed_to": "193"
+    },
+    {
+     "kind": "chapter",
+     "title": "Maths skills",
+     "from": 206,
+     "to": 211,
+     "printed_from": "194",
+     "printed_to": "199",
+     "chapter": 13
+    },
+    {
+     "kind": "worked_example",
+     "title": "Maths skills",
+     "from": 206,
+     "to": 206,
+     "printed_from": "194",
+     "printed_to": "194"
+    },
+    {
+     "kind": "worked_example",
+     "title": "Maths skills",
+     "from": 208,
+     "to": 208,
+     "printed_from": "196",
+     "printed_to": "196"
+    },
+    {
+     "kind": "worked_example",
+     "title": "Maths skills",
+     "from": 209,
+     "to": 209,
+     "printed_from": "197",
+     "printed_to": "197"
+    },
+    {
+     "kind": "worked_example",
+     "title": "Maths skills",
+     "from": 210,
+     "to": 210,
+     "printed_from": "198",
+     "printed_to": "198"
+    },
+    {
+     "kind": "worked_example",
+     "title": "Maths skills",
+     "from": 211,
+     "to": 211,
+     "printed_from": "199",
+     "printed_to": "199"
+    },
+    {
+     "kind": "chapter",
+     "title": "Preparing for your exams",
+     "from": 212,
+     "to": 216,
+     "printed_from": "200",
+     "printed_to": "204",
+     "chapter": 14
+    }
+   ],
+   "textbook": "edx_ial_phy1"
+  },
+  {
+   "id": "forces_1_3_2",
+   "exam": "WPH",
+   "kind": "questions",
+   "title": "Edexcel Force Questions(1.3.2 Forces,第 8–23 题)",
+   "added": "2026-11-26",
+   "dir": "sources/WPH/forces",
+   "file": "sources/WPH/forces/forces_1_3_2.pdf",
+   "pages": 19,
+   "printed_offset": null,
+   "pages_json": "sources/WPH/forces/forces_1_3_2.pages.json",
+   "no_text": [],
+   "sections": [
+    {
+     "kind": "question",
+     "title": "第 8 题",
+     "from": 1,
+     "to": 2,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q08",
+     "marks": 12
+    },
+    {
+     "kind": "question",
+     "title": "第 9 题",
+     "from": 2,
+     "to": 3,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q09",
+     "marks": 12
+    },
+    {
+     "kind": "question",
+     "title": "第 10 题",
+     "from": 3,
+     "to": 4,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q10",
+     "marks": 9
+    },
+    {
+     "kind": "question",
+     "title": "第 11 题",
+     "from": 5,
+     "to": 5,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q11",
+     "marks": 9
+    },
+    {
+     "kind": "question",
+     "title": "第 12 题",
+     "from": 6,
+     "to": 6,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q12",
+     "marks": 5
+    },
+    {
+     "kind": "question",
+     "title": "第 13 题",
+     "from": 6,
+     "to": 7,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q13",
+     "marks": 8
+    },
+    {
+     "kind": "question",
+     "title": "第 14 题",
+     "from": 7,
+     "to": 8,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q14",
+     "marks": 6
+    },
+    {
+     "kind": "question",
+     "title": "第 15 题",
+     "from": 9,
+     "to": 10,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q15",
+     "marks": 7
+    },
+    {
+     "kind": "question",
+     "title": "第 16 题",
+     "from": 10,
+     "to": 11,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q16",
+     "marks": 6
+    },
+    {
+     "kind": "question",
+     "title": "第 17 题",
+     "from": 11,
+     "to": 11,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q17",
+     "marks": 6
+    },
+    {
+     "kind": "question",
+     "title": "第 18 题",
+     "from": 12,
+     "to": 12,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q18",
+     "marks": 10
+    },
+    {
+     "kind": "question",
+     "title": "第 19 题",
+     "from": 13,
+     "to": 13,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q19",
+     "marks": 7
+    },
+    {
+     "kind": "question",
+     "title": "第 20 题",
+     "from": 14,
+     "to": 14,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q20",
+     "marks": 8
+    },
+    {
+     "kind": "question",
+     "title": "第 21 题",
+     "from": 15,
+     "to": 16,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q21",
+     "marks": 7
+    },
+    {
+     "kind": "question",
+     "title": "第 22 题",
+     "from": 17,
+     "to": 18,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q22",
+     "marks": 7
+    },
+    {
+     "kind": "question",
+     "title": "第 23 题",
+     "from": 18,
+     "to": 19,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_frc_q23",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "id": "kinematics_pmt_questions",
+   "exam": "WPH",
+   "kind": "questions",
+   "title": "Kinematics 题目汇编(PhysicsAndMathsTutor,扫描页)",
+   "added": "2026-11-25",
+   "dir": "sources/WPH/kinematics",
+   "file": "sources/WPH/kinematics/kinematics_pmt_questions.pdf",
+   "pages": 63,
+   "printed_offset": null,
+   "pages_json": "sources/WPH/kinematics/kinematics_pmt_questions.pages.json",
+   "no_text": [
+    59,
+    60,
+    61,
+    62,
+    63
+   ],
+   "sections": [
+    {
+     "kind": "question",
+     "title": "第 1 题",
+     "from": 1,
+     "to": 2,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q01",
+     "marks": 7
+    },
+    {
+     "kind": "question",
+     "title": "第 2 题",
+     "from": 2,
+     "to": 4,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q02",
+     "marks": 7
+    },
+    {
+     "kind": "question",
+     "title": "第 3 题",
+     "from": 5,
+     "to": 6,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q03",
+     "marks": 4
+    },
+    {
+     "kind": "question",
+     "title": "第 4 题",
+     "from": 7,
+     "to": 7,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q04",
+     "marks": 4
+    },
+    {
+     "kind": "question",
+     "title": "第 5 题",
+     "from": 8,
+     "to": 9,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q05",
+     "marks": 11
+    },
+    {
+     "kind": "question",
+     "title": "第 6 题",
+     "from": 10,
+     "to": 11,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q06",
+     "marks": 10
+    },
+    {
+     "kind": "question",
+     "title": "第 7 题",
+     "from": 12,
+     "to": 12,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q07",
+     "marks": 3
+    },
+    {
+     "kind": "question",
+     "title": "第 8 题",
+     "from": 13,
+     "to": 14,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q08",
+     "marks": 10
+    },
+    {
+     "kind": "question",
+     "title": "第 9 题",
+     "from": 14,
+     "to": 16,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q09",
+     "marks": 12
+    },
+    {
+     "kind": "question",
+     "title": "第 10 题",
+     "from": 16,
+     "to": 16,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q10",
+     "marks": 4
+    },
+    {
+     "kind": "question",
+     "title": "第 11 题",
+     "from": 17,
+     "to": 18,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q11",
+     "marks": 6
+    },
+    {
+     "kind": "question",
+     "title": "第 12 题",
+     "from": 19,
+     "to": 21,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q12",
+     "marks": 11
+    },
+    {
+     "kind": "question",
+     "title": "第 13 题",
+     "from": 21,
+     "to": 23,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q13",
+     "marks": 8
+    },
+    {
+     "kind": "question",
+     "title": "第 14 题",
+     "from": 23,
+     "to": 25,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q14",
+     "marks": 9
+    },
+    {
+     "kind": "question",
+     "title": "第 15 题",
+     "from": 26,
+     "to": 28,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q15",
+     "marks": 14
+    },
+    {
+     "kind": "question",
+     "title": "第 16 题",
+     "from": 28,
+     "to": 29,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q16",
+     "marks": 3
+    },
+    {
+     "kind": "question",
+     "title": "第 17 题",
+     "from": 29,
+     "to": 30,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q17",
+     "marks": 5
+    },
+    {
+     "kind": "question",
+     "title": "第 18 题",
+     "from": 30,
+     "to": 32,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q18",
+     "marks": 9
+    },
+    {
+     "kind": "question",
+     "title": "第 19 题",
+     "from": 32,
+     "to": 34,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q19",
+     "marks": 11
+    },
+    {
+     "kind": "question",
+     "title": "第 20 题",
+     "from": 35,
+     "to": 36,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q20",
+     "marks": 7
+    },
+    {
+     "kind": "question",
+     "title": "第 21 题",
+     "from": 36,
+     "to": 38,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q21",
+     "marks": 9
+    },
+    {
+     "kind": "question",
+     "title": "第 22 题",
+     "from": 38,
+     "to": 41,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q22",
+     "marks": 12
+    },
+    {
+     "kind": "question",
+     "title": "第 23 题",
+     "from": 41,
+     "to": 43,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q23",
+     "marks": 10
+    },
+    {
+     "kind": "question",
+     "title": "第 24 题",
+     "from": 44,
+     "to": 45,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q24",
+     "marks": 7
+    },
+    {
+     "kind": "question",
+     "title": "第 25 题",
+     "from": 45,
+     "to": 47,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q25",
+     "marks": 7
+    },
+    {
+     "kind": "question",
+     "title": "第 26 题",
+     "from": 47,
+     "to": 49,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q26",
+     "marks": 8
+    },
+    {
+     "kind": "question",
+     "title": "第 27 题",
+     "from": 49,
+     "to": 50,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q27",
+     "marks": 6
+    },
+    {
+     "kind": "question",
+     "title": "第 28 题",
+     "from": 50,
+     "to": 52,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q28",
+     "marks": 10
+    },
+    {
+     "kind": "question",
+     "title": "第 29 题",
+     "from": 52,
+     "to": 54,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q29",
+     "marks": 10
+    },
+    {
+     "kind": "question",
+     "title": "第 30 题",
+     "from": 54,
+     "to": 56,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q30",
+     "marks": 12
+    },
+    {
+     "kind": "question",
+     "title": "第 31 题",
+     "from": 57,
+     "to": 58,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kpmt_q31",
+     "marks": 10
+    }
+   ]
+  },
+  {
+   "id": "kinematics_pmt_qp",
+   "exam": "WPH",
+   "kind": "questions",
+   "title": "Kinematics - Questions by Topic(PMT,Edexcel IAL Physics)",
+   "added": "2026-11-25",
+   "dir": "sources/WPH/kinematics",
+   "file": "sources/WPH/kinematics/kinematics_pmt_qp.pdf",
+   "pages": 7,
+   "printed_offset": null,
+   "pages_json": "sources/WPH/kinematics/kinematics_pmt_qp.pages.json",
+   "no_text": [],
+   "sections": [
+    {
+     "kind": "question",
+     "title": "第 1 题",
+     "from": 1,
+     "to": 1,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_ktop_q01",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 2 题",
+     "from": 2,
+     "to": 2,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_ktop_q02",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 3 题",
+     "from": 2,
+     "to": 3,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_ktop_q03",
+     "marks": 3
+    },
+    {
+     "kind": "question",
+     "title": "第 4 题",
+     "from": 3,
+     "to": 4,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_ktop_q04",
+     "marks": 8
+    },
+    {
+     "kind": "question",
+     "title": "第 5 题",
+     "from": 5,
+     "to": 5,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_ktop_q05",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 6 题",
+     "from": 5,
+     "to": 5,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_ktop_q06",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 7 题",
+     "from": 6,
+     "to": 7,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_ktop_q07",
+     "marks": 11
+    }
+   ]
+  },
+  {
+   "id": "kinematics_mcq",
+   "exam": "WPH",
+   "kind": "questions",
+   "title": "Kinematics 选择题(2002–2010 年考季，文末有答案表)",
+   "added": "2026-11-25",
+   "dir": "sources/WPH/kinematics",
+   "file": "sources/WPH/kinematics/kinematics_mcq.pdf",
+   "pages": 6,
+   "printed_offset": null,
+   "pages_json": "sources/WPH/kinematics/kinematics_mcq.pages.json",
+   "no_text": [],
+   "sections": [
+    {
+     "kind": "question",
+     "title": "第 1 题",
+     "from": 1,
+     "to": 1,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q01",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 2 题",
+     "from": 1,
+     "to": 1,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q02",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 3 题",
+     "from": 1,
+     "to": 1,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q03",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 4 题",
+     "from": 1,
+     "to": 1,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q04",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 5 题",
+     "from": 1,
+     "to": 1,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q05",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 6 题",
+     "from": 1,
+     "to": 1,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q06",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 7 题",
+     "from": 1,
+     "to": 1,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q07",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 8 题",
+     "from": 1,
+     "to": 1,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q08",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 9 题",
+     "from": 1,
+     "to": 1,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q09",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 10 题",
+     "from": 2,
+     "to": 2,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q10",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 11 题",
+     "from": 2,
+     "to": 2,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q11",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 12 题",
+     "from": 2,
+     "to": 2,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q12",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 13 题",
+     "from": 2,
+     "to": 2,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q13",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 14 题",
+     "from": 2,
+     "to": 2,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q14",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 15 题",
+     "from": 2,
+     "to": 2,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q15",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 16 题",
+     "from": 2,
+     "to": 2,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q16",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 17 题",
+     "from": 2,
+     "to": 2,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q17",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 18 题",
+     "from": 2,
+     "to": 2,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q18",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 19 题",
+     "from": 2,
+     "to": 2,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q19",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 20 题",
+     "from": 3,
+     "to": 3,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q20",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 21 题",
+     "from": 3,
+     "to": 3,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q21",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 22 题",
+     "from": 3,
+     "to": 3,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q22",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 23 题",
+     "from": 3,
+     "to": 3,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q23",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 24 题",
+     "from": 3,
+     "to": 3,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q24",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 25 题",
+     "from": 3,
+     "to": 3,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q25",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 26 题",
+     "from": 3,
+     "to": 3,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q26",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 27 题",
+     "from": 3,
+     "to": 3,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q27",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 28 题",
+     "from": 3,
+     "to": 3,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q28",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 29 题",
+     "from": 4,
+     "to": 4,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q29",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 30 题",
+     "from": 4,
+     "to": 4,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q30",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 31 题",
+     "from": 4,
+     "to": 4,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q31",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 32 题",
+     "from": 4,
+     "to": 4,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q32",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 33 题",
+     "from": 4,
+     "to": 4,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q33",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 34 题",
+     "from": 4,
+     "to": 4,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q34",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 35 题",
+     "from": 4,
+     "to": 4,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q35",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 36 题",
+     "from": 4,
+     "to": 4,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q36",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 37 题",
+     "from": 4,
+     "to": 4,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q37",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 38 题",
+     "from": 4,
+     "to": 4,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q38",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 39 题",
+     "from": 5,
+     "to": 5,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q39",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 40 题",
+     "from": 5,
+     "to": 5,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q40",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 41 题",
+     "from": 5,
+     "to": 5,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q41",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 42 题",
+     "from": 5,
+     "to": 5,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q42",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 43 题",
+     "from": 5,
+     "to": 5,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q43",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 44 题",
+     "from": 5,
+     "to": 5,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q44",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 45 题",
+     "from": 5,
+     "to": 5,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q45",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 46 题",
+     "from": 5,
+     "to": 5,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q46",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 47 题",
+     "from": 5,
+     "to": 5,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q47",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 48 题",
+     "from": 5,
+     "to": 5,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q48",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 49 题",
+     "from": 6,
+     "to": 6,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q49",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 50 题",
+     "from": 6,
+     "to": 6,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q50",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 51 题",
+     "from": 6,
+     "to": 6,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q51",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 52 题",
+     "from": 6,
+     "to": 6,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q52",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 53 题",
+     "from": 6,
+     "to": 6,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q53",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 54 题",
+     "from": 6,
+     "to": 6,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q54",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 55 题",
+     "from": 6,
+     "to": 6,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q55",
+     "marks": 1
+    },
+    {
+     "kind": "question",
+     "title": "第 56 题",
+     "from": 6,
+     "to": 6,
+     "printed_from": null,
+     "printed_to": null,
+     "qid": "WPH_kmcq_q56",
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}
