@@ -1,3 +1,19 @@
+# 下一步(2026-12-02 汇总，接手时先看)
+
+按用户的安排排列。标「等用户」的不要自行启动。
+
+1. **Edexcel IAL 物理(WPH)考纲与真题**(等用户):用户说真题等他通知再做。准备工作已做：环境放行了 qualifications.pearson.com、
+   papafy.com、pmt.physicsandmathstutor.com、www.physicsandmathstutor.com;做法设计见 git 历史里 2026-11-18 的 WPH agent 说明
+   (题号 WPH_j23_11_q05,三考季 j/s/o,六单元，选择题按 9702 卷 1 存法,Edexcel 评分方案转行格式)。已入库的 WPH 内容只有精选题。
+2. **9702 带图题补插图**(已承诺，未做):用 `ocr.py --figures` 只取 OCR 切出的插图替换题干里的 `[DIAGRAM]`(约 1271 题),
+   已有文字不动，已审校的 100 题不动。PaddleOCR 免费，不占 Claude 额度。做完后再继续审校，可减少子 agent 写图示的输出。
+3. **9702 审校**(等用户定额度):剩卷 2/4/5 的 27 道 partial(约 2 批)与其余 675 题(约 34 批),卷 1 的 22 道 partial。
+   `9702_s26_52_q01`、`9702_s26_54_q01` 的评分细则未分行，审校时重写。
+4. **9702 其他**:22 题 KaTeX 无法渲染(`latex_fix_batches.py`,约 3 批);主题准确率约 86%,需要时用 tagger 复核。
+5. **精选题**:Kinematics 的 WPH_kpmt 是 CIE 9702 卷 2 式题，原卷未认出(题库 9702 只有 2021 年起);需要时可像力学练习册那样
+   下载早年 9702 原卷按文字匹配补评分细则。Hodder、ktop、frc 原件没有答案。
+6. **skill**:两个 skill 最近一次重建是 2026-11-25(含 qbank.py 的精选题说明),之后的 Forces 入库没有改 skill。
+
 ## Forces 练习题(2026-11-26)
 
 `data/sources/WPH/forces/forces_1_3_2.pdf`(旧版 Edexcel「Force Questions」第 8–23 题)已入库为 WPH_frc_q08–q23,
@@ -137,3 +153,7 @@ python3 sync.py push -m "<说明>"
 | 9618 详解批次 | `raw/explain_9618` | 无:结果已写入数据库(data 分支);重做时重新生成批次 |
 | 入学考抽查批次 | `raw/adm_check` | 无:结果存在 `spot_check_results.json` |
 | 导出 ZIP | `exports/` | 无:由 `pipeline/export/` 的脚本重新生成 |
+| 教材与练习册 PDF | `raw/textbooks/`(edx_ial_phy1/2、hodder_edx_al1、cie_mech_wb、9702 等) | Edexcel 教材与 Hodder 书在 release(Maimai-l/blender-workspace 的 temp-blobs,见 `docs/pipeline.md`);力学练习册是用户上传的，重做时要请用户再给 |
+| 教材 OCR 页与校对批次 | `raw/book_ocr/`、`raw/book_proof/` | 无:章节在 data 分支，校对改正记在 `pipeline/books/book_fixes.jsonl`,可重放 |
+| 力学练习册的原卷 | `raw/mwb_papers/`(2016–2020 年 31 份 qp/ms) | 无:用 `skills/shared/get_paper.py` 重新下载;评分细则已写入数据库 |
+| 分类与 OCR 缓存 | `raw/labels/`、`raw/ocr/` | 无:标签存在 `pipeline/tags/labels_mech_result.json`;OCR 结果已写入数据库 |
