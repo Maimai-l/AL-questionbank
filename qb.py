@@ -9,13 +9,19 @@
   qb.py show 9709_s23_12_q05 --full                  one question + mark scheme
   qb.py paper --syllabus 9231 --component 3          assemble a mock paper
   qb.py chapters                                     教材章节体检(主题码 / 标题 / 能配上多少题)
+  qb.py sources [--text "terminal velocity"]         原始材料(笔记、教材扫描、练习题 PDF);--text 全文搜页
+  qb.py source edx_ial_phy1 [--kind exam_practice]   一份材料的分节与页码
+  qb.py pages edx_ial_phy1 32-33 [--pdf] [--save DIR] 按页取文字与页图(书内页码;--section 按分节名取)
   qb.py serve                                        起本地服务并打开网页(教材/刷题)
 
 Add --json to any command for machine-readable output.
 """
-import argparse, json, sqlite3, sys
+import argparse, json, os, sqlite3, sys
 
 from lib import paths
+
+sys.path.insert(0, os.path.join(paths.ROOT, "skills", "shared"))
+import qbank  # noqa: E402  the same page commands as the claude.ai skill, reading data/ instead of GitHub
 from lib.db import connect, tag_clause, tags_of
 
 DB = paths.DB
@@ -205,6 +211,19 @@ def main():
     sub.add_parser("stats").add_argument("--json", action="store_true")
     sub.add_parser("chapters").add_argument("--json", action="store_true")
 
+    so = sub.add_parser("sources", help="list the source material, or search its pages with --text")
+    so.add_argument("--syllabus"); so.add_argument("--text"); so.add_argument("--limit", type=int, default=30)
+    so.add_argument("--json", action="store_true")
+    sc = sub.add_parser("source", help="sections of one source, with their pages")
+    sc.add_argument("ids", nargs=1, metavar="SOURCE")
+    sc.add_argument("--kind", choices=list(qbank.SECTION_KINDS)); sc.add_argument("--json", action="store_true")
+    pg = sub.add_parser("pages", help="text and page image of given pages of a source")
+    pg.add_argument("ids", nargs="+", metavar="SOURCE [PAGES]")
+    pg.add_argument("--pdf", action="store_true", help="PDF page numbers instead of the printed ones")
+    pg.add_argument("--section", help="every page of the sections whose name contains this")
+    pg.add_argument("--save", metavar="DIR", help="write the pages (markdown + page images) to DIR")
+    pg.add_argument("--json", action="store_true")
+
     sv = sub.add_parser("serve")
     sv.add_argument("--port", type=int, default=8900)
     sv.add_argument("--no-open", action="store_true")
@@ -240,6 +259,18 @@ def main():
         n = c.execute("SELECT COUNT(*) FROM questions q JOIN chapters ch "
                       "ON ch.syllabus=q.syllabus AND ch.topic=q.topic").fetchone()[0]
         print(f"\n按 (syllabus, topic) 能配上章节的题:{n} 道")
+        return
+
+    if a.cmd in ("sources", "source", "pages"):
+        local = lambda rel: os.path.join(paths.DATA, *rel.split("/"))   # noqa: E731
+        if not os.path.exists(local(qbank.SRC_INDEX)):
+            sys.exit("data/sources/index.json 不存在:先 python3 sync.py pull")
+        if a.cmd == "sources":
+            qbank.sources_cmd(local, a)
+        elif a.cmd == "source":
+            qbank.source_cmd(local, a)
+        else:
+            qbank.pages_cmd(local, a, lambda rel: rel if "://" in rel else local(rel))
         return
 
     if a.cmd == "serve":

@@ -33,9 +33,13 @@ python3 $S/qbank.py paper 9618_s24_11          # whole paper: question text, mar
 python3 $S/qbank.py find --syllabus 9709 --topic 1.7 --text "tangent"
 python3 $S/qbank.py chapter --syllabus 9702 --topic 17   # textbook chapters for a syllabus topic
 python3 $S/qbank.py chapter 9702 17                      # one chapter as markdown; --save DIR also writes its figures
+python3 $S/qbank.py pages edx_ial_phy1 32-33             # pages of a source (book page numbers): text + page image; --save DIR
+python3 $S/qbank.py source edx_ial_phy1 --kind exam_practice   # where the exam practice, checkpoints, worked examples are
 ```
 
 `chapter` downloads only the chapters asked for. The books are 9709_p1, 9709_p23, 9709_p4, 9709_p5, 9231, 9618 and 9702; the 9702 chapters are text only, without figures. Add `--refresh` to download the bank again after it has been updated.
+
+`sources`, `source` and `pages` need only small index files and the page images asked for, not caie.db. `sources` lists the source material (notes, the scanned Edexcel IAL Physics Student Book 1 with the owner's handwritten notes, practice PDFs) and `--text` searches every page. `pages` takes printed page numbers (`--pdf` for PDF page numbers, `iii` for front matter) or `--section NAME`; look at the page image when the OCR text is unclear or the page has no text.
 
 Single files can be downloaded directly from `https://raw.githubusercontent.com/Maimai-l/AL-questionbank/data/<path>`, for example `caie.db`, `papers/9618_s24_qp_11.pdf` or `img9618/…` on the `data` branch.
 

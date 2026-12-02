@@ -111,6 +111,9 @@ python3 manage.py auto --force           # 不论题库是否更新都运行
 | `python3 qb.py paper --syllabus 9231 --component 3` | 组一套模拟卷 |
 | `python3 qb.py chapters` | 教材章节与主题码的对应情况 |
 | `python3 qb.py serve` | 启动练习工作台 |
+| `python3 qb.py sources [--text "upthrust"]` | 原始材料清单(笔记、教材扫描本、练习题 PDF);`--text` 搜所有页 |
+| `python3 qb.py source edx_ial_phy1 --kind exam_practice` | 一份材料的分节与页码(章、小节、章末练习、Checkpoint、例题) |
+| `python3 qb.py pages edx_ial_phy1 32-33` | 取指定页的文字与页图路径。默认书内页码,`--pdf` 用 PDF 页码,`iii` 取前言页;`--section "1A Exam"` 按分节取;`--save DIR` 存页图与 markdown |
 
 任何命令加 `--json` 输出机器可读格式。
 

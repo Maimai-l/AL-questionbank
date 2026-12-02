@@ -651,6 +651,34 @@ python3 pipeline/text/split_parts.py --syllabus 9231 --write
 - 样卷 3(9231_y20_sp_3)各站都没有，剑桥官网页面返回 500;6 题取练习册题图，从出处行下沿裁起(上一题的图可能压到出处行)。
 - 测试里「没有标签的科目」改用 9618。
 
+## 原始材料按页可取(2026-12-02)
+
+`data/sources/<考试>/<主题>/` 的 PDF 在 `pipeline/books/sources.json` 登记后，可以按页取文字与页图(`qb.py pages`、
+skill 的 `qbank.py pages`,后者从 data 分支按需下载，不需要 caie.db)。
+
+```bash
+python3 -I pipeline/books/ocr_book_pages.py ocr data/sources/WPH/fluids/sme_density_upthrust_viscous_drag.pdf src_sme_density_upthrust_viscous_drag
+python3 -I pipeline/books/ocr_book_pages.py ocr raw/textbooks/edx_ial_phy1_annotated.pdf src_edx_ial_phy1 --from 1 --to 13
+python3 -I pipeline/books/ocr_book_pages.py ocr raw/textbooks/edx_ial_phy1_annotated.pdf src_edx_ial_phy1 --from 217 --to 228
+python3 -I pipeline/books/sources.py build [--id ID ...] [--no-images]
+python3 pipeline/books/sources.py check            # 页图齐全、文中插图链接有效、分节页码不越界
+```
+
+1. **生成物。** 每份材料在其目录下有 `pages/<id>/pNNNN.jpg`(150 dpi、JPEG 质量 60,书约 190 KB/页)、`imgs/<id>/`(OCR 切出的插图)、
+   `<id>.pages.json`(逐页 `pdf`、`printed`、`text`、`image`,路径相对 data/);`data/sources/index.json` 列出全部材料与分节。
+2. **页码。** `printed_offset`:书内页码 = PDF 页码 − offset;`roman_offset` 给前言的罗马页码。`pages` 默认按书内页码取，
+   `--pdf` 按 PDF 页码。笔记的书内页码就是 PDF 页码。
+3. **书的正文。** 有 `book` 的材料(Student Book 1)正文页文本取 `data/books/<book>/` 的章节(按 `<!-- page N -->` 切页，
+   N + `book_shift` 为本 PDF 页码，已含 2026-11-18 的校对),本扫描只 OCR 前后各页(封面、目录、Glossary、Index)。
+   新扫描与旧扫描是同一版本，逐页对照了第 19/20、43/44、44/45 页。
+4. **分节。** 书：章取自 `tables/<book>.json`;小节认「章号 + 节号 + 大写标题」的标题行，节号必须逐个递增(排除章末练习的
+   「12 The diagram…」),45 节的起始页与目录页一致;Exam practice、Thinking Bigger 从该标题所在页到章末或下一部分;
+   Checkpoint、Worked example 记所在页与小节。笔记：小节取第 1 页 Contents 列出的标题(文字层),在 OCR 标题中找首次出现的页;
+   Worked Example 记页。练习题 PDF:取题库中 `qp_pdf` 为该文件的题与其 `qp_pages`。
+5. **原件。** 超过 100 MB 的 PDF(Student Book 1 扫描本 119 MB)不进 data 分支，`file` 为 null,重建页图时从
+   `raw/textbooks/<pdf>` 读;README 写明下载地址。
+6. **`ocr_book_pages.py ocr`** 对同一 PDF 的不同页段多次运行时合并 parts(以前后一次覆盖前一次),用于只补书的前后页。
+
 ## 子 agent 批次大小实验(2026-11-14)
 
 问题：审校批次每批放几题最省钱、质量又不下降。做法：同一组 40 道 9702 题(卷 2、4、5,含 4 处已核实的错误)
