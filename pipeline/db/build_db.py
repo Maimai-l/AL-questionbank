@@ -108,7 +108,8 @@ def main(subject, qjson, msjson, dbpath, imgdir=None):
         fts.append((qid, q["text"], (m["ms_text"] if m else "") or "",
                     q["topic_name"] or ""))
 
-    con.executemany(f"INSERT INTO questions VALUES ({','.join('?'*30)})", rows)
+    # the last column, tags, is set only on practice material (精选), never on a past paper
+    con.executemany(f"INSERT INTO questions VALUES ({','.join('?'*31)})", [r + (None,) for r in rows])
     con.executemany("INSERT INTO q_fts VALUES (?,?,?,?)", fts)
     con.commit()
 
