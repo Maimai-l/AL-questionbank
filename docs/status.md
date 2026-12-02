@@ -1,3 +1,10 @@
+## CIE FM 练习册(2026-12-02)
+
+「CIE 进阶数学 FM」(9231 卷 3,44 页,release book_blobs 的 FM._._.logo.pdf)67 处引用、62 道不同的题，按 13 个小节与难度打标签
+(「精选」「CIE FM 练习册」「FM 1.1 Motion in the vertical plane」「难度 较难」),标签存于 `pipeline/tags/fm_workbook_result.json`。
+为它补入 2020 年 4 份卷(s20_31、s20_33、w20_31、w20_32,28 题，有评分细则，题干与评分细则已 OCR)与 2020 年样卷 3 的 6 题
+(9231_sp20_30_qNN,样卷各站都没有，取练习册题图，无评分细则，分值可能不全)。`pipeline/books/fm_workbook.py`。
+
 # 下一步(2026-12-02 汇总，接手时先看)
 
 按用户的安排排列。标「等用户」的不要自行启动。

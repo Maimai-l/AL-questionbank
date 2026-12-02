@@ -625,6 +625,32 @@ python3 pipeline/text/split_parts.py --syllabus WPH --write
   (20(b)(i)–(ii))时记在上一级。答题横线被读成公式(「Force = ⋯⋯ 90分」)的删去。
 - 第 8–19 题本身没有小问标号，整题一个分值;第 20 题小问分值已写，题干未按小问切开。
 
+## CIE FM 练习册(2026-12-02)
+
+```bash
+cp <练习册>.pdf raw/textbooks/cie_fm_wb.pdf
+python3 skills/shared/get_paper.py 9231_s20_qp_31 9231_s20_ms_31 ... --out raw/fm_papers   # 2020 年 4 份卷
+cp raw/fm_papers/*_qp_* raw/pdf/; cp raw/fm_papers/*_ms_* raw/ms/
+python3 pipeline/db/add_papers.py add --write
+python3 pipeline/ocr/ocr.py raw/new_papers/questions.json data/img9231 raw/ocr/q_9231_2020.jsonl 4 --pack 10 --figures data/img9231/fig
+python3 pipeline/ocr/apply_reocr.py raw/ocr/q_9231_2020.jsonl --check-text --syllabus 9231 --write
+python3 pipeline/ocr/ocr_ms.py raw/ms_ocr_fm raw/ocr/ms_9231_2020.jsonl 2      # 4 份评分细则的目录
+python3 pipeline/ocr/parse_ms_ocr.py raw/ocr/ms_9231_2020.jsonl raw/ocr/ms_9231_2020_parsed.json
+python3 pipeline/ocr/merge_ms_ocr.py raw/ocr/ms_9231_2020_parsed.json data/caie.db
+python3 pipeline/db/add_papers.py finish --write
+python3 -I pipeline/books/fm_workbook.py parse
+python3 -I pipeline/books/fm_workbook.py specimen
+python3 pipeline/ocr/ocr.py raw/book_questions/fm_wb/ocr_input.json data/img9231 raw/ocr/q_9231_fmwb.jsonl 2 --figures data/img9231/fig
+python3 pipeline/books/fm_workbook.py add-specimen --write
+python3 pipeline/books/fm_workbook.py tag --write
+python3 pipeline/text/split_parts.py --syllabus 9231 --write
+```
+
+- 练习册每题标明出处、原卷题号与难度(「9231_s20_qp_33 Q6 较难」),题目是题库已有的真题，所以不另存，只给题库的行打标签。
+- `build_db.py` 的插入语句还按 30 列写(加 tags 列时漏改),补上 tags 的空值后 add_papers 才能运行。
+- 样卷 3(9231_y20_sp_3)各站都没有，剑桥官网页面返回 500;6 题取练习册题图，从出处行下沿裁起(上一题的图可能压到出处行)。
+- 测试里「没有标签的科目」改用 9618。
+
 ## 子 agent 批次大小实验(2026-11-14)
 
 问题：审校批次每批放几题最省钱、质量又不下降。做法：同一组 40 道 9702 题(卷 2、4、5,含 4 处已核实的错误)
