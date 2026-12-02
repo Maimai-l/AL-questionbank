@@ -7,7 +7,8 @@ Density/Upthrust/Viscous Drag 17 页，`work_energy/` Work/Energy/Power 20 页)�
 `data/sources/index.json`;`qb.py` 与 skill 的 `qbank.py` 新增 `sources`、`source`、`pages` 三个命令，按书内页码或分节取页。
 
 - 待办：书的章末 Exam practice(11 章)、Checkpoint(45 处)与笔记的 Worked Example 还没有拆成题库题目;书中没有答案。
-- 待办:forces、kinematics 三份练习题 PDF 的按页索引(OCR 已在跑，加入后 `source` 列出各页对应的题号)。
+- forces、kinematics 三份练习题 PDF 也已加入(`source` 列出每题的页码与题号);书的封面、目录、Glossary、Index 已 OCR。
+  共 7 份材料，`data/sources/` 约 80 MB。kinematics_pmt_questions 有 5 页没有文字(空白或纯图页)。
 - skill 已改(`qbank.py` 与 exam-bank-pipeline 的 SKILL.md),需要重新上传。
 
 ## CIE FM 练习册(2026-12-02)
