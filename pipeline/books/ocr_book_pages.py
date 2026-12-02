@@ -209,8 +209,13 @@ def main():
     chunk = min(o.chunk, MAX_PAGES)
     ranges = [(s, min(s + chunk - 1, z)) for s in range(o.a, z + 1, chunk)]
     meta = load_meta(book)
+    # a second run on other pages of the same PDF adds its parts (the front and back
+    # matter of a book whose body was read before); a different PDF starts over
+    old = meta.get("parts", []) if meta.get("pdf") == os.path.basename(pdf) else []
+    new = [{"from": s, "to": e} for s, e in ranges]
+    keep = [p for p in old if all(p["to"] < s or p["from"] > e for s, e in ranges)]
     meta.update({"pdf": os.path.basename(pdf), "pdf_pages": n,
-                 "parts": [{"from": s, "to": e} for s, e in ranges]})
+                 "parts": sorted(keep + new, key=lambda p: p["from"])})
     for k, v in (("strip", o.strip), ("keep_header", o.keep_header)):
         if v is not None:
             meta[k] = v
