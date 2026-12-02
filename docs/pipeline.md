@@ -658,6 +658,7 @@ skill 的 `qbank.py pages`,后者从 data 分支按需下载，不需要 caie.db
 
 ```bash
 python3 -I pipeline/books/ocr_book_pages.py ocr data/sources/WPH/fluids/sme_density_upthrust_viscous_drag.pdf src_sme_density_upthrust_viscous_drag
+python3 -I pipeline/books/ocr_book_pages.py ocr data/sources/WPH/kinematics/kinematics_pmt_questions.pdf src_kinematics_pmt_questions --chunk 32
 python3 -I pipeline/books/ocr_book_pages.py ocr raw/textbooks/edx_ial_phy1_annotated.pdf src_edx_ial_phy1 --from 1 --to 13
 python3 -I pipeline/books/ocr_book_pages.py ocr raw/textbooks/edx_ial_phy1_annotated.pdf src_edx_ial_phy1 --from 217 --to 228
 python3 -I pipeline/books/sources.py build [--id ID ...] [--no-images]
