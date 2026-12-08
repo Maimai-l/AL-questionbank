@@ -3060,5 +3060,2378 @@
    "A Level",
    "AS"
   ]
+ },
+ "WPH": {
+  "source": "9781446957783_IAL_Physics_Iss3.pdf",
+  "name": "Pearson Edexcel International AS/A Level Physics (2018, Issue 3)",
+  "units": {
+   "1": "Mechanics and Materials",
+   "2": "Waves and Electricity",
+   "3": "Practical Skills I",
+   "4": "Further Mechanics, Fields and Particles",
+   "5": "Thermodynamics, Radiation, Oscillations and Cosmology",
+   "6": "Practical Skills II"
+  },
+  "topics": {
+   "1.3.1": {
+    "code": "1.3.1",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 1,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equations for uniformly accelerated motion in one dimension: [equation]"
+    ],
+    "name": "be able to use the equations for uniformly accelerated motion in one dimension: [equation]"
+   },
+   "1.3.2": {
+    "code": "1.3.2",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 2,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to draw and interpret displacement-time, velocity-time and acceleration-time graphs"
+    ],
+    "name": "be able to draw and interpret displacement-time, velocity-time and acceleration-time …"
+   },
+   "1.3.3": {
+    "code": "1.3.3",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 3,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "know the physical quantities derived from the slopes and areas of displacement-time, velocity-time and acceleration-time graphs, including cases of non-uniform acceleration and understand how to use the quantities"
+    ],
+    "name": "know the physical quantities derived from the slopes and areas of displacement-time, …"
+   },
+   "1.3.4": {
+    "code": "1.3.4",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 4,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand scalar and vector quantities and know examples of each type of quantity and recognise vector notation"
+    ],
+    "name": "understand scalar and vector quantities and know examples of each type of quantity and …"
+   },
+   "1.3.5": {
+    "code": "1.3.5",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 5,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to resolve a vector into two components at right angles to each other by drawing and by calculation"
+    ],
+    "name": "be able to resolve a vector into two components at right angles to each other by …"
+   },
+   "1.3.6": {
+    "code": "1.3.6",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 6,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to find the resultant of two coplanar vectors at any angle to each other by drawing, and at right angles to each other by calculation"
+    ],
+    "name": "be able to find the resultant of two coplanar vectors at any angle to each other by …"
+   },
+   "1.3.7": {
+    "code": "1.3.7",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 7,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand how to make use of the independence of vertical and horizontal motion of a projectile moving freely under gravity"
+    ],
+    "name": "understand how to make use of the independence of vertical and horizontal motion of a …"
+   },
+   "1.3.8": {
+    "code": "1.3.8",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 8,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to draw and interpret free-body force diagrams to represent forces on a particle or on an extended but rigid body using the concept of centre of gravity of an extended body"
+    ],
+    "name": "be able to draw and interpret free-body force diagrams to represent forces on a …"
+   },
+   "1.3.9": {
+    "code": "1.3.9",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 9,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation ∑F = ma, and understand how to use this equation in situations where m is constant (Newton’s second law of motion), including Newton’s first law of motion where a = 0, objects at rest or travelling at constant velocity Use of the term ‘terminal velocity’ is expected."
+    ],
+    "name": "be able to use the equation ∑F = ma, and understand how to use this equation in …"
+   },
+   "1.3.10": {
+    "code": "1.3.10",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 10,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equations for gravitational field strength and weight W = mg [equation]"
+    ],
+    "name": "be able to use the equations for gravitational field strength and weight W = mg [equation]"
+   },
+   "1.3.11": {
+    "code": "1.3.11",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 11,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 1: Determine the acceleration of a freely-falling object"
+    ],
+    "cp": 1,
+    "name": "CORE PRACTICAL 1: Determine the acceleration of a freely-falling object"
+   },
+   "1.3.12": {
+    "code": "1.3.12",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 12,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "know and understand Newton’s third law of motion and know the properties of pairs of forces in an interaction between two bodies"
+    ],
+    "name": "know and understand Newton’s third law of motion and know the properties of pairs of …"
+   },
+   "1.3.13": {
+    "code": "1.3.13",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 13,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand that momentum is defined as p = mv"
+    ],
+    "name": "understand that momentum is defined as p = mv"
+   },
+   "1.3.14": {
+    "code": "1.3.14",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 14,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "know the principle of conservation of linear momentum, understand how to relate this to Newton’s laws of motion and understand how to apply this to problems in one dimension"
+    ],
+    "name": "know the principle of conservation of linear momentum, understand how to relate this …"
+   },
+   "1.3.15": {
+    "code": "1.3.15",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 15,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation for the moment of a force, moment of force = Fx where x is the perpendicular distance between the line of action of the force and the axis of rotation"
+    ],
+    "name": "be able to use the equation for the moment of a force, moment of force = Fx where x is …"
+   },
+   "1.3.16": {
+    "code": "1.3.16",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 16,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the concept of centre of gravity of an extended body and apply the principle of moments to an extended body in equilibrium"
+    ],
+    "name": "be able to use the concept of centre of gravity of an extended body and apply the …"
+   },
+   "1.3.17": {
+    "code": "1.3.17",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 17,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation for work ∆W = F∆s, including calculations when the force is not along the line of motion"
+    ],
+    "name": "be able to use the equation for work ∆W = F∆s, including calculations when the force …"
+   },
+   "1.3.18": {
+    "code": "1.3.18",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 18,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation for the kinetic energy of a body [equation]"
+    ],
+    "name": "be able to use the equation for the kinetic energy of a body [equation]"
+   },
+   "1.3.19": {
+    "code": "1.3.19",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 19,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation ∆Egrav = mg∆h for the difference in gravitational potential energy near the Earth’s surface"
+    ],
+    "name": "be able to use the equation ∆Egrav = mg∆h for the difference in gravitational …"
+   },
+   "1.3.20": {
+    "code": "1.3.20",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 20,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "know, and understand how to apply, the principle of conservation of energy including use of work done, gravitational potential energy and kinetic energy"
+    ],
+    "name": "know, and understand how to apply, the principle of conservation of energy including …"
+   },
+   "1.3.21": {
+    "code": "1.3.21",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 21,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equations relating power, time and energy transferred or work done and [equation]"
+    ],
+    "name": "be able to use the equations relating power, time and energy transferred or work done …"
+   },
+   "1.3.22": {
+    "code": "1.3.22",
+    "component": "1.3",
+    "component_name": "Mechanics",
+    "statement": 22,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equations and [equation]"
+    ],
+    "name": "be able to use the equations and [equation]"
+   },
+   "1.4.23": {
+    "code": "1.4.23",
+    "component": "1.4",
+    "component_name": "Materials",
+    "statement": 23,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation density [equation]"
+    ],
+    "name": "be able to use the equation density [equation]"
+   },
+   "1.4.24": {
+    "code": "1.4.24",
+    "component": "1.4",
+    "component_name": "Materials",
+    "statement": 24,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand how to use the relationship upthrust = weight of fluid displaced"
+    ],
+    "name": "understand how to use the relationship upthrust = weight of fluid displaced"
+   },
+   "1.4.25": {
+    "code": "1.4.25",
+    "component": "1.4",
+    "component_name": "Materials",
+    "statement": 25,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "a be able to use the equation for viscous drag (Stokes’ Law), b understand that this equation applies only to small spherical objects moving at low speeds with laminar flow (or in the absence of turbulent flow) and that viscosity is temperature dependent [equation]"
+    ],
+    "name": "a be able to use the equation for viscous drag (Stokes’ Law), b understand that this …"
+   },
+   "1.4.26": {
+    "code": "1.4.26",
+    "component": "1.4",
+    "component_name": "Materials",
+    "statement": 26,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 2: Use a falling-ball method to determine the viscosity of a liquid"
+    ],
+    "cp": 2,
+    "name": "CORE PRACTICAL 2: Use a falling-ball method to determine the viscosity of a liquid"
+   },
+   "1.4.27": {
+    "code": "1.4.27",
+    "component": "1.4",
+    "component_name": "Materials",
+    "statement": 27,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the Hooke’s law equation, ∆F = k∆x, where k is the stiffness of the object"
+    ],
+    "name": "be able to use the Hooke’s law equation, ∆F = k∆x, where k is the stiffness of the object"
+   },
+   "1.4.28": {
+    "code": "1.4.28",
+    "component": "1.4",
+    "component_name": "Materials",
+    "statement": 28,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand how to use the relationships • (tensile or compressive) stress = force/cross-sectional area • (tensile or compressive) strain= change in length/original length Young modulus = stress/strain."
+    ],
+    "name": "understand how to use the relationships • (tensile or compressive) stress = …"
+   },
+   "1.4.29": {
+    "code": "1.4.29",
+    "component": "1.4",
+    "component_name": "Materials",
+    "statement": 29,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "a be able to draw and interpret force-extension and force-compression graphs b understand the terms limit of proportionality, elastic limit, yield point, elastic deformation and plastic deformation and be able to apply them to these graphs"
+    ],
+    "name": "a be able to draw and interpret force-extension and force-compression graphs b …"
+   },
+   "1.4.30": {
+    "code": "1.4.30",
+    "component": "1.4",
+    "component_name": "Materials",
+    "statement": 30,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to draw and interpret tensile or compressive stress-strain graphs, and understand the term breaking stress"
+    ],
+    "name": "be able to draw and interpret tensile or compressive stress-strain graphs, and …"
+   },
+   "1.4.31": {
+    "code": "1.4.31",
+    "component": "1.4",
+    "component_name": "Materials",
+    "statement": 31,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 3: Determine the Young modulus of a material"
+    ],
+    "cp": 3,
+    "name": "CORE PRACTICAL 3: Determine the Young modulus of a material"
+   },
+   "1.4.32": {
+    "code": "1.4.32",
+    "component": "1.4",
+    "component_name": "Materials",
+    "statement": 32,
+    "unit": "1",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to calculate the elastic strain energy Eel in a deformed material sample, using the equation , and from the area under the force-extension graph The estimation of area and hence energy change for both linear and non-linear force-extension graphs is expected. [equation]"
+    ],
+    "name": "be able to calculate the elastic strain energy Eel in a deformed material sample, …"
+   },
+   "2.3.33": {
+    "code": "2.3.33",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 33,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand the terms amplitude, frequency, period, speed and wavelength"
+    ],
+    "name": "understand the terms amplitude, frequency, period, speed and wavelength"
+   },
+   "2.3.34": {
+    "code": "2.3.34",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 34,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the wave equation v = fλ"
+    ],
+    "name": "be able to use the wave equation v = fλ"
+   },
+   "2.3.35": {
+    "code": "2.3.35",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 35,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to describe longitudinal waves in terms of pressure variation and the displacement of molecules"
+    ],
+    "name": "be able to describe longitudinal waves in terms of pressure variation and the …"
+   },
+   "2.3.36": {
+    "code": "2.3.36",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 36,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to describe transverse waves"
+    ],
+    "name": "be able to describe transverse waves"
+   },
+   "2.3.37": {
+    "code": "2.3.37",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 37,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to draw and interpret graphs representing transverse and longitudinal waves including standing/stationary waves"
+    ],
+    "name": "be able to draw and interpret graphs representing transverse and longitudinal waves …"
+   },
+   "2.3.38": {
+    "code": "2.3.38",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 38,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 4: Determine the speed of sound in air using a 2-beam oscilloscope, signal generator, speaker and microphone"
+    ],
+    "cp": 4,
+    "name": "CORE PRACTICAL 4: Determine the speed of sound in air using a 2-beam oscilloscope, …"
+   },
+   "2.3.39": {
+    "code": "2.3.39",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 39,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "know and understand what is meant by wavefront, coherence, path difference, superposition, interference and phase"
+    ],
+    "name": "know and understand what is meant by wavefront, coherence, path difference, …"
+   },
+   "2.3.40": {
+    "code": "2.3.40",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 40,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the relationship between phase difference and path difference"
+    ],
+    "name": "be able to use the relationship between phase difference and path difference"
+   },
+   "2.3.41": {
+    "code": "2.3.41",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 41,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "know what is meant by a standing/stationary wave and understand how such a wave is formed, know how to identify nodes and antinodes [equation]"
+    ],
+    "name": "know what is meant by a standing/stationary wave and understand how such a wave is …"
+   },
+   "2.3.42": {
+    "code": "2.3.42",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 42,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation for the speed of a transverse wave on a string [equation]"
+    ],
+    "name": "be able to use the equation for the speed of a transverse wave on a string [equation]"
+   },
+   "2.3.43": {
+    "code": "2.3.43",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 43,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 5: Investigate the effects of length, tension and mass per unit length on the frequency of a vibrating string or wire [equation]"
+    ],
+    "cp": 5,
+    "name": "CORE PRACTICAL 5: Investigate the effects of length, tension and mass per unit length …"
+   },
+   "2.3.44": {
+    "code": "2.3.44",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 44,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation for the intensity of radiation [equation]"
+    ],
+    "name": "be able to use the equation for the intensity of radiation [equation]"
+   },
+   "2.3.45": {
+    "code": "2.3.45",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 45,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "know and understand that at the interface between medium 1 and medium 2 n1sin θ1= n2sin θ2 where refractive index is [equation]"
+    ],
+    "name": "know and understand that at the interface between medium 1 and medium 2 n1sin θ1= …"
+   },
+   "2.3.46": {
+    "code": "2.3.46",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 46,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to calculate critical angle using [equation]"
+    ],
+    "name": "be able to calculate critical angle using [equation]"
+   },
+   "2.3.47": {
+    "code": "2.3.47",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 47,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to predict whether total internal reflection will occur at an interface"
+    ],
+    "name": "be able to predict whether total internal reflection will occur at an interface"
+   },
+   "2.3.48": {
+    "code": "2.3.48",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 48,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand how to measure the refractive index of a solid material"
+    ],
+    "name": "understand how to measure the refractive index of a solid material"
+   },
+   "2.3.49": {
+    "code": "2.3.49",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 49,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand what is meant by plane polarisation"
+    ],
+    "name": "understand what is meant by plane polarisation"
+   },
+   "2.3.50": {
+    "code": "2.3.50",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 50,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand what is meant by diffraction and use Huygens’ construction to explain what happens to a wave when it meets a slit or an obstacle"
+    ],
+    "name": "understand what is meant by diffraction and use Huygens’ construction to explain what …"
+   },
+   "2.3.51": {
+    "code": "2.3.51",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 51,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use nλ = dsinθ for a diffraction grating"
+    ],
+    "name": "be able to use nλ = dsinθ for a diffraction grating"
+   },
+   "2.3.52": {
+    "code": "2.3.52",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 52,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 6: Determine the wavelength of light from a laser or other light source using a diffraction grating"
+    ],
+    "cp": 6,
+    "name": "CORE PRACTICAL 6: Determine the wavelength of light from a laser or other light source …"
+   },
+   "2.3.53": {
+    "code": "2.3.53",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 53,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand how diffraction experiments provide evidence for the wave nature of electrons"
+    ],
+    "name": "understand how diffraction experiments provide evidence for the wave nature of electrons"
+   },
+   "2.3.54": {
+    "code": "2.3.54",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 54,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the de Broglie equation [equation]"
+    ],
+    "name": "be able to use the de Broglie equation [equation]"
+   },
+   "2.3.55": {
+    "code": "2.3.55",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 55,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand that waves can be transmitted and reflected at an interface between media"
+    ],
+    "name": "understand that waves can be transmitted and reflected at an interface between media"
+   },
+   "2.3.56": {
+    "code": "2.3.56",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 56,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand how a pulse-echo technique can provide information about the position of an object and how the amount of information obtained may be limited by the wavelength of the radiation or by the duration of pulses"
+    ],
+    "name": "understand how a pulse-echo technique can provide information about the position of an …"
+   },
+   "2.3.57": {
+    "code": "2.3.57",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 57,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand how the behaviour of electromagnetic radiation can be described in terms of a wave model and a photon model, and how these models developed over time"
+    ],
+    "name": "understand how the behaviour of electromagnetic radiation can be described in terms of …"
+   },
+   "2.3.58": {
+    "code": "2.3.58",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 58,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation E = hf, that relates the photon energy to the wave frequency"
+    ],
+    "name": "be able to use the equation E = hf, that relates the photon energy to the wave frequency"
+   },
+   "2.3.59": {
+    "code": "2.3.59",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 59,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand that the absorption of a photon can result in the emission of a photoelectron"
+    ],
+    "name": "understand that the absorption of a photon can result in the emission of a photoelectron"
+   },
+   "2.3.60": {
+    "code": "2.3.60",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 60,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand the terms ‘threshold frequency’ and ‘work function’ and be able to use the equation [equation]"
+    ],
+    "name": "understand the terms ‘threshold frequency’ and ‘work function’ and be able to use the …"
+   },
+   "2.3.61": {
+    "code": "2.3.61",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 61,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the electronvolt (eV) to express small energies"
+    ],
+    "name": "be able to use the electronvolt (eV) to express small energies"
+   },
+   "2.3.62": {
+    "code": "2.3.62",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 62,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand how the photoelectric effect provides evidence for the particle nature of electromagnetic radiation"
+    ],
+    "name": "understand how the photoelectric effect provides evidence for the particle nature of …"
+   },
+   "2.3.63": {
+    "code": "2.3.63",
+    "component": "2.3",
+    "component_name": "Waves and Particle Nature of Light",
+    "statement": 63,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand atomic line spectra in terms of transitions between discrete energy levels and understand how to calculate the frequency of radiation that could be emitted or absorbed in a transition between energy levels."
+    ],
+    "name": "understand atomic line spectra in terms of transitions between discrete energy levels …"
+   },
+   "2.4.64": {
+    "code": "2.4.64",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 64,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand that electric current is the rate of flow of charged particles and be able to use the equation [equation]"
+    ],
+    "name": "understand that electric current is the rate of flow of charged particles and be able …"
+   },
+   "2.4.65": {
+    "code": "2.4.65",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 65,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand how to use the equation [equation]"
+    ],
+    "name": "understand how to use the equation [equation]"
+   },
+   "2.4.66": {
+    "code": "2.4.66",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 66,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand that resistance is defined by R = V/I and that Ohm’s law is a special case when I ∝ V for constant temperature"
+    ],
+    "name": "understand that resistance is defined by R = V/I and that Ohm’s law is a special case …"
+   },
+   "2.4.67": {
+    "code": "2.4.67",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 67,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "(a) understand how the distribution of current in a circuit is a consequence of charge conservation (b) understand how the distribution of potential differences in a circuit is a consequence of energy conservation"
+    ],
+    "name": "(a) understand how the distribution of current in a circuit is a consequence of charge …"
+   },
+   "2.4.68": {
+    "code": "2.4.68",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 68,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to derive the equations for combining resistances in series and parallel using the principles of charge and energy conservation, and be able to use these equations"
+    ],
+    "name": "be able to derive the equations for combining resistances in series and parallel using …"
+   },
+   "2.4.69": {
+    "code": "2.4.69",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 69,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equations P = VI, W = VIt and be able to derive and use related equations, e.g. P = I2R and [equation]"
+    ],
+    "name": "be able to use the equations P = VI, W = VIt and be able to derive and use related …"
+   },
+   "2.4.70": {
+    "code": "2.4.70",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 70,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand how to sketch, recognise and interpret current-potential difference graphs for components, including ohmic conductors, filament bulbs, thermistors and diodes [equation]"
+    ],
+    "name": "understand how to sketch, recognise and interpret current-potential difference graphs …"
+   },
+   "2.4.71": {
+    "code": "2.4.71",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 71,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation [equation]"
+    ],
+    "name": "be able to use the equation [equation]"
+   },
+   "2.4.72": {
+    "code": "2.4.72",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 72,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 7: Determine the electrical resistivity of a material"
+    ],
+    "cp": 7,
+    "name": "CORE PRACTICAL 7: Determine the electrical resistivity of a material"
+   },
+   "2.4.73": {
+    "code": "2.4.73",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 73,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to use I = nqvA to explain the large range of resistivities of different materials"
+    ],
+    "name": "be able to use I = nqvA to explain the large range of resistivities of different materials"
+   },
+   "2.4.74": {
+    "code": "2.4.74",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 74,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand how the potential along a uniform current-carrying wire varies with the distance along it"
+    ],
+    "name": "understand how the potential along a uniform current-carrying wire varies with the …"
+   },
+   "2.4.75": {
+    "code": "2.4.75",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 75,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand the principles of a potential divider circuit and understand how to calculate potential differences and resistances in such a circuit"
+    ],
+    "name": "understand the principles of a potential divider circuit and understand how to …"
+   },
+   "2.4.76": {
+    "code": "2.4.76",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 76,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "be able to analyse potential divider circuits where one resistance is variable including thermistors and light dependent resistors (LDRs)"
+    ],
+    "name": "be able to analyse potential divider circuits where one resistance is variable …"
+   },
+   "2.4.77": {
+    "code": "2.4.77",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 77,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "know the definition of electromotive force (e.m.f.) and understand what is meant by internal resistance and know how to distinguish between e.m.f. and terminal potential difference"
+    ],
+    "name": "know the definition of electromotive force (e.m.f.) and understand what is meant by …"
+   },
+   "2.4.78": {
+    "code": "2.4.78",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 78,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 8: Determine the e.m.f. and internal resistance of an electrical cell"
+    ],
+    "cp": 8,
+    "name": "CORE PRACTICAL 8: Determine the e.m.f. and internal resistance of an electrical cell"
+   },
+   "2.4.79": {
+    "code": "2.4.79",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 79,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand how changes of resistance with temperature may be modelled in terms of lattice vibrations and number of conduction electrons and understand how to apply this model to metallic conductors and negative temperature coefficient thermistors"
+    ],
+    "name": "understand how changes of resistance with temperature may be modelled in terms of …"
+   },
+   "2.4.80": {
+    "code": "2.4.80",
+    "component": "2.4",
+    "component_name": "Electric Circuits",
+    "statement": 80,
+    "unit": "2",
+    "level": "AS",
+    "notes": [],
+    "outcomes": [
+     "understand how changes of resistance with illumination may be modelled in terms of the number of conduction electrons and understand how to apply this model to LDRs."
+    ],
+    "name": "understand how changes of resistance with illumination may be modelled in terms of the …"
+   },
+   "3.3": {
+    "code": "3.3",
+    "component": "3.3",
+    "component_name": "Planning",
+    "name": "Planning",
+    "unit": "3",
+    "level": "AS",
+    "outcomes": [
+     "identify the apparatus required",
+     "the range and resolution of measuring instruments including Vernier calipers (0.1mm) and micrometer screw gauge (0.01mm)",
+     "discuss calibration of instruments, e.g. whether a meter reads zero before measurements are made",
+     "describe how to measure relevant variables using the most appropriate instrument and correct measuring techniques",
+     "identify and state how to control all other relevant variables to make it a fair test",
+     "discuss whether repeat readings are appropriate",
+     "identify health and safety issues and discuss how these may be dealt with",
+     "discuss how the data collected will be used",
+     "identify possible sources of uncertainty and/or systematic error and explain how these may be reduced or eliminated",
+     "comment on the implications of physics (e.g. benefits/risks) and on its context (e.g. social/environmental/historical)."
+    ],
+    "notes": []
+   },
+   "3.4": {
+    "code": "3.4",
+    "component": "3.4",
+    "component_name": "Implementation and measurements",
+    "name": "Implementation and measurements",
+    "unit": "3",
+    "level": "AS",
+    "outcomes": [
+     "comment on the number of readings taken",
+     "comment on the range of measurements taken",
+     "comment on significant figures",
+     "check a reading that is inconsistent with other readings, e.g. a point that is not on the line of a graph – students may be shown a diagram of a micrometer that is being used to measure the diameter of a wire and be expected to write down the reading to the correct number of significant figures",
+     "comment on how the experiment may be improved, possibly by using additional apparatus (e.g. to reduce errors) – examples may include using a set square to determine whether a ruler is vertical to aid the measurement of the extension of a spring."
+    ],
+    "notes": []
+   },
+   "3.5": {
+    "code": "3.5",
+    "component": "3.5",
+    "component_name": "Processing Results",
+    "name": "Processing Results",
+    "unit": "3",
+    "level": "AS",
+    "outcomes": [
+     "perform calculations, using the correct number of significant figures",
+     "plot results on a graph using an appropriate scale",
+     "use the correct units throughout",
+     "comment on the relationship obtained from the graph",
+     "determine the relationship between two variables or determine a constant with the aid of a graph, e.g. by determining the gradient using a large triangle",
+     "suggest realistic modifications to reduce errors",
+     "suggest realistic modifications to improve the experiment",
+     "discuss uncertainties, qualitatively and quantitatively",
+     "determine the percentage uncertainty in measurements for a single reading using half the resolution of the instrument and from multiple readings using the half range (students are not expected to compound percentage uncertainties)."
+    ],
+    "notes": []
+   },
+   "4.3.81": {
+    "code": "4.3.81",
+    "component": "4.3",
+    "component_name": "Further Mechanics",
+    "statement": 81,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand how to use the equation impulse = F∆t =∆p (Newton’s second law of motion)"
+    ],
+    "name": "understand how to use the equation impulse = F∆t =∆p (Newton’s second law of motion)"
+   },
+   "4.3.82": {
+    "code": "4.3.82",
+    "component": "4.3",
+    "component_name": "Further Mechanics",
+    "statement": 82,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 9: Investigate the relationship between the force exerted on an object and its change of momentum"
+    ],
+    "cp": 9,
+    "name": "CORE PRACTICAL 9: Investigate the relationship between the force exerted on an object …"
+   },
+   "4.3.83": {
+    "code": "4.3.83",
+    "component": "4.3",
+    "component_name": "Further Mechanics",
+    "statement": 83,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand how to apply conservation of linear momentum to problems in two dimensions"
+    ],
+    "name": "understand how to apply conservation of linear momentum to problems in two dimensions"
+   },
+   "4.3.84": {
+    "code": "4.3.84",
+    "component": "4.3",
+    "component_name": "Further Mechanics",
+    "statement": 84,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 10: Use ICT to analyse collisions between small spheres, e.g. ball bearings on a table top"
+    ],
+    "cp": 10,
+    "name": "CORE PRACTICAL 10: Use ICT to analyse collisions between small spheres, e.g. ball …"
+   },
+   "4.3.85": {
+    "code": "4.3.85",
+    "component": "4.3",
+    "component_name": "Further Mechanics",
+    "statement": 85,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand how to determine whether a collision is elastic or inelastic [equation]"
+    ],
+    "name": "understand how to determine whether a collision is elastic or inelastic [equation]"
+   },
+   "4.3.86": {
+    "code": "4.3.86",
+    "component": "4.3",
+    "component_name": "Further Mechanics",
+    "statement": 86,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to derive and use the equation for the kinetic energy of a non-relativistic particle [equation]"
+    ],
+    "name": "be able to derive and use the equation for the kinetic energy of a non-relativistic …"
+   },
+   "4.3.87": {
+    "code": "4.3.87",
+    "component": "4.3",
+    "component_name": "Further Mechanics",
+    "statement": 87,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to express angular displacement in radians and in degrees, and convert between these units"
+    ],
+    "name": "be able to express angular displacement in radians and in degrees, and convert between …"
+   },
+   "4.3.88": {
+    "code": "4.3.88",
+    "component": "4.3",
+    "component_name": "Further Mechanics",
+    "statement": 88,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand what is meant by angular velocity and be able to use the equations and [equation]"
+    ],
+    "name": "understand what is meant by angular velocity and be able to use the equations and …"
+   },
+   "4.3.89": {
+    "code": "4.3.89",
+    "component": "4.3",
+    "component_name": "Further Mechanics",
+    "statement": 89,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use vector diagrams to derive the equations for centripetal acceleration and understand how to use these equations [equation]"
+    ],
+    "name": "be able to use vector diagrams to derive the equations for centripetal acceleration …"
+   },
+   "4.3.90": {
+    "code": "4.3.90",
+    "component": "4.3",
+    "component_name": "Further Mechanics",
+    "statement": 90,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand that a resultant force (centripetal force) is required to produce and maintain circular motion [equation]"
+    ],
+    "name": "understand that a resultant force (centripetal force) is required to produce and …"
+   },
+   "4.3.91": {
+    "code": "4.3.91",
+    "component": "4.3",
+    "component_name": "Further Mechanics",
+    "statement": 91,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equations for centripetal force [equation]"
+    ],
+    "name": "be able to use the equations for centripetal force [equation]"
+   },
+   "4.4.92": {
+    "code": "4.4.92",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 92,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand that an electric field (force field) is defined as a region where a charged particle experiences a force [equation]"
+    ],
+    "name": "understand that an electric field (force field) is defined as a region where a charged …"
+   },
+   "4.4.93": {
+    "code": "4.4.93",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 93,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand that electric field strength is defined as and be able to use this equation [equation]"
+    ],
+    "name": "understand that electric field strength is defined as and be able to use this equation …"
+   },
+   "4.4.94": {
+    "code": "4.4.94",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 94,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation for the force between two charges [equation]"
+    ],
+    "name": "be able to use the equation for the force between two charges [equation]"
+   },
+   "4.4.95": {
+    "code": "4.4.95",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 95,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation for the electric field due to a point charge [equation]"
+    ],
+    "name": "be able to use the equation for the electric field due to a point charge [equation]"
+   },
+   "4.4.96": {
+    "code": "4.4.96",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 96,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "know and understand the relation between electric field and electric potential [equation]"
+    ],
+    "name": "know and understand the relation between electric field and electric potential [equation]"
+   },
+   "4.4.97": {
+    "code": "4.4.97",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 97,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation for an electric field between parallel plates [equation]"
+    ],
+    "name": "be able to use the equation for an electric field between parallel plates [equation]"
+   },
+   "4.4.98": {
+    "code": "4.4.98",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 98,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use for a radial field [equation]"
+    ],
+    "name": "be able to use for a radial field [equation]"
+   },
+   "4.4.99": {
+    "code": "4.4.99",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 99,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to draw and interpret diagrams using field lines and equipotentials to describe radial and uniform electric fields [equation]"
+    ],
+    "name": "be able to draw and interpret diagrams using field lines and equipotentials to …"
+   },
+   "4.4.100": {
+    "code": "4.4.100",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 100,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand that capacitance is defined as and be able to use this equation [equation]"
+    ],
+    "name": "understand that capacitance is defined as and be able to use this equation [equation]"
+   },
+   "4.4.101": {
+    "code": "4.4.101",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 101,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation for the energy stored by a capacitor, be able to derive the equation from the area under a graph of potential difference against charge stored and be able to derive and use the equations and [equation]"
+    ],
+    "name": "be able to use the equation for the energy stored by a capacitor, be able to derive …"
+   },
+   "4.4.102": {
+    "code": "4.4.102",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 102,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to draw and interpret charge and discharge curves for resistor capacitor circuits and understand the significance of the time constant RC"
+    ],
+    "name": "be able to draw and interpret charge and discharge curves for resistor capacitor …"
+   },
+   "4.4.103": {
+    "code": "4.4.103",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 103,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 11: Use an oscilloscope or data logger to display and analyse the potential difference (p.d.) across a capacitor as it charges and discharges through a resistor"
+    ],
+    "cp": 11,
+    "name": "CORE PRACTICAL 11: Use an oscilloscope or data logger to display and analyse the …"
+   },
+   "4.4.104": {
+    "code": "4.4.104",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 104,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation Q = Q0e-t/RC and derive and use related equations for exponential discharge in a resistor-capacitor circuit, I = I0 e-t/RC, and V = V0 e-t/RC and the corresponding log equations and [equation]"
+    ],
+    "name": "be able to use the equation Q = Q0e-t/RC and derive and use related equations for …"
+   },
+   "4.4.105": {
+    "code": "4.4.105",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 105,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand and use the terms magnetic flux density B, flux φ and flux linkage Nφ"
+    ],
+    "name": "understand and use the terms magnetic flux density B, flux φ and flux linkage Nφ"
+   },
+   "4.4.106": {
+    "code": "4.4.106",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 106,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation F = Bqv sinθ and apply Fleming’s left-hand rule to charged particles moving in a magnetic field"
+    ],
+    "name": "be able to use the equation F = Bqv sinθ and apply Fleming’s left-hand rule to charged …"
+   },
+   "4.4.107": {
+    "code": "4.4.107",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 107,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation F = BIl sinθ and apply Fleming’s left-hand rule to current carrying conductors in a magnetic field"
+    ],
+    "name": "be able to use the equation F = BIl sinθ and apply Fleming’s left-hand rule to current …"
+   },
+   "4.4.108": {
+    "code": "4.4.108",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 108,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand the factors affecting the e.m.f. induced in a coil when there is relative motion between the coil and a permanent magnet"
+    ],
+    "name": "understand the factors affecting the e.m.f. induced in a coil when there is relative …"
+   },
+   "4.4.109": {
+    "code": "4.4.109",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 109,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand the factors affecting the e.m.f. induced in a coil when there is a change of current in another coil linked with this coil"
+    ],
+    "name": "understand the factors affecting the e.m.f. induced in a coil when there is a change …"
+   },
+   "4.4.110": {
+    "code": "4.4.110",
+    "component": "4.4",
+    "component_name": "Electric and Magnetic Fields",
+    "statement": 110,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand how to use Faraday’s law to determine the magnitude of an induced e.m.f. and be able to use the equation that combines Faraday’s and Lenz's laws [equation]"
+    ],
+    "name": "understand how to use Faraday’s law to determine the magnitude of an induced e.m.f. …"
+   },
+   "4.5.111": {
+    "code": "4.5.111",
+    "component": "4.5",
+    "component_name": "Nuclear and Particle Physics",
+    "statement": 111,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand what is meant by nucleon number (mass number) and proton number (atomic number)"
+    ],
+    "name": "understand what is meant by nucleon number (mass number) and proton number (atomic number)"
+   },
+   "4.5.112": {
+    "code": "4.5.112",
+    "component": "4.5",
+    "component_name": "Nuclear and Particle Physics",
+    "statement": 112,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand how large-angle alpha particle scattering gives evidence for a nuclear model of the atom and how our understanding of atomic structure has changed over time"
+    ],
+    "name": "understand how large-angle alpha particle scattering gives evidence for a nuclear …"
+   },
+   "4.5.113": {
+    "code": "4.5.113",
+    "component": "4.5",
+    "component_name": "Nuclear and Particle Physics",
+    "statement": 113,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand that electrons are released in the process of thermionic emission and how they can be accelerated by electric and magnetic fields"
+    ],
+    "name": "understand that electrons are released in the process of thermionic emission and how …"
+   },
+   "4.5.114": {
+    "code": "4.5.114",
+    "component": "4.5",
+    "component_name": "Nuclear and Particle Physics",
+    "statement": 114,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand the role of electric and magnetic fields in particle accelerators (linac and cyclotron) and detectors (general principles of ionisation and deflection only) [equation]"
+    ],
+    "name": "understand the role of electric and magnetic fields in particle accelerators (linac …"
+   },
+   "4.5.115": {
+    "code": "4.5.115",
+    "component": "4.5",
+    "component_name": "Nuclear and Particle Physics",
+    "statement": 115,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to derive and use the equation for a charged particle in a magnetic field [equation]"
+    ],
+    "name": "be able to derive and use the equation for a charged particle in a magnetic field …"
+   },
+   "4.5.116": {
+    "code": "4.5.116",
+    "component": "4.5",
+    "component_name": "Nuclear and Particle Physics",
+    "statement": 116,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to apply conservation of charge, energy and momentum to interactions between particles and interpret particle tracks"
+    ],
+    "name": "be able to apply conservation of charge, energy and momentum to interactions between …"
+   },
+   "4.5.117": {
+    "code": "4.5.117",
+    "component": "4.5",
+    "component_name": "Nuclear and Particle Physics",
+    "statement": 117,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand why high energies are required to investigate the structure of nucleons"
+    ],
+    "name": "understand why high energies are required to investigate the structure of nucleons"
+   },
+   "4.5.118": {
+    "code": "4.5.118",
+    "component": "4.5",
+    "component_name": "Nuclear and Particle Physics",
+    "statement": 118,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation ∆E = c2∆m in situations involving the creation and annihilation of matter and antimatter particles"
+    ],
+    "name": "be able to use the equation ∆E = c2∆m in situations involving the creation and …"
+   },
+   "4.5.119": {
+    "code": "4.5.119",
+    "component": "4.5",
+    "component_name": "Nuclear and Particle Physics",
+    "statement": 119,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use MeV and GeV (energy) and MeV/c2, GeV/c2 (mass) and convert between these and SI units"
+    ],
+    "name": "be able to use MeV and GeV (energy) and MeV/c2, GeV/c2 (mass) and convert between …"
+   },
+   "4.5.120": {
+    "code": "4.5.120",
+    "component": "4.5",
+    "component_name": "Nuclear and Particle Physics",
+    "statement": 120,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand situations in which the relativistic increase in particle lifetime is significant (use of relativistic equations not required)"
+    ],
+    "name": "understand situations in which the relativistic increase in particle lifetime is …"
+   },
+   "4.5.121": {
+    "code": "4.5.121",
+    "component": "4.5",
+    "component_name": "Nuclear and Particle Physics",
+    "statement": 121,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "know that in the standard quark-lepton model particles can be classified as: • baryons (e.g. neutrons and protons), which are made from three quarks • mesons (e.g. pions), which are made from a quark and an antiquark • leptons (e.g. electrons and neutrinos), which are fundamental particles • photons and that the symmetry of the model predicted the top quark"
+    ],
+    "name": "know that in the standard quark-lepton model particles can be classified as: • baryons …"
+   },
+   "4.5.122": {
+    "code": "4.5.122",
+    "component": "4.5",
+    "component_name": "Nuclear and Particle Physics",
+    "statement": 122,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "know that every particle has a corresponding antiparticle and be able to use the properties of a particle to deduce the properties of its antiparticle and vice versa"
+    ],
+    "name": "know that every particle has a corresponding antiparticle and be able to use the …"
+   },
+   "4.5.123": {
+    "code": "4.5.123",
+    "component": "4.5",
+    "component_name": "Nuclear and Particle Physics",
+    "statement": 123,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand how to use laws of conservation of charge, baryon number and lepton number to determine whether a particle interaction is possible"
+    ],
+    "name": "understand how to use laws of conservation of charge, baryon number and lepton number …"
+   },
+   "4.5.124": {
+    "code": "4.5.124",
+    "component": "4.5",
+    "component_name": "Nuclear and Particle Physics",
+    "statement": 124,
+    "unit": "4",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to write and interpret particle equations given the relevant particle symbols."
+    ],
+    "name": "be able to write and interpret particle equations given the relevant particle symbols."
+   },
+   "5.3.125": {
+    "code": "5.3.125",
+    "component": "5.3",
+    "component_name": "Thermodynamics",
+    "statement": 125,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equations ΔE = mcΔθ and ΔE = LΔm"
+    ],
+    "name": "be able to use the equations ΔE = mcΔθ and ΔE = LΔm"
+   },
+   "5.3.126": {
+    "code": "5.3.126",
+    "component": "5.3",
+    "component_name": "Thermodynamics",
+    "statement": 126,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 12: Calibrate a thermistor in a potential divider circuit as a thermostat"
+    ],
+    "cp": 12,
+    "name": "CORE PRACTICAL 12: Calibrate a thermistor in a potential divider circuit as a thermostat"
+   },
+   "5.3.127": {
+    "code": "5.3.127",
+    "component": "5.3",
+    "component_name": "Thermodynamics",
+    "statement": 127,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 13: Determine the specific latent heat of a phase change"
+    ],
+    "cp": 13,
+    "name": "CORE PRACTICAL 13: Determine the specific latent heat of a phase change"
+   },
+   "5.3.128": {
+    "code": "5.3.128",
+    "component": "5.3",
+    "component_name": "Thermodynamics",
+    "statement": 128,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand the concept of internal energy as the random distribution of potential and kinetic energy amongst molecules"
+    ],
+    "name": "understand the concept of internal energy as the random distribution of potential and …"
+   },
+   "5.3.129": {
+    "code": "5.3.129",
+    "component": "5.3",
+    "component_name": "Thermodynamics",
+    "statement": 129,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand the concept of absolute zero and how the average kinetic energy of molecules is related to the absolute temperature"
+    ],
+    "name": "understand the concept of absolute zero and how the average kinetic energy of …"
+   },
+   "5.3.130": {
+    "code": "5.3.130",
+    "component": "5.3",
+    "component_name": "Thermodynamics",
+    "statement": 130,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation pV = NkT for an ideal gas"
+    ],
+    "name": "be able to use the equation pV = NkT for an ideal gas"
+   },
+   "5.3.131": {
+    "code": "5.3.131",
+    "component": "5.3",
+    "component_name": "Thermodynamics",
+    "statement": 131,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 14: Investigate the relationship between pressure and volume of a gas at fixed temperature"
+    ],
+    "cp": 14,
+    "name": "CORE PRACTICAL 14: Investigate the relationship between pressure and volume of a gas …"
+   },
+   "5.3.132": {
+    "code": "5.3.132",
+    "component": "5.3",
+    "component_name": "Thermodynamics",
+    "statement": 132,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to derive and use the equation [equation]"
+    ],
+    "name": "be able to derive and use the equation [equation]"
+   },
+   "5.4.133": {
+    "code": "5.4.133",
+    "component": "5.4",
+    "component_name": "Nuclear Decay",
+    "statement": 133,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand the concept of nuclear binding energy and be able to use the equation ΔE = c2Δm in calculations of nuclear mass (including mass deficit) and energy"
+    ],
+    "name": "understand the concept of nuclear binding energy and be able to use the equation ΔE = …"
+   },
+   "5.4.134": {
+    "code": "5.4.134",
+    "component": "5.4",
+    "component_name": "Nuclear Decay",
+    "statement": 134,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "use the atomic mass unit (u) to express small masses and convert between this and SI units"
+    ],
+    "name": "use the atomic mass unit (u) to express small masses and convert between this and SI units"
+   },
+   "5.4.135": {
+    "code": "5.4.135",
+    "component": "5.4",
+    "component_name": "Nuclear Decay",
+    "statement": 135,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand the processes of nuclear fusion and fission with reference to the binding energy per nucleon curve"
+    ],
+    "name": "understand the processes of nuclear fusion and fission with reference to the binding …"
+   },
+   "5.4.136": {
+    "code": "5.4.136",
+    "component": "5.4",
+    "component_name": "Nuclear Decay",
+    "statement": 136,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand the mechanism of nuclear fusion and the need for very high densities of matter and very high temperatures to bring about and maintain nuclear fusion"
+    ],
+    "name": "understand the mechanism of nuclear fusion and the need for very high densities of …"
+   },
+   "5.4.137": {
+    "code": "5.4.137",
+    "component": "5.4",
+    "component_name": "Nuclear Decay",
+    "statement": 137,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand that there is background radiation and how to take appropriate account of it in calculations"
+    ],
+    "name": "understand that there is background radiation and how to take appropriate account of …"
+   },
+   "5.4.138": {
+    "code": "5.4.138",
+    "component": "5.4",
+    "component_name": "Nuclear Decay",
+    "statement": 138,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand the relationships between the nature, penetration, ionising ability and range in different materials of nuclear radiations (alpha, beta and gamma)"
+    ],
+    "name": "understand the relationships between the nature, penetration, ionising ability and …"
+   },
+   "5.4.139": {
+    "code": "5.4.139",
+    "component": "5.4",
+    "component_name": "Nuclear Decay",
+    "statement": 139,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to write and interpret nuclear equations given the relevant particle symbols"
+    ],
+    "name": "be able to write and interpret nuclear equations given the relevant particle symbols"
+   },
+   "5.4.140": {
+    "code": "5.4.140",
+    "component": "5.4",
+    "component_name": "Nuclear Decay",
+    "statement": 140,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 15: Investigate the absorption of gamma radiation by lead"
+    ],
+    "cp": 15,
+    "name": "CORE PRACTICAL 15: Investigate the absorption of gamma radiation by lead"
+   },
+   "5.4.141": {
+    "code": "5.4.141",
+    "component": "5.4",
+    "component_name": "Nuclear Decay",
+    "statement": 141,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand the spontaneous and random nature of nuclear decay"
+    ],
+    "name": "understand the spontaneous and random nature of nuclear decay"
+   },
+   "5.4.142": {
+    "code": "5.4.142",
+    "component": "5.4",
+    "component_name": "Nuclear Decay",
+    "statement": 142,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to determine the half-lives of radioactive isotopes graphically and be able to d𝑡𝑡= −λN, d𝑁𝑁 use the equations for radioactive decay activity derive and use the corresponding log equations. [equation]"
+    ],
+    "name": "be able to determine the half-lives of radioactive isotopes graphically and be able to …"
+   },
+   "5.5.143": {
+    "code": "5.5.143",
+    "component": "5.5",
+    "component_name": "Oscillations",
+    "statement": 143,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand that the condition for simple harmonic motion is F = − kx, and hence understand how to identify situations in which simple harmonic motion will occur"
+    ],
+    "name": "understand that the condition for simple harmonic motion is F = − kx, and hence …"
+   },
+   "5.5.144": {
+    "code": "5.5.144",
+    "component": "5.5",
+    "component_name": "Oscillations",
+    "statement": 144,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equations a = − ω2x, x = Acos ωt, v = − Aω sin ωt, a = − Aω2 cos ωt, and and ω = 2πf as applied to a simple harmonic oscillator [equation]"
+    ],
+    "name": "be able to use the equations a = − ω2x, x = Acos ωt, v = − Aω sin ωt, a = − Aω2 cos …"
+   },
+   "5.5.145": {
+    "code": "5.5.145",
+    "component": "5.5",
+    "component_name": "Oscillations",
+    "statement": 145,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use equations for a simple harmonic oscillator , and a simple pendulum [equation]"
+    ],
+    "name": "be able to use equations for a simple harmonic oscillator , and a simple pendulum …"
+   },
+   "5.5.146": {
+    "code": "5.5.146",
+    "component": "5.5",
+    "component_name": "Oscillations",
+    "statement": 146,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to draw and interpret a displacement-time graph for an object oscillating and know that the gradient at a point gives the velocity at that point"
+    ],
+    "name": "be able to draw and interpret a displacement-time graph for an object oscillating and …"
+   },
+   "5.5.147": {
+    "code": "5.5.147",
+    "component": "5.5",
+    "component_name": "Oscillations",
+    "statement": 147,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to draw and interpret a velocity-time graph for an oscillating object and know that the gradient at a point gives the acceleration at that point"
+    ],
+    "name": "be able to draw and interpret a velocity-time graph for an oscillating object and know …"
+   },
+   "5.5.148": {
+    "code": "5.5.148",
+    "component": "5.5",
+    "component_name": "Oscillations",
+    "statement": 148,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand what is meant by resonance"
+    ],
+    "name": "understand what is meant by resonance"
+   },
+   "5.5.149": {
+    "code": "5.5.149",
+    "component": "5.5",
+    "component_name": "Oscillations",
+    "statement": 149,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "CORE PRACTICAL 16: Determine the value of an unknown mass using the resonant frequencies of the oscillation of known masses"
+    ],
+    "cp": 16,
+    "name": "CORE PRACTICAL 16: Determine the value of an unknown mass using the resonant …"
+   },
+   "5.5.150": {
+    "code": "5.5.150",
+    "component": "5.5",
+    "component_name": "Oscillations",
+    "statement": 150,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand how to apply conservation of energy to damped and undamped oscillating systems"
+    ],
+    "name": "understand how to apply conservation of energy to damped and undamped oscillating systems"
+   },
+   "5.5.151": {
+    "code": "5.5.151",
+    "component": "5.5",
+    "component_name": "Oscillations",
+    "statement": 151,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand the distinction between free and forced oscillations"
+    ],
+    "name": "understand the distinction between free and forced oscillations"
+   },
+   "5.5.152": {
+    "code": "5.5.152",
+    "component": "5.5",
+    "component_name": "Oscillations",
+    "statement": 152,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand how the amplitude of a forced oscillation changes at and around the natural frequency of a system and know, qualitatively, how damping affects resonance"
+    ],
+    "name": "understand how the amplitude of a forced oscillation changes at and around the natural …"
+   },
+   "5.5.153": {
+    "code": "5.5.153",
+    "component": "5.5",
+    "component_name": "Oscillations",
+    "statement": 153,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand how damping and the plastic deformation of ductile materials reduce the amplitude of oscillation."
+    ],
+    "name": "understand how damping and the plastic deformation of ductile materials reduce the …"
+   },
+   "5.6.154": {
+    "code": "5.6.154",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 154,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand that a gravitational field (force field) is defined as a region where a mass experiences a force [equation]"
+    ],
+    "name": "understand that a gravitational field (force field) is defined as a region where a …"
+   },
+   "5.6.155": {
+    "code": "5.6.155",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 155,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand that gravitational field strength is defined as and be able to use this equation [equation]"
+    ],
+    "name": "understand that gravitational field strength is defined as and be able to use this …"
+   },
+   "5.6.156": {
+    "code": "5.6.156",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 156,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation (Newton’s law of universal gravitation) [equation]"
+    ],
+    "name": "be able to use the equation (Newton’s law of universal gravitation) [equation]"
+   },
+   "5.6.157": {
+    "code": "5.6.157",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 157,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to derive and use the equation for the gravitational field due to a point mass [equation]"
+    ],
+    "name": "be able to derive and use the equation for the gravitational field due to a point mass …"
+   },
+   "5.6.158": {
+    "code": "5.6.158",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 158,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation for a radial gravitational field [equation]"
+    ],
+    "name": "be able to use the equation for a radial gravitational field [equation]"
+   },
+   "5.6.159": {
+    "code": "5.6.159",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 159,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to compare electric fields with gravitational fields"
+    ],
+    "name": "be able to compare electric fields with gravitational fields"
+   },
+   "5.6.160": {
+    "code": "5.6.160",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 160,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to apply Newton’s laws of motion and universal gravitation to orbital motion"
+    ],
+    "name": "be able to apply Newton’s laws of motion and universal gravitation to orbital motion"
+   },
+   "5.6.161": {
+    "code": "5.6.161",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 161,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand what is meant by a black body radiator and be able to interpret radiation curves for such a radiator"
+    ],
+    "name": "understand what is meant by a black body radiator and be able to interpret radiation …"
+   },
+   "5.6.162": {
+    "code": "5.6.162",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 162,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the Stefan-Boltzmann law equation L = σAT4 for black body radiators"
+    ],
+    "name": "be able to use the Stefan-Boltzmann law equation L = σAT4 for black body radiators"
+   },
+   "5.6.163": {
+    "code": "5.6.163",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 163,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use Wien’s law equation λmaxT = 2.898 x 10-3 m K for black body radiators [equation]"
+    ],
+    "name": "be able to use Wien’s law equation λmaxT = 2.898 x 10-3 m K for black body radiators …"
+   },
+   "5.6.164": {
+    "code": "5.6.164",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 164,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equation, intensity where L is luminosity and d is distance from the source [equation]"
+    ],
+    "name": "be able to use the equation, intensity where L is luminosity and d is distance from …"
+   },
+   "5.6.165": {
+    "code": "5.6.165",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 165,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand how astronomical distances can be determined using trigonometric parallax"
+    ],
+    "name": "understand how astronomical distances can be determined using trigonometric parallax"
+   },
+   "5.6.166": {
+    "code": "5.6.166",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 166,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand how astronomical distances can be determined using measurements of intensity received from standard candles (objects of known luminosity)"
+    ],
+    "name": "understand how astronomical distances can be determined using measurements of …"
+   },
+   "5.6.167": {
+    "code": "5.6.167",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 167,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to sketch and interpret a simple Hertzsprung-Russell diagram that relates stellar luminosity to surface temperature"
+    ],
+    "name": "be able to sketch and interpret a simple Hertzsprung-Russell diagram that relates …"
+   },
+   "5.6.168": {
+    "code": "5.6.168",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 168,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand how to relate the Hertzsprung-Russell diagram to the life cycle of stars"
+    ],
+    "name": "understand how to relate the Hertzsprung-Russell diagram to the life cycle of stars"
+   },
+   "5.6.169": {
+    "code": "5.6.169",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 169,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand how the movement of a source of waves relative to an observer/detector gives rise to a shift in frequency (Doppler effect)"
+    ],
+    "name": "understand how the movement of a source of waves relative to an observer/detector …"
+   },
+   "5.6.170": {
+    "code": "5.6.170",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 170,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "be able to use the equations for redshift for a source of electromagnetic radiation moving relative to an observer and v = H0d for objects at cosmological distances [equation]"
+    ],
+    "name": "be able to use the equations for redshift for a source of electromagnetic radiation …"
+   },
+   "5.6.171": {
+    "code": "5.6.171",
+    "component": "5.6",
+    "component_name": "Astrophysics and Cosmology",
+    "statement": 171,
+    "unit": "5",
+    "level": "A Level",
+    "notes": [],
+    "outcomes": [
+     "understand the controversy over the age and ultimate fate of the universe associated with the value of the Hubble constant and the possible existence of dark matter."
+    ],
+    "name": "understand the controversy over the age and ultimate fate of the universe associated …"
+   },
+   "6.3": {
+    "code": "6.3",
+    "component": "6.3",
+    "component_name": "Planning",
+    "name": "Planning",
+    "unit": "6",
+    "level": "A Level",
+    "outcomes": [
+     "identify the most appropriate apparatus, giving details. These may include the range and resolution of instruments and/or relevant dimensions of apparatus (e.g. the length of string used for a pendulum)",
+     "discuss calibration of instruments, e.g. whether a meter reads zero before measurements are made",
+     "describe how to measure relevant variables using the most appropriate instrument(s) and techniques",
+     "identify and state how to control all other relevant variables to make it a fair test",
+     "discuss whether repeat readings are appropriate",
+     "identify health and safety issues and discuss how these may be dealt with",
+     "discuss how the data collected will be used."
+    ],
+    "notes": []
+   },
+   "6.4": {
+    "code": "6.4",
+    "component": "6.4",
+    "component_name": "Implementation and Measurements",
+    "name": "Implementation and Measurements",
+    "unit": "6",
+    "level": "A Level",
+    "outcomes": [
+     "comment on how the experiment could have been improved, possibly by using additional apparatus (e.g. to reduce errors) – examples may include using set squares to measure the diameter of a cylinder and using a marker for timing oscillations",
+     "comment on the number of readings taken",
+     "comment on the range of measurements taken",
+     "comment on significant figures – students may be required to identify and/or round up any incorrect figures in a table of results",
+     "identify and/or amend units that are incorrect",
+     "identify and check a reading that is inconsistent with other readings, e.g. a point that is not on the line of a graph."
+    ],
+    "notes": []
+   },
+   "6.5": {
+    "code": "6.5",
+    "component": "6.5",
+    "component_name": "Analysis",
+    "name": "Analysis",
+    "unit": "6",
+    "level": "A Level",
+    "outcomes": [
+     "perform calculations, using the correct number of significant figures",
+     "plot results on a graph using an appropriate scale and units – the graph could be logarithmic in nature",
+     "use the correct units throughout",
+     "comment on the trend/pattern obtained",
+     "determine the relationship between two variables or determine a constant with the aid of the graph, e.g. by determining the gradient using a large triangle",
+     "use the terms precision, accuracy and sensitivity appropriately",
+     "suggest realistic modifications to reduce errors",
+     "suggest realistic modifications to improve the experiment",
+     "discuss uncertainties qualitatively and quantitatively",
+     "compound percentage uncertainties correctly",
+     "determine the percentage uncertainty in measurements for a single reading using half the resolution of the instrument and from multiple readings using the half range."
+    ],
+    "notes": []
+   }
+  },
+  "prerequisites": [],
+  "prior_knowledge": "International GCSE Physics",
+  "levels": [
+   "A Level",
+   "AS"
+  ]
  }
 }

@@ -29,13 +29,14 @@ DB = paths.DB
 SYLLABUS = {"9709": "Mathematics", "9231": "Further Mathematics",
             "9618": "Computer Science",
             "9702": "Physics",
-            "WPH": "Edexcel Physics (textbook, 精选)"}
+            "WPH": "Edexcel IAL Physics"}
 
 PAPER_TOTAL = {
     ("9709", "1"): 75, ("9709", "3"): 75, ("9709", "4"): 50, ("9709", "5"): 50,
     ("9231", "1"): 75, ("9231", "2"): 75, ("9231", "3"): 50, ("9231", "4"): 50,
     ("9618", "1"): 75, ("9618", "2"): 75, ("9618", "3"): 75, ("9618", "4"): 75,
     ("9702", "1"): 40, ("9702", "2"): 60, ("9702", "4"): 100, ("9702", "5"): 30,
+    ("WPH", "1"): 80, ("WPH", "2"): 80, ("WPH", "3"): 50, ("WPH", "4"): 90, ("WPH", "5"): 90, ("WPH", "6"): 50,
 }
 
 
@@ -132,6 +133,8 @@ def do_paper(syllabus, component, exclude_years=None):
     target = PAPER_TOTAL[(syllabus, component)]
     c = con()
     ex = "".join(" AND year != %d" % int(y) for y in (exclude_years or []))
+    if syllabus == "WPH":         # the textbook rows (精选) number their component by chapter
+        ex += " AND month > 0"
     topics = [r[0] for r in c.execute(
         "SELECT DISTINCT topic FROM questions WHERE syllabus=? AND component=? "
         "AND topic IS NOT NULL ORDER BY topic", (syllabus, component))]

@@ -680,6 +680,50 @@ python3 pipeline/books/sources.py check            # 页图齐全、文中插图
    `raw/textbooks/<pdf>` 读;README 写明下载地址。
 6. **`ocr_book_pages.py ocr`** 对同一 PDF 的不同页段多次运行时合并 parts(以前后一次覆盖前一次),用于只补书的前后页。
 
+## Edexcel IAL 物理真题(2026-12-08)
+
+计划见 `docs/wph-plan.md`。命令按顺序:
+
+```bash
+python3 -I pipeline/tags/syllabus_wph.py raw/specs/9781446957783_IAL_Physics_Iss3.pdf --write   # 考纲进 syllabus.json
+python3 pipeline/fetch/fetch_pearson.py list && python3 pipeline/fetch/fetch_pearson.py get --units 1
+python3 -I pipeline/split/wph_papers.py extract --units 1        # 切题、题图、评分方案、核对
+python3 pipeline/ocr/ocr.py raw/wph/work/ocr_input.json data/imgWPH raw/ocr/q_WPH_papers.jsonl 4 --pack 10 --figures data/imgWPH/fig
+python3 -I pipeline/split/wph_papers.py add --units 1 --write
+python3 -I pipeline/tags/wph_topics.py chapters --write && python3 -I pipeline/tags/wph_topics.py questions --write
+python3 pipeline/text/split_parts.py --syllabus WPH --write
+```
+
+- **数据**:`id` 为 `WPH_j23_11_q05`(考季 j/s/o = 一月/六月/十月;`_11a` 为 1A 平行卷，`_13u` 为未启用卷);
+  `paper` 为 `WPH/11`,`component` 为单元号;`topic` 为内容主题(`1.3`),`subtopic` 为考点(`1.3.9`)。题库页的试卷编码为
+  `WPH/11/Jan/23`(`manager/bank.py` 的 `paper_code`)。原卷与评分方案 PDF 在 `data/papers/WPH_j23_qp_11.pdf` 等。
+- **核对**(`extract` 逐份报告，有问题的卷 `add` 不写入):题号连续，全卷总分(单元 1、2 为 80),各题小问分值之和等于 Total,
+  评分方案各小问合计等于题面，选择题有答案字母，试卷与评分方案的小问标号一致(WPH11 的 174 道非选择题只有 1 处评分方案多出空行)。
+- **版式差异**(都在 `wph_papers.py` 里处理):
+  - 2019 年一月的题号列在 x=65,页边「DO NOT WRITE」印在 x 547–590:版心按每页实测(`frame`),题号列按第 1 题的位置定。
+  - 2019 年六月、十月的部分字体丢了 ToUnicode,字符码比实际小 29(`decode`)。
+  - 「*14」「*(c)」的星号表示书面表达评分，题号与小问标号前的星号去掉。
+  - 评分方案的列位置各年不同：按每页表头「Question」「Mark」定;没有表头的续页按右侧数字分成分值列与小计列。
+    小计没印时用各分值之和;选择题答案的写法有五种(`MCQ_ANSWER`);单元格内容高于题号时，答案行归下一题;
+    标号断成两行(「13(b)(iii」与「)」)时接回。
+  - 部分年份评分方案的公式字母每个重复两次(「𝑚𝑚𝑔𝑔ℎ」),整份判定后去重并转成普通字母;Symbol 字体私用区字符换成 ×、−、Δ 等。
+    公式的分式、根号在文字层里仍是平铺的，`ms_latex` 为空;需要时可像题干一样对评分方案 OCR。
+- **主题**:`wph_topics.py` 仿 9702 的 `physics_topics.py`,主题由单元限定，考点按 TF-IDF 取最接近的一条，只是近似。
+- **已知问题**:2026 年各考季需要登录，下载不到;2025 年十月第 1 题、2022 年六月第 3 题的 OCR 被判为 degraded,题面用文字层;
+  2024 年一月第 17 题等 4 题 OCR 漏了小问标号，LaTeX 里没有放回分值(`marks_parts` 正确)。
+
+### 课本 Book 1 Exam practice(`pipeline/books/wph_exam_practice.py`)
+
+- 用干净扫描件 `raw/textbooks/edx_ial_phy1.pdf`(release temp-blobs,与带批注本页码差 1)。22 页经 PaddleOCR 版面分析
+  (`ocr_book_pages.py ... ep_edx_ial_phy1`,命令在 `raw/wph/ep_ocr.sh`),按版面块切题：两栏，左栏后右栏;题目从「N 」开始，
+  到「(Total for Question N = n marks)」结束，OCR 漏了这一行时到下一题题号为止;与下一题首行合在一块的按行数比例切开。
+  题图按块的行范围逐栏裁切拼接，插图另存 `data/imgWPH/fig/`。
+- 分值标记「[n]」常被 OCR 漏掉：先用本次 OCR,合计不等于总分时用教材章节的另一份 OCR(`data/books/edx_ial_phy1`)补;
+  仍对不上的 15 题只记总分。
+- 原卷：`fetch_pearson.py --spec 2013` 下载旧规格 WPH01、WPH02(2009–2019),与新规格 WPH11、WPH12 一起按词集 Jaccard 匹配，
+  门槛 0.6(实测对的匹配都在 0.68 以上，错的在 0.55 以下)。单分选择题不匹配：题干短，且对上题干的两题选项顺序与原卷不同。
+  评分方案的题号改写为课本题号，出处写在 `topic_note`;用到的旧卷评分方案复制到 `data/papers/`。
+
 ## 子 agent 批次大小实验(2026-11-14)
 
 问题：审校批次每批放几题最省钱、质量又不下降。做法：同一组 40 道 9702 题(卷 2、4、5,含 4 处已核实的错误)
