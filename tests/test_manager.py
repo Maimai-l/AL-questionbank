@@ -146,7 +146,7 @@ class QueryPage(Api):
         from manager import bank
         wph = next(m for m in await self.json("GET", "/api/meta") if m["exam"] == "WPH")
         codes = {p["code"]: p for p in wph["papers"]}
-        for code in ("WPH/11/Jan/23", "WPH/11/Jun/23", "WPH/11/Oct/23"):
+        for code in ("WPH/11/Jan/23", "WPH/11/Jun/23", "WPH/11/Oct/23", "WPH/12/Jan/23", "WPH/13/Jan/23"):
             self.assertTrue(codes[code]["qp"] and codes[code]["ms"], code)
             self.assertEqual(sum(1 for r in bank.rows("WPH") if r["id"].startswith(codes[code]["qid"][:11])),
                              codes[code]["n"])
@@ -164,6 +164,8 @@ class QueryPage(Api):
         parts = json.loads(r["part_data"])["parts"]
         self.assertEqual([x["label"] for x in parts], ["a(i)", "a(ii)", "b(i)", "b(ii)"])
         self.assertTrue(all(x["ms"] for x in parts))
+        self.assertEqual(json.loads(con.execute("SELECT marks_parts FROM questions WHERE id = 'WPH_j23_13_q02'")
+                                    .fetchone()[0]), [1, 2, 3, 2, 2, 2, 2])
         self.assertEqual(con.execute("SELECT COUNT(*) FROM questions WHERE syllabus = 'WPH' AND month > 0 "
                                      "AND ms_text IS NULL").fetchone()[0], 0)
         b = await self.json("GET", "/api/question/WPH_sb1_ch03_q05")

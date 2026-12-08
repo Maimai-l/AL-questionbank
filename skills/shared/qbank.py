@@ -17,9 +17,10 @@ The bank (caie.db, about 65 MB) is downloaded once from GitHub into --cache
 (default ~/.cache/qbank). It holds 9709, 9231, 9618 and 9702 papers 2021-2026
 (the admissions tests were archived in 2026-11), and Edexcel IAL Physics (syllabus WPH):
 the specification's topics (1.3 Mechanics ... 5.6) and statements (subtopic 1.3.9), and
-the Unit 1 papers WPH11 January 2019 - October 2025 (393 questions, ids WPH_j23_11_q05,
-series j/s/o = January/June/October, WPH_o25_11a_* the 1A paper; component = unit) with
-their schemes and multiple-choice answers. WPH topics are set by rule; the statement
+the Unit 1-3 papers WPH11, WPH12 and WPH13 January 2019 - October 2025 (393, 367 and 88
+questions, ids WPH_j23_11_q05, series j/s/o = January/June/October, WPH_o25_11a_* the 1A
+paper, WPH_j22_13u_* the unused paper; component = unit) with their schemes and
+multiple-choice answers. WPH topics are set by rule; the statement
 (subtopic) is approximate. Practice material tagged 精选 (find --tag):
 the Edexcel IAL Student Book 1 Exam practice (109 questions, WPH_sb1_ch03_q05, component =
 chapter; 33 carry the scheme of the past paper they come from, named in topic_note),
