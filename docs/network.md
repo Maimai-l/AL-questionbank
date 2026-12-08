@@ -17,6 +17,9 @@
 | `pypi.org` `files.pythonhosted.org` | 安装 PyMuPDF、requests | `pip` | 默认放行 |
 | `archive.ubuntu.com` `security.ubuntu.com` | 安装 poppler-utils(`pdftotext`) | `apt-get` | 默认放行 |
 | `github.com` | 推送 `main` 与 `data` 分支;Edexcel IAL 物理教材 PDF(`Maimai-l/blender-workspace` 的 release `temp-blobs`:Book 1 为 `edexcel-international-a-level-physics-student-book-.pdf.zip`,Book 2 为 `physics2.zip`;Hodder Edexcel A Level Physics 1 为 `as1.Edexcel.A.Level.Physics.Student.pdf`,跳转到 `*.githubusercontent.com` 下载),手动下载 | `git`;Edexcel IAL 教材是 `ocr_book_pages.py` 的输入，Hodder 一册是 `book_questions.py` 的输入 | 可访问(2026-11-18) |
+| `qualifications.pearson.com` | Edexcel IAL 物理(WPH)规格 PDF;真题、评分方案、考官报告、分数线 PDF(`/content/dam/pdf/International Advanced Level/Physics/2018/Exam-materials/`,不登录可下载) | WPH 真题下载(计划见 `wph-plan.md`) | 可访问(2026-12-08) |
+| `l639t95u5a-dsn.algolia.net` | Pearson 官网真题检索页背后的 Algolia 检索服务：按规格代码列出全部真题文件(页面内置公开只读 key,索引 `qualifications-uk_LIVE_master-content`) | WPH 真题清单 | 可访问(2026-12-08 加入白名单后) |
+| `papafy.com` `pmt.physicsandmathstutor.com` `www.physicsandmathstutor.com` | Edexcel 资料的备选来源;对脚本请求返回的页面没有 IAL 物理 PDF 链接，目前不用 | — | 可访问 |
 | `cdn.jsdelivr.net` | KaTeX 的备用加载源,页面已内置离线副本 | `assets/*.html` | 可访问 |
 | `raw.githubusercontent.com` | 复习页嵌入的字体(google/fonts 仓库的 Noto Sans SC、JetBrains Mono 与 OFL 许可),首次 build 时下载到 `raw/fonts/`;claude.ai 的 skill 从本仓库 data 分支取 `caie.db` 与 `papers/` | `pipeline/explain/concept_pages.py`、`skills/shared/get_paper.py`、`qbank.py` | 可访问(2026-10-10) |
 

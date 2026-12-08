@@ -13,7 +13,7 @@ Forces 16;均无主题，多数无评分方案)。没有考纲，也没有真题
 | 单元 | WPH11 Mechanics and Materials、WPH12 Waves and Electricity:各 80 分、1 小时 30 分;WPH13、WPH16 实验技能：各 50 分、1 小时 20 分;WPH14 Further Mechanics, Fields and Particles、WPH15 Thermodynamics, Radiation, Oscillations and Cosmology:各 90 分、1 小时 45 分 | 规格各单元的 Assessment information |
 | 内容主题 | 1.3 Mechanics、1.4 Materials、2.3 Waves and Particle Nature of Light、2.4 Electric Circuits、4.3 Further Mechanics、4.4 Electric and Magnetic Fields、4.5 Nuclear and Particle Physics、5.3 Thermodynamics、5.4 Nuclear Decay、5.5 Oscillations、5.6 Astrophysics and Cosmology;实验单元为 3.3–3.5、6.3–6.5(Planning、Implementation and measurements、Analysis / Processing results) | 规格目录 |
 | 考季 | 每年一月、六月、十月。首考：WPH11 2019 年一月;WPH12/13 2019 年六月;WPH14 2020 年一月;WPH15/16 2020 年六月(该季因疫情取消) | 规格 First assessment |
-| 卷量估计 | 截至 2026 年六月季，WPH11 约 22 份，WPH12/13 各约 21 份，WPH14 约 19 份，WPH15/16 各约 18 份，共约 119 份，各配评分方案;估计约 1700 题(理论卷每份约 18–19 题，实验卷约 5 题)。最近一两季可能仍是「仅限教师」的加密文件 | 按考季推算，入库时用清单核对 |
+| 卷量 | 2026-12-08 实测(Pearson 检索服务，规格代码 ial18-physics):试卷 125 份(WPH11 23、WPH12 22、WPH13 22、WPH14 20、WPH15 19、WPH16 19,2019 年一月至 2026 年十月),评分方案 119 份(2026 年十月季尚未发布);另有考官报告 130 份、改编版试卷(modified papers,ZIP)17 份。估计约 1700 题(理论卷每份约 18–19 题，实验卷约 5 题)。文件标有 `secure-content/silver`,但不登录也能下载 | `l639t95u5a-dsn.algolia.net` 查询、`qualifications.pearson.com` 下载 |
 | 考试日期(2027 年夏) | WPH11 5 月 7 日;WPH12 5 月 12 日;WPH13 5 月 19 日;WPH14 5 月 28 日;WPH15 6 月 3 日;WPH16 6 月 8 日。学习顺序 Unit 1 → 2 → 4 → 5,实验单元随对应单元学 | learn-memory「学习总览/物理 IAL.md」 |
 
 ## 2. 数据设计(技术决定)
@@ -93,11 +93,8 @@ Forces 16;均无主题，多数无评分方案)。没有考纲，也没有真题
 ## 6. 需要用户决定的事项
 
 1. **开始时间。** 建议现在开始阶段 0 与阶段 1(Unit 1 正在学，5 月 7 日考)。
-2. **真题来源。** Pearson 官网真题检索页的文件列表由浏览器端的检索服务(`l639t95u5a-dsn.algolia.net`,页面内置的公开只读 key)
-   加载，本环境的网络策略拦截了这个域名(2026-12-08 实测返回 403);PDF 本身在已放行的 qualifications.pearson.com 上。
-   PhysicsAndMathsTutor 对脚本请求返回的页面没有 IAL 物理的链接;papafy 只有规格与教学资料。两种做法：
-   - **(推荐)放行这个域名。** 开始时由 Claude 提出环境修改，用户批准后，脚本按单元列出全部考季的试卷、评分方案、分数线与
-     考官报告并下载，清单完整、可以重跑。加密的最近考季文件取不到，由用户另行提供。
-   - 用户在官网检索页按单元手动下载，打包上传到 release `book_blobs`,入库后按清单核对缺漏。
+2. **真题来源(已解决，2026-12-08)。** 环境已放行 `l639t95u5a-dsn.algolia.net`。脚本用 Pearson 检索页内置的公开只读 key 按
+   规格代码 `ial18-physics` 与 `Category/Exam-materials` 列出全部文件(445 个),从 `qualifications.pearson.com` 下载。
+   文件名形如 `wph11-01-que-20230111.pdf`(试卷)、`wph11-01-rms-20220818.pdf`(评分方案)。
 3. **阶段 4 的审校额度。** 默认不做;需要时可先做 Unit 1。
 4. **旧考纲试卷。** 默认不收。
