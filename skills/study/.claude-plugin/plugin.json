@@ -1,0 +1,8 @@
+{
+  "name": "study",
+  "version": "0.5.1",
+  "description": "A-level study system: an index that routes each study task, plus planning, after-class review, chapter tutoring, paper marking and the question bank.",
+  "author": {
+    "name": "Maimai-l"
+  }
+}

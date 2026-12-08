@@ -1,6 +1,6 @@
 ---
 name: "exam-bank-pipeline"
-description: "Use when building, repairing or querying the AL-questionbank question bank."
+description: "Use when building, repairing or querying the user's question bank."
 ---
 
 # Question bank pipeline

@@ -116,7 +116,7 @@ Write in this order, without piling up subheadings:
 2. **Question-by-question explanation:** cover only the parts where marks were lost. For each one, say what the student wrote, which step went wrong, what the correct method is, and which line of the mark scheme applies. Also point out wording that was not standard but did not lose marks.
 3. **Weak-area analysis:** three dimensions, each written separately.
    - Topic areas: this paper's score in each topic area, compared with the running totals.
-   - Nature of lost marks: the seven labels, defined in `references/记录格式.md`. Distinguish "did not know how" (the concept label) from "knew how but made an error in execution" (the other six labels).
+   - Nature of lost marks: the seven labels, defined in `references/record-format.md`. Distinguish "did not know how" (the concept label) from "knew how but made an error in execution" (the other six labels).
    - Area of crossing-out: rated by hand from 0 to 3, because automatic detection is unreliable. Applies only to scans of paper.
 4. **Conclusion:** which of the problems this paper revealed repeat mechanisms already recorded, and which are new.
 
@@ -129,7 +129,7 @@ Points to keep in mind in the analysis:
 
 ### 1.6 Updating the record
 
-As soon as marking is finished, update the record file and deliver it. The format and how to maintain it are in `references/记录格式.md`, a complete sample is in `references/记录样例.md`, and the maintenance method is in `references/记录方法.md`. The record is the only routine deliverable, and it is what context is rebuilt from after the session is compacted.
+As soon as marking is finished, update the record file and deliver it. The record file is the paper's file in the `刷卷记录` folder of the private GitHub repo Maimai-l/learn-memory; commit and push it. The format and how to maintain it are in `references/record-format.md`, a complete sample is in `references/record-example.md`, and the maintenance method is in `references/record-method.md`. The record is the only routine deliverable, and it is what context is rebuilt from after the session is compacted.
 
 Combine all changes into a single script and run it once. Before each replacement, check with `assert old in s` that the original text is present. At the end, the script recomputes the totals, mechanisms and labels from the per-question tables and prints them, so this does not take a separate round. In the script, write replacement strings that contain full-width quotation marks or `−` using `\u` escapes.
 
@@ -144,7 +144,7 @@ Combine all changes into a single script and run it once. Before each replacemen
 
 | The user asks for | What to do |
 |---|---|
-| Topic practice or a targeted practice paper | Make the paper in Typst; see `references/练习材料.md`. Samples and scripts are in `assets/` |
+| Topic practice or a targeted practice paper | Make the paper in Typst; see `references/practice-materials.md`. Samples and scripts are in `assets/` |
 | A list of gaps to fill | Mark each item "concept work" or "practice"; practice items name the specific paper and question number, and concept items name the textbook chapter (`qbank.py chapter --syllabus … --topic …` finds it) |
 | Trends, correlations or other statistics | Answer in the reply, and write the conclusion into the relevant part of the record |
 | A summary of key points | Group by syllabus chapter. Each item gives the sentence to remember, how to answer, and the source paper and question number. List items lost repeatedly and items already fixed separately |

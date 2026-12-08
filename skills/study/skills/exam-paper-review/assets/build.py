@@ -3,7 +3,7 @@
 """
 import sys, typst
 
-src = sys.argv[1] if len(sys.argv) > 1 else "练习卷样例.typ"
+src = sys.argv[1] if len(sys.argv) > 1 else "sample-paper.typ"
 fonts = [sys.argv[2]] if len(sys.argv) > 2 else []
 stem = src.rsplit(".", 1)[0]
 
