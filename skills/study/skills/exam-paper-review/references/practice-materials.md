@@ -6,10 +6,10 @@
 
 | 文件 | 用途 |
 |---|---|
-| `练习卷样例.typ` | 部分分式那份的源文件；出新卷时复制一份，改配置块和题目数据 |
+| `sample-paper.typ` | 部分分式那份的源文件；出新卷时复制一份，改配置块和题目数据 |
 | `build.py` | 编译出题目册与答案册两个 PDF |
 | `check.py` | 逐题测量作答空间，检查题干与作答区是否被分页拆开 |
-| `练习卷样例_题目.pdf`、`练习卷样例_评分方案.pdf` | 样例编译出的成品，出卷前先看一遍版式 |
+| `sample-paper-questions.pdf`、`sample-paper-markscheme.pdf` | 样例编译出的成品，出卷前先看一遍版式 |
 
 字体：正文与公式用 STIX Two（Times 风格，接近 CIE 原卷），中文用思源黑体（Noto Sans CJK SC），数学用 STIX Two Math。STIX Two 不在容器内，从 Google Fonts 仓库取 `stixtwomath` 与 `stixtwotext` 的 ttf，放在一个目录里，编译时用 `font_paths` 指向它。
 

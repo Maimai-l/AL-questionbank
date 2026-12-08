@@ -43,7 +43,8 @@ Density/Upthrust/Viscous Drag 17 页，`work_energy/` Work/Energy/Power 20 页)�
 4. **9702 其他**:22 题 KaTeX 无法渲染(`latex_fix_batches.py`,约 3 批);主题准确率约 86%,需要时用 tagger 复核。
 5. **精选题**:Kinematics 的 WPH_kpmt 是 CIE 9702 卷 2 式题，原卷未认出(题库 9702 只有 2021 年起);需要时可像力学练习册那样
    下载早年 9702 原卷按文字匹配补评分细则。Hodder、ktop、frc 原件没有答案。
-6. **skill**:2026-12-08 重建(qbank.py 说明里加了 WPH 真题与课本练习题)。
+6. **skill**:study 插件的源文件已进仓库(`skills/study/`,`skills/build.py` 打出 `exports/study-plugin.zip`);
+   0.5.1(2026-12-08)更新了 qbank.py 的 WPH 说明，待用户上传。
 
 ## Forces 练习题(2026-11-26)
 
@@ -63,7 +64,6 @@ Stretch and challenge(18 题)共 220 题进了题库:syllabus `WPH`,`tags` 为 `
 
 - 待办:WPH 考纲加入后给这些题打主题(现在 `topic_note` 写着「按教材章节分组」)。
 - 待办(可选):自己写参考答案或评分要点;5 道题引用前面的题(如第 8 章第 15 题要用第 3 题的数据表),题图里没有被引用的题。
-- claude.ai 的 skill(`skills/shared/qbank.py` 的说明)仍写着题库里没有 Edexcel 的题，下次改 skill 时一并更新。
 
 ## Kinematics 练习题(2026-11-25 入库)
 
