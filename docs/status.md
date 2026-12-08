@@ -22,9 +22,9 @@ Density/Upthrust/Viscous Drag 17 页，`work_energy/` Work/Energy/Power 20 页)�
 
 按用户的安排排列。标「等用户」的不要自行启动。
 
-1. **Edexcel IAL 物理(WPH)考纲与真题**(等用户):用户说真题等他通知再做。准备工作已做：环境放行了 qualifications.pearson.com、
-   papafy.com、pmt.physicsandmathstutor.com、www.physicsandmathstutor.com;做法设计见 git 历史里 2026-11-18 的 WPH agent 说明
-   (题号 WPH_j23_11_q05,三考季 j/s/o,六单元，选择题按 9702 卷 1 存法,Edexcel 评分方案转行格式)。已入库的 WPH 内容只有精选题。
+1. **Edexcel IAL 物理(WPH)考纲与真题**(等用户):构建计划见 `docs/wph-plan.md`(2026-12-08)。开始时间、真题来源(推荐放行
+   Pearson 检索服务域名 `l639t95u5a-dsn.algolia.net` 由脚本下载;或由用户手动下载后上传 release)与审校额度等用户决定;
+   阶段 0(考纲、教材对应、精选题补主题、真题清单)不需要真题。
 2. **9702 带图题补插图**(已承诺，未做):用 `ocr.py --figures` 只取 OCR 切出的插图替换题干里的 `[DIAGRAM]`(约 1271 题),
    已有文字不动，已审校的 100 题不动。PaddleOCR 免费，不占 Claude 额度。做完后再继续审校，可减少子 agent 写图示的输出。
 3. **9702 审校**(等用户定额度):剩卷 2/4/5 的 27 道 partial(约 2 批)与其余 675 题(约 34 批),卷 1 的 22 道 partial。
