@@ -617,7 +617,16 @@ python3 pipeline/export/build_site.py
 python3 -I pipeline/books/forces_questions.py extract
 python3 pipeline/ocr/ocr.py raw/book_questions/forces/ocr_input.json data/imgWPH raw/ocr/q_WPH_frc_fig.jsonl 4 --pack 8 --figures data/imgWPH/fig
 python3 pipeline/books/forces_questions.py add --write
+python3 pipeline/text/fix_batches.py apply --write                 # 重放校对结果(text_fixes.jsonl),add 之后必须运行
 python3 pipeline/text/split_parts.py --syllabus WPH --write
+```
+
+校对(阶段 4,方案与用量见 `docs/wph-plan.md`):
+
+```bash
+python3 -I pipeline/text/wph_screen.py screen                       # 免费筛查 -> raw/wph/screen/questions.json
+python3 -I pipeline/text/wph_screen.py batches --skip-done --out wph-q2   # 子 agent 批次(Haiku,每批 20 题)
+python3 pipeline/text/fix_batches.py verify raw/text_fix/wph-q2/out/batch_01.json
 ```
 
 - 有文字层：题号「8.」在左边距，题尾「(Total n marks)」,按两者裁题、跨页拼接;图是矢量图,OCR 切出插图(15 题)。

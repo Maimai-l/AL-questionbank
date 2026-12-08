@@ -509,6 +509,7 @@ def split_ms(path):
                 else:
                     out.setdefault(n, {"parts": {}, "rows": [], "total": None, "answer": None})["total"] = total
                 continue
+            ry = (i, min(r[1] for r in row), max(r[3] for r in row))
             if qn:
                 n = int(qn.group(1))
                 label = qn.group(1) + sub_label(qn.group(2))
@@ -516,6 +517,7 @@ def split_ms(path):
                 cur = label
                 curq["parts"].setdefault(label, 0)
                 curq["rows"].append([label, text, pmarks])
+                curq.setdefault("spans", []).append(ry)
                 if carry:
                     prev, k, letter = carry
                     if prev is not curq:
@@ -527,6 +529,7 @@ def split_ms(path):
                 continue
             elif text or pmarks:
                 curq["rows"].append([None, text, pmarks])
+                curq.setdefault("spans", []).append(ry)
             if total is not None and curq is not None:
                 if not qn and curq["parts"].get(cur):
                     curq["total"] = total      # a second total under the last part: the question's

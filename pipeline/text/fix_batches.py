@@ -333,6 +333,17 @@ def check_question(text, r):
             problems.append(f"最低一级小问 {lowest} 个,原卷分值 {len(tariffs)} 个({tariffs})")
     if r["id"] in LAYER_EXEMPT:
         return problems
+    if r["syllabus"] == "WPH":
+        # the text layer of these papers holds the figures' labels as well, so it is not compared
+        # (wph_screen.py checks its body lines); the new text keeps the words of the current one
+        words = lambda t: [w.lower() for w in WORD.findall(re.sub(r"<img[^>]*>|\\[a-zA-Z]+", " ", t or ""))]
+        old, have = words(r["question_latex"]), set(words(text))    # (LaTeX commands are not words)
+        lost = [w for w in old if w not in have]
+        if len(lost) > 2 and len(lost) > 0.03 * len(old):
+            problems.append(f"当前题干中 {len(lost)} 个词不在新题干里({', '.join(sorted(set(lost))[:6])})")
+        if len(re.findall(r"<img\b", text)) != len(re.findall(r"<img\b", r["question_latex"] or "")):
+            problems.append("插图标签 <img> 的个数与当前题干不同")
+        return problems
     layer_text = re.sub(r"(?m)^.*(©|UCLES|Cambridge University Press).*$", "", r["question_text"] or "")   # page footer
     layer = [w.lower() for w in WORD.findall(layer_text)]
     if layer:
