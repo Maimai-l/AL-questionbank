@@ -56,7 +56,7 @@ MCQ_UNITS = "1245"
 MONTH = {"j": (1, "January"), "s": (6, "June"), "o": (10, "October")}
 NAME = re.compile(r"WPH_([jso]\d\d)_(qp|ms)_1(\d)([au]?)\.pdf$")
 QSTART = re.compile(r"^\*?\s*(\d{1,2})(?:\s+(?=\S)|$)")   # "*14\t": the whole question assesses writing
-QTOTAL = re.compile(r"\(\s*Total\s+for\s+Question\s+(\d+)\s*=\s*(\d+)\s*marks?\s*\)", re.I)
+QTOTAL = re.compile(r"\(\s*Total\s+for\s+Question\s+\*?\s*(\d+)\s*=\s*(\d+)\s*marks?\s*\)", re.I)   # "Question *15"
 LEAD = re.compile(r"^\*?\s*\((?:[a-h]|i{1,3}|iv|vi{0,3}|ix|x)\)\s*\*?\s*")   # "*(c)": a quality-of-writing part
 PMARK = re.compile(r"^\((\d{1,2})\)$")
 
@@ -169,7 +169,8 @@ def frame(page):
                     x0 = max(x0, bx1 + 3)
                 else:
                     x1 = min(x1, bx0 - 3)
-            elif by0 > 0.88 * h and FOOT.match(t):
+            elif by0 > 0.9 * h and FOOT.match(t):       # page number, barcode: below y 758 (barcode at 768
+                                                             # in January 2019; a "2" of a fraction at 752 is not one)
                 bottom = min(bottom, by0 - 3)
     _FRAMES[key] = (x0, x1, TOP, bottom)
     return _FRAMES[key]
@@ -248,6 +249,9 @@ def split_qp(path, unit):
         end = next((e for e in marks[k + 1:] if e[0] == "end" and e[3] == m[3]), None)
         if end is None:
             raise ValueError(f"{os.path.basename(path)}: 第 {m[3]} 题找不到 Total")
+        nxt = next((e for e in marks[k + 1:] if e[0] == "start"), None)
+        if nxt and (end[1], end[2]) > (nxt[1], nxt[2]):
+            raise ValueError(f"{os.path.basename(path)}: 第 {m[3]} 题的 Total 在第 {nxt[3]} 题开始之后")
         pieces = []
         for p in range(m[1], end[1] + 1):
             if p in blank:
@@ -255,6 +259,14 @@ def split_qp(path, unit):
             y0 = m[2] - 3 if p == m[1] else frame(doc[p])[2]
             y1 = end[2] + 3 if p == end[1] else frame(doc[p])[3]
             ink = ink_rows(doc[p], y0, y1)
+            # text lines count as well as ink: some marks are printed in light grey ("(2)" at
+            # grey 169 on October 2019 unit 2 p. 25), lighter than the ink threshold
+            txt = [r for r in pages[p] if r[1] >= y0 - 1 and r[3] <= y1 + 1
+                   and (not ink or r[1] > ink[1] or r[3] < ink[0])       # only lines the ink missed,
+                   and re.sub(r"[.\s…]", "", r[4])]                      # not the dotted answer lines
+            if txt:
+                lo, hi = min(r[1] for r in txt), max(r[3] for r in txt)
+                ink = (min(ink[0], lo), max(ink[1], hi)) if ink else (lo, hi)
             if ink:
                 pieces.append((p, max(y0, ink[0] - 4), min(y1, ink[1] + 4)))
         lines = [(p, r) for p, y0, y1 in pieces for r in pages[p] if r[3] > y0 and r[1] < y1]
@@ -321,8 +333,20 @@ def mcq_options(text):
 
 # ------------------------------------------------------------------ mark scheme
 
-QN = re.compile(r"^\*?\s*(\d{1,2})((?:\s?\([a-z]+\))*)\s*\*?$")      # "15(b) (i)" too
+# "15(b) (i)" too, and "11a", "11bii" (some 2019-2023 unit 2 schemes print no brackets)
+_SUB = (r"(?:\s?\([a-z]+\))*|[a-h](?:\s?\(?(?:i{1,3}|iv|vi{0,3}|ix|x)\)?)?"
+        r"|\s?\((?:[a-h])\)\s?(?:i{1,3}|iv|vi{0,3})")             # also "17b(ii)", "(b)ii"
+QN = re.compile(r"^\*?\s*(\d{1,2})(" + _SUB + r")\s*\*?$")
 QN_SPLIT = re.compile(r"^\*?\s*(\d{1,2})((?:\([a-z]+\))*)\s*\*?\s+(.+)$")
+
+
+def sub_label(t):
+    """"(b) (i)", "bii", "b ii", "(b)ii", "b(ii)" -> "(b)(ii)"."""
+    t = t.replace(" ", "")
+    m = re.fullmatch(r"\(?([a-h])\)?\(?(i{1,3}|iv|vi{0,3}|ix|x)?\)?", t)
+    if m and not re.fullmatch(r"(?:\([a-z]+\))+", t):
+        return f"({m.group(1)})" + (f"({m.group(2)})" if m.group(2) else "")
+    return t
 QN_SUB = re.compile(r"^\(([ivx]+)\)$")        # "(ii)" on its own under "15(b)": 15(b)(ii)
 
 
@@ -380,6 +404,7 @@ def split_ms(path):
             for l in b["lines"]:
                 t = fold_math(line_text(l), doubled).strip()
                 if t:
+                    t = re.sub(r"^(\*?\s*\d{1,2})\(([a-h])\(", r"\1(\2)(", t)    # "12(b(i)" (June 2022)
                     if t.replace(" ", "") in ("Question", "QuestionNumber"):   # "Questio n" (October 2021)
                         t = t.replace(" ", "").replace("nN", "n N")
                     ls.append((l["bbox"][0], l["bbox"][1], l["bbox"][2], l["bbox"][3], t))
@@ -446,21 +471,24 @@ def split_ms(path):
                     m = QN_SPLIT.match(t)
                     qn = QN.match(m.group(1) + m.group(2))
                     body.append(m.group(3))
-                elif mkx - 80 <= x0 < mkx and re.fullmatch(r"\(\d\)", t):
+                elif 300 <= x0 < mkx and re.fullmatch(r"\(\d\)", t):   # (landscape schemes, 2025: at x 435, Mark at 753)
                     pmarks.append(int(t[1:-1]))
-                elif x0 >= mkx and re.fullmatch(r"\(?\d{1,2}\)?", t):
-                    total = int(t.strip("()"))
+                elif x0 >= mkx - 8 and re.fullmatch(r"\(?\d{1,2}\)?|Max\.?\s*\d{1,2}", t, re.I):
+                    total = int(re.search(r"\d+", t).group())          # "Max 2" (unit 3, January 2022)
                 else:
                     body.append(t)
             text = " ".join(body).strip()
             mt = re.match(r"^Total for question\s*(\d+)", text, re.I)
             if mt:
                 n = int(mt.group(1))
-                out.setdefault(n, {"parts": {}, "rows": [], "total": None, "answer": None})["total"] = total
+                if out.get(n, {}).get("total") is not None and curq is not None and curq is not out[n]:
+                    curq["total"] = total      # "Total for question 17" printed again under 18 (January 2024)
+                else:
+                    out.setdefault(n, {"parts": {}, "rows": [], "total": None, "answer": None})["total"] = total
                 continue
             if qn:
                 n = int(qn.group(1))
-                label = qn.group(1) + qn.group(2).replace(" ", "")
+                label = qn.group(1) + sub_label(qn.group(2))
                 curq = out.setdefault(n, {"parts": {}, "rows": [], "total": None, "answer": None})
                 cur = label
                 curq["parts"].setdefault(label, 0)
@@ -477,8 +505,12 @@ def split_ms(path):
             elif text or pmarks:
                 curq["rows"].append([None, text, pmarks])
             if total is not None and curq is not None:
-                curq["parts"][cur] = total
-            ma = MCQ_ANSWER.match(text)
+                if not qn and curq["parts"].get(cur):
+                    curq["total"] = total      # a second total under the last part: the question's
+                else:
+                    curq["parts"][cur] = total
+            # (line by line: "A is not correct ..." can share the row, October 2025)
+            ma = next((m2 for r in row if (m2 := MCQ_ANSWER.match(r[4]))), None)
             if ma and curq is not None:
                 if curq["answer"] is None:
                     curq["answer"] = ma.group(1) or ma.group(2)
@@ -653,6 +685,7 @@ def tidy(latex, n):
     t = re.sub(r"(?m)^[ \t]*[☐□▢◻■☒⊠][ \t]*", "", t)      # the answer boxes before A-D
     t = t.replace("\\textsc{", "\\text{")
     t = STAR.sub("(", t)
+    t = re.sub(r"\\,\s*\^", r"\\,{}^", t)        # "65\,^{\circ}": a superscript needs a base in KaTeX
     return re.sub(r"\n{3,}", "\n\n", t).strip()
 
 

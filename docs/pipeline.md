@@ -687,7 +687,7 @@ python3 pipeline/books/sources.py check            # 页图齐全、文中插图
 ```bash
 python3 -I pipeline/tags/syllabus_wph.py raw/specs/9781446957783_IAL_Physics_Iss3.pdf --write   # 考纲进 syllabus.json
 python3 pipeline/fetch/fetch_pearson.py list && python3 pipeline/fetch/fetch_pearson.py get --units 1
-python3 -I pipeline/split/wph_papers.py extract --units 1        # 切题、题图、评分方案、核对
+python3 -I pipeline/split/wph_papers.py extract --units 1        # 切题、题图、评分方案、核对(--units 2 3 等可多选)
 python3 pipeline/ocr/ocr.py raw/wph/work/ocr_input.json data/imgWPH raw/ocr/q_WPH_papers.jsonl 4 --pack 10 --figures data/imgWPH/fig
 python3 -I pipeline/split/wph_papers.py add --units 1 --write
 python3 -I pipeline/tags/wph_topics.py chapters --write && python3 -I pipeline/tags/wph_topics.py questions --write
@@ -697,8 +697,11 @@ python3 pipeline/text/split_parts.py --syllabus WPH --write
 - **数据**:`id` 为 `WPH_j23_11_q05`(考季 j/s/o = 一月/六月/十月;`_11a` 为 1A 平行卷，`_13u` 为未启用卷);
   `paper` 为 `WPH/11`,`component` 为单元号;`topic` 为内容主题(`1.3`),`subtopic` 为考点(`1.3.9`)。题库页的试卷编码为
   `WPH/11/Jan/23`(`manager/bank.py` 的 `paper_code`)。原卷与评分方案 PDF 在 `data/papers/WPH_j23_qp_11.pdf` 等。
-- **核对**(`extract` 逐份报告，有问题的卷 `add` 不写入):题号连续，全卷总分(单元 1、2 为 80),各题小问分值之和等于 Total,
+- **核对**(`extract` 逐份报告，有问题的卷 `add` 不写入):题号连续，全卷总分(单元 1、2 为 80,单元 3 为 50),各题小问分值之和等于 Total,
   评分方案各小问合计等于题面，选择题有答案字母，试卷与评分方案的小问标号一致(WPH11 的 174 道非选择题只有 1 处评分方案多出空行)。
+- **结果**:WPH11 21 份 393 题，WPH12 20 份 367 题，WPH13 21 份 88 题，全部通过上述核对。小问标号对照:WPH12 167 处全部一致，
+  WPH13 88 处有 1 处不同(2025 年十月 1A 卷评分方案写「1(a)」,试卷为「1(a)(i)」,不影响分值)。单元 3 的考点按 TF-IDF 匹配，
+  实验题多数落在 core practical 条目上(CP8 10 题、CP7 7 题、CP4 5 题)。
 - **版式差异**(都在 `wph_papers.py` 里处理):
   - 2019 年一月的题号列在 x=65,页边「DO NOT WRITE」印在 x 547–590:版心按每页实测(`frame`),题号列按第 1 题的位置定。
   - 2019 年六月、十月的部分字体丢了 ToUnicode,字符码比实际小 29(`decode`)。
@@ -706,9 +709,19 @@ python3 pipeline/text/split_parts.py --syllabus WPH --write
   - 评分方案的列位置各年不同：按每页表头「Question」「Mark」定;没有表头的续页按右侧数字分成分值列与小计列。
     小计没印时用各分值之和;选择题答案的写法有五种(`MCQ_ANSWER`);单元格内容高于题号时，答案行归下一题;
     标号断成两行(「13(b)(iii」与「)」)时接回。
+  - 评分方案的小问标号写法不一:「11a」「11bii」「17b(ii)」「12(b(i)」统一成「(b)(ii)」形式(`sub_label`)。小计列可能是「Max 2」;
+    同一小问下出现第二个小计时，它是整题合计(2022 年一月未启用卷 13 题);「Total for question 17」重复印了两次时，后一个归当前题。
+  - 试卷页脚只认页面下方 10% 以内的行(2025 年一月 WPH12 的分式数字「2」在 y=752,原先被当成页脚)。
+  - 「(Total for Question *15 = …)」带星号(2025 年十月 WPH12 1A 卷):Total 的正则允许星号;另外，若某题的 Total 出现在下一题题号之后，
+    `extract` 直接报错，避免一题吞掉后面整卷。
+  - 浅灰色印的分值「(2)」(灰度 169)低于墨迹阈值，裁图时被截掉一半：裁剪范围另把墨迹范围以外的文字行算进来(虚线答题行除外)。
+    这一改动使 WPH11 的 23 张题图变化，都是把原先截掉的灰色分值补全。
+  - KaTeX 不接受没有底的上标:「65\,^{\circ}」改成「65\,{}^{\circ}」(`tidy`)。
   - 部分年份评分方案的公式字母每个重复两次(「𝑚𝑚𝑔𝑔ℎ」),整份判定后去重并转成普通字母;Symbol 字体私用区字符换成 ×、−、Δ 等。
     公式的分式、根号在文字层里仍是平铺的，`ms_latex` 为空;需要时可像题干一样对评分方案 OCR。
 - **主题**:`wph_topics.py` 仿 9702 的 `physics_topics.py`,主题由单元限定，考点按 TF-IDF 取最接近的一条，只是近似。
+- **来源质量**:单元 1–6(2019–2025)的试卷、评分方案与考官报告共 428 个 PDF 都来自 Pearson 官网，没有第三方水印;
+  只有旧规格 2019 年六月 WPH01 试卷是扫描件(只用于课本题匹配)。
 - **已知问题**:2026 年各考季需要登录，下载不到;2025 年十月第 1 题、2022 年六月第 3 题的 OCR 被判为 degraded,题面用文字层;
   2024 年一月第 17 题等 4 题 OCR 漏了小问标号，LaTeX 里没有放回分值(`marks_parts` 正确)。
 
