@@ -146,7 +146,8 @@ class QueryPage(Api):
         from manager import bank
         wph = next(m for m in await self.json("GET", "/api/meta") if m["exam"] == "WPH")
         codes = {p["code"]: p for p in wph["papers"]}
-        for code in ("WPH/11/Jan/23", "WPH/11/Jun/23", "WPH/11/Oct/23", "WPH/12/Jan/23", "WPH/13/Jan/23"):
+        for code in ("WPH/11/Jan/23", "WPH/11/Jun/23", "WPH/11/Oct/23", "WPH/12/Jan/23", "WPH/13/Jan/23",
+                     "WPH/11/Jun/26", "WPH/12/Jan/26"):
             self.assertTrue(codes[code]["qp"] and codes[code]["ms"], code)
             self.assertEqual(sum(1 for r in bank.rows("WPH") if r["id"].startswith(codes[code]["qid"][:11])),
                              codes[code]["n"])

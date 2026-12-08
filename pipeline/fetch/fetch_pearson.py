@@ -4,6 +4,7 @@
     python3 pipeline/fetch/fetch_pearson.py list              # raw/wph/manifest.json + the checklist
     python3 pipeline/fetch/fetch_pearson.py get --units 1 [--docs qp ms er] [--series j23 ...]
     python3 pipeline/fetch/fetch_pearson.py table             # checklist: unit x series
+    python3 pipeline/fetch/fetch_pearson.py mirror --series j26 s26 [--units 1 2 3]
 
 The past-paper search page of qualifications.pearson.com loads its file list in the
 browser from Algolia (host l639t95u5a-dsn.algolia.net; the read-only search key is
@@ -24,6 +25,12 @@ Files land in raw/wph/<doc>/ (lib/paths.py: paths.RAW).
 manifest raw/wph/manifest2013.json, files WPH01_01_que_20190515.pdf named
 WPH_s19_qp_01.pdf. They are for matching those questions to their schemes
 (pipeline/books/wph_exam_practice.py), not for the bank.
+
+mirror: the 2026 series are secure content on Pearson's site (401 without a login). Their
+question papers and mark schemes, 1A papers included, are on edephy.alevelclouds.com as
+26_06_QP_U1A.pdf; they are Pearson's own files (the January 2026 ones byte for byte the
+same as dynamicpapers.com's copies, no watermark, Adobe PDF Library as producer).
+Examiner reports are not there. Same names as get: WPH_s26_qp_11a.pdf.
 """
 import argparse, json, os, re, sys, time, urllib.parse, urllib.request
 
@@ -155,9 +162,37 @@ def do_get(units, docs, series):
     print(f"{len(want)} 个文件，新下载 {got},失败 {bad} -> {OUT}")
 
 
+MIRROR = "https://edephy.alevelclouds.com/{yy}_{mm}_{doc}_U{unit}{var}.pdf"
+MONTH = {"j": "01", "s": "06", "o": "10"}
+
+
+def do_mirror(units, docs, series):
+    got = miss = 0
+    for s in sorted(series, key=series_key):
+        for u in sorted(units):
+            for var in ("", "a"):
+                for doc in sorted(set(docs) & {"qp", "ms"}):
+                    dst = os.path.join(OUT, doc, f"WPH_{s}_{doc}_{PREFIX}{u}{var}.pdf")
+                    if os.path.exists(dst) and os.path.getsize(dst) > 1000:
+                        continue
+                    url = MIRROR.format(yy=s[1:], mm=MONTH[s[0]], doc=doc.upper(), unit=u, var=var.upper())
+                    try:
+                        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})   # 403 to urllib's
+                        data = urllib.request.urlopen(req, timeout=120).read()
+                    except OSError:
+                        data = b""
+                    if not data.startswith(b"%PDF"):
+                        miss += 1
+                        continue
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    open(dst, "wb").write(data)
+                    got += 1
+    print(f"新下载 {got},没有 {miss} -> {OUT}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["list", "get", "table"])
+    ap.add_argument("cmd", choices=["list", "get", "table", "mirror"])
     ap.add_argument("--units", type=int, nargs="+", default=[1, 2, 3, 4, 5, 6])
     ap.add_argument("--docs", nargs="+", default=["qp", "ms", "er"])
     ap.add_argument("--series", nargs="*")
@@ -170,6 +205,8 @@ def main():
         do_list()
     elif a.cmd == "table":
         do_table()
+    elif a.cmd == "mirror":
+        do_mirror(set(a.units), set(a.docs), set(a.series or []))
     else:
         do_get(set(a.units), set(a.docs), set(a.series or []))
 

@@ -78,13 +78,29 @@ def decode(t):
     return "".join(chr(ord(c) + 29) if ord(c) < 0x60 and c != " " else c for c in t)
 
 
+_SHIFTED = {}
+
+
+def shifted_doc(doc):
+    """Whether some page of the document has a font that lost its map (the 2019 papers)."""
+    if doc.name not in _SHIFTED:
+        _SHIFTED[doc.name] = any("\x03" in p.get_text() for p in doc)
+    return _SHIFTED[doc.name]
+
+
 def page_dict(page):
     d = page.get_text("dict")
-    for b in d["blocks"]:
-        for l in b.get("lines", []):
-            for sp in l["spans"]:
-                if "\x03" in sp["text"]:
-                    sp["text"] = decode(sp["text"])
+    spans = [sp for b in d["blocks"] for l in b.get("lines", []) for sp in l["spans"]]
+    # a span of a font that lost its map: "\x03" spaces, or (the superscript "\xed\x14" = "−1")
+    # other codes below 0x20 in a font that has "\x03" spans on the page, or a span of nothing
+    # else in a paper that has such fonts; the font's spans of plain characters are right, and
+    # the control codes of the other years' papers are symbols, not shifted text
+    bad = {sp["font"] for sp in spans if "\x03" in sp["text"]}
+    for sp in spans:
+        t = sp["text"].strip()
+        if "\x03" in t or sp["font"] in bad and any(ord(c) < 0x20 for c in t) or \
+                t and all(ord(c) < 0x20 or c == "\xed" for c in t) and shifted_doc(page.parent):   # "\xed\x15": "−2"
+            sp["text"] = decode(sp["text"]).replace("\xed", "−")
     return d
 
 
@@ -283,6 +299,8 @@ def tokens(rows, n):
     for k, (x0, y0, x1, y1, t) in enumerate(rows):
         if k == 0:
             t = QSTART.sub("", t)                 # the question's own number
+        elif x0 < 130:                            # "17 (b) (i)": the number printed again with each part
+            t = re.sub(rf"^\*?\s*{n}\s+(?=\*?\s*\()", "", t)   # (1A paper, June 2026)
         if x0 < 130:
             while True:
                 m = LEAD.match(t)
@@ -394,6 +412,7 @@ def split_ms(path):
     doubled = math_doubled(doc)
     out, cur, curq = {}, None, None
     qnx, mkx = QNX, 500
+    hm_prev = None
     carry = None
     started = False
     for i, page in enumerate(doc):
@@ -405,6 +424,7 @@ def split_ms(path):
                 t = fold_math(line_text(l), doubled).strip()
                 if t:
                     t = re.sub(r"^(\*?\s*\d{1,2})\(([a-h])\(", r"\1(\2)(", t)    # "12(b(i)" (June 2022)
+                    t = re.sub(r"^(\*?\s*\d{1,2}\([a-h]\))\(\s+([ivx]+)\)", r"\1(\2)", t)   # "17(b)( i)" (June 2026)
                     if t.replace(" ", "") in ("Question", "QuestionNumber"):   # "Questio n" (October 2021)
                         t = t.replace(" ", "").replace("nN", "n N")
                     ls.append((l["bbox"][0], l["bbox"][1], l["bbox"][2], l["bbox"][3], t))
@@ -420,12 +440,15 @@ def split_ms(path):
         # (the first header of the page: tables inside an answer have their own "Mark")
         hq = next((x0 for x0, y0, x1, y1, t in ls if t in ("Question", "Question Number") and x0 < 200), None)
         hm = next((x0 for x0, y0, x1, y1, t in ls if t in ("Mark", "Marks") and x0 > 300), None)
+        xs = sorted({round(x0) for x0, y0, x1, y1, t in ls if x0 > 380 and re.fullmatch(r"\(?\d{1,2}\)?", t)})
         if hq is not None and hm is not None:
-            qnx, mkx = hq + 25, hm - 6
+            qnx, mkx, hm_prev = hq + 25, hm - 6, hm
+        elif hm_prev and any(abs(x - hm_prev) < 25 for x in xs):
+            pass        # a total under the last page's "Mark": same columns (the numbers of a table
+            #             inside the answer, the 6-mark question's marking grid, June 2026, are not totals)
         else:
             # no header on this page (October 2019 p. 12 moves its columns left): split the
             # numbers on the right into the marks and the totals where they form two columns
-            xs = sorted({round(x0) for x0, y0, x1, y1, t in ls if x0 > 380 and re.fullmatch(r"\(?\d{1,2}\)?", t)})
             if xs and xs[-1] - xs[0] > 15:
                 gap = max(range(len(xs) - 1), key=lambda k: xs[k + 1] - xs[k])
                 mkx = (xs[gap] + xs[gap + 1]) / 2
@@ -661,10 +684,10 @@ def put_marks(latex, toks, total):
             owner.setdefault(len(labels) - 1, []).append(v)      # -1: before any label
     pos, at = [], 0
     for lab in labels:
-        m = re.compile(r"(?m)(^|\s)\*?\s*\(" + re.escape(lab) + r"\)").search(latex, at)
+        m = re.compile(r"(?m)(?:^|(?<=[\s)]))\*?\s*\(" + re.escape(lab) + r"\)").search(latex, at)   # ")": "(b)(ii)"
         if not m:
             return latex, False
-        pos.append(m.start() + len(m.group(1)))
+        pos.append(m.start())
         at = m.end()
     ends = pos[1:] + [len(latex)]
     for i in sorted(owner, reverse=True):
@@ -684,6 +707,7 @@ def tidy(latex, n):
     t = ANSWER_DOTS.sub("\n\n", t)
     t = re.sub(r"(?m)^[ \t]*[☐□▢◻■☒⊠][ \t]*", "", t)      # the answer boxes before A-D
     t = t.replace("\\textsc{", "\\text{")
+    t = re.sub(r"(?m)^[ \t]*\*?[ \t]*" + str(n) + r"[ \t]+(?=\*?[ \t]*\([a-h]\))", "", t)   # "17 (b) (i)" (1A, June 2026)
     t = STAR.sub("(", t)
     t = re.sub(r"\\,\s*\^", r"\\,{}^", t)        # "65\,^{\circ}": a superscript needs a base in KaTeX
     return re.sub(r"\n{3,}", "\n\n", t).strip()
