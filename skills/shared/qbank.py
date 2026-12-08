@@ -15,10 +15,18 @@
 
 The bank (caie.db, about 65 MB) is downloaded once from GitHub into --cache
 (default ~/.cache/qbank). It holds 9709, 9231, 9618 and 9702 papers 2021-2026
-(the admissions tests were archived in 2026-11). Practice material tagged 精选 (find --tag):
-314 Edexcel physics questions under syllabus WPH (220 end-of-chapter questions of Hodder's
+(the admissions tests were archived in 2026-11), and Edexcel IAL Physics (syllabus WPH):
+the specification's topics (1.3 Mechanics ... 5.6) and statements (subtopic 1.3.9), and
+the Unit 1 papers WPH11 January 2019 - October 2025 (393 questions, ids WPH_j23_11_q05,
+series j/s/o = January/June/October, WPH_o25_11a_* the 1A paper; component = unit) with
+their schemes and multiple-choice answers. WPH topics are set by rule; the statement
+(subtopic) is approximate. Practice material tagged 精选 (find --tag):
+the Edexcel IAL Student Book 1 Exam practice (109 questions, WPH_sb1_ch03_q05, component =
+chapter; 33 carry the scheme of the past paper they come from, named in topic_note),
+330 more Edexcel physics questions (220 end-of-chapter questions of Hodder's
 Edexcel A Level Physics 1, ids WPH_hb1_ch03_q11, no mark scheme; 94 kinematics questions,
-WPH_kpmt_*/WPH_ktop_* without schemes and 56 multiple choice WPH_kmcq_* with answers), and
+WPH_kpmt_*/WPH_ktop_* without schemes and 56 multiple choice WPH_kmcq_* with answers;
+16 force questions WPH_frc_*), and
 145 9709 paper 4 questions from a mechanics workbook (9709_mwb_ch05_q03, 139 with the
 scheme of their source paper). Figures in their text are images under imgWPH/fig/ and
 img9709/fig/. Question and scheme text was checked against the original papers
@@ -33,7 +41,7 @@ markdown files on the same branch. `chapter` downloads only the chapters asked f
 the cache and prints them, with figure links pointing at GitHub; --save DIR writes the
 chapter and its figures to DIR instead (the 9702 chapters are text only). Each CAIE chapter
 is mapped to a syllabus topic: list with --topic to find the chapter for a weak topic
-(the bank holds no Edexcel syllabus or papers yet, so the WPH chapters have no topic).
+(the WPH chapters too, by the Edexcel specification's topics).
 --refresh downloads again what the command uses (the bank changes as it is checked).
 
 Source material (data/sources/, index.json) can be read page by page without caie.db:

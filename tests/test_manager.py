@@ -138,6 +138,38 @@ class QueryPage(Api):
         self.assertFalse((await self.json("GET", f"/api/question/{none}"))["ms_pdf"])
         await self.call("GET", f"/paper/{none}?kind=ms", status=404)
 
+    async def test_wph_papers(self):
+        """Edexcel IAL papers (pipeline/split/wph_papers.py): each sitting its own paper, with
+        both PDFs; a multiple-choice question's answer; a structured question's scheme by part;
+        a Student Book question with the scheme of the paper it came from."""
+        from lib import db
+        from manager import bank
+        wph = next(m for m in await self.json("GET", "/api/meta") if m["exam"] == "WPH")
+        codes = {p["code"]: p for p in wph["papers"]}
+        for code in ("WPH/11/Jan/23", "WPH/11/Jun/23", "WPH/11/Oct/23"):
+            self.assertTrue(codes[code]["qp"] and codes[code]["ms"], code)
+            self.assertEqual(sum(1 for r in bank.rows("WPH") if r["id"].startswith(codes[code]["qid"][:11])),
+                             codes[code]["n"])
+        p = codes["WPH/11/Jan/23"]
+        for kind in ("", "?kind=ms"):
+            r = await self.call("GET", f"/paper/{p['qid']}{kind}")
+            self.assertTrue((await r.read()).startswith(b"%PDF"))
+        d = await self.json("GET", "/api/question/WPH_j23_11_q01")
+        self.assertEqual(d["answer"], "C")
+        self.assertEqual(set(d["options"]), set("ABCD"))
+        await self.call("GET", d["image"]["src"])
+        con = db.connect()
+        r = con.execute("SELECT marks, marks_parts, ms_text, part_data FROM questions WHERE id = 'WPH_j23_11_q13'").fetchone()
+        self.assertEqual(json.loads(r["marks_parts"]), [2, 1, 2, 3])
+        parts = json.loads(r["part_data"])["parts"]
+        self.assertEqual([x["label"] for x in parts], ["a(i)", "a(ii)", "b(i)", "b(ii)"])
+        self.assertTrue(all(x["ms"] for x in parts))
+        self.assertEqual(con.execute("SELECT COUNT(*) FROM questions WHERE syllabus = 'WPH' AND month > 0 "
+                                     "AND ms_text IS NULL").fetchone()[0], 0)
+        b = await self.json("GET", "/api/question/WPH_sb1_ch03_q05")
+        self.assertTrue(b["ms_pdf"])
+        self.assertIn("精选", b["tags"])
+
     async def test_add_to_set(self):
         """Picked rows go into a new set, then more into it; unknown ids are left out."""
         a, b = questions(n=4)[:2], questions(n=4)[2:]
@@ -413,7 +445,7 @@ class FlowsPage(Api):
         wph = {i for i in tagged if i.startswith("WPH_")}       # 精选 is also on the 9709 workbook questions
         self.assertEqual({t["value"]: t["n"] for t in meta["tags"]}["精选"], len(wph))
         rows = await self.json("GET", "/api/questions?exam=WPH")
-        self.assertTrue(all("精选" in r["tags"] for r in rows))
+        self.assertEqual({r["id"] for r in rows if "精选" in r["tags"]}, wph)       # past papers have none
         d = await self.json("GET", f"/api/question/{s['items'][0]}")
         self.assertIn("精选", d["tags"])
         await self.call("GET", d["image"]["src"])

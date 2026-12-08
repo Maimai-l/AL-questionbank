@@ -1,3 +1,15 @@
+## Edexcel IAL 物理考纲与 WPH11 真题(2026-12-08)
+
+按 `docs/wph-plan.md` 完成阶段 0 与阶段 1(做法见 `docs/pipeline.md` 的「Edexcel IAL 物理真题(2026-12-08)」):
+
+- WPH 考纲 171 条考点、16 个 CP 进 `syllabus.json`;教材 24 章与 330 道精选题标了主题与考点(规则法，考点一级只是近似)。
+- WPH11 共 21 份(2019 年一月至 2025 年十月，含 2025 年十月 1A 卷)393 题入库，题图、OCR 题干(带插图)、评分方案、
+  选择题答案、小问拆分齐全，全部通过核对。2026 年三个考季需要登录，未取到。
+- Student Book 1 的 11 章 Exam practice 共 109 题入库(`WPH_sb1_chNN_qNN`,标签「精选」「Edexcel IAL Student Book 1」),
+  33 题从 2009–2012 年旧规格原卷找到评分方案。
+- WPH12–16 的试卷与评分方案已下载到 `raw/wph/`(阶段 2、3 用);旧规格 WPH01、WPH02 已下载，只用于匹配。
+- 待办：tagger 复核主题与考点(估算约 225 万当量，等用户决定);评分方案的公式在文字层里是平铺的，未 OCR。
+
 ## 原始材料按页可取(2026-12-02)
 
 release book_blobs 的三份 PDF 已归置到 `data/sources/WPH/`(各目录有 README.md):Save My Exams 笔记两份(`fluids/`
@@ -22,9 +34,8 @@ Density/Upthrust/Viscous Drag 17 页，`work_energy/` Work/Energy/Power 20 页)�
 
 按用户的安排排列。标「等用户」的不要自行启动。
 
-1. **Edexcel IAL 物理(WPH)考纲与真题**(等用户定开始时间):构建计划见 `docs/wph-plan.md`(2026-12-08)。真题来源已解决：
-   环境放行了 `l639t95u5a-dsn.algolia.net`,脚本可列出并下载 125 份试卷、119 份评分方案与考官报告。审校额度等用户决定;
-   阶段 0(考纲、教材对应、精选题补主题、真题清单)不需要真题。
+1. **Edexcel IAL 物理(WPH)**:阶段 0、1 已完成(2026-12-08)。阶段 2(WPH12、WPH13)在用户开始学 Unit 2 之前做，
+   沿用 `wph_papers.py`;tagger 复核与阶段 4 审校的额度等用户决定(`docs/wph-plan.md` §5、§6)。
 2. **9702 带图题补插图**(已承诺，未做):用 `ocr.py --figures` 只取 OCR 切出的插图替换题干里的 `[DIAGRAM]`(约 1271 题),
    已有文字不动，已审校的 100 题不动。PaddleOCR 免费，不占 Claude 额度。做完后再继续审校，可减少子 agent 写图示的输出。
 3. **9702 审校**(等用户定额度):剩卷 2/4/5 的 27 道 partial(约 2 批)与其余 675 题(约 34 批),卷 1 的 22 道 partial。
@@ -32,7 +43,7 @@ Density/Upthrust/Viscous Drag 17 页，`work_energy/` Work/Energy/Power 20 页)�
 4. **9702 其他**:22 题 KaTeX 无法渲染(`latex_fix_batches.py`,约 3 批);主题准确率约 86%,需要时用 tagger 复核。
 5. **精选题**:Kinematics 的 WPH_kpmt 是 CIE 9702 卷 2 式题，原卷未认出(题库 9702 只有 2021 年起);需要时可像力学练习册那样
    下载早年 9702 原卷按文字匹配补评分细则。Hodder、ktop、frc 原件没有答案。
-6. **skill**:两个 skill 最近一次重建是 2026-11-25(含 qbank.py 的精选题说明),之后的 Forces 入库没有改 skill。
+6. **skill**:2026-12-08 重建(qbank.py 说明里加了 WPH 真题与课本练习题)。
 
 ## Forces 练习题(2026-11-26)
 

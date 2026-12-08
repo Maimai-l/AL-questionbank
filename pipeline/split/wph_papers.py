@@ -1,0 +1,756 @@
+#!/usr/bin/env python3
+"""Edexcel IAL Physics (WPH) past papers into the bank.
+
+    python3 pipeline/fetch/fetch_pearson.py list && python3 pipeline/fetch/fetch_pearson.py get --units 1
+    python3 -I pipeline/split/wph_papers.py extract [--units 1] [--series j23 ...]
+    python3 pipeline/ocr/ocr.py raw/wph/work/ocr_input.json data/imgWPH raw/ocr/q_WPH_papers.jsonl 4 \\
+        --pack 10 --figures data/imgWPH/fig
+    python3 pipeline/split/wph_papers.py add [--units 1] [--write]
+    python3 pipeline/text/split_parts.py --syllabus WPH --write
+
+Papers come from raw/wph/qp/WPH_j23_qp_11.pdf, schemes from raw/wph/ms/ (fetch_pearson.py).
+
+extract  splits each question paper and its mark scheme, checks them against each other,
+         crops one image per question (150 dpi, 16-level grey, as 9702) to
+         data/imgWPH/WPH_j23_11_q05.png and writes raw/wph/work/<paper>.json and
+         raw/wph/work/ocr_input.json (the images ocr.py has not read yet).
+add      writes the rows (replacing those of the same papers) and copies the PDFs to
+         data/papers/. Dry run unless --write.
+
+Question paper. Section A of units 1, 2, 4 and 5 is ten multiple-choice questions; the
+rest are structured. A question starts at its number in the left margin ("11<tab>A stone
+...", x < 50) and ends at "(Total for Question 11 = 3 marks)", over pages; pages that say
+BLANK PAGE are skipped. The crop is x 28-562 (the margins hold "DO NOT WRITE IN THIS
+AREA"), y 45-792 (the barcode is below), each piece trimmed to its ink. Part labels
+("(a)", "(i)") open a line at x < 130; a part's marks "(2)" stand alone at the right
+(x > 450). The numbers must run 1, 2, 3 ... and the Totals must add up to the paper's
+80 / 50 / 90 marks.
+
+Mark scheme. A table: Question Number (x < 112; the answer column starts near 115) | Answer | the marks "(1)" of each
+point (x 455-500) | the part's total (x > 500), with "Total for question 13 | 8" closing
+a question. Stored as lib/scheme.py rows: "13(a)(i)  Zero resultant force  |  (1)";
+lines without a mark (examples of calculation, notes) continue the row above. The parts'
+totals must add up to the question's Total in the paper. Multiple choice: "The correct
+answer is C" gives `answer`; the reasons for A, B, D follow as continuation lines.
+
+Text layers keep superscripts and subscripts as smaller spans off the baseline; they are
+written as Unicode (10², m s⁻¹) where every character has a form, else as ^{...} / _{...}.
+"""
+import argparse, glob, json, os, re, shutil, sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from lib import db, paths, png16  # noqa: E402
+
+RAW = os.path.join(paths.RAW, "wph")
+WORK = os.path.join(RAW, "work")
+IMG = os.path.join(paths.DATA, "imgWPH")
+OCR_CACHE = os.path.join(paths.RAW, "ocr", "q_WPH_papers.jsonl")
+DPI = 150
+ZOOM = DPI / 72.0
+X0, X1, TOP, BOTTOM = 28, 562, 45, 792
+UNITS = {"1": "Mechanics and Materials", "2": "Waves and Electricity", "3": "Practical Skills in Physics I",
+         "4": "Further Mechanics, Fields and Particles",
+         "5": "Thermodynamics, Radiation, Oscillations and Cosmology", "6": "Practical Skills in Physics II"}
+PAPER_TOTAL = {"1": 80, "2": 80, "3": 50, "4": 90, "5": 90, "6": 50}
+MCQ_UNITS = "1245"
+MONTH = {"j": (1, "January"), "s": (6, "June"), "o": (10, "October")}
+NAME = re.compile(r"WPH_([jso]\d\d)_(qp|ms)_1(\d)([au]?)\.pdf$")
+QSTART = re.compile(r"^\*?\s*(\d{1,2})(?:\s+(?=\S)|$)")   # "*14\t": the whole question assesses writing
+QTOTAL = re.compile(r"\(\s*Total\s+for\s+Question\s+(\d+)\s*=\s*(\d+)\s*marks?\s*\)", re.I)
+LEAD = re.compile(r"^\*?\s*\((?:[a-h]|i{1,3}|iv|vi{0,3}|ix|x)\)\s*\*?\s*")   # "*(c)": a quality-of-writing part
+PMARK = re.compile(r"^\((\d{1,2})\)$")
+
+SUP = dict(zip("0123456789+-−–=()n", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁻⁼⁽⁾ⁿ"))
+SUB = dict(zip("0123456789+-−=()", "₀₁₂₃₄₅₆₇₈₉₊₋₋₌₍₎"))
+
+
+def script(text, table, mark):
+    t = text.strip()
+    if t and all(c in table for c in t):
+        return "".join(table[c] for c in t)
+    return f"{mark}{{{t}}}" if t else ""
+
+
+def decode(t):
+    """A span of the 2019 papers whose font has lost its ToUnicode map: every code is the
+    glyph's index, 29 below the character ("$Q\\x03HOHFWULF" = "An electric"); its spaces
+    are \\x03, and a real space (0x20) stays one. Characters above 0x5f are left as they are."""
+    return "".join(chr(ord(c) + 29) if ord(c) < 0x60 and c != " " else c for c in t)
+
+
+def page_dict(page):
+    d = page.get_text("dict")
+    for b in d["blocks"]:
+        for l in b.get("lines", []):
+            for sp in l["spans"]:
+                if "\x03" in sp["text"]:
+                    sp["text"] = decode(sp["text"])
+    return d
+
+
+def line_text(line):
+    """A text line with its superscripts and subscripts written out (10², m s⁻¹, Ek_{max})."""
+    spans = [s for s in line["spans"] if s["text"].strip()]
+    if not spans:
+        return ""
+    main = max(spans, key=lambda s: len(s["text"].strip()))
+    base, size = main["origin"][1], main["size"]
+    out = ""
+    for s in line["spans"]:
+        t = s["text"]
+        if t.strip() and s["size"] < 0.85 * size:
+            if s["origin"][1] < base - 1:
+                t = script(t, SUP, "^")
+            elif s["origin"][1] > base + 1:
+                t = script(t, SUB, "_")
+        out += t
+    return out.translate(MATH_GLYPHS)
+
+
+def merged_lines(page):
+    """The page's horizontal text lines, with a superscript or subscript that the PDF keeps
+    as a line of its own ("–1" after "3.8 m s") put back into the line it belongs to:
+    a line in smaller type that overlaps a larger line vertically and starts at most
+    2 pt before or 30 pt after its end."""
+    ls = []
+    for b in page_dict(page)["blocks"]:
+        if b["type"]:
+            continue
+        for l in b["lines"]:
+            spans = [s for s in l["spans"] if s["text"].strip()]
+            if spans and abs(l["dir"][0] - 1) <= 0.01:
+                ls.append({"bbox": list(l["bbox"]), "spans": list(l["spans"]),
+                           "size": max(spans, key=lambda s: len(s["text"].strip()))["size"]})
+    ls.sort(key=lambda l: -l["size"])
+    big = []
+    for l in ls:
+        x0, y0, x1, y1 = l["bbox"]
+        host = next((h for h in big if l["size"] < 0.85 * h["size"]
+                     and min(y1, h["bbox"][3]) - max(y0, h["bbox"][1]) > 0.3 * (y1 - y0)
+                     and h["bbox"][0] - 2 <= x0 <= h["bbox"][2] + 30), None)
+        if host:
+            host["spans"] = sorted(host["spans"] + l["spans"], key=lambda s: s["bbox"][0])
+            host["bbox"][2] = max(host["bbox"][2], x1)
+        else:
+            big.append(l)
+    return big
+
+
+def page_lines(page):
+    """(x0, y0, x1, y1, text) of the horizontal text lines inside the content area."""
+    out = []
+    fx0, fx1, top, bottom = frame(page)
+    for l in merged_lines(page):
+        x0, y0, x1, y1 = l["bbox"]
+        t = line_text(l).strip()
+        if t and top <= y0 and y1 <= bottom and fx0 <= x0 and x1 <= fx1 + 10:
+            out.append((x0, y0, x1, y1, t))
+    return sorted(out, key=lambda r: (round(r[1]), r[0]))
+
+
+FOOT = re.compile(r"^(\*[A-Z0-9]+\*|Turn over|\d{1,2})$")
+
+
+def frame(page):
+    """(x0, x1, top, bottom) of the page's content: inside X0..X1 and TOP..BOTTOM, and also
+    clear of the margins printed upright ("DO NOT WRITE IN THIS AREA", which some papers
+    put at x 547-590) and above the footer (barcode, page number, "Turn over")."""
+    key = (page.parent.name, page.number)
+    if key in _FRAMES:
+        return _FRAMES[key]
+    w, h = page.rect.width, page.rect.height
+    x0, x1, bottom = X0, X1, BOTTOM
+    for b in page.get_text("dict")["blocks"]:
+        for l in b.get("lines", []):
+            t = "".join(sp["text"] for sp in l["spans"]).strip()
+            bx0, by0, bx1, by1 = l["bbox"]
+            if abs(l["dir"][0]) < 0.5 and "DO NOT WRITE" in t:
+                if bx1 < w / 2:
+                    x0 = max(x0, bx1 + 3)
+                else:
+                    x1 = min(x1, bx0 - 3)
+            elif by0 > 0.88 * h and FOOT.match(t):
+                bottom = min(bottom, by0 - 3)
+    _FRAMES[key] = (x0, x1, TOP, bottom)
+    return _FRAMES[key]
+
+
+_FRAMES = {}
+
+
+def ink_rows(page, y0, y1):
+    import pymupdf
+    y0, y1 = max(0, y0), min(page.rect.height, y1)
+    if y1 - y0 < 2:
+        return None
+    x0, x1, _, _ = frame(page)
+    pix = page.get_pixmap(clip=pymupdf.Rect(x0, y0, x1, y1), colorspace=pymupdf.csGRAY, alpha=False)
+    w, h, s = pix.width, pix.height, pix.samples
+    rows = [y for y in range(h) if min(s[y * w:(y + 1) * w]) < 160]
+    if not rows:
+        return None
+    k = (y1 - y0) / h
+    return y0 + rows[0] * k, y0 + (rows[-1] + 1) * k
+
+
+def render(doc, pieces, path):
+    """Stack the pieces [(page, y0, y1)] (page 0-based) into one PNG, 12 pt apart."""
+    import pymupdf
+    gap = int(12 * ZOOM)
+    tiles = [doc[p].get_pixmap(matrix=pymupdf.Matrix(ZOOM, ZOOM), alpha=False, colorspace=pymupdf.csGRAY,
+                               clip=pymupdf.Rect(frame(doc[p])[0], y0, frame(doc[p])[1], y1))
+             for p, y0, y1 in pieces]
+    w, h = max(t.width for t in tiles), sum(t.height for t in tiles) + gap * (len(tiles) - 1)
+    out = pymupdf.Pixmap(pymupdf.csGRAY, pymupdf.IRect(0, 0, w, h), False)
+    out.clear_with(255)
+    y = 0
+    for t in tiles:
+        t.set_origin(0, y)
+        out.copy(t, t.irect)
+        y += t.height + gap
+    png16.save_pixmap(out, path)
+
+
+# ------------------------------------------------------------------ question paper
+
+def split_qp(path, unit):
+    """[{n, total, pieces[(page, y0, y1)], lines[...], tokens[...]}] of one question paper."""
+    import pymupdf
+    doc = pymupdf.open(path)
+    pages = [page_lines(p) for p in doc]
+    blank = {i for i, ls in enumerate(pages) if any(t.strip().upper() == "BLANK PAGE" for *_, t in ls)}
+    marks = []                     # ("start", page, y, n) / ("end", page, y, n, total)
+    expect = 1
+    # the question-number column: where "1" starts (x 42 on most papers, 65 on January 2019)
+    # (the last "1" at the left before "(Total for Question 1 = ...)")
+    qcol = 42
+    for ls in pages:
+        for x0, y0, x1, y1, t in ls:
+            if x0 < 100 and (m := QSTART.match(t)) and m.group(1) == "1":
+                qcol = x0
+            if (e := QTOTAL.search(t)) and e.group(1) == "1":
+                break
+        else:
+            continue
+        break
+    for i, ls in enumerate(pages):
+        for x0, y0, x1, y1, t in ls:
+            m = QSTART.match(t)
+            if m and x0 < qcol + 8 and int(m.group(1)) == expect:
+                marks.append(("start", i, y0, expect))
+                expect += 1
+            for e in QTOTAL.finditer(t):
+                marks.append(("end", i, y1, int(e.group(1)), int(e.group(2))))
+    qs = []
+    for k, m in enumerate(marks):
+        if m[0] != "start":
+            continue
+        end = next((e for e in marks[k + 1:] if e[0] == "end" and e[3] == m[3]), None)
+        if end is None:
+            raise ValueError(f"{os.path.basename(path)}: 第 {m[3]} 题找不到 Total")
+        pieces = []
+        for p in range(m[1], end[1] + 1):
+            if p in blank:
+                continue
+            y0 = m[2] - 3 if p == m[1] else frame(doc[p])[2]
+            y1 = end[2] + 3 if p == end[1] else frame(doc[p])[3]
+            ink = ink_rows(doc[p], y0, y1)
+            if ink:
+                pieces.append((p, max(y0, ink[0] - 4), min(y1, ink[1] + 4)))
+        lines = [(p, r) for p, y0, y1 in pieces for r in pages[p] if r[3] > y0 and r[1] < y1]
+        qs.append({"n": m[3], "total": end[4], "pieces": pieces,
+                   "text": "\n".join(re.sub(r"\.{6,}", "", r[4]).rstrip() for _, r in lines
+                                     if re.sub(r"[.\s…]", "", r[4])),          # answer lines left out
+                   "tokens": tokens([r for _, r in lines], m[3])})
+    return doc, qs
+
+
+def tokens(rows, n):
+    """Part labels and printed marks in reading order: [("label", "a"), ("label", "i"), ("marks", 2)]."""
+    out = []
+    for k, (x0, y0, x1, y1, t) in enumerate(rows):
+        if k == 0:
+            t = QSTART.sub("", t)                 # the question's own number
+        if x0 < 130:
+            while True:
+                m = LEAD.match(t)
+                if not m:
+                    break
+                out.append(("label", re.search(r"\(([a-z]+)\)", m.group(0)).group(1)))
+                t = t[m.end():]
+        if x0 > 450 and PMARK.match(t):
+            out.append(("marks", int(PMARK.match(t).group(1))))
+    return out
+
+
+def parts_of(n, toks):
+    """(["13(a)(i)", "13(a)(ii)", ...], [2, 1, ...]) from the labels and marks; (None, None)
+    when the question has no labels. A roman numeral after a letter is a sub-part; "(i)" with
+    no letter open is a part of its own."""
+    labels, marks, letter, roman = [], [], None, None
+    for k, v in toks:
+        if k == "label":
+            if re.fullmatch(r"i{1,3}|iv|vi{0,3}|ix|x", v) and (letter or v != "i" or roman):
+                roman = v
+            else:
+                letter, roman = v, None
+            continue
+        if letter is None and roman is None:
+            continue
+        lab = f"{n}" + (f"({letter})" if letter else "") + (f"({roman})" if roman else "")
+        if labels and labels[-1] == lab:
+            marks[-1] += v
+        else:
+            labels.append(lab)
+            marks.append(v)
+    return (labels, marks) if labels else (None, None)
+
+
+def mcq_options(text):
+    """{"A": "displacement", ...} from the text layer's option lines."""
+    opts, cur = {}, None
+    for ln in text.splitlines():
+        m = re.match(r"^([A-D])(?:\t|\s+)(.*)$", ln)
+        if m and (cur is None or ord(m.group(1)) == ord(cur) + 1) and (m.group(1) == "A" or cur):
+            cur = m.group(1)
+            opts[cur] = m.group(2).strip()
+        elif cur and not QTOTAL.search(ln):
+            opts[cur] = (opts[cur] + " " + ln.strip()).strip()
+    return opts if list(opts) == list("ABCD") else None
+
+
+# ------------------------------------------------------------------ mark scheme
+
+QN = re.compile(r"^\*?\s*(\d{1,2})((?:\s?\([a-z]+\))*)\s*\*?$")      # "15(b) (i)" too
+QN_SPLIT = re.compile(r"^\*?\s*(\d{1,2})((?:\([a-z]+\))*)\s*\*?\s+(.+)$")
+QN_SUB = re.compile(r"^\(([ivx]+)\)$")        # "(ii)" on its own under "15(b)": 15(b)(ii)
+
+
+MCQ_ANSWER = re.compile(r"(?:The\s+)?(?:only\s+)?correct\s+answer\s+is\s+([A-D])\b"
+                        r"|([A-D])\s+is\s+the\s+(?:only\s+)?correct\s+answer", re.I)
+QNX = 112   # question-number column until a header row gives it; a number at the start of an answer line (x ≈ 128) is not one
+
+
+MATH_ALNUM = re.compile(r"[\U0001D400-\U0001D7FF]+")
+
+
+def math_doubled(doc):
+    """True when the scheme writes each letter of its equations twice ("𝑚𝑚𝑔𝑔ℎ" for "mgh"):
+    some years' schemes do so throughout, the others never."""
+    runs = [m for page in doc for m in MATH_ALNUM.findall(page.get_text())]
+    return bool(runs) and all(len(m) % 2 == 0 and m[::2] == m[1::2] for m in runs)
+
+
+def fold_math(t, doubled):
+    """Equation letters (𝑣, 𝑭, 𝟐) as plain ones, once each."""
+    import unicodedata
+
+    def one(m):
+        x = m.group(0)[::2] if doubled and len(m.group(0)) % 2 == 0 else m.group(0)
+        return unicodedata.normalize("NFKC", x)
+    t = t.translate(MATH_GLYPHS)
+    return MATH_ALNUM.sub(one, t)
+
+
+# large brackets and the root sign of Word equations, which the text layer maps to
+# unrelated letters
+# unrelated letters; and the Symbol font's private-use codes
+MATH_GLYPHS = str.maketrans({"ቀ": "(", "ቁ": ")", "ඥ": "√", "൫": "(", "൯": ")",
+                             "\uf0b4": "×", "\uf0cd": "×", "\uf02d": "−", "\uf044": "Δ", "\uf071": "θ",
+                             "\uf0b0": "°", "\uf0b7": "•", "\uf070": "π", "\uf072": "ρ", "\uf053": "Σ",
+                             "\uf066": "φ", "\uf073": "σ", "\uf0b1": "±", "\uf06c": "λ", "\uf06d": "μ",
+                             "\uf068": "η", "\uf077": "ω", "\uf057": "Ω", "\uf0a3": "≤", "\uf0b3": "≥",
+                             "\uf0bb": "≈", "\uf0ae": "→"})
+
+
+def split_ms(path):
+    """{n: {"parts": {label: total}, "rows": [...], "total": int|None, "answer": letter|None}}."""
+    import pymupdf
+    doc = pymupdf.open(path)
+    doubled = math_doubled(doc)
+    out, cur, curq = {}, None, None
+    qnx, mkx = QNX, 500
+    carry = None
+    started = False
+    for i, page in enumerate(doc):
+        ls = []
+        for b in page_dict(page)["blocks"]:
+            if b["type"]:
+                continue
+            for l in b["lines"]:
+                t = fold_math(line_text(l), doubled).strip()
+                if t:
+                    if t.replace(" ", "") in ("Question", "QuestionNumber"):   # "Questio n" (October 2021)
+                        t = t.replace(" ", "").replace("nN", "n N")
+                    ls.append((l["bbox"][0], l["bbox"][1], l["bbox"][2], l["bbox"][3], t))
+        ls.sort(key=lambda r: (round(r[1]), r[0]))
+        if not started:
+            started = any(t.startswith("Question") for x0, *_, t in ls if x0 < 140) and \
+                any(t == "Answer" for *_, t in ls)
+            if not started:
+                continue
+        # the columns, from the header row where the page has one: the question number starts
+        # under "Question" (answers start 40+ pt to its right); a "(1)" left of "Mark" is one
+        # mark, a "(3)" or "3" under "Mark" is the part's total (x 442-520 over the years)
+        # (the first header of the page: tables inside an answer have their own "Mark")
+        hq = next((x0 for x0, y0, x1, y1, t in ls if t in ("Question", "Question Number") and x0 < 200), None)
+        hm = next((x0 for x0, y0, x1, y1, t in ls if t in ("Mark", "Marks") and x0 > 300), None)
+        if hq is not None and hm is not None:
+            qnx, mkx = hq + 25, hm - 6
+        else:
+            # no header on this page (October 2019 p. 12 moves its columns left): split the
+            # numbers on the right into the marks and the totals where they form two columns
+            xs = sorted({round(x0) for x0, y0, x1, y1, t in ls if x0 > 380 and re.fullmatch(r"\(?\d{1,2}\)?", t)})
+            if xs and xs[-1] - xs[0] > 15:
+                gap = max(range(len(xs) - 1), key=lambda k: xs[k + 1] - xs[k])
+                mkx = (xs[gap] + xs[gap + 1]) / 2
+        # a label broken over two lines, "13(b)(iii" above ") Time = 10 s" (October 2021)
+        for k, (x0, y0, x1, y1, t) in enumerate(ls):
+            if x0 < qnx and re.fullmatch(r"\*?\d{1,2}(?:\([a-z]+\))*\([a-z]+", t):
+                nxt = next((j for j in range(k + 1, len(ls)) if ls[j][0] < qnx and ls[j][4].startswith(")")
+                            and ls[j][1] - y1 < 20), None)
+                if nxt is not None:
+                    ls[k] = (x0, y0, x1, y1, t + ")")
+                    a = ls[nxt]
+                    ls[nxt] = (a[0], a[1], a[2], a[3], a[4][1:].strip())
+        ls = [r for r in ls if r[4]]
+        # group into visual rows: lines whose tops are within 3 pt
+        rows = []
+        for r in ls:
+            if rows and abs(rows[-1][0][1] - r[1]) < 3:
+                rows[-1].append(r)
+            else:
+                rows.append([r])
+        for row in rows:
+            row.sort(key=lambda r: r[0])
+            texts = [r[4] for r in row]
+            if texts[0] in ("Question", "Number") or texts in (["Answer"], ["Mark"]) or \
+                    set(texts) <= {"Question", "Answer", "Mark", "Number", "Question Number"}:
+                continue
+            qn = None
+            body, pmarks, total = [], [], None
+            for x0, y0, x1, y1, t in row:
+                if x0 < qnx and QN_SUB.match(t) and curq is not None and cur and not qn:
+                    base = re.sub(r"\([ivx]+\)$", "", cur)
+                    if base != cur or "(" in cur:
+                        old_lab, cur = cur, base + t
+                        curq["parts"][cur] = curq["parts"].pop(old_lab)
+                        for r in reversed(curq["rows"]):
+                            if r[0] == old_lab:
+                                r[0] = cur
+                                break
+                    continue
+                if x0 < qnx and QN.match(t):
+                    qn = QN.match(t)
+                elif x0 < qnx and QN_SPLIT.match(t):
+                    m = QN_SPLIT.match(t)
+                    qn = QN.match(m.group(1) + m.group(2))
+                    body.append(m.group(3))
+                elif mkx - 80 <= x0 < mkx and re.fullmatch(r"\(\d\)", t):
+                    pmarks.append(int(t[1:-1]))
+                elif x0 >= mkx and re.fullmatch(r"\(?\d{1,2}\)?", t):
+                    total = int(t.strip("()"))
+                else:
+                    body.append(t)
+            text = " ".join(body).strip()
+            mt = re.match(r"^Total for question\s*(\d+)", text, re.I)
+            if mt:
+                n = int(mt.group(1))
+                out.setdefault(n, {"parts": {}, "rows": [], "total": None, "answer": None})["total"] = total
+                continue
+            if qn:
+                n = int(qn.group(1))
+                label = qn.group(1) + qn.group(2).replace(" ", "")
+                curq = out.setdefault(n, {"parts": {}, "rows": [], "total": None, "answer": None})
+                cur = label
+                curq["parts"].setdefault(label, 0)
+                curq["rows"].append([label, text, pmarks])
+                if carry:
+                    prev, k, letter = carry
+                    if prev is not curq:
+                        curq["rows"] += prev["rows"][k:]
+                        del prev["rows"][k:]
+                        curq["answer"] = curq["answer"] or letter
+                    carry = None
+            elif curq is None:
+                continue
+            elif text or pmarks:
+                curq["rows"].append([None, text, pmarks])
+            if total is not None and curq is not None:
+                curq["parts"][cur] = total
+            ma = MCQ_ANSWER.match(text)
+            if ma and curq is not None:
+                if curq["answer"] is None:
+                    curq["answer"] = ma.group(1) or ma.group(2)
+                elif not qn:
+                    # a second answer before the next number: the next question's cell starts
+                    # above its number, which is centred in the cell (January 2025)
+                    carry = (curq, len(curq["rows"]) - 1, ma.group(1) or ma.group(2))
+    # a part whose total is not printed under "Mark" (one "(6)" for a 6-mark extended answer,
+    # October 2019): the sum of its marks
+    for q in out.values():
+        lab, got = None, {}
+        for r in q["rows"]:
+            lab = r[0] or lab
+            got[lab] = got.get(lab, 0) + sum(r[2])
+        for lab, v in q["parts"].items():
+            if not v and got.get(lab):
+                q["parts"][lab] = got[lab]
+    return out
+
+
+def scheme_text(q):
+    """lib/scheme.py rows: "13(a)(i)  Zero resultant force  |  (1)"; other lines continue."""
+    lines = []
+    for label, text, pm in q["rows"]:
+        head = f"{label}  " if label else "  "
+        if q["answer"] and label:
+            lines.append(f"{label}  {q['answer']}  |  1")
+            m = MCQ_ANSWER.match(text)
+            rest = text[m.end():].strip(" .") if m else text
+            if rest:
+                lines.append(f"  {rest}")
+            continue
+        if pm:
+            lines.append(f"{head}{text}  |  " + " ".join(f"({m})" for m in pm))
+        elif text:
+            lines.append(f"{head}{text}")
+    return "\n".join(lines)
+
+
+# ------------------------------------------------------------------ extract
+
+def paper_files(units, series):
+    for f in sorted(glob.glob(os.path.join(RAW, "qp", "WPH_*_qp_*.pdf"))):
+        m = NAME.search(os.path.basename(f))
+        if m and m.group(3) in units and (not series or m.group(1) in series):
+            yield f, m.group(1), m.group(3), m.group(4)
+
+
+def pid(series, unit, var):
+    return f"WPH_{series}_1{unit}{var}"
+
+
+def extract_one(f, series, unit, var):
+    msf = os.path.join(RAW, "ms", os.path.basename(f).replace("_qp_", "_ms_"))
+    doc, qs = split_qp(f, unit)
+    ms = split_ms(msf) if os.path.exists(msf) else {}
+    problems = []
+    nums = [q["n"] for q in qs]
+    if nums != list(range(1, len(nums) + 1)):
+        problems.append(f"题号不连续 {nums}")
+    tot = sum(q["total"] for q in qs)
+    if tot != PAPER_TOTAL[unit]:
+        problems.append(f"总分 {tot} ≠ {PAPER_TOTAL[unit]}")
+    base = pid(series, unit, var)
+    os.makedirs(IMG, exist_ok=True)
+    for q in qs:
+        q["id"] = f"{base}_q{q['n']:02d}"
+        q["image"] = f"{q['id']}.png"
+        render(doc, q["pieces"], os.path.join(IMG, q["image"]))
+        q["mcq"] = unit in MCQ_UNITS and q["n"] <= 10
+        q["options"] = mcq_options(q["text"]) if q["mcq"] else None
+        q["parts"], q["marks_parts"] = (None, None) if q["mcq"] else parts_of(q["n"], q["tokens"])
+        if q["parts"] and sum(q["marks_parts"]) != q["total"]:
+            problems.append(f"第 {q['n']} 题小问分值之和 {sum(q['marks_parts'])} ≠ {q['total']}")
+            q["parts"] = q["marks_parts"] = None
+        m = ms.get(q["n"])
+        if not m:
+            if ms:
+                problems.append(f"第 {q['n']} 题评分方案缺失")
+            continue
+        q["answer"] = m["answer"]
+        q["ms_text"] = scheme_text(m)
+        q["ms_total"] = 1 if q["mcq"] else (sum(m["parts"].values()) or None)
+        if q["mcq"] and not m["answer"]:
+            problems.append(f"第 {q['n']} 题评分方案没有答案字母")
+        if not q["mcq"] and q["ms_total"] != q["total"]:
+            problems.append(f"第 {q['n']} 题评分方案合计 {q['ms_total']} ≠ {q['total']}")
+        if m["total"] is not None and not q["mcq"] and m["total"] != q["total"]:
+            problems.append(f"第 {q['n']} 题评分方案 Total {m['total']} ≠ {q['total']}")
+    paper = {"paper": base, "series": series, "unit": unit, "variant": var, "qp": os.path.basename(f),
+             "ms": os.path.basename(msf) if ms else None, "questions": qs, "problems": problems}
+    os.makedirs(WORK, exist_ok=True)
+    json.dump(paper, open(os.path.join(WORK, base + ".json"), "w"), ensure_ascii=False, indent=1)
+    return paper
+
+
+def extract(units, series):
+    from concurrent.futures import ProcessPoolExecutor
+    files = list(paper_files(units, series))
+    with ProcessPoolExecutor(max_workers=4) as ex:
+        papers = list(ex.map(extract_one, *zip(*files))) if files else []
+    bad = 0
+    for p in papers:
+        n, tot = len(p["questions"]), sum(q["total"] for q in p["questions"])
+        flag = "  ".join(p["problems"])
+        print(f"{p['paper']:16} {n:2} 题 {tot:3} 分  评分方案 {'有' if p['ms'] else '无'}  {flag}")
+        bad += bool(p["problems"])
+    print(f"{len(papers)} 份卷，有问题 {bad} 份")
+    done = set()
+    if os.path.exists(OCR_CACHE):
+        for ln in open(OCR_CACHE, encoding="utf-8"):
+            d = json.loads(ln)
+            if d.get("latex"):
+                done.add(d["id"])
+    todo = [{"image": q["image"]} for p in papers for q in p["questions"] if q["id"] not in done]
+    json.dump(todo, open(os.path.join(WORK, "ocr_input.json"), "w"))
+    print(f"待 OCR {len(todo)} 张 -> {os.path.join(WORK, 'ocr_input.json')}")
+
+
+# ------------------------------------------------------------------ add
+
+def ocr_cache():
+    got = {}
+    if os.path.exists(OCR_CACHE):
+        for ln in open(OCR_CACHE, encoding="utf-8"):
+            d = json.loads(ln)
+            if d.get("latex"):
+                got[d["id"]] = d
+    return got
+
+
+ANSWER_DOTS = re.compile(r"\n*[ \t]*\$+\s*\\begin\{array\}(?:(?!\\end\{array\}).)*?(?:\\cdots.*?){2,}"
+                         r"\\end\{array\}\s*\$+[ \t]*|^[ \t]*[.…·]{8,}[ \t]*$", re.S | re.M)
+
+
+def put_marks(latex, toks, total):
+    """Write each printed "(2)" as "[2]" at the end of its part in the OCR text: a mark
+    belongs to the last label before it and goes just before the next label's place in the
+    text, the labels being found in order. A question with no printed part marks gets its
+    Total at the end. False when a label is not found (nothing is changed then)."""
+    if not any(k == "marks" for k, _ in toks):
+        return latex.rstrip() + f" [{total}]", True
+    labels, owner = [], {}
+    for k, v in toks:
+        if k == "label":
+            labels.append(v)
+        else:
+            owner.setdefault(len(labels) - 1, []).append(v)      # -1: before any label
+    pos, at = [], 0
+    for lab in labels:
+        m = re.compile(r"(?m)(^|\s)\*?\s*\(" + re.escape(lab) + r"\)").search(latex, at)
+        if not m:
+            return latex, False
+        pos.append(m.start() + len(m.group(1)))
+        at = m.end()
+    ends = pos[1:] + [len(latex)]
+    for i in sorted(owner, reverse=True):
+        end = ends[i] if i >= 0 else (pos[0] if pos else len(latex))
+        stamp = " ".join(f"[{v}]" for v in owner[i])
+        latex = latex[:end].rstrip() + f" {stamp}\n\n" + latex[end:].lstrip()
+    return latex.strip(), True
+
+
+# "*(c)": the star marks a part that also assesses the quality of the written answer
+# (the scheme says so); drop it so that "(c)" reads as a part label.
+STAR = re.compile(r"(?m)^[ \t]*(?:\*|\$\s*\^\{\*\}\s*\$)[ \t]*\(")       # "*(b)", OCR " $ ^{*} $(b)"
+
+
+def tidy(latex, n):
+    t = re.sub(r"^\s*\*?\s*" + str(n) + r"[\s.]+", "", latex or "")
+    t = ANSWER_DOTS.sub("\n\n", t)
+    t = re.sub(r"(?m)^[ \t]*[☐□▢◻■☒⊠][ \t]*", "", t)      # the answer boxes before A-D
+    t = t.replace("\\textsc{", "\\text{")
+    t = STAR.sub("(", t)
+    return re.sub(r"\n{3,}", "\n\n", t).strip()
+
+
+def rows_for(paper, cache, topics):
+    from pipeline.ocr.apply_reocr import normalise
+    from pipeline.text.audit_text import classify_q
+    s, unit, var = paper["series"], paper["unit"], paper["variant"]
+    month, mname = MONTH[s[0]]
+    year = 2000 + int(s[1:])
+    session = f"{mname} {year}" + {"a": " (1A paper)", "u": " (unused paper)"}.get(var, "")
+    out = []
+    for q in paper["questions"]:
+        o = cache.get(q["id"])
+        latex = tidy(normalise(o["latex"]), q["n"]) if o else None
+        if latex and not q["mcq"]:
+            # the OCR drops the right-aligned "(2)": put each part's marks back as "[2]"
+            latex, ok = put_marks(latex, [tuple(t) for t in q["tokens"]], q["total"])
+            if not ok:
+                print(f"  {q['id']}: 小问标号在 OCR 文字里对不上，分值没放回")
+        grade = classify_q(latex) if latex else None
+        t = topics.get(q["id"], {})
+        mcq = q["mcq"]
+        out.append({
+            "id": q["id"], "syllabus": "WPH", "component": unit, "component_name": UNITS[unit],
+            "paper": f"WPH/1{unit}{var}", "variant": f"1{var}", "year": year, "month": month,
+            "session": session, "series": s, "q": q["n"],
+            "parts": json.dumps(q["parts"] or []), "marks": q["total"],
+            "marks_parts": json.dumps(q["marks_parts"] or [q["total"]]),
+            "topic": t.get("topic"), "topic_name": t.get("topic_name"),
+            "topic_all": json.dumps(t.get("topic_all") or []) if t else None,
+            "topic_source": t.get("source"), "topic_note": None,
+            "subtopic": t.get("subtopic"), "subtopic_name": t.get("subtopic_name"),
+            "question_text": STAR.sub("(", q["text"]), "question_latex": latex if grade in ("ok", "partial") else None,
+            "q_quality": (grade if grade in ("ok", "partial") else "partial"),
+            "ms_text": q.get("ms_text"), "ms_latex": None,
+            "ms_quality": "ok" if q.get("ms_text") and (q.get("ms_total") == q["total"] or q["mcq"])
+            else ("partial" if q.get("ms_text") else "missing"),
+            "mark_codes": "[]", "ms_total": q.get("ms_total"),
+            "totals_agree": int(q.get("ms_total") == q["total"]) if q.get("ms_text") else None,
+            "image": f"imgWPH/{q['image']}", "qp_pdf": paper["qp"], "ms_pdf": paper["ms"],
+            "qp_pages": json.dumps(sorted({p for p, _, _ in q["pieces"]})),
+            "has_diagram": int(bool(o and o.get("figures"))),
+            "answer": q.get("answer") if mcq else None, "qtype": "mcq" if mcq else None,
+            "options": json.dumps(list("ABCD")) if mcq else None,
+            "option_texts": json.dumps(q["options"], ensure_ascii=False) if mcq and q.get("options") else None,
+            "tags": None})
+    return out
+
+
+def add(units, series, write):
+    from pipeline.tags import wph_topics
+    cache = ocr_cache()
+    papers = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(WORK, "WPH_*.json")))]
+    papers = [p for p in papers if p["unit"] in units and (not series or p["series"] in series)]
+    skip = [p["paper"] for p in papers if p["problems"]]
+    papers = [p for p in papers if not p["problems"]]
+    qs = [dict(q, unit=p["unit"]) for p in papers for q in p["questions"]]
+    topics = wph_topics.tag_questions(qs, cache)
+    rows = [r for p in papers for r in rows_for(p, cache, topics)]
+    no_ocr = sum(1 for r in rows if not r["question_latex"])
+    print(f"{len(papers)} 份卷 {len(rows)} 题;未 OCR {no_ocr};有评分方案 {sum(1 for r in rows if r['ms_text'])};"
+          f"选择题 {sum(1 for r in rows if r['qtype'])}")
+    if skip:
+        print(f"有问题、不写入的卷 {len(skip)} 份:{' '.join(skip)}")
+    if not write:
+        print("未写入;加 --write 写入")
+        return
+    con = db.connect()
+    db.ensure_tags(con)
+    cols = list(rows[0])
+    for p in papers:
+        con.execute("DELETE FROM questions WHERE id LIKE ? ESCAPE '\\'", (p["paper"].replace("_", "\\_") + "\\_q%",))
+        con.execute("DELETE FROM q_fts WHERE id LIKE ?", (p["paper"] + "_q%",))
+    con.executemany(f"INSERT INTO questions ({','.join(cols)}) VALUES ({','.join('?' * len(cols))})",
+                    [[r[c] for c in cols] for r in rows])
+    con.executemany("INSERT INTO q_fts (id, question_text, ms_text, topic_name) VALUES (?, ?, ?, ?)",
+                    [(r["id"], r["question_latex"] or r["question_text"], r["ms_text"], r["topic_name"]) for r in rows])
+    con.commit()
+    os.makedirs(paths.PAPERS, exist_ok=True)
+    for p in papers:
+        for kind in ("qp", "ms"):
+            if p[kind]:
+                shutil.copy2(os.path.join(RAW, kind, p[kind]), os.path.join(paths.PAPERS, p[kind]))
+    print(f"写入 {len(rows)} 题，原卷与评分方案 PDF 复制到 {paths.PAPERS}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["extract", "add"])
+    ap.add_argument("--units", nargs="+", default=["1"])
+    ap.add_argument("--series", nargs="*")
+    ap.add_argument("--write", action="store_true")
+    a = ap.parse_args()
+    if a.cmd == "extract":
+        extract(set(a.units), set(a.series or []))
+    else:
+        add(set(a.units), set(a.series or []), a.write)
+
+
+if __name__ == "__main__":
+    main()
