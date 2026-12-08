@@ -1,0 +1,103 @@
+# Edexcel IAL 物理(WPH)题库构建计划
+
+2026-12-08 制定。目标：把 Pearson Edexcel International AS/A Level Physics(规格 XPH11 / YPH11,2018 版，Issue 3)
+六个单元的真题与评分方案按 CAIE 四科的标准入库，供刷题页、练习工作台、`qb.py` / `qbank.py`、组卷与 exam-paper-review 批改使用。
+现有 WPH 内容：两本教材(教材页 29 章)、7 份按页可取的原始材料(`data/sources/`)、330 道精选题(Hodder 220、Kinematics 94、
+Forces 16;均无主题，多数无评分方案)。没有考纲，也没有真题。
+
+## 1. 依据
+
+| 项目 | 内容 | 出处 |
+|---|---|---|
+| 考纲 | Issue 3(2021-07),87 页;考点 1–171 全书连续编号;CORE PRACTICAL 1–16 | 规格 PDF(qualifications.pearson.com),2026-12-08 下载核对 |
+| 单元 | WPH11 Mechanics and Materials、WPH12 Waves and Electricity:各 80 分、1 小时 30 分;WPH13、WPH16 实验技能：各 50 分、1 小时 20 分;WPH14 Further Mechanics, Fields and Particles、WPH15 Thermodynamics, Radiation, Oscillations and Cosmology:各 90 分、1 小时 45 分 | 规格各单元的 Assessment information |
+| 内容主题 | 1.3 Mechanics、1.4 Materials、2.3 Waves and Particle Nature of Light、2.4 Electric Circuits、4.3 Further Mechanics、4.4 Electric and Magnetic Fields、4.5 Nuclear and Particle Physics、5.3 Thermodynamics、5.4 Nuclear Decay、5.5 Oscillations、5.6 Astrophysics and Cosmology;实验单元为 3.3–3.5、6.3–6.5(Planning、Implementation and measurements、Analysis / Processing results) | 规格目录 |
+| 考季 | 每年一月、六月、十月。首考：WPH11 2019 年一月;WPH12/13 2019 年六月;WPH14 2020 年一月;WPH15/16 2020 年六月(该季因疫情取消) | 规格 First assessment |
+| 卷量估计 | 截至 2026 年六月季，WPH11 约 22 份，WPH12/13 各约 21 份，WPH14 约 19 份，WPH15/16 各约 18 份，共约 119 份，各配评分方案;估计约 1700 题(理论卷每份约 18–19 题，实验卷约 5 题)。最近一两季可能仍是「仅限教师」的加密文件 | 按考季推算，入库时用清单核对 |
+| 考试日期(2027 年夏) | WPH11 5 月 7 日;WPH12 5 月 12 日;WPH13 5 月 19 日;WPH14 5 月 28 日;WPH15 6 月 3 日;WPH16 6 月 8 日。学习顺序 Unit 1 → 2 → 4 → 5,实验单元随对应单元学 | learn-memory「学习总览/物理 IAL.md」 |
+
+## 2. 数据设计(技术决定)
+
+- **科目与题号。** 沿用 `syllabus = 'WPH'`。真题题号 `WPH_<季><年>_<单元>_q<NN>`,季为 `j`(一月)、`s`(六月)、`o`(十月),
+  例：`WPH_j23_11_q05`。`component` 为单元号 `1`–`6`,`component_name` 为单元名，`series` 为季。原卷与评分方案存
+  `data/papers/WPH_j23_qp_11.pdf`、`WPH_j23_ms_11.pdf`,与 CAIE 的命名一致，现有页面与导出不必区分。真题不带「精选」标签;
+  `qb.py` 的科目名由「Edexcel Physics (textbook, 精选)」改为「Edexcel IAL Physics」。
+- **主题。** `syllabus.json` 加 WPH:`topic` 为上表的内容主题(如 1.3),`subtopic` 为考点号 1–171;实验单元按 CP1–CP16 与
+  实验技能小节标注。教材两本的章与 `data/sources/index.json` 的分节对应到主题，`qbank.py chapter --syllabus WPH --topic 1.3` 可用。
+- **选择题。** 按 9702 卷 1 的存法：`qtype='mcq'`、`options`、`answer`(取评分方案开头的答案)。理论卷每份前 10 题为选择题。
+- **评分方案。** Edexcel 评分方案是表格(Question Number / Answer / Additional guidance / Mark),入库时转成每行一个得分点
+  (`11(a)  … (1)`),保留 Additional guidance;每题合计应等于试卷上的「Total for Question N = n marks」。
+- **题图与文本。** 与 9702 相同：150 dpi、16 级灰度的整题题图为准;题干与评分方案用 PaddleOCR 转 LaTeX,`--figures` 保留插图，
+  不写 `[DIAGRAM]`;`split_parts.py` 按小问拆分。
+- **分数线。** 各考季的分数线 PDF 一并存入，供 exam-paper-review 判断 A 线。
+- **考官报告。** 原卷 PDF 一并存，暂不拆题(阶段 4)。
+
+## 3. 校验(不变量)
+
+| 不变量 | 违反时说明 |
+|---|---|
+| 每份卷各题分值之和 = 80 / 50 / 90(按单元) | 有题切丢或重复 |
+| 每题评分方案合计 = 「Total for Question N = n marks」 | 评分方案行切错或漏行 |
+| 理论卷选择题 10 题，题号连续，答案字母属于 A–D | 题号偏移，后面的答案全部错位 |
+| 「the diagram / the graph」类题干有插图 | 图被分到相邻的题 |
+| OCR 页数 = PDF 页数 | 结果解析错误 |
+| 清单中的每个考季 × 单元都有试卷与评分方案，或写明缺失原因 | 收集遗漏 |
+| CAIE 四科与已有 330 道精选题的行与备份逐行一致 | 新科目改坏了旧数据 |
+
+## 4. 阶段
+
+### 阶段 0:考纲与清单(不需要真题)
+
+1. 解析规格 PDF,生成 WPH 的 11 个内容主题、171 条考点、16 个 core practical 与实验技能小节，写入 `syllabus.json`;
+   核对考点总数为 171、CP 为 16。
+2. 两本教材的章与小节对应到主题，写入 chapters 表与 `data/sources/index.json`。
+3. 330 道精选题由 tagger 子 agent(Haiku,每批 20 题)补主题与考点。
+4. 生成真题清单(单元 × 考季，应有的试卷、评分方案、分数线、考官报告),作为收集与核对的依据。
+
+### 阶段 1:WPH11(Unit 1,正在学，5 月 7 日考)
+
+1. 试做一份(2023 年一月):切题、题图、评分方案转行、选择题答案、OCR、拆小问，全部校验通过后再批量处理。
+2. 其余约 21 份照同一流程处理;主题先按考点关键词与教材章节规则标注，拿不准的交给 tagger 复核。
+3. 课本 Book 1 的章末 Exam practice(11 处)拆成题，按文字与真题匹配：能对上原卷的题取原卷评分方案(与 CIE 力学练习册、
+   FM 练习册的做法相同),对不上的标「无评分方案」。用户的作业多出自这里，补上评分方案后可以直接批改。
+4. 页面与工具：刷题页、练习工作台、数据管理页、`qb.py`、`qbank.py paper WPH_j23_11` 可用;`tests/` 补 WPH 真题的流程;
+   重建两个 skill。
+5. 交付后可用于 Unit 1 的作业卷、模拟卷与 exam-paper-review 批改。
+
+### 阶段 2:WPH12、WPH13
+
+沿用阶段 1 的脚本。WPH13 是笔试形式的实验卷，题目以设计实验、读表、作图、不确定度为主，评分方案中的作图点需要对照原卷看;
+主题按 core practical 标注。在用户开始学 Unit 2 之前完成。
+
+### 阶段 3:WPH14、WPH15、WPH16
+
+同上，Book 2 的 Exam practice 一并处理。在用户开始学 Unit 4 之前完成。
+
+### 阶段 4(按额度决定，可选)
+
+- 对照原卷逐题审校(`fix_batches.py`,Haiku,每批 20 题):提高题干与评分方案文本的准确度。
+- 考官报告按题摘取常见失分，供批改与讲解参考。
+- 旧考纲(WPH01–06,2014–2018)只作为精选补充，不与新考纲真题混排。
+
+## 5. 用量估计
+
+按以往实测折算(输入 token 当量：输入 1、写缓存 1.25、读缓存 0.1、输出 5)。
+
+| 工作 | 执行者 | 估计 |
+|---|---|---|
+| 阶段 0–3 的脚本与入库 | 主会话(Opus) | 阶段 0+1 约一个会话;阶段 2、3 多为复用脚本，各约半个会话 |
+| OCR | PaddleOCR | 不占 Claude 额度;约 5000 页，后台运行数小时 |
+| 主题复核 | tagger(Haiku) | 每题约 2.7k(力学章节标签实测 292 题约 80 万);真题与精选题共约 2000 题，约 550 万 |
+| 对照原卷审校(阶段 4) | Haiku | 每题约 7.2 万(9702 批次实验,20 题一批);Unit 1 约 400 题约 2900 万，六单元约 1.2 亿 |
+
+## 6. 需要用户决定的事项
+
+1. **开始时间。** 建议现在开始阶段 0 与阶段 1(Unit 1 正在学，5 月 7 日考)。
+2. **真题来源。** Pearson 官网真题检索页的文件列表由浏览器端的检索服务(`l639t95u5a-dsn.algolia.net`,页面内置的公开只读 key)
+   加载，本环境的网络策略拦截了这个域名(2026-12-08 实测返回 403);PDF 本身在已放行的 qualifications.pearson.com 上。
+   PhysicsAndMathsTutor 对脚本请求返回的页面没有 IAL 物理的链接;papafy 只有规格与教学资料。两种做法：
+   - **(推荐)放行这个域名。** 开始时由 Claude 提出环境修改，用户批准后，脚本按单元列出全部考季的试卷、评分方案、分数线与
+     考官报告并下载，清单完整、可以重跑。加密的最近考季文件取不到，由用户另行提供。
+   - 用户在官网检索页按单元手动下载，打包上传到 release `book_blobs`,入库后按清单核对缺漏。
+3. **阶段 4 的审校额度。** 默认不做;需要时可先做 Unit 1。
+4. **旧考纲试卷。** 默认不收。
