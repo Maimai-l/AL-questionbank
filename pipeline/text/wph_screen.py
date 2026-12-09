@@ -171,6 +171,8 @@ def batches(a):
         for f in glob.glob(os.path.join(paths.RAW, "text_fix", "wph-*", "out", "batch_*.json")):
             seen |= {x["id"] for x in _json.load(open(f, encoding="utf-8"))}
         ids = [i for i in ids if i not in done and i not in seen]
+    if a.units:
+        ids = [i for i in ids if re.match(r"WPH_[a-z]\d\d_1(\d)", i).group(1) in a.units]
     if a.limit:
         ids = ids[:a.limit]
     out_dir = os.path.join(paths.RAW, "text_fix", a.out)
@@ -206,6 +208,7 @@ def main():
     p.add_argument("--limit", type=int)
     p.add_argument("--out", default="wph-q1")
     p.add_argument("--skip-done", action="store_true")
+    p.add_argument("--units", nargs="+", help="only these units, e.g. 1")
     p.set_defaults(fn=batches)
     a = ap.parse_args()
     a.fn(a)
