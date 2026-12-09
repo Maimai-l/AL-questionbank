@@ -9,7 +9,7 @@
 - Student Book 1 的 11 章 Exam practice 共 109 题入库(`WPH_sb1_chNN_qNN`,标签「精选」「Edexcel IAL Student Book 1」),
   33 题从 2009–2012 年旧规格原卷找到评分方案。
 - 单元 1–6 的试卷、评分方案与考官报告已全部下载到 `raw/wph/`(2019–2025 年 428 个、2026 年 48 个，均为原件，无第三方水印);WPH14–16 留给阶段 3。
-- 校对(阶段 4):题干免费筛查标出 80 题，已用 Haiku 校对 40 题(29 题改正，实测每题约 2 万当量);其余 40 题按用户安排分批做。
+- 校对(阶段 4):题干免费筛查标出 80 题，已用 Haiku 校对 56 题(39 题改正，实测每题约 2 万当量),WPH11 已全部校完;WPH12、WPH13 余 24 题。
   评分方案下一步先 OCR(免费)再筛查。
 - 待办：tagger 复核主题与考点(估算约 225 万当量，等用户决定)。
 
@@ -21,7 +21,7 @@ Density/Upthrust/Viscous Drag 17 页，`work_energy/` Work/Energy/Power 20 页)�
 `pipeline/books/sources.py` 为每份材料生成页图、页文本(PaddleOCR;书的正文页取教材页已校对的 `edx_ial_phy1` 章节)与分节索引
 `data/sources/index.json`;`qb.py` 与 skill 的 `qbank.py` 新增 `sources`、`source`、`pages` 三个命令，按书内页码或分节取页。
 
-- 待办：书的章末 Exam practice(11 章)、Checkpoint(45 处)与笔记的 Worked Example 还没有拆成题库题目;书中没有答案。
+- 书的章末 Exam practice 已入库(2026-12-08,109 题，见本文件开头);Checkpoint(45 处)与笔记的 Worked Example 还没有拆成题库题目;书中没有答案。
 - forces、kinematics 三份练习题 PDF 也已加入(`source` 列出每题的页码与题号);书的封面、目录、Glossary、Index 已 OCR。
   共 7 份材料，`data/sources/` 约 80 MB。kinematics_pmt_questions 有 5 页没有文字(空白或纯图页)。
 - skill 已改(`qbank.py` 与 exam-bank-pipeline 的 SKILL.md),需要重新上传。
