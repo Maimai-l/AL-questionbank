@@ -20,8 +20,7 @@ import argparse, json, os, sqlite3, sys
 
 from lib import paths
 
-sys.path.insert(0, os.path.join(paths.ROOT, "skills", "shared"))
-import qbank  # noqa: E402  the same page commands as the claude.ai skill, reading data/ instead of GitHub
+from lib import source_pages as qbank  # the same page commands as the claude.ai skill, reading data/
 from lib.db import connect, tag_clause, tags_of
 
 DB = paths.DB

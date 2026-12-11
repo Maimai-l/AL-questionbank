@@ -545,7 +545,7 @@ python3 pipeline/tags/chapter_labels.py apply pipeline/tags/labels_mech.json --s
 
 ```bash
 python3 pipeline/books/workbook_questions.py --write             # 145 题：题图、OCR 题干与插图、标签
-python3 skills/shared/get_paper.py <31 份 qp 与 ms> --out raw/mwb_papers
+python3 <study-plugin>/shared/get_paper.py <31 份 qp 与 ms> --out raw/mwb_papers   # Maimai-l/study-plugin 仓库
 python3 pipeline/books/workbook_questions.py --schemes --write   # 按出处补评分细则与原卷分值
 python3 pipeline/text/split_parts.py --syllabus 9709 --write
 ```
@@ -638,7 +638,7 @@ python3 pipeline/text/fix_batches.py verify raw/text_fix/wph-q2/out/batch_01.jso
 
 ```bash
 cp <练习册>.pdf raw/textbooks/cie_fm_wb.pdf
-python3 skills/shared/get_paper.py 9231_s20_qp_31 9231_s20_ms_31 ... --out raw/fm_papers   # 2020 年 4 份卷
+python3 <study-plugin>/shared/get_paper.py 9231_s20_qp_31 9231_s20_ms_31 ... --out raw/fm_papers   # 2020 年 4 份卷
 cp raw/fm_papers/*_qp_* raw/pdf/; cp raw/fm_papers/*_ms_* raw/ms/
 python3 pipeline/db/add_papers.py add --write
 python3 pipeline/ocr/ocr.py raw/new_papers/questions.json data/img9231 raw/ocr/q_9231_2020.jsonl 4 --pack 10 --figures data/img9231/fig
