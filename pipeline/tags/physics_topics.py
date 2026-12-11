@@ -16,7 +16,8 @@ best syllabus-model match inside the chosen section.
 Paper 1 and 2 questions compete among sections 1-11, paper 4 among 12-25 and paper
 5 among 2-25: a planning question always talks about uncertainty and measurement,
 so section 1 would win every time. Paper 1 is scored on the question alone (its
-scheme is a letter). Rows whose topic_source is 'model' are left alone.
+scheme is a letter). Rows whose topic_source is 'model' are left alone, and so are the
+workbook's ('workbook': cie_workbook.py places them by their chapter).
 
 The 2021 papers were set on the 2019-2021 syllabus, whose A Level part still had
 communication (amplitude modulation, analogue and digital transmission) and
@@ -110,7 +111,7 @@ def main():
     con = sqlite3.connect(paths.DB)
     clf = Classifier(con)
     rows = con.execute("SELECT id, component, question_text, ms_text, topic, year FROM questions "
-                       "WHERE syllabus = '9702' AND COALESCE(topic_source, '') != 'model'").fetchall()
+                       "WHERE syllabus = '9702' AND COALESCE(topic_source, '') NOT IN ('model', 'workbook')").fetchall()
     upd, moved = [], 0
     for qid, comp, text, ms, old, year in rows:
         r = clf.classify(text or "", ms, comp, year)

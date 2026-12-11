@@ -27,10 +27,12 @@ chapter; 33 carry the scheme of the past paper they come from, named in topic_no
 330 more Edexcel physics questions (220 end-of-chapter questions of Hodder's
 Edexcel A Level Physics 1, ids WPH_hb1_ch03_q11, no mark scheme; 94 kinematics questions,
 WPH_kpmt_*/WPH_ktop_* without schemes and 56 multiple choice WPH_kmcq_* with answers;
-16 force questions WPH_frc_*), and
+16 force questions WPH_frc_*),
 145 9709 paper 4 questions from a mechanics workbook (9709_mwb_ch05_q03, 139 with the
-scheme of their source paper). Figures in their text are images under imgWPH/fig/ and
-img9709/fig/. Question and scheme text was checked against the original papers
+scheme of their source paper), and the 108 exam-style questions of the Cambridge 9702
+Physics Workbook (Sang & Jones; 9702_pwb_ch05_q02, chP1/chP2 for the practical-skills
+chapters, component 2 or 4 by level, topic from the chapter; no answers). Figures in their
+text are images under imgWPH/fig/, img9709/fig/ and img9702/fig/. Question and scheme text was checked against the original papers
 (not yet for 9702: its text is OCR or, where q_quality is partial, the PDF text layer);
 diagrams are described in the text only, so look at the PDF when a question has one
 (has_diagram = 1). Mark scheme text is the scheme as printed, split by question.
@@ -48,7 +50,8 @@ is mapped to a syllabus topic: list with --topic to find the chapter for a weak 
 Source material (data/sources/, index.json) can be read page by page without caie.db:
 the scanned Edexcel IAL Physics Student Book 1 (edx_ial_phy1, 228 pages, with the
 owner's handwritten notes; page numbers are the printed ones, --pdf for PDF pages),
-two Save My Exams revision notes (sme_density_upthrust_viscous_drag,
+the Cambridge 9702 Physics Workbook (cie_phy_wb, 289 pages: exercises and exam-style
+questions per chapter), two Save My Exams revision notes (sme_density_upthrust_viscous_drag,
 sme_work_energy_power) and the practice PDFs. `pages` prints each page's text (OCR,
 formulas in LaTeX) and the address of its page image; --save DIR writes the page
 images and a markdown file. `source` lists chapters, sections, end-of-chapter exam

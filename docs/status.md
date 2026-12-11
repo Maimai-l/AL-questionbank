@@ -1,3 +1,11 @@
+## CIE Physics 练习册(2026-12-11)
+
+- 用户在 release 上传的 9702 练习册(Sang & Jones,2020,289 页扫描，无答案)入库：33 章的章末 EXAM-STYLE QUESTIONS 共 108 题，
+  题图、OCR 题干(带插图)、总分与小问分值(107 题小问齐全)、按章标注的考点，标签「精选」「CIE Physics 练习册」。
+  做法见 `docs/pipeline.md`「CIE Physics 练习册」。
+- 全书按页可读(`data/sources/9702/workbook/`,`qb.py pages cie_phy_wb`),章内 Exercise 没有入库。
+- 待办：题干未逐题校对；没有评分方案(书中无答案，也未与真题匹配)。
+
 ## Edexcel IAL 物理考纲与 WPH11–13 真题(2026-12-08)
 
 按 `docs/wph-plan.md` 完成阶段 0、1、2(做法见 `docs/pipeline.md` 的「Edexcel IAL 物理真题(2026-12-08)」):

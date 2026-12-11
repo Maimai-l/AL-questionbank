@@ -1,5 +1,5 @@
 {
- "_doc": "data/sources/ 下的原始材料，按页可取。sources.py build 读这份表。printed_offset:书内页码 = PDF 页码 - offset;roman_offset:前言罗马页码 = PDF 页码 - roman_offset(只用于 printed 小于 1 的页)。ocr:raw/book_ocr/ 下的目录名。book:页文本取自 data/books/<book> 的章节(按 <!-- page N --> 切页),book_shift 为本 PDF 页码与那份扫描的差。",
+ "_doc": "data/sources/ 下的原始材料，按页可取。sources.py build 读这份表。printed_offset:书内页码 = PDF 页码 - offset;roman_offset:前言罗马页码 = PDF 页码 - roman_offset(只用于 printed 小于 1 的页)。ocr:raw/book_ocr/ 下的目录名。book:页文本取自 data/books/<book> 的章节(按 <!-- page N --> 切页),book_shift 为本 PDF 页码与那份扫描的差。 table:练习册的章节表 tables/<table>.json(cie_workbook.py 写出),分节取自它。",
  "sources": [
   {
    "id": "sme_density_upthrust_viscous_drag",
@@ -77,6 +77,19 @@
    "title": "Kinematics 选择题(2002–2010 年考季，文末有答案表)",
    "ocr": "src_kinematics_mcq",
    "added": "2026-11-25"
+  },
+  {
+   "id": "cie_phy_wb",
+   "exam": "9702",
+   "dir": "9702/workbook",
+   "file": null,
+   "pdf": "cie_phy_wb.pdf",
+   "kind": "book",
+   "title": "Physics for Cambridge International AS & A Level Workbook(David Sang、Graham Jones 著，剑桥大学出版社 2020;扫描本，书中没有答案)",
+   "printed_offset": 11,
+   "ocr": "cie_phy_wb",
+   "table": "cie_phy_wb",
+   "added": "2026-12-11"
   }
  ]
 }

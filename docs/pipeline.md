@@ -754,6 +754,34 @@ python3 pipeline/text/split_parts.py --syllabus WPH --write
   门槛 0.6(实测对的匹配都在 0.68 以上，错的在 0.55 以下)。单分选择题不匹配：题干短，且对上题干的两题选项顺序与原卷不同。
   评分方案的题号改写为课本题号，出处写在 `topic_note`;用到的旧卷评分方案复制到 `data/papers/`。
 
+## CIE Physics 练习册(2026-12-11)
+
+```bash
+gh api -H "Accept: application/octet-stream" repos/Maimai-l/AL-questionbank/releases/assets/864150787 > raw/textbooks/cie_phy_wb.pdf
+python3 -I pipeline/books/ocr_book_pages.py ocr raw/textbooks/cie_phy_wb.pdf cie_phy_wb --from 1 --to 289 --chunk 73
+python3 -I pipeline/books/cie_workbook.py patch-pdf          # OCR 读空的整块区域单独裁出
+python3 -I pipeline/books/ocr_book_pages.py ocr raw/book_questions/cie_phy_wb/cie_phy_wb_patch.pdf cie_phy_wb_patch --from 1 --to 1
+python3 -I pipeline/books/cie_workbook.py extract
+python3 pipeline/books/cie_workbook.py add --write
+python3 pipeline/text/split_parts.py --syllabus 9702 --write
+python3 -I pipeline/books/sources.py build --id cie_phy_wb
+```
+
+- 书：Sang & Jones 的 9702 练习册(2020),289 页扫描、无答案。只入库各章末的 EXAM-STYLE QUESTIONS(108 题,
+  `9702_pwb_chNN_qNN`,标签「精选」「CIE Physics 练习册」,`year` 2020、`month` 0、`series` pwb);Exercise 不计分，按页阅读。
+- 切题：用 PaddleOCR 的版面块，从章末标题读到章尾，去掉右侧侧栏(块起点在页宽 70% 以右)。题从「N ...」起到 `[Total: n]` 止;
+  OCR 漏掉题号的 9 处，按「`[Total]` 之后的内容是下一题」处理。小问标号只认下一个应出现的(a 之后是 b,字母内 i、ii…),
+  并补回两种明显漏掉的：第一个标号就是 b(前面补 a),ii 之后又出现 i(前面补下一个字母)。
+- 分值：OCR 只读到约四分之一的 `[n]`。把分值栏单独裁成窄条再交 PaddleOCR 不可行(模型把窄条当成图片，70 页只读出 9 处)。
+  改为在页图(扫描原分辨率，约 288 dpi)上找：每行墨迹到达框右缘时，从 `]` 向左找到 `[`,中间是数字;数字用 OCR 已读到的 158 处
+  `[n]`、`[Total: n]` 作模板按最近距离识别。`[` 的判定要求竖线在最左侧(否则数字 1 会被当成 `[`)。结果：598 处，与 OCR 已读的 158 处
+  全部一致;按题核对「各小问之和 = Total」108 题中 107 题吻合(余下 1 题是 OCR 把 iii 读成 ii,只记总分)。
+- 题图：每题在各页所占的行裁出纵向拼接，右缘取到分值的右端;插图另存 `data/img9702/fig/`。第 27 章第 2 题的整块文字 OCR 读成空，
+  `patch-pdf` 把该区域单独裁成一页重读后替换。
+- 考点：按章对应 9702 考纲的节(`CHAPTERS`);一章对应两节时用 `physics_topics.py` 的分类器在两节里选，小节取考纲模型在该节内的最佳;
+  `topic_source` 为 `workbook`,`physics_topics.py` 不再改这些行。实验技能两章(P1、P2)记在第 1 节。
+- 写入前后逐行比对：只新增 108 行，原有各行未变。
+
 ## 子 agent 批次大小实验(2026-11-14)
 
 问题：审校批次每批放几题最省钱、质量又不下降。做法：同一组 40 道 9702 题(卷 2、4、5,含 4 处已核实的错误)

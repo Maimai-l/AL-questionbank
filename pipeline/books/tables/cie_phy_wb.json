@@ -1,0 +1,233 @@
+[
+ {
+  "chapter": "01",
+  "title": "Kinematics: describing motion",
+  "page_from": 12,
+  "page_to": 18,
+  "exam_from": 17
+ },
+ {
+  "chapter": "02",
+  "title": "Accelerated motion",
+  "page_from": 19,
+  "page_to": 26,
+  "exam_from": 25
+ },
+ {
+  "chapter": "03",
+  "title": "Dynamics: explaining motion",
+  "page_from": 27,
+  "page_to": 33,
+  "exam_from": 32
+ },
+ {
+  "chapter": "04",
+  "title": "Forces: vectors and moments",
+  "page_from": 34,
+  "page_to": 40,
+  "exam_from": 39
+ },
+ {
+  "chapter": "05",
+  "title": "Work, energy and power",
+  "page_from": 41,
+  "page_to": 48,
+  "exam_from": 47
+ },
+ {
+  "chapter": "06",
+  "title": "Momentum",
+  "page_from": 49,
+  "page_to": 54,
+  "exam_from": 53
+ },
+ {
+  "chapter": "07",
+  "title": "Matter and materials",
+  "page_from": 55,
+  "page_to": 60,
+  "exam_from": 59
+ },
+ {
+  "chapter": "08",
+  "title": "Electric current, potential difference and resistance",
+  "page_from": 61,
+  "page_to": 66,
+  "exam_from": 66
+ },
+ {
+  "chapter": "09",
+  "title": "Kirchhoff's laws",
+  "page_from": 67,
+  "page_to": 74,
+  "exam_from": 73
+ },
+ {
+  "chapter": "10",
+  "title": "Resistance and resistivity",
+  "page_from": 75,
+  "page_to": 81,
+  "exam_from": 81
+ },
+ {
+  "chapter": "11",
+  "title": "Practical circuits",
+  "page_from": 82,
+  "page_to": 91,
+  "exam_from": 90
+ },
+ {
+  "chapter": "12",
+  "title": "Waves",
+  "page_from": 92,
+  "page_to": 101,
+  "exam_from": 100
+ },
+ {
+  "chapter": "13",
+  "title": "Superposition of waves",
+  "page_from": 102,
+  "page_to": 111,
+  "exam_from": 110
+ },
+ {
+  "chapter": "14",
+  "title": "Stationary waves",
+  "page_from": 112,
+  "page_to": 122,
+  "exam_from": 121
+ },
+ {
+  "chapter": "15",
+  "title": "Atomic structure and particle physics",
+  "page_from": 123,
+  "page_to": 132,
+  "exam_from": 131
+ },
+ {
+  "chapter": "P1",
+  "title": "Practical skills at AS Level",
+  "page_from": 133,
+  "page_to": 143,
+  "exam_from": 142
+ },
+ {
+  "chapter": "16",
+  "title": "Circular motion",
+  "page_from": 144,
+  "page_to": 151,
+  "exam_from": 150
+ },
+ {
+  "chapter": "17",
+  "title": "Gravitational fields",
+  "page_from": 152,
+  "page_to": 161,
+  "exam_from": 159
+ },
+ {
+  "chapter": "18",
+  "title": "Oscillations",
+  "page_from": 162,
+  "page_to": 173,
+  "exam_from": 171
+ },
+ {
+  "chapter": "19",
+  "title": "Thermal physics",
+  "page_from": 174,
+  "page_to": 184,
+  "exam_from": 182
+ },
+ {
+  "chapter": "20",
+  "title": "Ideal gases",
+  "page_from": 185,
+  "page_to": 190,
+  "exam_from": 189
+ },
+ {
+  "chapter": "21",
+  "title": "Uniform electric fields",
+  "page_from": 191,
+  "page_to": 195,
+  "exam_from": 194
+ },
+ {
+  "chapter": "22",
+  "title": "Coulomb's law",
+  "page_from": 196,
+  "page_to": 203,
+  "exam_from": 202
+ },
+ {
+  "chapter": "23",
+  "title": "Capacitance",
+  "page_from": 204,
+  "page_to": 213,
+  "exam_from": 212
+ },
+ {
+  "chapter": "24",
+  "title": "Magnetic fields and electromagnetism",
+  "page_from": 214,
+  "page_to": 219,
+  "exam_from": 218
+ },
+ {
+  "chapter": "25",
+  "title": "Motion of charged particles",
+  "page_from": 220,
+  "page_to": 230,
+  "exam_from": 228
+ },
+ {
+  "chapter": "26",
+  "title": "Electromagnetic induction",
+  "page_from": 231,
+  "page_to": 238,
+  "exam_from": 236
+ },
+ {
+  "chapter": "27",
+  "title": "Alternating currents",
+  "page_from": 239,
+  "page_to": 244,
+  "exam_from": 243
+ },
+ {
+  "chapter": "28",
+  "title": "Quantum physics",
+  "page_from": 245,
+  "page_to": 252,
+  "exam_from": 251
+ },
+ {
+  "chapter": "29",
+  "title": "Nuclear physics",
+  "page_from": 253,
+  "page_to": 260,
+  "exam_from": 258
+ },
+ {
+  "chapter": "30",
+  "title": "Medical imaging",
+  "page_from": 261,
+  "page_to": 269,
+  "exam_from": 268
+ },
+ {
+  "chapter": "31",
+  "title": "Astronomy and cosmology",
+  "page_from": 270,
+  "page_to": 275,
+  "exam_from": 274
+ },
+ {
+  "chapter": "P2",
+  "title": "Practical skills at A Level",
+  "page_from": 276,
+  "page_to": 282,
+  "exam_from": 281
+ }
+]
