@@ -11,10 +11,12 @@
 
 ## claude.ai 上的 skill(study 插件)
 
-skill 都在 claude.ai 的 study 插件里(调用名 `study:exam-paper-review` 等),源文件在 `skills/study/`,
-exam-bank-pipeline 与 exam-paper-review 的共用脚本在 `skills/shared/`(下载试卷、去水印、按题取文本，不依赖仓库)。
-改完在 `skills/study/.claude-plugin/plugin.json` 升版本号，运行 `python3 skills/build.py`,把 `exports/study-plugin.zip`
-交给用户在 claude.ai 上传。SKILL.md 正文为英文，由用户改定，修改时保留其写法。`skills/shared/strip_watermark.py` 与 `pipeline/fetch/` 的那份一起改。
+skill 都在 claude.ai 的 study 插件里(调用名 `study:exam-paper-review` 等)。插件源文件在私有仓库 Maimai-l/study-plugin,
+本仓库不再存放插件；修改时把该仓库加进会话(可推送),按其 README「怎么改」做：在最新 main 上改、升版本号、`python3 build.py`、
+直接推 main,被拒就 rebase 后重推，不强推。
+- `pipeline/fetch/strip_watermark.py` 与 study-plugin 的 `shared/strip_watermark.py` 一起改;`lib/source_pages.py` 与
+  study-plugin 的 `shared/qbank.py` 中按页取材料的部分一起改。
+- 改了 `caie.db` 的结构或 data 分支的路径，同一次改动里到 study-plugin 改 `shared/qbank.py` / `shared/get_paper.py` 并推送。
 
 ## 文档
 

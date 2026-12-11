@@ -54,8 +54,7 @@ Density/Upthrust/Viscous Drag 17 页，`work_energy/` Work/Energy/Power 20 页)�
 4. **9702 其他**:22 题 KaTeX 无法渲染(`latex_fix_batches.py`,约 3 批);主题准确率约 86%,需要时用 tagger 复核。
 5. **精选题**:Kinematics 的 WPH_kpmt 是 CIE 9702 卷 2 式题，原卷未认出(题库 9702 只有 2021 年起);需要时可像力学练习册那样
    下载早年 9702 原卷按文字匹配补评分细则。Hodder、ktop、frc 原件没有答案。
-6. **skill**:study 插件的源文件已进仓库(`skills/study/`,`skills/build.py` 打出 `exports/study-plugin.zip`);
-   0.5.1(2026-12-08)更新了 qbank.py 的 WPH 说明，待用户上传。
+6. **skill**:study 插件 2026-12-11 迁出到私有仓库 Maimai-l/study-plugin(连同历史),本仓库不再存放插件。
 
 ## Forces 练习题(2026-11-26)
 
@@ -197,5 +196,5 @@ python3 sync.py push -m "<说明>"
 | 导出 ZIP | `exports/` | 无:由 `pipeline/export/` 的脚本重新生成 |
 | 教材与练习册 PDF | `raw/textbooks/`(edx_ial_phy1/2、hodder_edx_al1、cie_mech_wb、9702 等) | Edexcel 教材与 Hodder 书在 release(Maimai-l/blender-workspace 的 temp-blobs,见 `docs/pipeline.md`);力学练习册是用户上传的，重做时要请用户再给 |
 | 教材 OCR 页与校对批次 | `raw/book_ocr/`、`raw/book_proof/` | 无:章节在 data 分支，校对改正记在 `pipeline/books/book_fixes.jsonl`,可重放 |
-| 力学练习册的原卷 | `raw/mwb_papers/`(2016–2020 年 31 份 qp/ms) | 无:用 `skills/shared/get_paper.py` 重新下载;评分细则已写入数据库 |
+| 力学练习册的原卷 | `raw/mwb_papers/`(2016–2020 年 31 份 qp/ms) | 无:用 study-plugin 的 `shared/get_paper.py` 重新下载;评分细则已写入数据库 |
 | 分类与 OCR 缓存 | `raw/labels/`、`raw/ocr/` | 无:标签存在 `pipeline/tags/labels_mech_result.json`;OCR 结果已写入数据库 |

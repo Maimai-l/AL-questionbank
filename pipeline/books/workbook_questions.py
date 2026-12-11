@@ -18,7 +18,7 @@ component 4, series "mwb", year from the source paper, topic from the chapter
 workbook has none.
 
 --schemes fills the mark schemes from the source papers: the 31 question papers and
-schemes named in the sources, downloaded to raw/mwb_papers with skills/shared/get_paper.py;
+schemes named in the sources, downloaded to raw/mwb_papers with shared/get_paper.py of Maimai-l/study-plugin;
 the workbook question is matched to the paper's question by shared words (split_qp.py
 splits the paper), and the 2016-2020 scheme table (old_scheme) gives that question's
 block. ms_pdf points at raw/mwb_papers (the PDFs are not in data/).

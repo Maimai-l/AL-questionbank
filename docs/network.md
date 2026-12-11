@@ -23,7 +23,7 @@
 | `www.exampaperspractice.co.uk` | 同上的备选来源(文件名带时间戳，如 `IAL_PHYSICS_2026_June_U1_QP_1787503211433.pdf`),目前不用 | — | 可访问(2026-12-08 加入白名单后) |
 | `papafy.com` `pmt.physicsandmathstutor.com` `www.physicsandmathstutor.com` | Edexcel 资料的备选来源;对脚本请求返回的页面没有 IAL 物理 PDF 链接，目前不用 | — | 可访问 |
 | `cdn.jsdelivr.net` | KaTeX 的备用加载源,页面已内置离线副本 | `assets/*.html` | 可访问 |
-| `raw.githubusercontent.com` | 复习页嵌入的字体(google/fonts 仓库的 Noto Sans SC、JetBrains Mono 与 OFL 许可),首次 build 时下载到 `raw/fonts/`;claude.ai 的 skill 从本仓库 data 分支取 `caie.db` 与 `papers/` | `pipeline/explain/concept_pages.py`、`skills/shared/get_paper.py`、`qbank.py` | 可访问(2026-10-10) |
+| `raw.githubusercontent.com` | 复习页嵌入的字体(google/fonts 仓库的 Noto Sans SC、JetBrains Mono 与 OFL 许可),首次 build 时下载到 `raw/fonts/`;claude.ai 的 skill 从本仓库 data 分支取 `caie.db` 与 `papers/` | `pipeline/explain/concept_pages.py`、study-plugin 的 `shared/get_paper.py`、`shared/qbank.py` | 可访问(2026-10-10) |
 
 白名单在 [allowed-domains.txt](allowed-domains.txt):一行一个域名(不是 URL),`*` 为通配,
 可整份复制到环境设置的允许域名中。上表增删站点时同步修改该文件。`bestexamhelp.com` 虽已由
