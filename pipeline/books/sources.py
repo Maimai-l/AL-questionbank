@@ -5,7 +5,8 @@
     python3 pipeline/books/sources.py check
 
 The sources are listed in pipeline/books/sources.json: revision notes, a scanned
-student book, and the practice PDFs whose questions are in the bank. For each
+student book, a scanned workbook (its chapters from tables/<table>.json, which
+cie_workbook.py writes), and the practice PDFs whose questions are in the bank. For each
 one `build` writes, under data/sources/<dir>/:
 
     pages/<id>/p0045.jpg      every page, 150 dpi JPEG (quality 60)
@@ -201,6 +202,25 @@ def book_sections(s, texts):
     return sort_sections(out)
 
 
+def workbook_sections(s):
+    """Chapters and their exam-style questions from tables/<table>.json (cie_workbook.py),
+    and the bank's questions cut from the book."""
+    table = json.load(open(os.path.join(HERE, "tables", s["table"] + ".json"), encoding="utf-8"))
+    out = []
+    for ch in table:
+        title = f"{ch['chapter'].lstrip('0')} {ch['title']}"
+        out.append(span(s, "chapter", title, ch["page_from"], ch["page_to"], chapter=ch["chapter"]))
+        if ch.get("exam_from"):
+            out.append(span(s, "exam_practice", f"{title} Exam-style questions", ch["exam_from"], ch["page_to"]))
+    con = sqlite3.connect(paths.DB)
+    for qid, q, marks, pages in con.execute("SELECT id, q, marks, qp_pages FROM questions WHERE qp_pdf = ? "
+                                            "ORDER BY id", (s["pdf"],)):
+        ps = [p + 1 for p in json.loads(pages or "[]")]
+        if ps:
+            out.append(span(s, "question", f"第 {q} 题", min(ps), max(ps), qid=qid, marks=marks))
+    return sort_sections(out)
+
+
 def notes_sections(s, texts, pdf):
     """Save My Exams notes: the sections listed on the contents page, and worked examples."""
     import pymupdf
@@ -270,7 +290,9 @@ def build_one(s, images=True):
              for no in range(1, n + 1)]
     with open(os.path.join(outdir, f"{s['id']}.pages.json"), "w", encoding="utf-8") as f:
         json.dump({"id": s["id"], "pages": pages}, f, ensure_ascii=False, indent=0)
-    if s["kind"] == "book":
+    if s.get("table"):
+        secs = workbook_sections(s)
+    elif s["kind"] == "book":
         secs = book_sections(s, texts)
     elif s["kind"] == "notes":
         secs = notes_sections(s, texts, pdf)
