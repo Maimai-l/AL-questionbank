@@ -52,6 +52,9 @@ SETS = {
     "dupq": {"dir": "fluids", "pdf": "density_upthrust_pmt_qp.pdf", "added": "2026-12-12",
              "name": "PMT IAL Questions by Topic: Density and Upthrust",
              "tags": ["精选", "WPH Fluids", "PMT IAL Questions by Topic: Density and Upthrust"]},
+    "hkq": {"dir": "materials", "pdf": "hooke_youngs_pmt_qp.pdf", "added": "2026-12-12",
+            "name": "PMT IAL Questions by Topic: Hooke's Law and Young's Modulus",
+            "tags": ["精选", "WPH Materials", "PMT IAL Questions by Topic: Hooke's Law and Young's Modulus"]},
 }
 QNUM = re.compile(r"^\s*Q(\d{1,2})\.\s*")
 TOTAL = re.compile(r"\(\s*Total\s+for\s+question\s*=\s*(\d+)\s*marks?\s*\)", re.I)

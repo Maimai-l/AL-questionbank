@@ -1,7 +1,8 @@
-## Fluids 真题专题汇编(2026-12-12)
+## PMT 真题专题汇编(2026-12-12)
 
-- 用户提供的两份 PMT「Questions by Topic」(Fluids、Density and Upthrust)共 8 题，全部是题库已有的 WPH11 2019–2020 年真题，
-  未新增题目，只给 8 道原题加了「精选」「WPH Fluids」与文件标签；两份文件按页可读(`data/sources/WPH/fluids/`)。
+- 用户提供的三份 PMT「Questions by Topic」(Fluids、Density and Upthrust、Hooke's Law and Young's Modulus)共 15 题，
+  全部是题库已有的 WPH11 2019–2020 年真题，未新增题目，只给原题加了「精选」「WPH Fluids」/「WPH Materials」与文件标签；
+  三份文件按页可读(`data/sources/WPH/fluids/`、`data/sources/WPH/materials/`)。
 
 ## CIE Physics 练习册(2026-12-11)
 

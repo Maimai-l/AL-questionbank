@@ -110,6 +110,16 @@
    "title": "Density and Upthrust - Questions by Topic(PMT,Edexcel IAL Physics;4 题均为 WPH11 2019 年真题，题库已有)",
    "ocr": "src_density_upthrust_pmt_qp",
    "added": "2026-12-12"
+  },
+  {
+   "id": "hooke_youngs_pmt_qp",
+   "exam": "WPH",
+   "dir": "WPH/materials",
+   "file": "hooke_youngs_pmt_qp.pdf",
+   "kind": "questions",
+   "title": "Hooke's Law and Young's Modulus - Questions by Topic(PMT,Edexcel IAL Physics;7 题均为 WPH11 2019–2020 年真题，题库已有)",
+   "ocr": "src_hooke_youngs_pmt_qp",
+   "added": "2026-12-12"
   }
  ]
 }
