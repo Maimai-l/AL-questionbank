@@ -90,6 +90,26 @@
    "ocr": "cie_phy_wb",
    "table": "cie_phy_wb",
    "added": "2026-12-11"
+  },
+  {
+   "id": "fluids_pmt_qp",
+   "exam": "WPH",
+   "dir": "WPH/fluids",
+   "file": "fluids_pmt_qp.pdf",
+   "kind": "questions",
+   "title": "Fluids - Questions by Topic(PMT,Edexcel IAL Physics;4 题均为 WPH11 2019–2020 年真题，题库已有)",
+   "ocr": "src_fluids_pmt_qp",
+   "added": "2026-12-12"
+  },
+  {
+   "id": "density_upthrust_pmt_qp",
+   "exam": "WPH",
+   "dir": "WPH/fluids",
+   "file": "density_upthrust_pmt_qp.pdf",
+   "kind": "questions",
+   "title": "Density and Upthrust - Questions by Topic(PMT,Edexcel IAL Physics;4 题均为 WPH11 2019 年真题，题库已有)",
+   "ocr": "src_density_upthrust_pmt_qp",
+   "added": "2026-12-12"
   }
  ]
 }

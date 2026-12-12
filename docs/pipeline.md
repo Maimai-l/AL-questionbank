@@ -754,6 +754,19 @@ python3 pipeline/text/split_parts.py --syllabus WPH --write
   门槛 0.6(实测对的匹配都在 0.68 以上，错的在 0.55 以下)。单分选择题不匹配：题干短，且对上题干的两题选项顺序与原卷不同。
   评分方案的题号改写为课本题号，出处写在 `topic_note`;用到的旧卷评分方案复制到 `data/papers/`。
 
+## Fluids 真题专题汇编(2026-12-12)
+
+```bash
+python3 -I pipeline/books/topic_questions.py extract
+python3 pipeline/books/topic_questions.py add --write
+python3 -I pipeline/books/sources.py build --id fluids_pmt_qp --id density_upthrust_pmt_qp
+```
+
+- PMT「Questions by Topic」两份(Fluids 4 页、Density and Upthrust 6 页),扫描无文字层，版式同 Kinematics 的 ktop。
+  页面 OCR 保留版面块，按「Qn.」到「(Total for question = n marks)」切题;OCR 漏掉题号时以 Total 之后的内容为下一题。
+- 切出的题先与库中 WPH 题按词重合度(Jaccard)比对，≥ 0.5 视为重复：8 题全部对上 WPH11 2019–2020 年真题(0.74–0.91,分值一致),
+  不另入库，只给原题加标签。以后同类文件也照此处理，新题才入库(`WPH_<series>_qNN`)。
+
 ## CIE Physics 练习册(2026-12-11)
 
 ```bash
