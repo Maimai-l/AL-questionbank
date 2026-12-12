@@ -1,3 +1,8 @@
+## Fluids 真题专题汇编(2026-12-12)
+
+- 用户提供的两份 PMT「Questions by Topic」(Fluids、Density and Upthrust)共 8 题，全部是题库已有的 WPH11 2019–2020 年真题，
+  未新增题目，只给 8 道原题加了「精选」「WPH Fluids」与文件标签；两份文件按页可读(`data/sources/WPH/fluids/`)。
+
 ## CIE Physics 练习册(2026-12-11)
 
 - 用户在 release 上传的 9702 练习册(Sang & Jones,2020,289 页扫描，无答案)入库：33 章的章末 EXAM-STYLE QUESTIONS 共 108 题，
