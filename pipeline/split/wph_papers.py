@@ -15,7 +15,7 @@ extract  splits each question paper and its mark scheme, checks them against eac
          data/imgWPH/WPH_j23_11_q05.png and writes raw/wph/work/<paper>.json and
          raw/wph/work/ocr_input.json (the images ocr.py has not read yet).
 add      writes the rows (replacing those of the same papers) and copies the PDFs to
-         data/papers/. Dry run unless --write.
+         data/papers/ (with the examiner report, raw/wph/er/WPH_j23_er_14.pdf, where there is one). Dry run unless --write.
 
 Question paper. Section A of units 1, 2, 4 and 5 is ten multiple-choice questions; the
 rest are structured. A question starts at its number in the left margin ("11<tab>A stone
@@ -405,6 +405,13 @@ MATH_GLYPHS = str.maketrans({"ቀ": "(", "ቁ": ")", "ඥ": "√", "൫": "(", "
                              "\uf0bb": "≈", "\uf0ae": "→"})
 
 
+def stem_line(l):
+    """A line of the question repeated in the scheme, in shaded rows above each part's answer
+    (purple PlusJakartaSans, the scheme's heading style; WPH14 January 2026 1A)."""
+    sp = [x for x in l["spans"] if x["text"].strip()]
+    return bool(sp) and all(x["color"] == 0x512EAB and x["font"].startswith("PlusJakartaSans") for x in sp)
+
+
 def split_ms(path):
     """{n: {"parts": {label: total}, "rows": [...], "total": int|None, "answer": letter|None}}."""
     import pymupdf
@@ -422,9 +429,12 @@ def split_ms(path):
                 continue
             for l in b["lines"]:
                 t = fold_math(line_text(l), doubled).strip()
+                if t and stem_line(l) and not re.match(r"(Questio|Number|Answer|Additional|Marks?$|Total for|\(?\d{1,2}\)?$)", t):
+                    continue
                 if t:
                     t = re.sub(r"^(\*?\s*\d{1,2})\(([a-h])\(", r"\1(\2)(", t)    # "12(b(i)" (June 2022)
                     t = re.sub(r"^(\*?\s*\d{1,2}\([a-h]\))\(\s+([ivx]+)\)", r"\1(\2)", t)   # "17(b)( i)" (June 2026)
+                    t = re.sub(r"^(\*?\s*\d{1,2})([a-h])\)", r"\1(\2)", t)    # "19d)" (January 2026 1A)
                     if t.replace(" ", "") in ("Question", "QuestionNumber"):   # "Questio n" (October 2021)
                         t = t.replace(" ", "").replace("nN", "n N")
                     ls.append((l["bbox"][0], l["bbox"][1], l["bbox"][2], l["bbox"][3], t))
@@ -438,7 +448,8 @@ def split_ms(path):
         # under "Question" (answers start 40+ pt to its right); a "(1)" left of "Mark" is one
         # mark, a "(3)" or "3" under "Mark" is the part's total (x 442-520 over the years)
         # (the first header of the page: tables inside an answer have their own "Mark")
-        hq = next((x0 for x0, y0, x1, y1, t in ls if t in ("Question", "Question Number") and x0 < 200), None)
+        # ("Questio" / "n" / "Number" in a narrow column, WPH14 January 2026 1A)
+        hq = next((x0 for x0, y0, x1, y1, t in ls if t in ("Question", "Question Number", "Questio") and x0 < 200), None)
         hm = next((x0 for x0, y0, x1, y1, t in ls if t in ("Mark", "Marks") and x0 > 300), None)
         xs = sorted({round(x0) for x0, y0, x1, y1, t in ls if x0 > 380 and re.fullmatch(r"\(?\d{1,2}\)?", t)})
         if hq is not None and hm is not None:
@@ -462,6 +473,17 @@ def split_ms(path):
                     a = ls[nxt]
                     ls[nxt] = (a[0], a[1], a[2], a[3], a[4][1:].strip())
         ls = [r for r in ls if r[4]]
+        # an answer holding a built-up fraction ("The only correct answer is A (40 × 2π / 360)",
+        # WPH14 June 2025) is as tall as the fraction and starts above the number of its row,
+        # even level with the column headings: move it, and the other pieces of the fraction
+        # (the lines that also start above that number and end below it), to the number it spans
+        for x0, y0, x1, y1, t in list(ls):
+            if y1 - y0 > 25 and MCQ_ANSWER.match(t):
+                ny = next((r[1] for r in ls if r[0] < qnx and y0 + 3 < r[1] < y1 and QN.match(r[4])), None)
+                if ny is not None:
+                    ls = [(r[0], ny, r[2], r[3], r[4]) if r[0] >= x0 and y0 - 3 <= r[1] < ny - 3 and r[3] > ny + 3
+                          else r for r in ls]
+        ls.sort(key=lambda r: (round(r[1]), r[0]))
         # group into visual rows: lines whose tops are within 3 pt
         rows = []
         for r in ls:
@@ -545,15 +567,18 @@ def split_ms(path):
                     # above its number, which is centred in the cell (January 2025)
                     carry = (curq, len(curq["rows"]) - 1, ma.group(1) or ma.group(2))
     # a part whose total is not printed under "Mark" (one "(6)" for a 6-mark extended answer,
-    # October 2019): the sum of its marks
+    # October 2019): the sum of its marks; where it is the only such part and the question's
+    # Total is printed, what the Total leaves (its marks would count both routes of an
+    # EITHER / OR answer, June 2026 1A, which prints "17(b)" in the Mark column)
     for q in out.values():
         lab, got = None, {}
         for r in q["rows"]:
             lab = r[0] or lab
             got[lab] = got.get(lab, 0) + sum(r[2])
-        for lab, v in q["parts"].items():
-            if not v and got.get(lab):
-                q["parts"][lab] = got[lab]
+        missing = [lab for lab, v in q["parts"].items() if not v and got.get(lab)]
+        rest = q["total"] - sum(q["parts"].values()) if q["total"] else 0
+        for lab in missing:
+            q["parts"][lab] = rest if len(missing) == 1 and 0 < rest < got[lab] else got[lab]
     return out
 
 
@@ -589,11 +614,19 @@ def pid(series, unit, var):
     return f"WPH_{series}_1{unit}{var}"
 
 
+# differences between a paper and its scheme that are in the printed documents themselves
+# (checked against the pages): reported, but they do not hold the paper back. The paper's marks
+# are kept.
+SOURCE_DIFFERS = {
+    "WPH_o25_14a_q14": "评分方案写明 14(c) 满分为 2、合计 6;试卷印 14(c) (3)、合计 7",
+}
+
+
 def extract_one(f, series, unit, var):
     msf = os.path.join(RAW, "ms", os.path.basename(f).replace("_qp_", "_ms_"))
     doc, qs = split_qp(f, unit)
     ms = split_ms(msf) if os.path.exists(msf) else {}
-    problems = []
+    problems, notes = [], []
     nums = [q["n"] for q in qs]
     if nums != list(range(1, len(nums) + 1)):
         problems.append(f"题号不连续 {nums}")
@@ -620,6 +653,9 @@ def extract_one(f, series, unit, var):
         q["answer"] = m["answer"]
         q["ms_text"] = scheme_text(m)
         q["ms_total"] = 1 if q["mcq"] else (sum(m["parts"].values()) or None)
+        if q["id"] in SOURCE_DIFFERS:
+            notes.append(f"第 {q['n']} 题(原件如此):{SOURCE_DIFFERS[q['id']]}")
+            continue
         if q["mcq"] and not m["answer"]:
             problems.append(f"第 {q['n']} 题评分方案没有答案字母")
         if not q["mcq"] and q["ms_total"] != q["total"]:
@@ -627,7 +663,7 @@ def extract_one(f, series, unit, var):
         if m["total"] is not None and not q["mcq"] and m["total"] != q["total"]:
             problems.append(f"第 {q['n']} 题评分方案 Total {m['total']} ≠ {q['total']}")
     paper = {"paper": base, "series": series, "unit": unit, "variant": var, "qp": os.path.basename(f),
-             "ms": os.path.basename(msf) if ms else None, "questions": qs, "problems": problems}
+             "ms": os.path.basename(msf) if ms else None, "questions": qs, "problems": problems, "notes": notes}
     os.makedirs(WORK, exist_ok=True)
     json.dump(paper, open(os.path.join(WORK, base + ".json"), "w"), ensure_ascii=False, indent=1)
     return paper
@@ -641,7 +677,7 @@ def extract(units, series):
     bad = 0
     for p in papers:
         n, tot = len(p["questions"]), sum(q["total"] for q in p["questions"])
-        flag = "  ".join(p["problems"])
+        flag = "  ".join(p["problems"] + [f"[注] {x}" for x in p.get("notes", [])])
         print(f"{p['paper']:16} {n:2} 题 {tot:3} 分  评分方案 {'有' if p['ms'] else '无'}  {flag}")
         bad += bool(p["problems"])
     print(f"{len(papers)} 份卷，有问题 {bad} 份")
@@ -792,11 +828,17 @@ def add(units, series, write):
                     [(r["id"], r["question_latex"] or r["question_text"], r["ms_text"], r["topic_name"]) for r in rows])
     con.commit()
     os.makedirs(paths.PAPERS, exist_ok=True)
+    ers = 0
     for p in papers:
         for kind in ("qp", "ms"):
             if p[kind]:
                 shutil.copy2(os.path.join(RAW, kind, p[kind]), os.path.join(paths.PAPERS, p[kind]))
-    print(f"写入 {len(rows)} 题，原卷与评分方案 PDF 复制到 {paths.PAPERS}")
+        # the examiner report, where Pearson has one (a file beside the paper; not in the rows)
+        er = p["qp"].replace("_qp_", "_er_")
+        if os.path.exists(os.path.join(RAW, "er", er)):
+            shutil.copy2(os.path.join(RAW, "er", er), os.path.join(paths.PAPERS, er))
+            ers += 1
+    print(f"写入 {len(rows)} 题，原卷与评分方案 PDF 复制到 {paths.PAPERS}(考官报告 {ers} 份)")
 
 
 def main():
