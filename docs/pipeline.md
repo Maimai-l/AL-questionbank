@@ -786,12 +786,14 @@ python3 -I pipeline/books/cie_workbook.py patch-pdf          # OCR 读空的整�
 python3 -I pipeline/books/ocr_book_pages.py ocr raw/book_questions/cie_phy_wb/cie_phy_wb_patch.pdf cie_phy_wb_patch --from 1 --to 1
 python3 -I pipeline/books/cie_workbook.py extract
 python3 pipeline/books/cie_workbook.py add --write
+python3 -I pipeline/books/cie_workbook.py extract --exercises   # 章内 Exercise
+python3 pipeline/books/cie_workbook.py add --exercises --write
 python3 pipeline/text/split_parts.py --syllabus 9702 --write
 python3 -I pipeline/books/sources.py build --id cie_phy_wb
 ```
 
 - 书：Sang & Jones 的 9702 练习册(2020),289 页扫描、无答案。只入库各章末的 EXAM-STYLE QUESTIONS(108 题,
-  `9702_pwb_chNN_qNN`,标签「精选」「CIE Physics 练习册」,`year` 2020、`month` 0、`series` pwb);Exercise 不计分，按页阅读。
+  `9702_pwb_chNN_qNN`,标签「精选」「CIE Physics 练习册」,`year` 2020、`month` 0、`series` pwb)和章内 Exercise(见下)。
 - 切题：用 PaddleOCR 的版面块，从章末标题读到章尾，去掉右侧侧栏(块起点在页宽 70% 以右)。题从「N ...」起到 `[Total: n]` 止;
   OCR 漏掉题号的 9 处，按「`[Total]` 之后的内容是下一题」处理。小问标号只认下一个应出现的(a 之后是 b,字母内 i、ii…),
   并补回两种明显漏掉的：第一个标号就是 b(前面补 a),ii 之后又出现 i(前面补下一个字母)。
@@ -804,6 +806,56 @@ python3 -I pipeline/books/sources.py build --id cie_phy_wb
 - 考点：按章对应 9702 考纲的节(`CHAPTERS`);一章对应两节时用 `physics_topics.py` 的分类器在两节里选，小节取考纲模型在该节内的最佳;
   `topic_source` 为 `workbook`,`physics_topics.py` 不再改这些行。实验技能两章(P1、P2)记在第 1 节。
 - 写入前后逐行比对：只新增 108 行，原有各行未变。
+- 2026-12-18 修正章末题的结构错误(27 行改动，其余 81 行不变，题图 6 张变):
+  - 行位置：OCR 把一段的多行合成一块，原来按字数比例估每行的纵坐标，误差约一行，分值挂错行、题图切到下一题的首行
+    (ch10_q02/q03)。改为在页图上找出块内的印刷行，按每行文字长度与行宽最接近的方式分配(`lines_of`、`assign_rows`)。
+  - 漏读的小问标号：标号后是大写开头的句子时，跳过一个标号(如 a 后直接是 c)视为中间那个漏读;连续两个相同罗马数字、`iiii`
+    视为下一个;它放在上一小问第一个分值之后的那一段。题末最后一个小问之后又出现分值的段落，也补一个标号(与哪一级对齐看段落横坐标)。
+  - 数据行之后才出现的题号(ch17_q01、ch21_q01)不再留在题干里。
+  - 新检查：最低一级小问数必须等于 `marks_parts` 的个数，否则只记总分(原检查只比总和)。
+  - 结果：小问分值齐全 107/108(ch27_q01 页图上只找到 3 个分值，只记总分)。改动逐题对照题图核对过。
+
+Exercise(2026-12-18):
+- `extract --exercises`:每章从首页到 EXAM-STYLE QUESTIONS 标题，同样的块流和侧栏过滤;标题「Exercise 9.1 …」起，到下一个标题止。
+  题从「N …」起;OCR 漏掉题号时看页图(行首有一小团字形、其后空 14 px 以上，`lost_number`),页边题号被读成 `aside_text`
+  的并回该行;没有编号题的 Exercise 整体算 1 题。Exercise 开头的说明并入第 1 题(它印在第 1 题正上方，常带后面要用的公式和常数;
+  只在第 1 题出现，不重复到其他题)。侧栏里的插图及其图题保留，放在旁边文字之后，裁图时单独作为一块拼在下方。
+  KEY WORDS、TIP 等侧栏块不进题干(被读进正文块的 `TIP` 标题行也去掉)。
+- 手工修正(`EX_ADD`、`EX_FIXES`,均对照页图):OCR 整个漏掉的标题「Exercise 5.3 Energy efficiency」;读坏的两行
+  (P1.2 第 2 题、19.2 第 2 题);两处并进上一题末行的题号(7.2 第 5 题、27.1 第 6 题)。P2.3 的 6 个步骤共用其后的实验表，整体算 1 题(`EX_WHOLE`)。
+- 行：`9702_pwb_chNN_xM_qNN`,`marks`/`marks_parts` 为空，标签另加「练习册 Exercise」,`topic_note` 写「练习册第 9 章 … Exercise 9.1 <标题> 第 3 题(书内第 n 页)」,
+  考点同章末题。`add --exercises` 只替换 `_x` 的行,`add` 不再删到它们。
+- 结果:120 个 Exercise(OCR 标题 119 个 + 补回 5.3),529 题，其中有小问 440 题、有插图 178 题、跨页 95 题，无空题干。
+  OCR 漏读的题号按页图补回 13 处，页边题号并回 8 处，按前后标号补回小问标号 19 处(无分值可依，只进标号列表，题干里不一定加上)。
+- 留下的例外：书上图题写错题号 5 处(10.4、24.1、25.1、26.1、28.3,已看原页);12.5 第 2 题的 (i) 被 OCR 读进公式;
+  个别 OCR 漏掉的文字(如 P1.2 第 1 题的三个读数)留给校对按题图补。
+
+### 练习册题干的免费筛查(`pipeline/text/book_screen.py`,2026-12-18)
+
+扫描页没有文字层，不能照 `wph_screen.py` 与原文逐行比对。改为把每题的题图(整题裁图)用 PaddleOCR-VL 单独再读一遍，
+与题库中整页读出的 `question_latex` 比对：两次读法一致处基本可信，不一致处至少有一次读错，只把这些题交给 Haiku 校对。
+
+```bash
+python3 -I pipeline/text/book_screen.py ocr --like '9702_pwb_%'        # 题图再读 -> raw/ocr/q_book_crops.jsonl(免费，108 张约 3 分钟)
+python3 -I pipeline/text/book_screen.py screen --like '9702_pwb_%'     # -> raw/text_fix/book_screen/pwb.json
+python3 -I pipeline/text/book_screen.py batches --like '9702_pwb_%' --out pwb-q1   # -> raw/text_fix/pwb-q1/batch_NN.md
+```
+
+- 比对：两段文字都只留字母与数字(去掉 LaTeX 命令但保留 sin、cos 等，上标改为普通数字，`\nu` 视同 v),
+  去掉插图标签、单独成行的图题(Figure 5.7、Diagram 1)、答题点线、`[Total: n]`、行首的题号与小问标签、行末连字符。
+  按换行、句末与 `[n]` 切成片段，三个词以上的片段在另一段里找不到即为差异;另比较两段中各个数出现的次数。
+  题图读法从 `[Total: n]` 或下一题的题号处截断(题图常带进下一题的开头);题图读法中不超过四个词、不以句号结尾的行视为插图标注，不比。
+- 另两项只查结构：题干中没有转成 `(c)` 的小问标签(`c By considering`、`(a) 1 a Explain`、`iiii`);
+  题图读法中各 `[n]` 之和等于 `[Total: n]` 时，与 `marks_parts` 比较。这两类是入库脚本读小问标号的问题，
+  由 `cie_workbook.py` 修正，默认不进校对批次(`batches --labels` 可加入)。
+- 结果(108 题):文字有差异 15 题，小问标签未转写 14 题，分值列表与题图不同 10 题，合计标出 31 题。
+  按题图逐题核对文字有差异的 15 题：7 题题干确有错误(`I_c` 应为 `I_2`、一个小问整句被读成 `$$\mathrm{C a l c u l a t e …}$$`、
+  `T_s` 应为 `T_5`、`\frac{1}{7}` 应为 `\frac{1}{I}`、漏词、`iiii` 等),8 题题干正确，精确率约一半。题干正确的 8 题中 7 题是题图再读时读错，`ch10_q03` 是题图本身缺了 (a) 一行：这一行被裁进了 `ch10_q02` 的题图底部。
+  未标出的题抽 5 题核对，字词都正确，其中 1 题漏了小问标签 (e)(分值列表 [2, 2, 2, 4] 也随之合并，这一类由分值比较发现)。
+  已知盲区：两次读法读错成同一个样子时查不出(如 `\frac{1}{7}` 在一处两次都读错，因另一处不一致才被标出)。
+- 校对批次：`pwb-q1` 一批 15 题。提示与输出格式同 `wph_screen.py`,结果由 `fix_batches.py verify/apply` 检查与记录。
+  分值列表有误的题(如 `ch09_q01`)改对小问标签后 `verify` 会报小问数与分值数不符，`apply` 不会收录，
+  所以应先修正入库脚本的小问与分值，再重跑 `screen` 与 `batches`。
 
 ## 子 agent 批次大小实验(2026-11-14)
 

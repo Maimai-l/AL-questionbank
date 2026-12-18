@@ -217,7 +217,9 @@ def workbook_sections(s):
                                             "ORDER BY id", (s["pdf"],)):
         ps = [p + 1 for p in json.loads(pages or "[]")]
         if ps:
-            out.append(span(s, "question", f"第 {q} 题", min(ps), max(ps), qid=qid, marks=marks))
+            ex = re.search(r"_ch0?(\w+?)_x(\d+)_q", qid)          # an exercise: 9702_pwb_ch09_x1_q03
+            title = f"Exercise {ex.group(1)}.{ex.group(2)} 第 {q} 题" if ex else f"第 {q} 题"
+            out.append(span(s, "question", title, min(ps), max(ps), qid=qid, marks=marks))
     return sort_sections(out)
 
 

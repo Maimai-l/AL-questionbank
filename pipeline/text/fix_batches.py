@@ -314,6 +314,10 @@ LAYER_EXEMPT = {
 }
 
 
+# rows from scanned books, whose question_text is the OCR rather than a text layer
+SCANNED = ("9702_pwb_",)
+
+
 def check_question(text, r):
     problems = []
     if "[DIAGRAM]" in text:
@@ -333,9 +337,11 @@ def check_question(text, r):
             problems.append(f"最低一级小问 {lowest} 个,原卷分值 {len(tariffs)} 个({tariffs})")
     if r["id"] in LAYER_EXEMPT:
         return problems
-    if r["syllabus"] == "WPH":
+    if r["syllabus"] == "WPH" or r["id"].startswith(SCANNED):
         # the text layer of these papers holds the figures' labels as well, so it is not compared
-        # (wph_screen.py checks its body lines); the new text keeps the words of the current one
+        # (wph_screen.py checks its body lines); a scanned workbook has no text layer at all
+        # (question_text is the OCR itself, book_screen.py screens it); the new text keeps the
+        # words of the current one
         words = lambda t: [w.lower() for w in WORD.findall(re.sub(r"<img[^>]*>|\\[a-zA-Z]+", " ", t or ""))]
         old, have = words(r["question_latex"]), set(words(text))    # (LaTeX commands are not words)
         lost = [w for w in old if w not in have]
