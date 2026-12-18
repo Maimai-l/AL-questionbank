@@ -311,6 +311,7 @@ def check_scheme(text, marks):
 # Questions whose PDF text layer is too garbled to compare with, checked by hand.
 LAYER_EXEMPT = {
     "9709_s24_31_q04": "the text layer reads every θ as i",
+    "9702_pwb_ch01_x3_q01": "the page's TIP box (11 words) had run into the text; removed, checked on the page",
 }
 
 
