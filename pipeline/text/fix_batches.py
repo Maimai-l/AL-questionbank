@@ -311,7 +311,16 @@ def check_scheme(text, marks):
 # Questions whose PDF text layer is too garbled to compare with, checked by hand.
 LAYER_EXEMPT = {
     "9709_s24_31_q04": "the text layer reads every θ as i",
+    "9702_pwb_ch01_x3_q01": "the page's TIP box (11 words) had run into the text; removed, checked on the page",
+    "9702_pwb_ch24_x2_q03": "the KEY WORDS entry (Fleming's left-hand rule) had taken the (b) label; checked on the page",
+    "9702_pwb_ch26_x2_q02": "the KEY WORDS entry (Faraday's law) had run into the text; checked on the page",
+    "9702_pwb_ch28_x3_q03": "the KEY WORDS entry (transition) had run into the text; checked on the page",
+    "9702_pwb_ch28_x4_q06": "the KEY WORDS entry (electronvolt) had run into the text; checked on the page",
 }
+
+
+# rows from scanned books, whose question_text is the OCR rather than a text layer
+SCANNED = ("9702_pwb_",)
 
 
 def check_question(text, r):
@@ -333,9 +342,11 @@ def check_question(text, r):
             problems.append(f"最低一级小问 {lowest} 个,原卷分值 {len(tariffs)} 个({tariffs})")
     if r["id"] in LAYER_EXEMPT:
         return problems
-    if r["syllabus"] == "WPH":
+    if r["syllabus"] == "WPH" or r["id"].startswith(SCANNED):
         # the text layer of these papers holds the figures' labels as well, so it is not compared
-        # (wph_screen.py checks its body lines); the new text keeps the words of the current one
+        # (wph_screen.py checks its body lines); a scanned workbook has no text layer at all
+        # (question_text is the OCR itself, book_screen.py screens it); the new text keeps the
+        # words of the current one
         words = lambda t: [w.lower() for w in WORD.findall(re.sub(r"<img[^>]*>|\\[a-zA-Z]+", " ", t or ""))]
         old, have = words(r["question_latex"]), set(words(text))    # (LaTeX commands are not words)
         lost = [w for w in old if w not in have]
