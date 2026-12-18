@@ -14,13 +14,22 @@
   全部是题库已有的 WPH11 2019–2020 年真题，未新增题目，只给原题加了「精选」「WPH Fluids」/「WPH Materials」与文件标签；
   三份文件按页可读(`data/sources/WPH/fluids/`、`data/sources/WPH/materials/`)。
 
+## CIE Physics 练习册：章内 Exercise 与题干校对(2026-12-18)
+
+- 章内 Exercise 入库:120 个 Exercise 共 529 题(`9702_pwb_chNN_xM_qNN`,标签加「练习册 Exercise」),题图、OCR 题干(带插图)、
+  按章的考点;没有分值，小问不单独拆分。全书现有 637 题。
+- 章末 108 题修正：小问标签与分值 27 题(原来有把两个小问并成一个的),题图 6 张重切。
+- 题干校对：题图再免费 OCR 一次与题干比对(`book_screen.py`),标出 180 题;Haiku 对照题图改正 68 题，其余判定原文无误。
+  多数改动是删去混进题干的侧栏文字(TIP、KEY WORDS)、补回漏掉的小问标签、改正公式与表格。9 批实测共约 3M 当量(每题约 1.6 万)。
+- 局限：两次 OCR 错成同一个样子时筛查查不出;未标出的 457 题没有逐题校对。书中没有答案，仍无评分方案。
+
 ## CIE Physics 练习册(2026-12-11)
 
 - 用户在 release 上传的 9702 练习册(Sang & Jones,2020,289 页扫描，无答案)入库：33 章的章末 EXAM-STYLE QUESTIONS 共 108 题，
   题图、OCR 题干(带插图)、总分与小问分值(107 题小问齐全)、按章标注的考点，标签「精选」「CIE Physics 练习册」。
   做法见 `docs/pipeline.md`「CIE Physics 练习册」。
 - 全书按页可读(`data/sources/9702/workbook/`,`qb.py pages cie_phy_wb`),章内 Exercise 没有入库。
-- 待办：题干未逐题校对；没有评分方案(书中无答案，也未与真题匹配)。
+- 题干筛查与校对、章内 Exercise 见上一节(2026-12-18);没有评分方案(书中无答案，也未与真题匹配)。
 
 ## Edexcel IAL 物理考纲与 WPH11–13 真题(2026-12-08)
 

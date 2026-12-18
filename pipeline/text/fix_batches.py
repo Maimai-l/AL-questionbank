@@ -312,6 +312,10 @@ def check_scheme(text, marks):
 LAYER_EXEMPT = {
     "9709_s24_31_q04": "the text layer reads every θ as i",
     "9702_pwb_ch01_x3_q01": "the page's TIP box (11 words) had run into the text; removed, checked on the page",
+    "9702_pwb_ch24_x2_q03": "the KEY WORDS entry (Fleming's left-hand rule) had taken the (b) label; checked on the page",
+    "9702_pwb_ch26_x2_q02": "the KEY WORDS entry (Faraday's law) had run into the text; checked on the page",
+    "9702_pwb_ch28_x3_q03": "the KEY WORDS entry (transition) had run into the text; checked on the page",
+    "9702_pwb_ch28_x4_q06": "the KEY WORDS entry (electronvolt) had run into the text; checked on the page",
 }
 
 
