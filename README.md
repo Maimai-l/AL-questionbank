@@ -1,19 +1,37 @@
 # AL Question Bank
 
-离线题库,共 6751 题:
+离线题库,共 8979 题(2026-12-21 统计):真题 7711 题，精选练习题 1268 题。
 
-| 科目 | 题数 | 卷子 | 年份 | 核对情况 |
+| 科目 | 真题 | 卷子 | 年份 | 核对情况 |
 |---|---:|---:|---|---|
 | 9709 Mathematics | 2070 | 252 | 2021–2026 | 题干、评分细则与图示已逐题对照原卷 |
-| 9231 Further Mathematics | 1009 | 144 | 2021–2026 | 同上 |
+| 9231 Further Mathematics | 981 | 140 | 2021–2026 | 同上 |
 | 9618 Computer Science | 970 | 130 | 2021–2026 | 同上;卷 1–3 有分小问详解 |
-| 9702 Physics(卷 1、2、4、5) | 2482 | 168 | 2021–2026 | 已 OCR,未对照原卷审校 |
-| WPH 精选:Hodder Edexcel A Level Physics 1 章末练习 | 220 | 16 章 | 2015(出版) | 题图、OCR 题干;书中无答案，没有评分细则 |
+| 9702 Physics(卷 1、2、4、5) | 2482 | 168 | 2021–2026 | 已 OCR,大部分未对照原卷审校 |
+| WPH Edexcel IAL Physics(单元 1–4) | 1193 | 83 | 2019–2026 | 题图、OCR 题干、评分方案、小问齐全;WPH11 筛查标出的题干已校对 |
 
-精选题是真题以外的练习题，打了标签(`questions.tags`,如 `["精选", "Hodder Edexcel A Level Physics 1"]`),
-刷题页、练习工作台与数据管理页都能按标签筛选。
+WPH 单元 4 目前只入库了第一批(2024 年十月至 2026 年六月,9 份);单元 5、6 尚未入库。
 
-另有 136 章教材正文(Markdown,含 Edexcel IAL 物理两册 29 章),以及官方大纲的解析结果。
+精选题是真题以外的练习题,`tags` 含「精选」和来源标签，刷题页、练习工作台与数据管理页都能按标签筛选:
+
+| 科目 | 来源 | 题数 | 评分细则 |
+|---|---|---:|---|
+| 9709 | CIE Mechanics 练习册(力学 1–9 章) | 145 | 139 题有 |
+| 9231 | CIE FM 练习册(卷 3,含 2020 年卷与样卷) | 62 | 56 题有(样卷 6 题没有) |
+| 9702 | CIE Physics 练习册(Sang & Jones,章末题 108、章内 Exercise 529) | 637 | 书中无答案 |
+| WPH | Hodder Edexcel A Level Physics 1 章末练习 | 220 | 书中无答案 |
+| WPH | Edexcel IAL Student Book 1 Exam practice | 109 | 33 题有(取自旧规格原卷) |
+| WPH | Kinematics 练习题(PMT 汇编、选择题) | 94 | 56 道选择题有答案，其余没有 |
+| WPH | Forces 练习题 | 16 | 没有 |
+
+另有 PMT 专题汇编的 15 道 WPH11 真题，只加了专题标签，计在真题里。
+
+其他内容:
+
+- 136 章教材正文(Markdown,含 Edexcel IAL 物理两册 29 章)与官方大纲的解析结果(含 WPH 考纲 171 条考点)。
+- 原卷 PDF(`data/papers/`,试卷、评分细则与 WPH 考官报告，共 1571 份)。
+- 按页可取的原始材料(`data/sources/`:教材扫描、笔记、练习题 PDF、练习册),用 `qb.py sources / source / pages` 查。
+
 入学考(TMUA、TSA、BMAT)已于 2026-11 归档：数据在 `archive-admissions` 分支，脚本在 `attic/admissions/`。
 数据现状与待办见 [docs/status.md](docs/status.md)。
 
@@ -24,7 +42,7 @@
 | 分支 | 内容 | 历史 |
 |---|---|---|
 | `main` | 代码、页面源文件、文档、大纲与先修关系 | 正常累积 |
-| `data` | `caie.db`、题图、教材章节、可直接打开的刷题页 | 始终只有一个提交,每次更新覆盖上一版 |
+| `data` | `caie.db`、题图、原卷 PDF、原始材料、教材章节、可直接打开的刷题页 | 始终只有一个提交,每次更新覆盖上一版 |
 
 `data` 分支检出在 `data/` 目录下(git worktree),`main` 不跟踪它。这样重新生成
 数据库或题图时,仓库历史不会增长。详细说明见 [docs/data-sync.md](docs/data-sync.md)。
@@ -71,7 +89,10 @@ python3 qb.py stats                                   # 各科题数与数据位
 python3 qb.py find --syllabus 9709 --topic 1.7 --marks 6-8
 python3 qb.py show 9231_s23_31_q04 --full
 python3 qb.py paper --syllabus 9618 --component 3 --exclude-year 2025
+python3 qb.py find --tag 精选 --syllabus WPH          # 按标签查精选题
 python3 qb.py chapters                                # 教材章节与主题码的对应情况
+python3 qb.py sources --text "terminal velocity"      # 原始材料列表，或全文搜页
+python3 qb.py pages edx_ial_phy1 32-33                # 按书内页码取文字与页图
 ```
 
 任何 `qb.py` 命令加 `--json` 可输出机器可读格式。
@@ -91,8 +112,9 @@ pipeline/
   ocr/                OCR 与结果合并、修补
   text/               正文清洗与质量标记
   tags/               大纲解析、主题标注、先修关系
-  books/              教材分页、分章、章节入库
-  db/                 单科建库与合库
+  books/              教材与原始材料分页、分章、入库;练习册与练习题切题
+  db/                 单科建库、合库、补卷
+  explain/            分小问详解、术语与概念页
   export/             生成页面数据与各类分发 ZIP
 assets/               页面源文件 practice.html、textbook.html 与离线 KaTeX
 attic/                暂不使用的 MCP server、做题记录模块、已被取代的脚本与归档的入学考流程(admissions/)
@@ -112,8 +134,14 @@ data/                 data 分支的 worktree(不属于 main)
 - [docs/network.md](docs/network.md):流水线需要访问的站点
 - [docs/INTEGRATION.md](docs/INTEGRATION.md):数据库 schema 与对接契约
 - [docs/reference.md](docs/reference.md):CAIE 三科的设计与数据质量记录
+- [docs/wph-plan.md](docs/wph-plan.md):Edexcel IAL 物理(WPH)题库构建计划
+- [docs/data-manager.md](docs/data-manager.md)、[docs/ui-text.md](docs/ui-text.md):数据管理页的需求说明与界面规范;
+  发布记录在 [docs/releases/](docs/releases/)
+- [docs/review-plan.md](docs/review-plan.md)、[docs/tagging-plan.md](docs/tagging-plan.md):已完成的审校与标签重做记录
+
+Claude 使用的 skill(study 插件)已迁到私有仓库 Maimai-l/study-plugin,本仓库不再存放。
 
 ## 版权
 
-试卷与评分细则版权归 UCLES / Cambridge International 与 UAT-UK,教材版权归原出版方。
+试卷与评分细则版权归 UCLES / Cambridge International、Pearson Edexcel 与 UAT-UK,教材与练习册版权归原出版方。
 仅供个人使用,不得公开分发。
