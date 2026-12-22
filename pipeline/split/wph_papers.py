@@ -7,6 +7,7 @@
         --pack 10 --figures data/imgWPH/fig
     python3 pipeline/split/wph_papers.py add [--units 1] [--write]
     python3 pipeline/text/split_parts.py --syllabus WPH --write
+    python3 pipeline/split/wph_papers.py schemes [--units 1] [--write]    # after a change to split_ms
 
 Papers come from raw/wph/qp/WPH_j23_qp_11.pdf, schemes from raw/wph/ms/ (fetch_pearson.py).
 
@@ -16,6 +17,11 @@ extract  splits each question paper and its mark scheme, checks them against eac
          raw/wph/work/ocr_input.json (the images ocr.py has not read yet).
 add      writes the rows (replacing those of the same papers) and copies the PDFs to
          data/papers/ (with the examiner report, raw/wph/er/WPH_j23_er_14.pdf, where there is one). Dry run unless --write.
+schemes  rewrites ms_text of the rows already in the bank from the papers extract has just
+         split, where the scheme parser now reads them differently; nothing else of the row
+         changes, so the corrections and topics written since stay. Papers with problems and
+         rows whose marks or answer would change are listed and left alone. Run
+         split_parts.py --syllabus WPH afterwards. Dry run unless --write.
 
 Question paper. Section A of units 1, 2, 4 and 5 is ten multiple-choice questions; the
 rest are structured. A question starts at its number in the left margin ("11<tab>A stone
@@ -752,6 +758,18 @@ def tidy(latex, n):
     return re.sub(r"\n{3,}", "\n\n", t).strip()
 
 
+WORD = re.compile(r"[a-z]{3,}|\d+")
+
+
+def reads_whole(latex, text):
+    """Whether the OCR has every word and number of the paper's own text layer. The quality
+    check counts single characters, and a short question whose options are symbols ("A n → p +
+    β⁻ + ν") is mostly those; it is a good reading when no word is missing."""
+    want = WORD.findall(re.sub(r"\(Total for.*?\)", "", text or "", flags=re.S).lower())
+    got = set(WORD.findall(latex.lower()))
+    return bool(want) and all(w in got for w in want)
+
+
 def rows_for(paper, cache, topics):
     from pipeline.ocr.apply_reocr import normalise
     from pipeline.text.audit_text import classify_q
@@ -769,6 +787,8 @@ def rows_for(paper, cache, topics):
             if not ok:
                 print(f"  {q['id']}: 小问标号在 OCR 文字里对不上，分值没放回")
         grade = classify_q(latex) if latex else None
+        if grade == "degraded" and reads_whole(latex, q["text"]):
+            grade = "ok"
         t = topics.get(q["id"], {})
         mcq = q["mcq"]
         out.append({
@@ -841,9 +861,46 @@ def add(units, series, write):
     print(f"写入 {len(rows)} 题，原卷与评分方案 PDF 复制到 {paths.PAPERS}(考官报告 {ers} 份)")
 
 
+def schemes(units, series, write):
+    con = db.connect()
+    upd, kept, absent = [], [], 0
+    for f in sorted(glob.glob(os.path.join(WORK, "WPH_*.json"))):
+        p = json.load(open(f))
+        if p["unit"] not in units or series and p["series"] not in series:
+            continue
+        if p["problems"]:
+            kept.append(p["paper"])
+            continue
+        for q in p["questions"]:
+            r = con.execute("SELECT ms_text, ms_total, answer, topic_name, question_latex, question_text "
+                            "FROM questions WHERE id = ?", (q["id"],)).fetchone()
+            if r is None:
+                absent += 1
+                continue
+            if r["ms_text"] == q.get("ms_text"):
+                continue
+            answer = q.get("answer") if q["mcq"] else None
+            if not q.get("ms_text") or (r["ms_total"], r["answer"]) != (q.get("ms_total"), answer):
+                kept.append(q["id"])
+                continue
+            upd.append((q["ms_text"], q["id"], r["question_latex"] or r["question_text"], r["topic_name"]))
+    print(f"评分方案改写 {len(upd)} 题;不在库中 {absent} 题")
+    if kept:
+        print(f"未改(卷有问题，或分值、答案会变){len(kept)}:{' '.join(kept)}")
+    if not write:
+        print("未写入;加 --write 写入")
+        return
+    con.executemany("UPDATE questions SET ms_text = ? WHERE id = ?", [u[:2] for u in upd])
+    con.executemany("DELETE FROM q_fts WHERE id = ?", [(u[1],) for u in upd])
+    con.executemany("INSERT INTO q_fts (id, question_text, ms_text, topic_name) VALUES (?, ?, ?, ?)",
+                    [(i, qt, ms, topic) for ms, i, qt, topic in upd])
+    con.commit()
+    print("已写入;接着运行 split_parts.py --syllabus WPH --write")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["extract", "add"])
+    ap.add_argument("cmd", choices=["extract", "add", "schemes"])
     ap.add_argument("--units", nargs="+", default=["1"])
     ap.add_argument("--series", nargs="*")
     ap.add_argument("--write", action="store_true")
@@ -851,7 +908,7 @@ def main():
     if a.cmd == "extract":
         extract(set(a.units), set(a.series or []))
     else:
-        add(set(a.units), set(a.series or []), a.write)
+        {"add": add, "schemes": schemes}[a.cmd](set(a.units), set(a.series or []), a.write)
 
 
 if __name__ == "__main__":

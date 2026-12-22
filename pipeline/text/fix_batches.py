@@ -11,7 +11,8 @@ plan    writes one prompt file per batch, raw/text_fix/<run>/batch_NN.md, with e
         mark scheme pages (rendered to raw/text_fix/pages/). A general-purpose sub-agent
         writes raw/text_fix/<run>/out/batch_NN.json:
         [{"id", "question": text | null, "scheme": text | null, "why"}], null meaning
-        the current text is right.
+        the current text is right. "mechanical": true marks a rewrite made by a
+        script (normalize_text.py): only problems the current text does not have are reported.
 verify  checks one result file: formulas render (check_latex.py), no [DIAGRAM] is left,
         every scheme block ends with its marks and they add up to the question's marks,
         the parts match the paper's tariffs, the text keeps the text layer's words.
@@ -108,8 +109,8 @@ TASK = """# 题干与评分细则更正批次 {n}
 3. 答题横线、空白答题框不写;需要填写的表格写成 Markdown 表格,空格留空;需要补全的代码或伪代码中的空位写成 `………`。
 4. 表格写成 Markdown 表格(`| A | B |`)。代码与伪代码放进 ``` 代码块,保留原图的缩进与换行。
 5. 公式用 LaTeX,放在 `$...$` 中;编程语言、伪代码、SQL 里的符号照原样写,不要改成 LaTeX。
-   金额等处的美元符号写成只含 `\$` 的公式 `$\$$`(如 `$\$$1.75`);紧接着就是公式时并进同一个公式(如 `$\$x$`)。
-   KaTeX 会把公式外的 `\$` 当作公式的起点,所以不要单独写 `\$`,也不要用 `\char36`、`\textdollar`。
+   金额等处的美元符号写成只含 `\\$` 的公式 `$\\$$`(如 `$\\$$1.75`);紧接着就是公式时并进同一个公式(如 `$\\$x$`)。
+   KaTeX 会把公式外的 `\\$` 当作公式的起点,所以不要单独写 `\\$`,也不要用 `\\char36`、`\\textdollar`。
 6. **图示要写成文字**(不要留 `[DIAGRAM]`)。在图的位置写一行 `Diagram:`,接着用以下方式之一写出图中全部信息:
    - 逻辑电路:每个门写成一行表达式,如 `P = A XOR B`,并写出输出 `X = …`;
    - 寄存器、比特位、方框中的数:按顺序写出,如 `ACC: 0 1 1 0 0 1 0 1`;
@@ -372,7 +373,7 @@ def verify_file(path):
     """(lines that pass, report) for one result file."""
     con = db.connect()
     items = json.load(open(path, encoding="utf-8"))
-    report, ok, texts = [], [], {}
+    report, ok, texts, mechanical = [], [], {}, set()
     for x in items:
         r = con.execute("SELECT * FROM questions WHERE id = ?", (x.get("id"),)).fetchone()
         if not r:
@@ -381,21 +382,31 @@ def verify_file(path):
         lines = []
         if x.get("question"):
             q = x["question"].strip() + "\n"
+            known = check_question(r[qcol(r)] or "", r) if x.get("mechanical") else []
             for p in check_question(q, r):
-                report.append(f"{r['id']} 题干:{p}")
+                if p not in known:
+                    report.append(f"{r['id']} 题干:{p}")
             lines.append({"id": r["id"], "column": qcol(r), "base": sha(r[qcol(r)]), "text": q, "why": x.get("why", "")})
             texts[(r["id"], "question_latex")] = q      # checked as shown, whichever column it goes to
         if x.get("scheme"):
             s = x["scheme"].strip() + "\n"
             check = check_scheme_rows if r["syllabus"] == "9702" else check_scheme
+            known = check(r[mcol(r)] or "", r["marks"]) if x.get("mechanical") else []
             for p in check(s, r["marks"]):
-                report.append(f"{r['id']} 评分细则:{p}")
+                if p not in known:
+                    report.append(f"{r['id']} 评分细则:{p}")
             lines.append({"id": r["id"], "column": mcol(r), "base": sha(r[mcol(r)]), "text": s, "why": x.get("why", "")})
             texts[(r["id"], "ms_latex")] = s
+        if x.get("mechanical"):
+            mechanical.add(r["id"])
         ok += lines
     # only this file's texts: check_latex.check with no ids reads the whole table
+    before = check_latex.check(mechanical) if mechanical else {}
     for i, errs in (check_latex.check({i for i, _ in texts}, texts) if texts else {}).items():
+        known = {(e["column"], e["tex"]) for e in before.get(i, [])}
         for e in errs:
+            if (e["column"], e["tex"]) in known:
+                continue
             report.append(f"{i} {e['column']}: 公式无法渲染({e['error'][:60]}):{e['tex'][:80]!r}")
     return ok, report
 
@@ -472,7 +483,7 @@ def main():
     p.add_argument("ids", nargs="*")
     p.add_argument("--syllabus", default="9618")
     p.add_argument("--component", help="only this paper (component), e.g. 3")
-    # 20: the cheapest per question in the 2026-11 experiment (docs/pipeline.md)
+    # 20: the cheapest per question in the 2026-11 experiment (docs/review.md)
     p.add_argument("--size", type=int, default=20)
     p.add_argument("--out", default="run1")
     p.add_argument("--skip-done", action="store_true", help="leave out questions already in text_fixes.jsonl")

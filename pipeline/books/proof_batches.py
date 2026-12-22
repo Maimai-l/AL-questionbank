@@ -24,7 +24,7 @@ apply   appends what passes to pipeline/books/book_fixes.jsonl and, with --write
 
 Why only pages with formulas by default: the OCR reads prose well; what it gets
 wrong is symbols (v read as V, a as α), sub- and superscripts, and LaTeX that does
-not render (docs/pipeline.md, "Edexcel 物理教材").
+not render (docs/sources/textbooks.md).
 """
 import argparse
 import glob

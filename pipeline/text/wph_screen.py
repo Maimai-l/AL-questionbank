@@ -2,7 +2,7 @@
 """Screen the WPH (Edexcel IAL Physics) past-paper rows for OCR errors in the question text,
 for free, before any sub-agent sees them.
 
-    python3 -I pipeline/text/wph_screen.py screen [--units 1 2 3]     # raw/wph/screen/questions.json
+    python3 -I pipeline/text/wph_screen.py screen [--units 1 2 3] [--series s24 j24]     # raw/wph/screen/questions.json
     python3 -I pipeline/text/wph_screen.py batches [--size 20] [--limit N] [--out wph-q1]
 
 The papers have their own text layer (question_text, exact words), and the question text
@@ -77,45 +77,55 @@ def body(line, cols):
     return True
 
 
-def screen(a):
+def screen_paper(f, latex):
+    """{id: {"mcq", "missing"}} of one paper; latex: {id: question_latex}."""
     w = wph_papers()
     import pymupdf
-    con = db.connect()
-    rows = {r["id"]: r for r in con.execute(
-        "SELECT id, question_latex, qtype FROM questions WHERE syllabus = 'WPH' AND month > 0")}
-    out = {}
-    for f in sorted(glob.glob(os.path.join(RAW, "work", "WPH_*.json"))):
-        paper = json.load(open(f, encoding="utf-8"))
-        if paper["unit"] not in a.units:
+    paper, out = json.load(open(f, encoding="utf-8")), {}
+    doc = pymupdf.open(os.path.join(RAW, "qp", paper["qp"]))
+    pages = [w.page_lines(p) for p in doc]
+    cols = columns(pages)
+    for q in paper["questions"]:
+        if not latex.get(q["id"]):
             continue
-        doc = pymupdf.open(os.path.join(RAW, "qp", paper["qp"]))
-        pages = [w.page_lines(p) for p in doc]
-        cols = columns(pages)
-        for q in paper["questions"]:
-            r = rows.get(q["id"])
-            if not r or not r["question_latex"]:
-                continue
-            have = norm(r["question_latex"])
-            miss = []
-            for p, y0, y1 in q["pieces"]:
-                for line in pages[p]:
-                    if not (line[3] > y0 and line[1] < y1):
-                        continue
-                    opt = option(line, q["mcq"])
-                    if opt:     # "A kg m s⁻¹": the letter and the option's text, in a row
-                        if norm(opt) not in have:
-                            miss.append(opt)
-                    elif body(line, cols):
-                        s = re.sub(r"^\*?\s*\d{1,2}\s+", "", line[4]).strip()
-                        s = re.sub(r"\.{6,}", "", s).strip()
-                        if norm(s) and norm(s) not in have:
-                            miss.append(s)
-            if miss:
-                out[q["id"]] = {"mcq": q["mcq"], "missing": miss}
+        have = norm(latex[q["id"]])
+        miss = []
+        for p, y0, y1 in q["pieces"]:
+            for line in pages[p]:
+                if not (line[3] > y0 and line[1] < y1):
+                    continue
+                opt = option(line, q["mcq"])
+                if opt:     # "A kg m s⁻¹": the letter and the option's text, in a row
+                    if norm(opt) not in have:
+                        miss.append(opt)
+                elif body(line, cols):
+                    s = re.sub(r"^\*?\s*\d{1,2}\s+", "", line[4]).strip()
+                    s = re.sub(r"\.{6,}", "", s).strip()
+                    if norm(s) and norm(s) not in have:
+                        miss.append(s)
+        if miss:
+            out[q["id"]] = {"mcq": q["mcq"], "missing": miss}
+    return out
+
+
+def screen(a):
+    from concurrent.futures import ProcessPoolExecutor
+    con = db.connect()
+    latex = {r["id"]: r["question_latex"] for r in con.execute(
+        "SELECT id, question_latex FROM questions WHERE syllabus = 'WPH' AND month > 0")}
+    files = [f for f in sorted(glob.glob(os.path.join(RAW, "work", "WPH_*.json")))
+             if re.search(r"_1(\d)[au]?\.json$", f).group(1) in a.units
+             and (not a.series or os.path.basename(f).split("_")[1] in a.series)]
+    out = {}
+    with ProcessPoolExecutor(max_workers=4) as ex:
+        jobs = [ex.submit(screen_paper, f, {k: v for k, v in latex.items()
+                                            if k.startswith(os.path.basename(f)[:-5] + "_q")}) for f in files]
+        for j in jobs:
+            out.update(j.result())
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     n = sum(len(v["missing"]) for v in out.values())
-    print(f"{len(out)} 题有 {n} 行在 OCR 文字中找不到 -> {os.path.relpath(OUT, ROOT)}")
+    print(f"{len(files)} 份卷，{len(out)} 题有 {n} 行在 OCR 文字中找不到 -> {os.path.relpath(OUT, ROOT)}")
 
 
 TASK = """# WPH 题干校对批次 {n}
@@ -202,6 +212,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("screen")
     p.add_argument("--units", nargs="+", default=["1", "2", "3"])
+    p.add_argument("--series", nargs="+", help="only these series, e.g. s24 j24")
     p.set_defaults(fn=screen)
     p = sub.add_parser("batches")
     p.add_argument("--size", type=int, default=20)

@@ -1,0 +1,88 @@
+# 子 agent 审校、标注与详解
+
+大批量任务占用 Claude 额度。没有用户的明确要求时不启动；待定的任务见 [status.md](status.md) 第 2 节。
+
+## 1. 任务种类
+
+| 任务 | 生成批次的脚本 | 子 agent | 结果存放 |
+|---|---|---|---|
+| 题干与评分细则审校 | `text/fix_batches.py plan` | general-purpose，Haiku | `pipeline/text/text_fixes.jsonl` |
+| WPH 题干校对（只处理筛出的题） | `text/wph_screen.py batches` | 同上 | 同上 |
+| 扫描练习册题干校对（只处理筛出的题） | `text/book_screen.py batches` | 同上 | 同上 |
+| 公式更正 | `ocr/latex_fix_batches.py plan` | 同上 | `pipeline/ocr/ms_fixes.jsonl` |
+| 教材页校对 | `books/proof_batches.py` | 同上 | `pipeline/books/book_fixes.jsonl` |
+| 主题标注，按小问 | `tags/tag_batches.py plan` | tagger | `pipeline/tags/retag_model.json` |
+| 练习册章节标签 | `tags/chapter_labels.py plan` | general-purpose，Haiku | `pipeline/tags/labels_mech_result.json` |
+| 9618 详解 | `explain/explain_batches.py plan` | explainer | `questions.explanation` |
+| 9618 术语与概念页 | `explain/term_tree.py`、`concepts.py`、`concept_pages.py` | termwriter；general-purpose | `exports/`、`data/concepts/9618/` |
+
+结果文件随代码提交，可以重放，数据库重建后不需要重做。详解只在数据库中。
+
+## 2. 步骤
+
+1. **先用免费的方法缩小范围。** 有文字层的用 `wph_screen.py screen`，扫描件用 `book_screen.py`，公式用 `check_latex.py`。
+2. **估算用量**，先跑一批，按实测校准后再继续。
+3. **生成批次**，每批 20 题或 20 页。批次文件在 `raw/text_fix/<批次名>/batch_NN.md`，结果写到同目录的 `out/batch_NN.json`。
+4. **派发子 agent**，每批一个。提示里写明：
+   - 用 Read 打开批次文件，严格按其中的要求完成；
+   - 只写自己的结果文件，不改数据库与其他文件；
+   - 不运行 `sync.py` 或 git，不启动子 agent。子 agent 会读到 CLAUDE.md 中「会话开始时取回数据」的规定，因此必须明确禁止。
+5. **检查**：`verify` 通过后抽查约 5%。报告为「原卷印错」的逐条对照原页，多数其实是 OCR 读错；看不清时不改。
+6. **写回**：
+
+```bash
+python3 pipeline/text/fix_batches.py verify raw/text_fix/<批次名>/out/batch_01.json
+```
+
+```bash
+python3 pipeline/text/fix_batches.py apply --write
+```
+
+然后按 [pipeline.md](pipeline.md) 第 2 节收尾，并提交 `text_fixes.jsonl`。
+
+`plan` 的常用参数：`--syllabus`、`--component` 限定范围；`--skip-done` 跳过已有更正的题；`--focus diagrams` 只复核图示描述；
+`--focus errata` 配合 `--notes` 更正原卷本身的错误。
+
+## 3. 更正的规则
+
+- 以正确为准：原卷印错的地方改为正确写法，依据写在 `why` 中。
+- `text_fixes.jsonl` 每行记录 `id`、`column`、`base`、`text`、`why`。`base` 是改动前文本的 sha1 开头，只有当前文本与之相符时才会重放。
+- 人工更正也写成同样格式的结果文件，经 `verify` 与 `apply` 写入，不直接改数据库。
+- 9702 的更正写入 `question_latex`、`ms_latex`，文字层保留在 `question_text`、`ms_text`。
+
+`verify` 检查：公式可以渲染；没有 `[DIAGRAM]`；评分细则每块末尾有分值且合计等于题面；小问与分值列表一致；保留了文字层的用词。
+9702 的评分细则按行格式检查，代码合计应等于题面分值，列出多种解法时可以超出。
+
+## 4. 主题标注的规则
+
+- 按小问标注，主标签取各主题小问分值之和最大者；相同时取单个小问分值最高者，再相同取先出现者。
+- `tag_batches.py apply` 校验题号集合与主题码，`write` 写库：`topic_source='model'`，小问结果存入 `topic_parts`。写完重跑 `split_parts.py`。
+- 固定开销主要是系统提示与工具定义。tagger 只带 Read 工具，同样 12 题的用量比 general-purpose 少约 75%。`tag_batches.py` 默认每批 12 题，一个 tagger 依次处理 5–6 批。
+
+## 5. 用量
+
+用量折算成输入 token 当量：输入 1，写缓存 1.25，读缓存 0.1，输出 5。
+
+| 任务 | 每题（页）实测 |
+|---|---:|
+| 逐题对照原卷审校（9702，每批 20 题） | 约 7.2 万 |
+| 只校对筛出的题（WPH、CIE Physics 练习册） | 约 1.6–2 万 |
+| 教材页校对 | 约 3.2 万 |
+| 主题标注（tagger，按 subagent_tokens 计） | 约 1500 |
+
+用量按 5 小时窗口轮换，窗口时间见 [CLAUDE.md](../CLAUDE.md)。大批量任务按窗口分配，每个窗口开始时用定时任务启动一轮。
+
+## 6. 批次大小实验（2026-11-14）
+
+同一组 40 道 9702 题（卷 2、4、5，含 4 处已核实的错误），分别按每批 5、10、20、40 题交给 Haiku 子 agent：
+
+| 每批题数 | 批数 | 读缓存合计 | 每题费用（当量） | 4 处已知错误找出 |
+|---:|---:|---:|---:|---:|
+| 5 | 8 | 7.5M | 9.2 万 | 3 |
+| 10 | 4 | 11.0M | 7.7 万 | 2 |
+| **20** | 2 | 15.3M | **7.2 万** | 3 |
+| 40 | 1 | 24.3M | 8.9 万 | 4 |
+
+- 批越小，固定开销分到每题越多；批越大，每一轮重读的上文越长。两者相加，20 题一批的每题费用最低，因此是 `--size` 的默认值。
+- 四种大小没有显示出质量随批次变大而下降。样本只有 4 处错误，不能据此比较质量。
+- 每题读图较少的任务固定开销占比更高，同样不低于每批 20 题。
