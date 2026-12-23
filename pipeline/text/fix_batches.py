@@ -54,6 +54,8 @@ PHYSICS = """## 9702 评分细则的格式(优先于下文「评分细则的写�
 卷 5 写分数(`|  1`)。每个小问的第一行以小问标签加两个空格开头(如 `3(b)(ii)  `),同一评分点的续行与 `or`
 另起一行、不带竖线。原页列出几种答法时，各答法之间单独一行写 `OR`。各评分码合计等于题目分值(另一种答法不重复计)。
 **当前评分细则格式正确、内容与原页一致时写 `null`,不要只为了改格式而重写。**
+题干同样:不要只为了统一公式里的空格、斜体等写法而重写;有错字、漏字、漏分值、公式或表格读错时才写新文本。
+选择题的评分细则只有答案字母,一律写 `null`;答案与题干不符时在 `why` 里说明。
 
 """
 
@@ -227,11 +229,13 @@ def plan(a):
             crop = paths.resolve(r["image"])
             ms = _pdf(ms_name(r), "ms")
             pages = []
-            if ms:
+            if ms and r["qtype"] != "mcq":        # a multiple-choice scheme is one letter
                 with pymupdf.open(ms) as d:
                     pages = render(ms, scheme_pages(d, r["q"]), os.path.splitext(os.path.basename(ms))[0])
             # some schemes have no text layer to find the question by (9709_s26_ms_22, _23, _25, _55)
             where = f"未能定位,请用 pdftoppm 从 {rel(ms)} 渲染,按左列题号找到本题" if ms else "无"
+            if r["qtype"] == "mcq":
+                where = f"不需要(选择题,答案 {r['answer'] or '未给出'})"
             tariffs = json.loads(r["marks_parts"] or "[]")
             text.append(
                 f"\n### {r['id']}({bank.paper_code(r)} 第 {r['q']} 题,共 {r['marks']} 分;各小问分值 {tariffs})\n\n"
@@ -239,7 +243,7 @@ def plan(a):
                 + "".join(f"\n已知问题:{x}\n" for x in notes.get(r["id"], []))
                 + f"\nPDF 文本层:\n\n````\n{r['question_text'] or ''}\n````\n"
                 f"\n当前题干({qcol(r)}):\n\n````\n{r[qcol(r)] or ''}\n````\n"
-                f"\n当前评分细则({mcol(r)}):\n\n````\n{r[mcol(r)] or ''}\n````\n")
+                f"\n当前评分细则({mcol(r) if r[mcol(r)] else 'ms_text'}):\n\n````\n{r[mcol(r)] or r['ms_text'] or ''}\n````\n")
         with open(os.path.join(out_dir, f"batch_{n:02d}.md"), "w", encoding="utf-8") as f:
             f.write("".join(text))
         print(f"{rel(out_dir)}/batch_{n:02d}.md  {len(rows[b:b + a.size])} 题")
