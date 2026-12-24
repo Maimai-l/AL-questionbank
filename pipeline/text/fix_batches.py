@@ -99,6 +99,9 @@ FOCUS = """## 本批是图示复核
 WORKBOOK = ("练习册的题,评分细则取自真题原卷第 {q} 题;小问标签照评分细则原页写。原页每行右侧有评分码、Guidance 与小计,"
             "`Total:` 行不写。括号里的评分码如 `(B1`、`A1)` 只表示几种方法的起止,写成 `B1`、`A1`。")
 
+PRACTICE = ("练习题,没有评分细则原页:`scheme` 写 null。题号、分值、总分行、答题行都以题图为准,题图上没有印的不要补,"
+            "题图上印了而文本没有的补上;上面的「各小问分值」中 null 表示该小问旁没有印分值。")
+
 ERRATA = """## 本批是原卷错误更正
 
 这些题已经审校过,文本与原页一致。但原卷本身有印刷错误或笔误,上一轮按原页保留了;每题下面的「已知问题」
@@ -321,6 +324,8 @@ def plan(a):
             known = list(notes.get(r["id"], []))
             if "_mwb_" in r["id"]:
                 known.append(WORKBOOK.format(q=scheme_q(r)) if ms else "练习册的题,没有评分细则,`scheme` 写 null。")
+            elif "精选" in (r["tags"] or "") and not re.match(r"\w+_[jsowm]\d\d_", r["id"]):
+                known.append(PRACTICE)
             text.append(
                 f"\n### {r['id']}({bank.paper_code(r)} 第 {r['q']} 题,共 {r['marks']} 分;各小问分值 {tariffs})\n\n"
                 f"题图:{rel(crop) if crop else '无'}\n评分细则原页:{', '.join(rel(p) for p in pages) or where}\n"

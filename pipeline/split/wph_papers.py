@@ -464,6 +464,8 @@ def split_ms(path, mcq=False):
                 t = fold_math(line_text(l), doubled).strip()
                 if t and stem_line(l) and not re.match(r"(Questio|Number|Answer|Additional|Marks?$|Total for|\(?\d{1,2}\)?$)", t):
                     continue
+                if t == str(i + 1) and l["bbox"][1] > page.rect.height - 45:
+                    continue                   # the page number, under "Mark" (unit 5, October 2020)
                 if t:
                     t = re.sub(r"^(\*?\s*\d{1,2})\(([a-h])\(", r"\1(\2)(", t)    # "12(b(i)" (June 2022)
                     t = re.sub(r"^(\*?\s*\d{1,2}\([a-h]\))\(\s+([ivx]+)\)", r"\1(\2)", t)   # "17(b)( i)" (June 2026)
@@ -670,6 +672,7 @@ def pid(series, unit, var):
 # are kept.
 SOURCE_DIFFERS = {
     "WPH_o25_14a_q14": "评分方案写明 14(c) 满分为 2、合计 6;试卷印 14(c) (3)、合计 7",
+    "WPH_j26_15a_q12": "评分方案的小问分值与试卷都是 3,题末合计印作 2",
 }
 
 
