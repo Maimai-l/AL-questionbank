@@ -26,11 +26,317 @@
     "9702_w24_42_q10",
     "9702_w24_43_q09"
    ],
-   "done": false,
+   "done": true,
    "created": "2026-12-24T16:03:29"
   }
  ],
- "results": {},
+ "results": {
+  "9702_w22_22_q07": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 4613,
+    "output": 2240,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_w22_22_q07",
+    "question": "7 (a) Describe the structure of an **atom** of uranium-238, ${}^{238}_{92}\\text{U}$. [2]\n\n(b) The decay of uranium-238 is shown by the equation\n\n$${}^{238}_{92}\\text{U} \\rightarrow {}^{234}_{90}\\text{Th} + X.$$\n\nFor nucleus X, calculate the ratio, in C kg$^{-1}$, of\n\n$$\\frac{\\text{charge}}{\\text{mass}}$$ [3]\n\n(c) Two particles P and Q each consist of three quarks. These quarks are up (u) or down (d) quarks.\n\nParticle P has no overall charge.\n\nParticle Q has an overall charge of $+2e$, where $e$ is the elementary charge.\n\nState the quark composition of:\n\n(i) particle P [1]\n\n(ii) particle Q. [1]\n\n[Total: 7]",
+    "scheme": null,
+    "why": "补全丢失的分值 [2]、[3]、[1]、[1] 与 [Total: 7] 对应位置；删去答题横线；将 Ckg⁻¹ 改为 C kg$^{-1}$；将 U、Th 的原子序数与质量数写成正确的 LaTeX 上下标；(a) 中的 atom 按原图加粗；评分细则与原页一致，改为 null。"
+   }
+  },
+  "9702_s21_43_q01": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 7543,
+    "output": 4914,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_s21_43_q01",
+    "question": "1 The Earth may be assumed to be an isolated uniform sphere with its mass of $6.0 \\times 10^{24}$ kg concentrated at its centre.\n\nA satellite of mass 1200 kg is in a circular orbit about the Earth in the Earth's gravitational field. The period of the orbit is 94 minutes.\n\n(a) Define *gravitational field strength*. [1]\n\n(b) Calculate the radius of the orbit of the satellite.\n\nradius = m [3]\n\n(c) Rockets on the satellite are fired so that the satellite enters a different circular orbit that has a period of 150 minutes. The change in the mass of the satellite may be assumed to be negligible.\n\n(i) Show that the radius of the new orbit is $9.4 \\times 10^{6}$ m. [2]\n\n(ii) State, with a reason, whether the gravitational potential energy of the satellite increases or decreases. [1]\n\n(iii) Determine the magnitude of the change in the gravitational potential energy of the satellite.\n\nchange in potential energy = J [3]\n\n[Total: 10]",
+    "scheme": "1(a)  force per unit mass  |  B1\n1(b)  $GMm/r^{2} = mr\\omega^{2}$ and $\\omega = 2\\pi/T$  |  C1\nOR\n$GMm/r^{2} = mv^{2}/r$ and $v = 2\\pi r/T$\n$6.67 \\times 10^{-11} \\times 6.0 \\times 10^{24} = r^{3} \\times [2\\pi/(94 \\times 60)]^{2}$  |  C1\n$r = 6.9 \\times 10^{6}$ m  |  A1\n1(c)(i)  $r^{3}\\omega^{2} = \\text{constant}$ or $r^{3}/T^{2} = \\text{constant}$  |  C1\n$r^{3}/(6.9 \\times 10^{6})^{3} = (150/94)^{2}$ so $r = 9.4 \\times 10^{6}$ m  |  A1\nOR\n$GMT^{2}/4\\pi^{2} = r^{3}$ and clear that $M$ is $6.0 \\times 10^{24}$  |  (C1)\n$6.67 \\times 10^{-11} \\times 6.0 \\times 10^{24} = r^{3} \\times [2\\pi/(150 \\times 60)]^{2}$ so $r = 9.4 \\times 10^{6}$ m  |  (A1)\n1(c)(ii)  separation increases so (potential energy) increases  |  B1\nOR\nmovement is against gravitational force so (potential energy) increases\n1(c)(iii)  potential energy $= (-)GMm/r$  |  C1\n$\\Delta E_{P} = 6.67 \\times 10^{-11} \\times 6.0 \\times 10^{24} \\times 1200 \\times [(6.9 \\times 10^{6})^{-1} - (9.4 \\times 10^{6})^{-1}]$  |  C1\n$= 1.9 \\times 10^{10}$ J  |  A1",
+    "why": "题干补全 [1]、[3]、[2]、[1]、[3] 与 [Total: 10] 分值标记并去掉答题线;评分细则把 OR 与答法拼在同一行,改为单独一行的 OR 格式,并补全公式中的空格与分值码,内容与原页一致,分值合计 10。"
+   }
+  },
+  "9702_s26_24_q07": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 4704,
+    "output": 4023,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_s26_24_q07",
+    "question": "7 (a) (i) State what is meant by isotopes. [2]\n\n(ii) A thorium-232 nucleus ($^{232}_{90}\\text{Th}$) undergoes radioactive decay to form another nucleus. A sequence of further decays occurs until a nucleus is formed that is another isotope of thorium. In each decay, either a single $\\alpha$-particle or a single $\\beta^-$ particle is emitted.\n\nDetermine the minimum numbers of $\\alpha$-particles and $\\beta^-$ particles that could be emitted during the sequence of decays to form the other isotope of thorium from thorium-232.\n\nminimum number of $\\alpha$-particles = [2]\n\nminimum number of $\\beta^-$ particles =\n\n(iii) Complete Figure 7.1 to show the nucleon number and proton number of the thorium isotope formed by the sequence of decays. [2]\n\nDiagram: the symbol Th, with two blank boxes to its left, one above the other; the upper box is for the nucleon number and the lower box is for the proton number.\n\nFigure 7.1\n\n(b) (i) State the quark composition of a proton. [1]\n\n(ii) Describe the change to the quark composition of the proton when it undergoes $\\beta^+$ decay. [1]\n\n[Total: 8]",
+    "scheme": "7(a)(i)  (different forms of the same) element / atom / nuclei with the same proton number  |  B1  |  Allow atomic number\nIgnore particle\nIgnore reference to electron number\nAllow mass number\nAllow number to be included once only\nand different nucleon number / number of neutrons  |  B1\n7(a)(ii)  minimum number of α particles = 1  |  A1\nminimum number of β− particles = 2  |  A1\n7(a)(iii)  nucleon number = 228 (upper)  |  A1  |  No ecf from 7(a)(ii)\nproton number = 90 (lower)  |  A1\n7(b)(i)  up, up, down  |  B1  |  Allow u, u, d\nAllow any combination of words and symbols\nAllow arrows\nIgnore charges\n7(b)(ii)  an up quark changes to a down quark  |  B1  |  Allow u → d\nAllow uud → udd\nAllow it changes to udd if 7(b)(i) is correct\nIgnore neutrino / antineutrino / beta-plus / beta-minus\nAllow arrows.",
+    "why": "为小问补上分值标记并写明空白答题处,把图示改写为文字说明,评分细则由错位的表格改为行格式并补全 7(a)(iii) 的两个评分点(228 与 90);其余内容与原页一致。"
+   }
+  },
+  "9702_s26_24_q06": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 6422,
+    "output": 2248,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_s26_24_q06",
+    "question": "6 A nichrome wire of cross-sectional area $ 5.7 \\times 10^{-8} \\, \\text{m}^2 $ is connected to a power supply. The potential difference (p.d.) across the wire is 230 V. The power dissipated in the wire is 1.0 kW.\n\n(a) Show that the resistance of the wire is $ 53\\Omega $.  [2]\n\n(b) The resistivity of nichrome is $ 1.3 \\times 10^{-6}\\Omega \\cdot m $.\n\nCalculate the length of the wire.\n\nlength =  m  [2]\n\n(c) The average drift speed of the charge carriers (free electrons) in the nichrome wire is $ 5.4 \\times 10^{-3} \\, \\text{ms}^{-1} $.\n\nCalculate the number density of charge carriers of nichrome.\n\nnumber density =  m^{-3}  [3]\n\n[Total: 7]",
+    "scheme": null,
+    "why": "补充各小问分值 [2]、[2]、[3] 与 [Total: 7]；题干文字与数值无误，评分细则内容正确且格式符合要求，保持不变。"
+   }
+  },
+  "9702_m26_22_q07": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 4175,
+    "output": 975,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_m26_22_q07",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9702_s25_43_q10": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 5416,
+    "output": 2541,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_s25_43_q10",
+    "question": "10 (a) State Hubble's law. [2]\n\n(b) A star in a distant galaxy emits radiation that has a maximum intensity of emission at a wavelength of $4.62 \\times 10^{-7}$ m.\n\nObservations of the galaxy made on the Earth detect the maximum intensity of emission from the star at a wavelength of $4.91 \\times 10^{-7}$ m.\n\n(i) Explain why the observed wavelength and the emitted wavelength have different values. [2]\n\n(ii) Calculate the speed of the star relative to the Earth.\n\nspeed = m s$^{-1}$ [2]\n\n(iii) The wavelength of maximum intensity of emission is used to determine a value for the surface temperature of the star.\n\nExplain how the temperature determined using the observed wavelength compares with the true value of temperature determined using the emitted wavelength. [2]\n\n(c) A value for the Hubble constant is $2.3 \\times 10^{-18}\\,s^{-1}$.\n\nUse your answer in (b)(ii) to determine the distance of the star in (b) from the Earth.\n\ndistance = m [2]\n\n[Total: 10]",
+    "scheme": null,
+    "why": "题干补全了各小问的分值 [2]、[Total: 10],并去掉答题横线;原题干文字与图示一致。评分细则格式与内容与原页一致,写 null。"
+   }
+  },
+  "9702_s23_42_q09": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 8036,
+    "output": 2969,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_s23_42_q09",
+    "question": "9 (a) Define mass defect. [2]\n\n(b) Table 9.1 shows the mass defects of three nuclei.\n\nTable 9.1\n\n| nucleus | mass defect/u |\n|---|---|\n| $^{2}_{1}\\mathrm{H}$ | 0.002 388 |\n| $^{3}_{1}\\mathrm{H}$ | 0.009 105 |\n| $^{4}_{2}\\mathrm{He}$ | 0.030 377 |\n\nThe nuclear fusion process in a particular star is described by\n\n$$^{2}_{1}\\mathrm{H} + ^{3}_{1}\\mathrm{H} \\rightarrow ^{4}_{2}\\mathrm{He} + X$$\n\nwhere X is a particle that has no mass defect.\n\n(i) State the name of particle X. [1]\n\n(ii) Show that the energy released when one nucleus of $^{4}_{2}\\mathrm{He}$ is formed in this fusion reaction is $2.8 \\times 10^{-12}$ J. [3]\n\n(c) The star in (b) has a radius of $2.3 \\times 10^{9}$ m and a luminosity of $1.4 \\times 10^{28}$ W.\nAll the energy released from the formation of $^{4}_{2}\\mathrm{He}$ is radiated away from the star.\nAll the energy that is radiated from the star has been released in the formation of $^{4}_{2}\\mathrm{He}$.\n\nDetermine:\n\n(i) the mass of $^{4}_{2}\\mathrm{He}$ produced per unit time by the fusion process [3]\n\nmass per unit time = kg s$^{-1}$\n\n(ii) the surface temperature of the star. [2]\n\ntemperature = K\n\n[Total: 11]",
+    "scheme": null,
+    "why": "题干缺少各小问与总分的分值 [2]、[1]、[3]、[3]、[2]、[Total: 11],已补全并把公式与符号改为 LaTeX;评分细则经核对(质量亏损 0.018884 u、能量 2.8×10⁻¹² J、5.0×10³⁹ s⁻¹、3.3×10¹³ kg s⁻¹、T≈7800 K 均正确,分值合计 11),格式与原页一致,故写 null。"
+   }
+  },
+  "9702_m26_42_q03": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 6653,
+    "output": 5207,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_m26_42_q03",
+    "question": "3\n(a) Define specific latent heat of fusion. [2]\n\n(b) Explain why substances usually have a higher specific latent heat for vaporisation than for fusion. [2]\n\n(c) An ice cube of mass 15.6 g at a temperature of −18 °C is removed from a freezer.\n\nThe ice cube is immediately placed in an insulated beaker that contains a mass of 132.4 g of water at a temperature of 34 °C.\n\nThe specific heat capacity of water is 4.19 kJ kg$^{-1}$ °C$^{-1}$.\n\nThe specific heat capacity of ice is 2.11 kJ kg$^{-1}$ °C$^{-1}$.\n\nThe specific latent heat of fusion of water is 336 kJ kg$^{-1}$.\n\nThe beaker has negligible specific heat capacity.\n\nThe contents of the beaker are left to reach thermal equilibrium.\n\nCalculate the temperature, in °C, of the water in the beaker when thermal equilibrium is reached. [4]\n\n[Total: 8]",
+    "scheme": "3(a)  thermal energy per unit mass (to cause change of state)  |  B1\n(thermal) energy required to cause change of state between solid and liquid without change in temperature  |  B1\n3(b)  $\\underline{\\text{change}}$ in volume is greater for vaporisation  |  B1\neither: increase in volume so work is done against the atmosphere  |  B1\nOR\nwork done against atmosphere so more thermal energy supplied\n3(c)  $Q = mc\\Delta\\theta$  |  C1\nevidence of correct application of conservation of thermal energy  |  C1\n[e.g. loss in energy of water as it cools = gain in energy of original ice as it warms + gain in energy of ice as it melts]\n$[(34 - \\theta) \\times 132.4 \\times 4.19] = [(\\theta \\times 15.6 \\times 4.19) + (18 \\times 15.6 \\times 2.11) + (15.6 \\times 336)]$  |  C1\ntemperature = 21 °C  |  A1",
+    "why": "题干补回丢失的小问分值 [2]、[2]、[4] 与 [Total: 8],并把单位写成完整的 kJ kg$^{-1}$ °C$^{-1}$;评分细则 3(b) 的 either/or 答法按格式拆成分行并以 OR 分隔,内容未改;3(c) 的计算已核对,θ≈21.0 °C,评分码与分值合计 8 分无误。"
+   }
+  },
+  "9702_m26_42_q04": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 6560,
+    "output": 2544,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_m26_42_q04",
+    "question": "4 The first law of thermodynamics may be written as\n\n$\\Delta U = Q + W$\n\nwhere $W$ is the work done on a system.\n\n(a) State the meaning, in this equation, of the symbols $\\Delta U$ and $Q$. [2]\n\n(b) An ideal gas at a pressure of $2.0 \\times 10^5$ Pa has an initial volume of $0.048\\ \\text{m}^3$, an initial thermodynamic temperature of $560$ K, and an initial internal energy of $14.4$ kJ.\n\nThe volume of the gas is reduced at constant pressure to a final volume of $0.012\\ \\text{m}^3$.\n\n(i) Show that the magnitude of the work done on the gas is $7200$ J. [2]\n\n(ii) Explain whether the work done on the gas is positive or negative. [1]\n\n(iii) Explain why the final internal energy of the gas is $3.6$ kJ. [2]\n\n(c) For the reduction of the volume of the gas in 4(b), calculate $Q$. Give a unit with your answer. [2]\n\n[Total: 9]",
+    "scheme": null,
+    "why": "题干补全各小问分值 [2]、[1]、[2]、[2] 与 [Total: 9],删去与答题空白重复的 ΔU 行;评分细则内容与原页一致、合计 9 分,未改动。"
+   }
+  },
+  "9702_m23_22_q07": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 3777,
+    "output": 1131,
+    "write": 2856,
+    "read": 0
+   },
+   "answer": {
+    "id": "9702_m23_22_q07",
+    "question": "(a) Nuclei X and Y are different isotopes of the same element.\nNucleus X is unstable and emits a $\\beta^{+}$ particle to form nucleus Z.\nBy comparing the number of protons in each nucleus, state and explain whether the charge of nucleus X is less than, the same as or greater than the charge of:\n(i) nucleus Y\n[1]\n(ii) nucleus Z.\n[2]\n(b) Hadrons can be divided into two groups (classes), P and Q. Group P is baryons.\n(i) State the name of group Q.\n[1]\n(ii) Describe, in general terms, the quark structure of hadrons that belong to group Q.\n[1]\n[Total: 5]",
+    "scheme": null,
+    "why": "仅修正题干中 $\\beta^{+}$ 与 particle 之间缺少空格、公式紧贴文字的排版问题;其余文字、小问标签与分值与原图一致。评分细则与原页内容和格式一致,写 null。"
+   }
+  },
+  "9702_s26_42_q03": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 13230,
+    "output": 6306,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_s26_42_q03",
+    "question": "3 (a) Define specific heat capacity. [2]\n\n(b) A sample of an ideal gas contains $6.00 \\times 10^{23}$ molecules, each of mass $6.64 \\times 10^{-27}$ kg. The gas is at a pressure of $1.01 \\times 10^{5}$ Pa. It has an initial volume of $0.0243\\,\\text{m}^3$, an initial internal energy of 3676 J and an initial temperature of 296 K.\n\nThe gas is now cooled at constant pressure so that its volume becomes 80% of the initial volume.\n\n(i) Show that the magnitude of the work done on the gas is 491 J. [2]\n\n(ii) Explain whether the work done on the gas is positive or negative. [1]\n\n(iii) Explain why the increase in internal energy of the gas is −735 J. [2]\n\n(iv) Determine the thermal energy $Q$ transferred to the gas. [2]\n\n(v) Calculate a value for the specific heat capacity $c$ of the gas for this change. [2]\n\n(c) The gas in 3(b) is now heated at constant volume so that its temperature returns to 296 K.\n\nUse the first law of thermodynamics to explain, without calculation, whether the specific heat capacity for this change is less than, the same as, or greater than the answer in 3(b)(v). [3]\n\n[Total: 14]",
+    "scheme": "3(a)  thermal energy per unit mass (to change temperature)  |  B1  |  Do not allow if context is state change.\nthermal energy per unit change in temperature  |  B1  |  Allow ‘increase’ or ‘decrease’ for ‘change’. Both marking points: Ratio must be clear. Allow ‘heat’ for ‘thermal energy’. Ignore symbols unless defined. Ignore references to units. ‘Thermal energy per unit [mass $\\times$ temperature change]’ gains both marks. Special case: Allow 1 mark for use of ‘energy’ without ‘thermal’ if the response is otherwise fully correct.\n3(b)(i)  $W = p\\Delta V$  |  C1\n$= 1.01 \\times 10^{5} \\times (1.00 - 0.80) \\times 0.0243 = 491$ J  |  A1  |  Full substitution and answer needed. Allow ‘1.0 – 0.8’ or ‘0.2’ for ‘1.00 – 0.80’. 80% of 0.0243 may be shown to be calculated separately, and then subtracted from 0.0243. Allow the subtraction either way around. Ignore the sign of the answer. Unit not needed but any unit given must be correct.\n3(b)(ii)  volume decreases so (work done on the gas is) positive  |  B1  |  Allow ‘gas is compressed’ for ‘volume decreases’. Ignore references to changes in particle separation.\n3(b)(iii)  internal energy is proportional to (thermodynamic) temperature  |  B1  |  Ignore any discussion of work done and transfer of thermal energy. Allow symbols $U$, $V$ and $T$ without explanation.\nOR\n(thermodynamic) temperature is proportional to volume\nOR\ninternal energy is proportional to volume\ninternal energy decreases to 80% of initial value, so increase is (negative and) equal to $0.20 \\times 3676$ (i.e. −735 J)  |  B1  |  For full credit, both B1 marks must come from the same method.\nOR\n$\\Delta U$ is given by $(3/2)Nk\\Delta T$ OR $U$ is given by $(3/2)NkT$  |  (B1)\n$\\Delta U = (3/2) \\times 6.00 \\times 10^{23} \\times 1.38 \\times 10^{-23} \\times (-0.20 \\times 296) = -735$ J  |  (B1)  |  For full credit, both B1 marks must come from the same method.\n3(b)(iv)  $-735 = Q + 491$  |  C1  |  Allow C1 for any additive / subtractive combination of (only) 735, 491 and $Q$.\n$Q = -1226$ J  |  A1  |  Correct to at least 3 significant figures. AFC. (AFC answer is −1230 J). Answer must be negative for the A1 mark. Answers of $\\pm 244$ J or +1230 J imply C1.\n3(b)(v)  $\\Delta T = 0.20 \\times 296$ (= 59 K)  |  C1  |  Value of 59 K (to 2 SF) for $\\Delta T$ implies C1. 296 K – 237 K in the working implies C1. Ignore sign of $\\Delta T$. Use of 296 K or 237 K as $\\Delta T$ is XP in the C1 mark.\n$c = 1226 / (6.00 \\times 10^{23} \\times 6.64 \\times 10^{-27} \\times 0.20 \\times 296) = 5200$ J kg$^{-1}$ K$^{-1}$  |  A1  |  Possible ECF from 3(b)(iv). Correct to at least 2 significant figures. AFC. Ignore sign of answer. Information: The ECF answer from $Q = 244$ J is 1030 J kg$^{-1}$ K$^{-1}$ (but usual ECF rules apply). Important: The answer $1.0 \\times 10^{3}$ J kg$^{-1}$ K$^{-1}$ can also be reached by an XP in $\\Delta T$, so need to check the working.\n3(c)  (same temperature change so) same change in internal energy  |  B1  |  Ignore symbol $\\Delta U$ unless defined.\n(constant volume so) no work done (on/by gas)  |  B1  |  Ignore symbol $W$ unless defined.\nless thermal energy supply needed (for same temperature change) so specific heat capacity is less  |  B1  |  Allow ‘heat’ for ‘thermal energy’. Allow use of symbols $Q$ and $c$ without explanation (as defined in the question paper).",
+    "why": "补全题干中丢失的分值 [2]、[1]、[2]、[2]、[2]、[3] 与 [Total: 14]，并把 (a) 与 (b)(i) 的分值放到行末；补全 3(b)(iii) 评分细则中粘连的 or 行，改为分行写出三种等价说法；其余内容与原页一致，已核对数值（491 J、−735 J、Q=−1226 J、c≈5200 J kg⁻¹ K⁻¹）无误。"
+   }
+  },
+  "9702_w24_23_q07": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 4228,
+    "output": 2894,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_w24_23_q07",
+    "question": "7 (a) Complete Table 7.1 to show the charges, in terms of the elementary charge $e$, on each of the flavours of quark and antiquark shown.\n\nTable 7.1\n\n| flavour | charge/e | |\n|---|---|---|\n| | quark | antiquark |\n| up | | |\n| down | | |\n| strange | | |\n\n[3]\n\n(b) (i) State the name of the class (group) of fundamental particles to which baryons and mesons belong.\n\n[1]\n\n(ii) Compare baryons and mesons in terms of their constituent particles.\n\n[2]\n\n(c) Describe $\\beta^{+}$ decay in terms of the fundamental particles involved.\n\n[2]\n\n[Total: 8]",
+    "scheme": null,
+    "why": "题干表格的表头串行、缺少 quark/antiquark 的分列行,已改写为完整的 Markdown 表格;补写了 [3]、[1]、[2]、[2] 分值和 [Total: 8] 总分,并把 β⁺ 改为 LaTeX 公式。评分细则内容与原页一致、格式基本正确,保持不变(null)。"
+   }
+  },
+  "9702_s25_43_q03": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 6278,
+    "output": 2840,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_s25_43_q03",
+    "question": null,
+    "scheme": "3(a)  (thermal) energy per unit mass (to cause state change)  |  B1\n  (thermal) energy to change state at constant temperature  |  B1\n3(b)  (for vaporisation): involves greater change in volume (of substance)\nOR\ninvolves greater increase in separation of molecules  |  B1\n  more work has to be done by molecules (to separate)\nOR\ngreater increase in potential energy of molecules  |  M1\n  kinetic energy of molecules unchanged, so more thermal energy needed  |  A1\n3(c)  Q = mc $ \\Delta\\theta $ and Q = mL  |  C1\n  $ \\Delta\\theta $ for the water = 26.4 – 10.3  |  C1\n  (37.0 $ \\times $ L) + (37.0 $ \\times $ 4.18 $ \\times $ 10.3) = (208 $ \\times $ 4.18 $ \\times $ 16.1)  |  C1\n  L = 335 J g $ ^{-1} $  |  A1",
+    "why": "评分细则 3(b) 的 M1 行 “(separate)or” 缺换行，已分开，并将答法之间的 or 改为单独一行 OR；题干与其余内容无误，保持不变。"
+   }
+  },
+  "9702_w24_43_q09": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 6665,
+    "output": 2508,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_w24_43_q09",
+    "question": "9 Fluorine-18 ( $^{18}_{9}\\mathrm{F}$ ) decays by beta-plus ( $\\beta^{+}$ ) emission with a half-life of 110 minutes.\n\n(a) (i) State the name of the beta-plus particle. [1]\n\n(ii) Show that the decay constant of fluorine-18 is $1.05 \\times 10^{-4}\\,\\mathrm{s}^{-1}$. [1]\n\n(iii) Determine the activity of $2.1 \\times 10^{-12}\\,\\mathrm{kg}$ of fluorine-18.\n\nactivity =  Bq [3]\n\n(b) A small sample of fluorine-18 injected into the body acts as a tracer for use in medical imaging.\n\n(i) Describe how the interaction of a $\\beta^{+}$ particle with an electron in the body enables the formation of an image. [3]\n\n(ii) Suggest why 110 minutes is a suitable half-life for a nuclide used as a tracer in medical diagnosis. [2]\n\n[Total: 10]",
+    "scheme": null,
+    "why": "题干补全了各小问及总分的分值标注 [1]、[1]、[3]、[3]、[2] 与 [Total: 10],去掉答题空位,修正 β+ 与 $\\beta^{+}$ 之间的空格及 18F 的写法;评分细则内容与原页一致、分值合计 10,格式可用,写 null。"
+   }
+  },
+  "9702_m25_22_q07": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 5297,
+    "output": 2454,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_m25_22_q07",
+    "question": "7 An isolated stationary nucleus Q decays into nucleus R and an $\\alpha$-particle. The $\\alpha$-particle has speed $1.5 \\times 10^{7}\\,\\text{m}\\,\\text{s}^{-1}$.\n\n(a) Complete the equation for this decay.\n\nDiagram: $^{\\ldots}_{88}\\text{Q} \\rightarrow {}^{222}_{\\ldots}\\text{R} + {}^{4}_{2}\\alpha$\n\n[1]\n\n(b) By considering momentum, calculate the speed of nucleus R after the decay.\n\nspeed = ……… m s$^{-1}$ [3]\n\n(c) State **three** quantities that are conserved during the decay.\n\n1 ………\n2 ………\n3 ……… [3]\n\n[Total: 7]",
+    "scheme": null,
+    "why": "题干补全了 OCR 丢失的(a)方程式结构与分值 [1]、(b) 的 speed 答题行及分值 [3]、(c) 的三个答题空位及分值 [3]、[Total: 7],并把 [DIAGRAM] 式的方程改写为文字可读的核反应式;评分细则格式与内容经核对均与原页一致(7(b) 计算 4×1.5×10^7/222 = 2.7×10^5 m s^-1 正确),保持为 null。"
+   }
+  },
+  "9702_w24_42_q10": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 4827,
+    "output": 2268,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_w24_42_q10",
+    "question": "10 (a) Radioactive decay is both random and spontaneous.\n(i) State what is meant by random. [1]\n(ii) State what is meant by spontaneous. [1]\n(iii) State one piece of evidence for the random nature of decay. [1]\n(b) (i) Describe the differences between nuclear fission and nuclear fusion. [3]\n(ii) Explain, with reference to the variation of binding energy per nucleon with nucleon number, why the processes of nuclear fission and nuclear fusion both result in a release of energy. [2]\n[Total: 8]",
+    "scheme": "10(a)(i)  cannot predict when a particular $\\underline{\\text{nucleus}}$ will decay\nor\ncannot predict which $\\underline{\\text{nucleus}}$ will decay next  |  B1\n10(a)(ii)  (decay is) not affected by external (environmental) factors  |  B1\n10(a)(iii)  fluctuations in (measured) count rate  |  B1\n10(b)(i)  • large nuclei undergo fission whereas small nuclei undergo fusion\n• fission involves one nucleus splitting into two (or more) (smaller) nuclei\n• fusion involves two nuclei joining together to form one (larger) nucleus\n• fission is (usually) initiated by neutron bombardment\n• fusion is (usually) initiated by (very) high temperatures\nAny three points, 1 mark each  |  B3\n10(b)(ii)  binding energy $\\underline{\\text{per nucleon}}$ is greatest for intermediate nucleon numbers\n(may be shown on sketch graph with axes labelled 'binding energy $\\underline{\\text{per nucleon}}$' and 'nucleon number')  |  B1\n  both fusion and fission involve an increase in binding energy (per nucleon)  |  B1",
+    "why": "题干题号 0 改为 10,分值移到各小问行末;评分细则中 'per nucleon' 下划线内多出的引号已修正,其余内容与原页一致。"
+   }
+  },
+  "9702_s23_22_q08": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 4156,
+    "output": 3308,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_s23_22_q08",
+    "question": "8 (a) Nucleus P and nucleus Q are isotopes of the same element.\n\nNucleus Q is unstable and emits a $\\beta^{-}$ particle to form nucleus R.\n\n(i) For nuclei P and Q, compare:\n\n- the number of protons\n- the number of neutrons. [2]\n\n(ii) When nucleus Q decays to form nucleus R, the quark composition of a nucleon changes.\n\nState the change to the quark composition of the nucleon. [1]\n\n(iii) State the name of another particle that must be emitted from nucleus Q in addition to the $\\beta^{-}$ particle. [1]\n\n(b) A hadron consists of two charm quarks and one bottom quark.\n\nDetermine, in terms of the elementary charge e, the charge of the hadron.\n\ncharge = e [2]\n\n[Total: 6]",
+    "scheme": "8(a)(i)  number of protons: equal/same  |  B1\n  number of neutrons: unequal/different  |  B1\n8(a)(ii)  down (quark) changes to up (quark)\nOR\nup down down (quarks) change to up up down (quarks)  |  B1\n8(a)(iii)  (electron) antineutrino  |  B1\n8(b)  charm (quark charge) is +2/3(e)  |  C1\nOR\n2 charm (quark charges) is +4/3(e)\nOR\nbottom (quark charge) is -1/3(e)\n8(b)  charge = +2/3(e) + 2/3(e) - 1/3(e)\n= +1(e)  |  A1",
+    "why": "题干补全了 [2][1][1][2] 分值、[Total: 6]、charge 行及第二个项目符号,并把断行的文字整理为完整句;评分细则 8(b) 的断行数值(2/3、4/3、-1/3、+1)合并为完整行,评分码与分值不变,答案内容核对无误。"
+   }
+  },
+  "9702_s26_23_q05": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 9348,
+    "output": 3159,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_s26_23_q05",
+    "question": "(a) State what is meant by a meson. [1]\n(b) The elementary charge is $e$.\nExplain, in terms of quark composition, how a baryon may have an overall charge of:\n- $-1e$\n- $+2e$ [3]\n(c) The nuclide $^{18}_{8}\\mathrm{X}$ undergoes $\\beta^{+}$ decay to produce nuclide $^{P}_{Q}\\mathrm{Y}$ and one other particle Z, as shown in the equation\n$^{18}_{8}\\mathrm{X} \\rightarrow {}^{P}_{Q}\\mathrm{Y} + {}^{R}_{S}\\beta^{+} + {}^{0}_{0}\\mathrm{Z}$\n(i) State the values of $P$, $Q$, $R$ and $S$. [2]\n(ii) State the name of particle Z. [1]\n(iii) State the net change in quark composition as nuclide X turns into nuclide Y. [1]\n(iv) Explain why the emission of particle Z results in the $\\beta^{+}$ particles from the decays of different nuclei of $^{18}_{8}\\mathrm{X}$ having a continuous range of kinetic energies. [2]\n[Total: 10]",
+    "scheme": null,
+    "why": "题干补全:原文缺少(c)的核反应方程,并漏掉 Y 的符号与上下标;重写各小问与分值位置,删去答题横线。评分细则经核对正确(电荷、质量数、电子中微子、夸克变化均无误,分值合计 10),保持原样,写 null。"
+   }
+  },
+  "9702_w23_43_q02": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 7469,
+    "output": 2075,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_w23_43_q02",
+    "question": "2  (a) Define specific heat capacity.  [2]\n\n(b) An ideal gas of mass 0.35 kg is heated at a constant pressure of $2.0 \\times 10^5$ Pa so that its internal energy increases by 7600 J. During this process, the volume of the gas increases from $0.038\\,\\text{m}^3$ to $0.063\\,\\text{m}^3$ and the temperature increases by $56\\,^\\circ\\text{C}$.\n\n(i) Show that the magnitude of the work done on the gas is 5000 J.  [1]\n\n(ii) Explain whether the work done on the gas is positive or negative.  [2]\n\n(iii) Determine the magnitude of the thermal energy $q$ transferred to the gas.  [2]\n\n(iv) Calculate the specific heat capacity of the gas for this process. Give a unit with your answer.  [2]\n\n(c) The gas in (b) is now heated at constant volume rather than at constant pressure. The increase in internal energy of the gas is the same as in (b).\n\nUse the first law of thermodynamics to explain whether the specific heat capacity of the gas for this process is less than, the same as, or greater than the answer in (b)(iv).  [3]\n\n[Total: 12]",
+    "scheme": null,
+    "why": "题干丢失各小问分值 [2]、[1]、[2]、[2]、[2]、[3] 及总分，并删去了乱码的 “7” 与残留的 [DIAGRAM]/“## specific heat capacity =” 标题行，已补回并改写为正确格式；评分细则经核对（ΔU=q+W 得 q=12600 J，12600/(0.35×56)≈640 J kg⁻¹ K⁻¹，分值合计 12）无误，保持不变。"
+   }
+  },
+  "9702_w21_21_q06": {
+   "model": "claude-haiku-5-5",
+   "usage": {
+    "input": 4535,
+    "output": 2273,
+    "write": 0,
+    "read": 2856
+   },
+   "answer": {
+    "id": "9702_w21_21_q06",
+    "question": "6 (a) Complete Table 6.1 to show the masses (in terms of the unified atomic mass unit u) and charges (in terms of the elementary charge e) of $\\alpha$, $\\beta^{+}$ and $\\beta^{-}$ particles.\n\n| | mass/u | charge/e |\n|---|---|---|\n| $\\alpha$-particle | | |\n| $\\beta^{+}$ particle | | |\n| $\\beta^{-}$ particle | | |\n\n[4]\n\n(b) Carbon-14 is radioactive and decays by emission of $\\beta^{-}$ particles.\n\n(i) Nuclei do not contain $\\beta^{-}$ particles.\n\nExplain the origin of the $\\beta^{-}$ particle that is emitted from the nucleus during $\\beta^{-}$ decay.\n\n[1]\n\n(ii) State the change in the quark composition of a carbon-14 nucleus when it emits a $\\beta^{-}$ particle.\n\n[1]\n\n(iii) Suggest why the $\\beta^{-}$ particles are emitted with a range of different energies.\n\n[2]\n\n[Total: 8]",
+    "scheme": null,
+    "why": "题干缺少各小问分值与总分,已补全 [4]、[1]、[1]、[2] 与 [Total: 8] 并整理表格与公式;评分细则格式与内容与原页一致,写 null。"
+   }
+  }
+ },
  "failed": {},
- "problems": {}
+ "problems": {
+  "9702_w23_43_q02": [
+   "9702_w23_43_q02 question_latex: 公式无法渲染(Got group of unknown type: 'internal'):'56\\\\,^\\\\circ\\\\text{C}'"
+  ]
+ },
+ "spent": 0.021365670000000003
 }
