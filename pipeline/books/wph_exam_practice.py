@@ -36,6 +36,8 @@ extract  reads the blocks of each page column by column (left, then right, each 
 add      writes the rows: id WPH_sb1_ch02_q01, series sb1, component = chapter, tags
          精选 + the book; topic_note names the source paper and question. Matched mark
          schemes' PDFs are copied to data/papers/. Dry run unless --write.
+match    matches the rows already in the database again, after more papers were
+         downloaded; needs neither the book nor its OCR. Dry run unless --write.
 """
 import argparse, glob, json, os, re, shutil, sqlite3, sys
 
@@ -368,7 +370,7 @@ def paper_questions(f):
     if len(qs) < 5:                              # 2009-2010 (A3 pages) and a few others
         qs = paper_text(f)
     return [{"paper": name[:-4].replace("_qp_", "_"), "qp": name, "ms_pdf": os.path.basename(ms), "n": n,
-             "total": total, "words": words(text), "ms": scheme[n]}
+             "total": total, "words": words(text), "ms": scheme[n], "agree": scheme[n]["total"] in (None, total)}
             for n, (text, total) in qs.items() if n in scheme], None
 
 
@@ -435,19 +437,14 @@ def extract():
             else:
                 problems.append(f"{qid}: OCR 漏了 Total 行，题末按下一题题号截")
             opts = options(body) if total == 1 and not labels else None
-            w = words(body)
-            best = max(past, key=lambda q: len(w & q["words"]) / max(1, len(w | q["words"])), default=None)
-            score = len(w & best["words"]) / max(1, len(w | best["words"])) if best else 0
+            best, score = best_match(body, past)
             rec = {"id": qid, "chapter": ch, "section": title, "q": n, "marks": total,
                    "parts": [l.replace(str(n), "", 1) for l in labels] if labels else [],
                    "labels": labels, "marks_parts": marks, "text": body, "has_diagram": fig,
                    "options": opts, "pages": used, "image": f"imgWPH/{qid}.png",
                    "match": None, "score": round(score, 2)}
             if best and score >= MATCH and total > 1:
-                m = best["ms"]
-                rec["match"] = {"paper": best["paper"], "n": best["n"], "total": best["total"],
-                                "ms_pdf": best["ms_pdf"], "answer": m["answer"],
-                                "ms_text": wp.scheme_text(m), "best_score": round(score, 2)}
+                rec["match"] = match_of(best, score)
             out.append(rec)
         print(f"{title}: {len(qs)} 题")
     for p in problems:
@@ -459,11 +456,102 @@ def extract():
     print(f"共 {len(out)} 题，对上原卷 {got} 题 -> {OUT}")
 
 
+def best_match(body, past):
+    """(paper question, similarity): of equally similar questions (a paper and its replacement
+    share some), one whose mark scheme has the question's total."""
+    w = words(body)
+    score = lambda q: len(w & q["words"]) / max(1, len(w | q["words"]))      # noqa: E731
+    best = max(past, key=lambda q: (score(q), q["agree"]), default=None)
+    return best, score(best) if best else 0
+
+
+def match_of(best, score):
+    from pipeline.split import wph_papers as wp
+    m = best["ms"]
+    return {"paper": best["paper"], "n": best["n"], "total": best["total"], "ms_pdf": best["ms_pdf"],
+            "answer": m["answer"], "ms_text": wp.scheme_text(m), "best_score": round(score, 2)}
+
+
 def session(paper):
-    """'WPH_s16_01' -> ('WPH01', 'June 2016')."""
-    m = re.match(r"WPH_([jso])(\d\d)_(\d)(\d)", paper)
+    """'WPH_s16_01' -> ('WPH01', 'June 2016'); before 2014 and with "g" the UK's 6PH01, "r" its paper 1R."""
+    m = re.match(r"WPH_([jso])(\d\d)_(\d)(\d)([gr]?)", paper)
     month = {"j": "January", "s": "June", "o": "October"}[m.group(1)]
-    return f"WPH{m.group(3)}{m.group(4)}", f"{month} 20{m.group(2)}"
+    uk = m.group(3) == "0" and (m.group(5) or m.group(2) < "14")
+    code = f"{'6PH' if uk else 'WPH'}{m.group(3)}{m.group(4)}" + ("/01R" if m.group(5) == "r" else "")
+    return code, f"{month} 20{m.group(2)}"
+
+
+def source_fields(r, mcq):
+    """topic_note and the mark-scheme columns of a question from its match."""
+    mt = r["match"]
+    note = f"Student Book {N} {r['section']} Exam practice 第 {r['q']} 题"
+    if not mt:
+        return note, {"ms_text": None, "ms_total": None, "totals_agree": None, "ms_quality": "missing",
+                      "ms_pdf": None, "answer": None}
+    code, when = session(mt["paper"])
+    note += f";出处 {code} {when} 第 {mt['n']} 题(相似度 {mt['best_score']:.2f})"
+    agree = mt["total"] == r["marks"]
+    # the scheme's rows numbered as in the book ("18(a)" -> "5(a)"), so that its parts
+    # line up with the book's (split_parts.py); the paper's number is in topic_note
+    text = re.sub(rf"(?m)^{mt['n']}(?=\(|\s)", str(r["q"]), mt["ms_text"])
+    return note, {"ms_text": text, "ms_total": mt["total"], "totals_agree": int(agree),
+                  "ms_quality": "ok" if agree else "partial", "ms_pdf": mt["ms_pdf"],
+                  "answer": mt["answer"] if mcq else None}
+
+
+def parts_from_text(n, text):
+    """Labels and marks from a reviewed question_latex, for a question whose OCR gave only the total."""
+    from pipeline.split.wph_papers import parts_of
+    toks = []
+    for ln in text.split("\n"):
+        ln = re.sub(rf"^\s*{n}\s+(?=\()", "", ln.strip())
+        while LABEL.match(ln):
+            toks.append(("label", LABEL.match(ln).group(1)))
+            ln = ln[LABEL.match(ln).end():]
+        toks += [("marks", int(v)) for v in re.findall(r"\[(\d{1,2})\]\s*$", ln)]
+    return parts_of(n, toks)
+
+
+def rematch(write):
+    """Match the book's rows already in the database again (new papers, or a paper replaced), from
+    their text: no book PDF or OCR needed. A question whose source changes loses its ms_latex.
+    Also fills in the parts of the questions that had only a total, now that the text is reviewed."""
+    past = past_questions()
+    con = db.connect()
+    print(f"真题 {len(past)} 题(有评分方案)用于匹配")
+    changed = []
+    for r in con.execute("SELECT * FROM questions WHERE series = ? ORDER BY id", (SERIES,)).fetchall():
+        if (r["marks"] or 0) <= 1:
+            continue
+        best, score = best_match(r["question_latex"], past)
+        rec = {"section": re.search(r"Student Book \d (\w+) Exam", r["topic_note"]).group(1), "q": r["q"],
+               "marks": r["marks"], "match": match_of(best, score) if score >= MATCH else None}
+        note, ms = source_fields(rec, r["qtype"] == "mcq")
+        old = re.search(r"出处 (.*?)\(", r["topic_note"] or "")
+        new = re.search(r"出处 (.*?)\(", note)
+        a, b = words(ms["ms_text"]), words(r["ms_text"])      # the same scheme, whatever the parser made of it
+        same = ms["ms_pdf"] == r["ms_pdf"] and len(a & b) >= 0.6 * len(a | b)
+        if not same:
+            changed.append(r["id"])
+            print(f"{r['id']} {r['marks']} 分: {old and old.group(1)} -> {new and new.group(1)} "
+                  f"({score:.2f},{rec['match'] and rec['match']['total']} 分)")
+            ms["ms_latex"] = None
+        else:
+            ms = {}
+        labels, marks = parts_from_text(r["q"], r["question_latex"]) if len(json.loads(r["marks_parts"])) == 1 else (None, None)
+        if labels and marks != json.loads(r["marks_parts"]) and sum(marks) == r["marks"]:
+            print(f"{r['id']}: 小问 {labels} {marks}")
+            ms |= {"parts": json.dumps(labels), "marks_parts": json.dumps(marks)}
+        if write:
+            ms["topic_note"] = note
+            con.execute(f"UPDATE questions SET {', '.join(k + ' = ?' for k in ms)} WHERE id = ?",
+                        [*ms.values(), r["id"]])
+            if "ms_text" in ms:
+                con.execute("UPDATE q_fts SET ms_text = ? WHERE id = ?", (ms["ms_text"], r["id"]))
+            if ms.get("ms_pdf"):
+                shutil.copy(os.path.join(paths.RAW, "wph", "ms", ms["ms_pdf"]), os.path.join(paths.PAPERS, ms["ms_pdf"]))
+    con.commit()
+    print(f"评分方案有变 {len(changed)} 题" + ("" if write else ";未写入,加 --write 写入"))
 
 
 def rows_for(data):
@@ -473,19 +561,7 @@ def rows_for(data):
     for r in data["questions"]:
         mt = r["match"]
         mcq = bool(r["options"]) or (r["marks"] == 1 and not r["parts"] and bool(mt and mt["answer"]))
-        note = f"Student Book {N} {r['section']} Exam practice 第 {r['q']} 题"
-        ms = {"ms_text": None, "ms_total": None, "totals_agree": None, "ms_quality": "missing", "ms_pdf": None,
-              "answer": None}
-        if mt:
-            unit, when = session(mt["paper"])
-            note += f";出处 {unit} {when} 第 {mt['n']} 题(相似度 {mt['best_score']:.2f})"
-            agree = mt["total"] == r["marks"]
-            # the scheme's rows numbered as in the book ("18(a)" -> "5(a)"), so that its parts
-            # line up with the book's (split_parts.py); the paper's number is in topic_note
-            text = re.sub(rf"(?m)^{mt['n']}(?=\(|\s)", str(r["q"]), mt["ms_text"])
-            ms = {"ms_text": text, "ms_total": mt["total"], "totals_agree": int(agree),
-                  "ms_quality": "ok" if agree else "partial", "ms_pdf": mt["ms_pdf"],
-                  "answer": mt["answer"] if mcq else None}
+        note, ms = source_fields(r, mcq)
         rows.append({
             "id": r["id"], "syllabus": "WPH", "component": str(r["chapter"]),
             "component_name": chs.get(r["chapter"]), "paper": f"WPH/{r['chapter']}", "variant": "",
@@ -530,12 +606,12 @@ def add(write):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["extract", "add"])
+    ap.add_argument("cmd", choices=["extract", "add", "match"])
     ap.add_argument("--book", type=int, choices=[1, 2], default=1)
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
     use_book(a.book)
-    extract() if a.cmd == "extract" else add(a.write)
+    {"extract": extract, "add": lambda: add(a.write), "match": lambda: rematch(a.write)}[a.cmd]()
 
 
 if __name__ == "__main__":
