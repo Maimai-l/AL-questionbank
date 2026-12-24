@@ -401,19 +401,25 @@ WPH_LABEL = re.compile(r"(?m)^(\d+(?:\([a-z]+\))*)\s{2}")
 
 
 def check_scheme_wph(text, r):
-    """An Edexcel scheme against ms_text, whose marks split_ms checked against the paper:
-    the same parts, and as many "(1)" in each."""
+    """An Edexcel scheme against the marks printed on the paper: a label for each part, and at least
+    as many "(1)" (alternative routes print more; the 6-mark questions marked by indicative content
+    print none). Where ms_text has the same labels, no "(1)" of it may be missing either."""
     def parts(t):
         cut = WPH_LABEL.split(t or "")
-        return {a: sum(map(int, re.findall(r"\((\d)\)(?=\s*(?:$|\||\[))", b, re.M))) for a, b in zip(cut[1::2], cut[2::2])}
+        return {a: (sum(map(int, re.findall(r"\((\d)\)(?=\s*(?:$|\||\[))", b, re.M))), "ndicative content" in b)
+                for a, b in zip(cut[1::2], cut[2::2])}
     old, new = parts(r["ms_text"]), parts(text)
-    if list(old) != list(new):
-        return [f"小问标签 {list(new)},原页为 {list(old)}"]
-    return [f"{k} 的分值合计 {new[k]},原页为 {old[k]}" for k in old if old[k] != new[k]]
+    tariffs = json.loads(r["marks_parts"] or "[]") or [r["marks"]]
+    if len(new) != len(tariffs):
+        return [f"小问标签 {list(new)},原卷分值 {tariffs}"] if list(old) != list(new) else []
+    return [f"{k} 的分值合计 {n},原卷为 {t}" for (k, (n, ic)), t in zip(new.items(), tariffs) if n < t and not ic] + \
+        [f"{k} 的分值合计 {new[k][0]},原页为 {old[k][0]}" for k, t in zip(new, tariffs)
+         if list(old) == list(new) and new[k][0] < old[k][0] and new[k][0] != t]
 
 
 # Questions whose PDF text layer is too garbled to compare with, checked by hand.
 LAYER_EXEMPT = {
+    "9702_m21_12_q37": "the text layer is mostly the labels of the circuit; checked on the page",
     "9709_s24_31_q04": "the text layer reads every θ as i",
     "9709_mwb_ch06_q04": "the current text is OCR with split-up formulas (`v \\cdot m \\cdot s`); checked on the crop",
     "9702_pwb_ch01_x3_q01": "the page's TIP box (11 words) had run into the text; removed, checked on the page",

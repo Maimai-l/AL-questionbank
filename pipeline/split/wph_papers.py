@@ -374,7 +374,7 @@ def sub_label(t):
 QN_SUB = re.compile(r"^\(([ivx]+)\)$")        # "(ii)" on its own under "15(b)": 15(b)(ii)
 
 
-MCQ_ANSWER = re.compile(r"(?:The\s+)?(?:only\s+)?correct\s+answer\s+is\s+([A-D])\b"
+MCQ_ANSWER = re.compile(r"(?:The\s+)?(?:only\s+)?correct\s+answer\s+(?:is\s+)?([A-D])\b"
                         r"|([A-D])\s+is\s+the\s+(?:only\s+)?correct\s+answer", re.I)
 QNX = 112   # question-number column until a header row gives it; a number at the start of an answer line (x ≈ 128) is not one
 
@@ -418,7 +418,34 @@ def stem_line(l):
     return bool(sp) and all(x["color"] == 0x512EAB and x["font"].startswith("PlusJakartaSans") for x in sp)
 
 
-def split_ms(path):
+MCQ_CELL = re.compile(r"(?m)^\s*(\d{1,2})[ \t]*\n+\s*((?:The\s+)?(?:only\s+)?correct\s+answer\s+(?:is\s+)?([A-D])\b|([A-D])[ \t]*$)", re.I)
+
+
+def mcq_cells(doc):
+    """{n: (letter, [line, ...])} of questions 1-10 in the order the file stores the text. Where the
+    number is centred in a cell of several lines (WPH14 October 2021, January and June 2022), the
+    rows by height give each question the reasons, and so the answer, of the next one."""
+    text = "\n".join(p.get_text() for p in doc)
+    found, n, end = {}, 1, 0
+    marks = list(MCQ_CELL.finditer(text))
+    for k, m in enumerate(marks):
+        if int(m.group(1)) != n or n > 10:
+            continue
+        stop = marks[k + 1].start() if k + 1 < len(marks) else len(text)
+        lines = [m.group(2)] if m.group(3) else []
+        lines += [x.strip() for x in text[m.end():stop].split("\n")] if m.group(3) else []
+        keep = []
+        for x in lines:
+            if re.fullmatch(r"\(?1\)?|Question.*|Number|Answer|Mark", x):
+                break
+            if x:
+                keep.append(x)
+        found[n] = ((m.group(3) or m.group(4)).upper(), keep)
+        n += 1
+    return found if n == 11 else {}
+
+
+def split_ms(path, mcq=False):
     """{n: {"parts": {label: total}, "rows": [...], "total": int|None, "answer": letter|None}}."""
     import pymupdf
     doc = pymupdf.open(path)
@@ -441,13 +468,14 @@ def split_ms(path):
                     t = re.sub(r"^(\*?\s*\d{1,2})\(([a-h])\(", r"\1(\2)(", t)    # "12(b(i)" (June 2022)
                     t = re.sub(r"^(\*?\s*\d{1,2}\([a-h]\))\(\s+([ivx]+)\)", r"\1(\2)", t)   # "17(b)( i)" (June 2026)
                     t = re.sub(r"^(\*?\s*\d{1,2})([a-h])\)", r"\1(\2)", t)    # "19d)" (January 2026 1A)
+                    t = re.sub(r"^(\d{1,2})I\(i\)(\(ii\))?$", lambda m: m[1] + "(c)" + (m[2] or "(i)"), t)   # "18I(i)(ii)" (ditto, unit 5)
                     if t.replace(" ", "") in ("Question", "QuestionNumber"):   # "Questio n" (October 2021)
                         t = t.replace(" ", "").replace("nN", "n N")
                     ls.append((l["bbox"][0], l["bbox"][1], l["bbox"][2], l["bbox"][3], t))
         ls.sort(key=lambda r: (round(r[1]), r[0]))
         if not started:
-            started = any(t.startswith("Question") for x0, *_, t in ls if x0 < 140) and \
-                any(t == "Answer" for *_, t in ls)
+            started = any(t.startswith("Questio") for x0, *_, t in ls if x0 < 140) and \
+                any(t in ("Answer", "Acceptable Answer") for *_, t in ls)
             if not started:
                 continue
         # the columns, from the header row where the page has one: the question number starts
@@ -461,7 +489,9 @@ def split_ms(path):
         if hq is not None and hm is not None:
             qnx, mkx, hm_prev = hq + 25, hm - 6, hm
         elif hm_prev and any(abs(x - hm_prev) < 25 for x in xs):
-            pass        # a total under the last page's "Mark": same columns (the numbers of a table
+            if xs[-1] < mkx and abs(xs[-1] - hm_prev) < 25:
+                mkx = xs[-1] - 3      # the same columns a few points to the left (unit 6, January 2021)
+            # a total under the last page's "Mark": same columns (the numbers of a table
             #             inside the answer, the 6-mark question's marking grid, June 2026, are not totals)
         else:
             # no header on this page (October 2019 p. 12 moves its columns left): split the
@@ -585,13 +615,28 @@ def split_ms(path):
         rest = q["total"] - sum(q["parts"].values()) if q["total"] else 0
         for lab in missing:
             q["parts"][lab] = rest if len(missing) == 1 and 0 < rest < got[lab] else got[lab]
+    # the 6-mark question whose "6" is not printed under "Mark" (unit 5, June 2022 and January 2026
+    # 1A), or whose marking grid was read as its total
+    for q in out.values():
+        if len(q["parts"]) == 1 and any("fully-sustained reasoning" in r[1] for r in q["rows"]):
+            lab, v = next(iter(q["parts"].items()))
+            if v < 6 and (q["total"] or 6) == 6:
+                q["parts"][lab] = 6
+    if mcq and any(not out.get(n, {}).get("answer") for n in range(1, 11)):
+        for n, (letter, lines) in mcq_cells(doc).items():
+            rows = [[str(n), " ".join(lines[:1]), []]] + [[None, x, []] for x in lines[1:]]
+            out[n] = {"parts": {str(n): 1}, "rows": rows, "total": None, "answer": letter}
     return out
 
 
 def scheme_text(q):
     """lib/scheme.py rows: "13(a)(i)  Zero resultant force  |  (1)"; other lines continue."""
-    lines = []
+    lines, held = [], None
     for label, text, pm in q["rows"]:
+        if label and not text and not pm and not q["answer"]:
+            held = label                 # nothing beside the number: the label goes with the next line
+            continue
+        label, held = label or held, None
         head = f"{label}  " if label else "  "
         if q["answer"] and label:
             lines.append(f"{label}  {q['answer']}  |  1")
@@ -631,7 +676,7 @@ SOURCE_DIFFERS = {
 def extract_one(f, series, unit, var):
     msf = os.path.join(RAW, "ms", os.path.basename(f).replace("_qp_", "_ms_"))
     doc, qs = split_qp(f, unit)
-    ms = split_ms(msf) if os.path.exists(msf) else {}
+    ms = split_ms(msf, unit in MCQ_UNITS) if os.path.exists(msf) else {}
     problems, notes = [], []
     nums = [q["n"] for q in qs]
     if nums != list(range(1, len(nums) + 1)):
