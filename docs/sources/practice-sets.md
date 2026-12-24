@@ -5,7 +5,7 @@
 | 来源 | 科目 | 题号 | 脚本（`pipeline/books/`） |
 |---|---|---|---|
 | Hodder Edexcel A Level Physics 1，章末练习 | WPH | `WPH_hb1_chNN_qNN` | `book_questions.py` |
-| Edexcel IAL Student Book 1，Exam practice | WPH | `WPH_sb1_chNN_qNN` | `wph_exam_practice.py` |
+| Edexcel IAL Student Book 1、2，Exam practice | WPH | `WPH_sb1_chNN_qNN`、`WPH_sb2_chNN_qNN` | `wph_exam_practice.py` |
 | Kinematics 练习三份 | WPH | `WPH_kpmt_`、`WPH_ktop_`、`WPH_kmcq_` | `kinematics_questions.py` |
 | Edexcel Force Questions | WPH | `WPH_frc_qNN` | `forces_questions.py` |
 | PMT 专题汇编 | WPH | 沿用原真题 | `topic_questions.py` |

@@ -58,7 +58,10 @@ python3 pipeline/text/fix_batches.py apply --write
 
 - 云端会话不能调用 Claude API：2026-12-24 用两个 key 测试，都返回 403 `Access restricted by network policy`。
 - `submit --dry-run` 只估算，不需要 key；估计费用超过上限时不提交；`"retry": true` 重做未通过核对的题。
-- 默认 Haiku（用户指定）；另可选 `claude-sonnet-5-6`，实测每题 0.0125 美元，准确度更高，见第 6 节。
+- 默认 `claude-sonnet-5-6`、effort medium，与 Haiku 的比较见第 6 节。实测每题：9702 与 WPH 的结构题约 0.011–0.013 美元，
+  数学 0.009，练习题 0.005，无图选择题 0.002。
+- 选项是插图的选择题，写入前运行 `check_option_figures.py --run raw/text_fix/<批次名>`：模型看得到题图与插图文件名，
+  看不到插图本身，会按文件序号标选项字母。
 - 在自己的电脑上也可以直接运行 `submit` 与 `fetch`，用 `--ask-key` 输入 key。
 
 ## 3. 更正的规则

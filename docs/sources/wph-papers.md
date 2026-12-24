@@ -14,9 +14,9 @@
 
 每年一月、六月、十月三季；部分考季另有 1A 平行卷。旧规格 WPH01–06 不入库，只用来给课本练习题找评分方案。
 
-## 1. 每周一批的步骤
+## 1. 补收新卷的步骤
 
-顺序是 WPH14 → WPH15 → WPH16，单元内从最近的考季往前，每批约 6 个考季。以单元 4 的几个考季为例：
+2020 年至 2026 年六月的六个单元都已入库。有新考季时按下列步骤补收，以单元 4 的两个考季为例：
 
 ```bash
 python3 pipeline/fetch/fetch_pearson.py list && python3 pipeline/fetch/fetch_pearson.py get --units 4 --series j22 s22
@@ -30,7 +30,7 @@ python3 -I pipeline/text/wph_screen.py screen --units 4 --series j22 s22
 
 1. `extract` 报告的问题须为 0。有问题的卷 `add` 不会写入；对照原页确认是原件本身不一致的，记入 `SOURCE_DIFFERS`。
 2. 目视几张题图，确认裁切完整。
-3. `screen` 标出的题逐题对照题图，确有错误的写成 `fix_batches.py` 的结果文件，经 `verify`、`apply --write` 写入。
+3. 新题全部按 [review.md](../review.md) 第 2 节用 API 审校。`screen` 只用于审校之前估计 OCR 质量，或不审校时筛出要看的题。
 4. `normalize_text.py` 与 `check_latex.py` 的结果都为 0 后，按 [pipeline.md](../pipeline.md) 第 2 节收尾，更新 [status.md](../status.md)。
 
 不要省略 `--series`：对已入库的旧卷重跑 `add` 会覆盖题干与已写入的更正。
@@ -54,7 +54,8 @@ python3 -I pipeline/split/wph_papers.py schemes --units 1 2 3 --write
 - `id` 为 `WPH_j23_11_q05`：考季 `j`、`s`、`o` 分别是一月、六月、十月；`_11a` 是 1A 卷，`_13u` 是未启用卷。
 - `component` 是单元号，`paper` 为 `WPH/11`。`topic` 是内容主题（如 `1.3`），`subtopic` 是考点号（如 `1.3.9`）。
 - 选择题写 `qtype='mcq'`、`options`、`answer`。
-- `question_text` 是文字层，`question_latex` 是 OCR；`ms_text` 来自评分方案的文字层，`ms_latex` 为空。
+- `question_text` 是文字层，`question_latex` 是 OCR；`ms_text` 来自评分方案的文字层，
+  `ms_latex` 是审校后的评分细则；审校时判断无需改动的题与选择题没有 `ms_latex`，页面改用 `ms_text`。
 - PDF 在 `data/papers/`：`WPH_j23_qp_11.pdf`、`_ms_`、`_er_`（考官报告，从 WPH14 起随卷复制，不写入题目行）。
 
 ## 3. 核对
@@ -79,7 +80,7 @@ python3 -I pipeline/split/wph_papers.py schemes --units 1 2 3 --write
 - 版心与题号列的位置按每页实测，不写死。页脚只认页面下方 10% 以内的行。
 - 部分字体缺 ToUnicode，字符码比实际小 29，由 `decode` 还原。
 - `*14`、`*(c)` 的星号表示书面表达评分，题号与标号前的星号去掉。
-- 浅灰色印的分值低于墨迹阈值，裁图范围另算入文字行。
+- 浅灰色印的分值低于墨迹阈值，裁图范围另算入文字行；换页处的末行分值同样按文字行补全。
 - 2026 年六月的 1A 卷在每个小问前重复印题号，切题时去掉。
 - 某题的 Total 出现在下一题题号之后时直接报错，避免一题吞掉后面整卷。
 
@@ -91,7 +92,7 @@ python3 -I pipeline/split/wph_papers.py schemes --units 1 2 3 --write
 - 选择题答案的写法有五种；答案行含竖排分式时会高于题号，仍归该题。
 - 2026 年一月的 1A 卷为横版，并用另一种字体重复印题干，这些行不计入。
 - 部分年份公式字母每个重复两次，整份判定后去重。
-- 分式、根号在文字层里是平铺的，`ms_text` 只适合检索与核对分值。
+- 分式、根号在文字层里是平铺的，`ms_text` 只适合检索与核对分值，由审校改写为 `ms_latex`。
 
 ## 5. 考纲与主题
 

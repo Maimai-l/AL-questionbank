@@ -87,6 +87,7 @@ python3 sync.py push -m "<说明>"
 | | `build_db.py`、`combine.py` | 建库：建单科库，合成 `data/caie.db` |
 | 5 OCR `ocr/` | `ocr.py` | 题干转 LaTeX；`--pack N` 合包提交，`--figures DIR` 保留插图 |
 | | `apply_reocr.py` | 把 OCR 结果写回 `question_latex`，`--check-text` 用文字层核对 |
+| | `fill_figures.py` | 用 `--figures` 重做的 OCR 只取插图，替换题干中的 `[DIAGRAM]`，文字不动 |
 | | `ocr_ms.py`、`parse_ms_ocr.py`、`merge_ms_ocr.py` | 评分细则整份 OCR、解析表格、写回 `ms_latex` |
 | | `drop_partial_ms_ocr.py` | OCR 评分细则缺小问时改用文字层 |
 | | `fix_garbled.py`、`salvage.py` | 切横条重读退化的 OCR；截断保留可读的前半段 |
@@ -112,6 +113,7 @@ python3 sync.py push -m "<说明>"
 | 脚本 | 用途 |
 |---|---|
 | `text/check_latex.py` | 找出 KaTeX 无法渲染的公式 |
+| `text/check_option_figures.py` | 选项是插图的选择题：核对插图与选项字母是否对应，另需 `pip install opencv-python-headless` |
 | `text/audit_text.py` | 文本可读性统计 |
 | `text/wph_screen.py`、`text/book_screen.py` | 免费筛查 WPH 真题、扫描练习册的 OCR 错误 |
 | `text/review_batches.py` | 子 agent 抽样审查，只报告 |
@@ -145,7 +147,7 @@ python3 sync.py push -m "<说明>"
 - **9618 评分细则**：每个小问一块，首行以小问标签开头，块内逐行写评分点、表格与代码，最后一行末尾是 `  |  分值`。
 - **公式定界符**：只用 `$…$` 与 `$$…$$`。公式外的 LaTeX 命令、上标、下标会原样显示，`normalize_text.py` 负责包进公式。
 - **正文中的美元符号**写作 `$\$$`。
-- **插图**：`<img src="img…/fig/<题号>_<序号>.jpg">`，路径相对 `data/`。旧的 9702 题仍有 `[DIAGRAM]` 占位，新入库的题不写。
+- **插图**：`<img src="img…/fig/<题号>_<序号>.jpg">`，路径相对 `data/`。文件序号是识别次序，选项是两行两列的插图时可能是 A、C、B、D，不能按序号推断选项字母。
 - **质量标记**：`ok` 完整；`partial` 读得通但有缺失；`degraded` 排版有损；`garbled`、`severe` 不可读；`missing` 没有。
   题图始终完整，文字以题图为准。
 
@@ -170,7 +172,7 @@ python3 pipeline/text/fix_batches.py apply --write
 |---|---|
 | `furniture.py` | 找出每页的固定元素：页码、页脚、水印、条形码、页边竖排文字、四角标记、BLANK PAGE |
 | `split_qp.py` | 按题号切分，上下边界取自 `furniture.band`。点线答题行不进题干与题图，另记供带答题区的裁图使用 |
-| `crop.py` | 裁切区域是题目范围与固定元素之间区域的交集；残留的固定元素涂白 |
+| `crop.py` | 裁切区域是题目范围与固定元素之间区域的交集，跨界的行与图形整条收入，但不越过本题与下一题的题号；残留的固定元素涂白 |
 | `audit_crops.py` | 检查裁切区域是否压到固定元素、切断内容、漏掉内容、留有大片空白或与下一题重叠 |
 | `recrop.py` | 按现行规则重出库中已有题目的题图，只改图不改库；`--rows` 生成 `img*_ans/` 下带答题区的裁图 |
 | `to_png16.py` | 把题图改存为 16 级灰度，已是该格式的跳过 |

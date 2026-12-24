@@ -383,7 +383,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("submit")
     p.add_argument("run", help="raw/text_fix/<run>")
-    p.add_argument("--model", choices=sorted(PRICES), default="claude-haiku-5-5")
+    p.add_argument("--model", choices=sorted(PRICES), default="claude-sonnet-5-6")
     p.add_argument("--effort", choices=["low", "medium", "high"], default="medium")
     p.add_argument("--limit", type=int, help="at most this many questions")
     p.add_argument("--max-usd", type=float, default=2.0, help="refuse above this estimate (default 2)")
