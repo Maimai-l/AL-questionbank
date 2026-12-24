@@ -1,0 +1,22 @@
+{
+ "batches": [
+  {
+   "id": "msgbatch_014iQ3FkoSJfknFr5W88Ewg6",
+   "model": "claude-sonnet-5-6",
+   "effort": "medium",
+   "ids": [
+    "WPH_sb1_ch02_q07",
+    "WPH_sb2_ch09_q06",
+    "WPH_sb2_ch10_q08",
+    "WPH_sb2_ch12_q10",
+    "WPH_sb2_ch13_q06"
+   ],
+   "done": false,
+   "estimate": 0.0651,
+   "created": "2026-12-24T19:13:12"
+  }
+ ],
+ "results": {},
+ "failed": {},
+ "problems": {}
+}
