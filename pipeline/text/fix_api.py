@@ -8,6 +8,7 @@ the standard price, and no agent system prompt or re-read context to pay for.
     python3 pipeline/text/fix_api.py submit raw/text_fix/run1 --limit 20 --max-usd 2
     python3 pipeline/text/fix_api.py fetch  raw/text_fix/run1
     python3 pipeline/text/fix_batches.py apply --write              # as before
+    python3 pipeline/text/fix_api.py ping                           # is the key usable here?
 
 submit  sends the questions of batch_*.md that are neither answered nor waiting, and
         records the API batch in <run>/api.json. It refuses when the estimate is above
@@ -295,6 +296,21 @@ def fetch(a):
         print("重做未通过与没有结果的题:submit --retry")
 
 
+def ping(a):
+    """One short request and one read of the batches endpoint: can this machine and key be used?"""
+    import anthropic
+    api = client(a)
+    try:
+        msg = api.messages.create(model="claude-haiku-5-5", max_tokens=200,
+                                  messages=[{"role": "user", "content": "Reply with OK"}])
+        api.messages.batches.list(limit=1)
+    except anthropic.APIStatusError as e:
+        sys.exit(f"不可用:HTTP {e.status_code} {e.message}")
+    except anthropic.AnthropicError as e:
+        sys.exit(f"不可用:{type(e).__name__}")
+    print(f"可用:输入 {msg.usage.input_tokens}、输出 {msg.usage.output_tokens} token,批处理接口可访问")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -312,6 +328,9 @@ def main():
     p.add_argument("run")
     p.add_argument("--ask-key", action="store_true", help="type the key in")
     p.set_defaults(fn=fetch)
+    p = sub.add_parser("ping")
+    p.add_argument("--ask-key", action="store_true", help="type the key in")
+    p.set_defaults(fn=ping)
     a = ap.parse_args()
     a.fn(a)
 

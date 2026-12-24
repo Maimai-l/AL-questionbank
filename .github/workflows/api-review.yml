@@ -1,0 +1,36 @@
+# Checks that the Claude API key saved as the repository secret CLAUDE_API_KEY can be used
+# from GitHub's machines. The outcome is a notice on the run, readable through the API.
+# Runs only on a push that changes this file; the key is never printed.
+name: api-review
+
+on:
+  push:
+    branches: [claude/compassionate-noether-jj9qs5]
+    paths: [.github/workflows/api-review.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: api-review
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet anthropic pymupdf pillow
+      - name: ping
+        env:
+          QB_CLAUDE_KEY: ${{ secrets.CLAUDE_API_KEY }}
+        run: |
+          if [ -z "$QB_CLAUDE_KEY" ]; then
+            echo "::notice title=ping::secret CLAUDE_API_KEY is not set"
+            exit 0
+          fi
+          out=$(python3 pipeline/text/fix_api.py ping 2>&1 | tail -1) || true
+          echo "::notice title=ping::$out"
