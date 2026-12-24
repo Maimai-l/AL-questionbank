@@ -108,12 +108,1544 @@
     "9709_w25_42_q07",
     "9709_w25_43_q01"
    ],
-   "done": false,
+   "done": true,
    "estimate": 1.4528,
    "created": "2026-12-24T16:37:38"
   }
  ],
- "results": {},
+ "results": {
+  "9709_m22_32_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3859,
+    "output": 265,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_m22_32_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_s20_33_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7552,
+    "output": 1645,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s20_33_q04",
+    "question": "4\n\nDiagram: A vertical cross-section of the combined solid, with a dashed vertical line as the common axis of symmetry. The cone is on top, drawn as an isosceles triangle with its vertex at the top. Its vertical height, along the axis, is labelled $4r$. A double-headed arrow along its base, from the left end of the base to the axis, is labelled $2r$. The cylinder is below the cone, drawn as a rectangle whose top side lies on the base of the cone and which is narrower than the cone's base. The distance from the axis to the right side of the cylinder (its radius) is labelled $kr$, and the height of the cylinder is labelled $3r$.\n\nA uniform solid circular cone, of vertical height $4r$ and radius $2r$, is attached to a uniform solid cylinder, of height $3r$ and radius $kr$, where $k$ is a constant less than 2. The base of the cone is joined to one of the circular faces of the cylinder so that the axes of symmetry of the two solids coincide (see diagram). The cone and the cylinder are made of the same material.\n\n(a) Show that the distance of the centre of mass of the combined solid from the vertex of the cone is $\\dfrac{(99k^2+96)r}{18k^2+32}$. [4]\n\nThe point $C$ is on the circumference of the base of the cone. When the combined solid is freely suspended from $C$ and hanging in equilibrium, the diameter through $C$ makes an angle $\\alpha$ with the downward vertical, where $\\tan\\alpha = \\frac{1}{8}$.\n\n(b) Given that the centre of mass of the combined solid is within the cylinder, find the value of $k$. [4]",
+    "scheme": "4(a)  \n| | Mass | Centre of mass from vertex of cone |\n|---|---|---|\n| Cylinder | $\\pi(kr)^2.3r\\rho$ | $\\frac{11}{2}r$ |\n| Cone | $\\frac{1}{3}\\pi(2r)^2.4r\\rho$ | $3r$ |\n| Combined | $\\left(\\pi(kr)^2.3r+\\frac{1}{3}\\pi(2r)^2.4r\\right)\\rho$ | $\\bar{x}$ |\n\nB1\nTake moments about vertex:\n$\\bar{x}\\times\\left(\\pi(kr)^2.3r+\\frac{1}{3}\\pi(2r)^2.4r\\right)=\\frac{11r}{2}\\times\\pi(kr)^2.3r+3r\\times\\frac{1}{3}\\pi(2r)^2.4r$ leading to  M1A1\n$\\bar{x}=\\dfrac{(99k^2+96)r}{18k^2+32}$  A1  |  4\n\n4(b)  $\\tan\\alpha=\\dfrac{\\bar{x}-4r}{2r}$ $(=1/8)$  M1\n$\\bar{x}=\\dfrac{17}{4}r$  A1\nEquate to answer in (a) and attempt to find $k$  M1\n$45k^2=80$: $k=\\dfrac{4}{3}$  A1  |  4",
+    "why": "题干将图片改为文字描述并补上题号、公式排版;评分细则按原页整理表格、评分码和小问分值格式。"
+   }
+  },
+  "9709_w24_32_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3994,
+    "output": 410,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w24_32_q01",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w24_31_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7594,
+    "output": 285,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w24_31_q08",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_w20_32_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4858,
+    "output": 1386,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w20_32_q02",
+    "question": "2\n\nDiagram: Two circles of equal radius, sphere $A$ (on the left, labelled mass $2m$) and sphere $B$ (on the right, labelled mass $m$), touch each other. A horizontal dashed line (the line of centres) passes through both centres. A straight line with an arrow, labelled $u$, comes from the lower left and goes up and to the right to the centre of $A$, showing the direction of motion of $A$ (towards the side where $B$ is). The angle $\\alpha$ is marked at the centre of $A$, between this line and the part of the dashed line to the left of the centre.\n\nTwo uniform smooth spheres $A$ and $B$ of equal radii have masses $2m$ and $m$ respectively. Sphere $B$ is at rest on a smooth horizontal surface. Sphere $A$ is moving on the surface with speed $u$ and collides with $B$. Immediately before the collision, the direction of motion of $A$ makes an angle $\\alpha$ with the line of centres of the spheres, where $\\tan\\alpha = \\frac{4}{3}$ (see diagram). The coefficient of restitution between the spheres is $\\frac{1}{3}$.\n\nFind the speed of $A$ after the collision. [5]",
+    "scheme": "2  Speeds $v$ and $w$ after collision\n$2mv + mw = 2mu\\cos\\alpha$  M1\nGuidance: Momentum equation with $m$. Correct masses, allow sin instead of cos\n$w - v = eu\\cos\\alpha$  M1\nGuidance: Restitution, with consistent signs\n$v = \\frac{1}{3}u\\cos\\alpha\\left(2-e\\right) = \\frac{1}{3}u.\\frac{3}{5}\\left(2-\\frac{1}{3}\\right) = \\frac{1}{3}u$  A1\nSquare of speed of $A = \\left(\\frac{1}{3}u\\right)^{2} + \\left(u\\sin\\alpha\\right)^{2}$  M1\nGuidance: Uses correct speed perpendicular to line of centres\n$= \\left(\\frac{1}{3}u\\right)^{2} + \\left(\\frac{4}{5}u\\right)^{2}$\nSpeed $= \\frac{13}{15}u$ $(= 0.867u)$  A1  |  5",
+    "why": "题干将图片改为文字描述并补上题号和分值 [5];评分细则补全被截断的 Guidance,并将原页的 “perpendicular to motion” 改为 “perpendicular to line of centres”(按算式 $u\\sin\\alpha$ 是垂直于连心线的速度分量)。"
+   }
+  },
+  "9231_w20_32_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3637,
+    "output": 1775,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w20_32_q07",
+    "question": "7 A particle $P$ of mass $m\\,$kg moves in a horizontal straight line against a resistive force of magnitude $mkv^2\\,$N, where $v\\,\\text{ms}^{-1}$ is the speed of $P$ after it has moved a distance $x\\,$m and $k$ is a positive constant. The initial speed of $P$ is $u\\,\\text{ms}^{-1}$.\n\n(a) Show that $x = \\frac{1}{k}\\ln 2$ when $v = \\frac{1}{2}u$. [4]\n\nBeginning at the instant when the speed of $P$ is $\\frac{1}{2}u$, an additional force acts on $P$. This force has magnitude $\\frac{5m}{v}\\,$N and acts in the direction of increasing $x$.\n\n(b) Show that when the speed of $P$ has increased again to $u\\,\\text{ms}^{-1}$, the total distance travelled by $P$ is given by an expression of the form\n\n$$\\frac{1}{3k}\\ln\\left(\\frac{A-ku^3}{B-ku^3}\\right),$$\n\nstating the values of the constants $A$ and $B$. [7]",
+    "scheme": "7(a)  $mv\\frac{dv}{dx} = -kmv^2$  B1\nGuidance: N2L, with $m$\n$\\ln v = -kx + c$  M1\nGuidance: Separate variables and integrate\n$x = 0, v = u$: $c = \\ln u$  M1\nGuidance: Use initial condition\n$v = \\frac{1}{2}u$: $\\ln\\frac{1}{2} = -kx$, $x = \\frac{1}{k}\\ln 2$  A1\nGuidance: AG  |  4\n\n7(b)  $mv\\frac{dv}{dx} = -mkv^2 + \\frac{5m}{v}$  B1\nGuidance: N2L (allow missing $m$ in this part)\n$\\frac{v^2\\,dv}{5-kv^3} = dx$, $-\\frac{1}{3k}\\ln\\left(5-kv^3\\right) = x\\,(+d)$  M1A1\nGuidance: Separate variables and integrate\nUsing (a): $-\\frac{1}{3k}\\ln\\left(5-kv^3\\right) = x - \\frac{1}{3k}\\ln\\left(5-\\frac{1}{8}ku^3\\right) - \\frac{1}{k}\\ln 2$  M1M1\nGuidance: Use condition. M0 if $v = \\frac{1}{2}u, x = 0$ used unless $\\frac{1}{k}\\ln 2$ is added on later\nRearrange dependent on ln solution\n$x = \\frac{1}{3k}\\ln\\left(\\frac{40-ku^3}{5-ku^3}\\right)$  M1A1\nGuidance: Use $v = u$  |  7",
+    "why": "题干补上分值 [4]、[7];评分细则按原页补全被截断的 Guidance,并将原页 (b) 中误印的 $\\ln(5-ku^3)$ 改为 $\\ln(5-\\frac{1}{8}ku^3)$(依据:代入 $v=\\frac{1}{2}u$、$x=\\frac{1}{k}\\ln 2$ 求积分常数,且由此才能得到最终答案)。"
+   }
+  },
+  "9231_s21_22_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6865,
+    "output": 2090,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s21_22_q06",
+    "question": null,
+    "scheme": "6(a)  Eigenvalues of $\\mathbf{A}$ are 5, $-6$ and 1.  B1\nGuidance: Upper diagonal matrix or characteristic equation.\n$\\lambda = 5$: $\\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 0 & -\\frac{22}{3} & 8 \\\\ 0 & -11 & 0 \\end{vmatrix} = \\begin{pmatrix} 88 \\\\ 0 \\\\ 0 \\end{pmatrix} \\sim \\begin{pmatrix} 1 \\\\ 0 \\\\ 0 \\end{pmatrix}$  M1\nGuidance: Uses vector product (or equations) to find corresponding Eigenvectors.\n$\\lambda = -6$: $\\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 11 & -\\frac{22}{3} & 8 \\\\ 0 & 0 & 7 \\end{vmatrix} = \\begin{pmatrix} -\\frac{154}{3} \\\\ -77 \\\\ 0 \\end{pmatrix} \\sim \\begin{pmatrix} 2 \\\\ 3 \\\\ 0 \\end{pmatrix}$\n$\\lambda = 1$: $\\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ 4 & -\\frac{22}{3} & 8 \\\\ 0 & -7 & 0 \\end{vmatrix} = \\begin{pmatrix} 56 \\\\ 0 \\\\ -28 \\end{pmatrix} \\sim \\begin{pmatrix} 2 \\\\ 0 \\\\ -1 \\end{pmatrix}$  A1 A1 A1\nGuidance: A1 for each correct Eigenvector.\nThus $\\mathbf{P} = \\begin{pmatrix} 1 & 2 & 2 \\\\ 0 & 3 & 0 \\\\ 0 & 0 & -1 \\end{pmatrix}$ and $\\mathbf{D} = \\begin{pmatrix} 25 & 0 & 0 \\\\ 0 & 36 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$  M1 A1\nGuidance: Or correctly matched permutations of columns. (Accept scalar multiples of the eigenvectors shown here.) $\\mathbf{P}$ must have at least two non-zero columns.  |  7\n6(b)  $(\\lambda - 5)(\\lambda + 6)(\\lambda - 1) = \\lambda^3 - 31\\lambda + 30 = 0$  B1\nGuidance: Finds characteristic equation.\n$\\mathbf{A}^3 - 31\\mathbf{A} + 30\\mathbf{I} = \\mathbf{0} \\Rightarrow \\mathbf{A}^3 = 31\\mathbf{A} - 30\\mathbf{I}$  M1\nGuidance: Finds $\\mathbf{A}^3$ in terms of $\\mathbf{A}$. Allow missing $\\mathbf{I}$.\n$\\mathbf{A}^3 = \\begin{pmatrix} 125 & -\\frac{682}{3} & 248 \\\\ 0 & -216 & 0 \\\\ 0 & 0 & 1 \\end{pmatrix}$  M1 A1\nGuidance: Substitutes for $\\mathbf{A}$.  |  4",
+    "why": "评分细则按格式把评分码移到行末并将 Guidance 另起一行,且删去 6(b) 原页重复印出的“=0”(特征方程只需一个 =0);题干无误。"
+   }
+  },
+  "9231_s21_21_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3983,
+    "output": 781,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s21_21_q01",
+    "question": null,
+    "scheme": "1(a)  $\\begin{vmatrix}a&3&1\\\\2&1&3\\\\-1&2&-5\\end{vmatrix}=-11a+26$  M1 A1\nGuidance: Finds determinant. If solving equations $x$, $y$, $z$ in terms of $a$.\n$\\det\\mathbf{A}\\neq0$ leads to unique solution.  A1\nGuidance: States that $\\det\\mathbf{A}\\neq0$. (Since $a$ is an integer.) (M1 A0 A0 if one of $x$, $y$, $z$ found in terms of $a$.) (M1 A1 A0 if two of $x$, $y$, $z$ found in terms of $a$.)\nThe three planes intersect at a single point.  B1  |  4\n1(b)  $a=4$  B1  |  1",
+    "why": "题干无误;评分细则把评分码移到行末、说明另起 Guidance 行,并将原页笔误 “in terms in a” 改为 “in terms of a”。"
+   }
+  },
+  "9231_s26_24_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6385,
+    "output": 1501,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s26_24_q01",
+    "question": null,
+    "scheme": "1(a)  $\\begin{vmatrix}3&k&7\\\\8&1&2\\\\8&2&4\\end{vmatrix}=3\\begin{vmatrix}1&2\\\\2&4\\end{vmatrix}-k\\begin{vmatrix}8&2\\\\8&4\\end{vmatrix}+7\\begin{vmatrix}8&1\\\\8&2\\end{vmatrix}=0-k(16)+7(8)$  M1A1\nGuidance: Evaluates determinant. For M1 allow sign errors.\n$k\\neq\\frac{7}{2}$  A1\nThree planes intersect at a unique point.  B1  |  4\n1(b)  $3x+\\frac{7}{2}y+7z=1,$\n$8x+y+2z=2,$\n$8x+2y+4z=3,$\n$\\Rightarrow y=2-2z-8x\\Rightarrow\\begin{array}{l}-25x+7=1\\\\-8x+4=3\\end{array}\\Rightarrow\\frac{1}{8}=\\frac{6}{25}$  B1\nGuidance: OE. Obtains a clear numerical contradiction. CWO. Might see $1=\\frac{2}{25}$ or $1=-\\frac{1}{22}$. Accept correct row echelon form e.g. $\\begin{pmatrix}3&\\frac{7}{2}&7&1\\\\0&1&2&\\frac{2}{25}\\\\0&0&0&*\\end{pmatrix}$ with * non zero.\nTriangular prism.  B1  |  2",
+    "why": "题干无误;评分细则按规定格式把评分码移到对应行末尾、说明另起 Guidance 行,并去掉原页没有的大括号,内容未变。"
+   }
+  },
+  "9231_w20_31_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4866,
+    "output": 1496,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w20_31_q07",
+    "question": "7 A particle $P$ moving in a straight line has displacement $x\\,\\mathrm{m}$ from a fixed point $O$ on the line at time $t\\,\\mathrm{s}$. The acceleration of $P$, in $\\mathrm{m\\,s^{-2}}$, is given by $\\dfrac{200}{x^2}-\\dfrac{100}{x^3}$ for $x>0$. When $t=0$, $x=1$ and $P$ has velocity $10\\,\\mathrm{m\\,s^{-1}}$ directed towards $O$.\n\n(a) Show that the velocity $v\\,\\mathrm{m\\,s^{-1}}$ of $P$ is given by $v=\\dfrac{10(1-2x)}{x}$. [5]\n\n(b) Show that $x$ and $t$ are related by the equation $\\mathrm{e}^{-40t}=(2x-1)\\mathrm{e}^{2x-2}$ and deduce what happens to $x$ as $t$ becomes large. [5]",
+    "scheme": "7(a)  $v\\dfrac{\\mathrm{d}v}{\\mathrm{d}x}=-\\dfrac{100}{x^3}+\\dfrac{200}{x^2}$\n$\\dfrac{v^2}{2}=\\dfrac{50}{x^2}-\\dfrac{200}{x}+A$  M1 A1\nGuidance: Correct equation and attempt to integrate\nCorrect\n$x=1, v=-10$: $A=200$  M1\nGuidance: Use initial condition\n$v^2=\\dfrac{100(2x-1)^2}{x^2}$  M1\nGuidance: Rearrange to find $v^2$\n$v=\\pm\\dfrac{10(2x-1)}{x}$ and take negative sign to meet initial condition,\nso $v=\\dfrac{10(1-2x)}{x}$  A1\nGuidance: Convincingly shown (no mention of $\\pm$ scores A0)\nAG  |  5\n\n7(b)  $\\dfrac{x\\,\\mathrm{d}x}{1-2x}=10\\,\\mathrm{d}t$\n$\\dfrac{1}{2}\\left(\\dfrac{1}{1-2x}-1\\right)\\mathrm{d}x=10\\,\\mathrm{d}t$\n$-\\dfrac{1}{4}\\ln|1-2x|-\\dfrac{x}{2}=10t+B$  M1 A1\nGuidance: Rearrange and attempt to integrate\n$t=0, x=1$: $B=-\\dfrac{1}{2}$  M1\nGuidance: Use initial condition\n$2x-2=-40t-\\ln(|1-2x|)$ so $e^{-40t}=(2x-1)e^{2x-2}$  A1\nGuidance: Convincingly shown, working required\nAG\nFor large values of $t$, $x\\to\\dfrac{1}{2}$  B1\nGuidance: CAO  |  5",
+    "why": "题干补上 (a) 漏掉的分值 [5];评分细则去掉 OCR 乱码(如 \\bar{d}x),并按规定格式重排评分码、Guidance 与分值。"
+   }
+  },
+  "9709_s25_42_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5649,
+    "output": 125,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s25_42_q01",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_s23_32_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7045,
+    "output": 513,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s23_32_q03",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_s20_31_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4282,
+    "output": 1068,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s20_31_q05",
+    "question": "5 A particle $P$ is moving along a straight line with acceleration $3ku - kv$ where $v$ is its velocity at time $t$, $u$ is its initial velocity and $k$ is a constant. The velocity and acceleration of $P$ are both in the direction of increasing displacement from the initial position.\n\n(a) Find the time taken for $P$ to achieve a velocity of $2u$. [3]\n\n(b) Find an expression for the displacement of $P$ from its initial position when its velocity is $2u$. [5]",
+    "scheme": "5(a)  $\\frac{\\mathrm{d}v}{3u-v}=k\\,\\mathrm{d}t$  M1\n$-\\ln(3u-v)=kt+d$\n$t=0, v=u:\\quad d=-\\ln 2u$  M1\n$v=2u:\\quad t=\\frac{1}{k}\\ln 2$  A1  |  3\n5(b)  $v\\frac{\\mathrm{d}v}{\\mathrm{d}x}=3ku-kv\\ \\ [\\Rightarrow \\frac{v\\,\\mathrm{d}v}{3u-v}=k\\,\\mathrm{d}x]$  B1\n$\\frac{\\left(-(3u-v)+3u\\right)\\mathrm{d}v}{3u-v}=k\\,\\mathrm{d}x$ so $-v-3u\\ln(3u-v)=kx+c$  M1A1\n$x=0, v=u:\\quad c=-u-3u\\ln 2u$  M1\n$v=2u:\\quad x=\\frac{u}{k}(3\\ln 2-1)$  A1  |  5",
+    "why": "题干补上 (a) 的分值 [3] 并把变量写成公式;评分细则修正 (a) 中被粘连成 kt+dt=0 的两行,并按格式调整评分码与小问分值的位置。"
+   }
+  },
+  "9709_w23_42_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7182,
+    "output": 369,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w23_42_q06",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w21_33_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2152,
+    "output": 238,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w21_33_q05",
+    "question": "5 Solve the equation $\\sin\\theta = 3\\cos 2\\theta + 2$, for $0^\\circ \\leqslant \\theta \\leqslant 360^\\circ$. [5]",
+    "scheme": null,
+    "why": "题干末尾补上分值 [5];评分细则与原页一致且计算无误。"
+   }
+  },
+  "9709_s21_33_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4141,
+    "output": 147,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s21_33_q05",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w22_33_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4982,
+    "output": 164,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w22_33_q05",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_s26_33_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3901,
+    "output": 948,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s26_33_q04",
+    "question": null,
+    "scheme": "4  Use correct trig formulae for $\\cos(2\\theta-45^{\\circ})$ or for $\\sin(2\\theta-45^{\\circ})$  B1\nGuidance: E.g. $\\cos 2\\theta\\cos 45+\\sin 2\\theta\\sin 45$\nor $\\sin 2\\theta\\cos 45-\\cos 2\\theta\\sin 45$.\nNegative angles must be simplified correctly.\nUse correct trig formulae and substitute values for $\\cos 45$ and $\\sin 45$  *M1\nObtain correct simplified equation, e.g. $\\sqrt{2}\\sin 2\\theta=-1$  A1\nGuidance: OE\nSolve their equation in $\\sin 2\\theta$ correctly to obtain a value for $\\theta$  DM1\nObtain answer, e.g. −22.5  A1\nObtain all four answers −67.5°, −22.5°, 112.5° and 157.5° and no others in the interval  A1\nGuidance: Treat answers in radians as a misread. Withhold one A1 only for any instances of this throughout.\nCorrect radian answers −1.178, −0.393, 1.96, 2.75\nIgnore answers outside the given interval.  |  6",
+    "why": "评分细则原页两处印错:「answers in degrees as a misread」应为 radians(题目要求角度制,后文列的是弧度答案);弧度值 −1.179 应为 −1.178(−67.5°×π/180≈−1.1781);另整理了 Guidance 续行格式。"
+   }
+  },
+  "9231_s21_21_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6711,
+    "output": 1960,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s21_21_q06",
+    "question": null,
+    "scheme": "6(a)  Eigenvalues of $\\mathbf{A}$ are 5, $-6$ and 1.  B1\nGuidance: Upper diagonal matrix or characteristic equation.\n$\\lambda=5$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\0&-\\frac{22}{3}&8\\\\0&-11&0\\end{vmatrix}=\\begin{pmatrix}88\\\\0\\\\0\\end{pmatrix}\\sim\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$  M1\nGuidance: Uses vector product (or equations) to find corresponding Eigenvectors.\n$\\lambda=-6$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\11&-\\frac{22}{3}&8\\\\0&0&7\\end{vmatrix}=\\begin{pmatrix}-\\frac{154}{3}\\\\-77\\\\0\\end{pmatrix}\\sim\\begin{pmatrix}2\\\\3\\\\0\\end{pmatrix}$\n$\\lambda=1$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\4&-\\frac{22}{3}&8\\\\0&-7&0\\end{vmatrix}=\\begin{pmatrix}56\\\\0\\\\-28\\end{pmatrix}\\sim\\begin{pmatrix}2\\\\0\\\\-1\\end{pmatrix}$  A1 A1 A1\nGuidance: A1 for each correct Eigenvector.\nThus $\\mathbf{P}=\\begin{pmatrix}1&2&2\\\\0&3&0\\\\0&0&-1\\end{pmatrix}$ and $\\mathbf{D}=\\begin{pmatrix}25&0&0\\\\0&36&0\\\\0&0&1\\end{pmatrix}$  M1 A1\nGuidance: Or correctly matched permutations of columns. (Accept scalar multiples of the eigenvectors shown here.) $\\mathbf{P}$ must have at least two non-zero columns.  |  7\n6(b)  $(\\lambda-5)(\\lambda+6)(\\lambda-1)=\\lambda^{3}-31\\lambda+30=0$  B1\nGuidance: Finds characteristic equation.\n$\\mathbf{A}^{3}-31\\mathbf{A}+30\\mathbf{I}=\\mathbf{0}\\Rightarrow\\mathbf{A}^{3}=31\\mathbf{A}-30\\mathbf{I}$  M1\nGuidance: Finds $\\mathbf{A}^{3}$ in terms of $\\mathbf{A}$. Allow missing $\\mathbf{I}$.\n$\\mathbf{A}^{3}=\\begin{pmatrix}125&-\\frac{682}{3}&248\\\\0&-216&0\\\\0&0&1\\end{pmatrix}$  M1A1\nGuidance: Substitutes for $\\mathbf{A}$.  |  4",
+    "why": "题干无误;评分细则按规定格式重排评分码与 Guidance,并删去原页特征方程后重复印出的「=0」。"
+   }
+  },
+  "9709_w22_31_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4115,
+    "output": 122,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w22_31_q06",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_s20_33_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5275,
+    "output": 1684,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s20_33_q05",
+    "question": "5\n\nDiagram:\n- Two circles of equal size, sphere $A$ (on the left) and sphere $B$ (on the right), each labelled with mass $m$, touching each other. A horizontal dashed line (the line of centres) passes through both centres.\n- $A$: a straight line with an arrow, labelled speed $u$, comes from the lower left to the centre of $A$ (motion upwards and to the right, towards $B$). The angle between this line and the line of centres, measured at the centre of $A$ below the dashed line on the left side, is $\\alpha^{\\circ}$.\n- $B$: a straight line with an arrow, labelled speed $u$, comes from the lower right to the centre of $B$ (motion upwards and to the left, towards $A$). The angle between this line and the line of centres, measured at the centre of $B$ below the dashed line on the right side, is $(90-\\alpha)^{\\circ}$.\n\nTwo uniform smooth spheres $A$ and $B$ of equal radii each have mass $m$. The two spheres are each moving with speed $u$ on a horizontal surface when they collide. Immediately before the collision $A$'s direction of motion makes an angle of $\\alpha^{\\circ}$ with the line of centres, and $B$'s direction of motion is perpendicular to that of $A$ (see diagram). The coefficient of restitution between the spheres is $e$.\n\nImmediately after the collision, $B$ moves in a direction at right angles to the line of centres.\n\n(a) Show that $\\tan\\alpha = \\dfrac{1+e}{1-e}$. [4]\n\n(b) Given that $\\tan\\alpha = 2$, find the speed of $A$ after the collision. [4]",
+    "scheme": "5(a)  Let $w$ be speed of $A$ along line of centres after collision\n$\\leftarrow \\quad mw = -mu\\cos\\alpha + mu\\sin\\alpha$  M1\n$w - 0 = e(u\\cos\\alpha + u\\sin\\alpha)$  M1\nRearrange:\n$\\sin\\alpha(u - eu) = \\cos\\alpha(u + eu)$  M1\n$\\tan\\alpha = \\dfrac{1+e}{1-e}$. AG  A1  |  4\n5(b)  $\\tan\\alpha = 2 \\Rightarrow e = \\dfrac{1}{3}$  B1\n$w = \\dfrac{1}{3}u\\left(\\dfrac{1}{\\sqrt{5}} + \\dfrac{2}{\\sqrt{5}}\\right) = \\dfrac{u}{\\sqrt{5}}$  M1\nSpeed $= \\sqrt{w^{2} + (u\\sin\\alpha)^{2}}$  M1\n$= \\sqrt{\\dfrac{u^{2}}{5} + \\dfrac{4u^{2}}{5}} = u$  A1  |  4",
+    "why": "题干将图片改为文字描述并补上题号与两处分值 [4];评分细则按规定格式调整评分码和小问分值的排版。"
+   }
+  },
+  "9709_s24_31_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3111,
+    "output": 156,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s24_31_q03",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_m26_32_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5582,
+    "output": 318,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_m26_32_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_w24_32_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3999,
+    "output": 117,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w24_32_q01",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w21_33_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2039,
+    "output": 166,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w21_33_q01",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_s20_33_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5369,
+    "output": 1632,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s20_33_q07",
+    "question": "7\n\nDiagram: A horizontal line represents the surface. On the left is a fixed point $O$, to which one end of a horizontal spring is attached. The other end of the spring, to the right of $O$, is attached to particle $A$; the length of the spring $OA$ is labelled $a$. Particle $B$ is on the surface to the right of $A$, with an arrow above it pointing to the left (towards $A$ and $O$) labelled $\\sqrt{\\frac{4}{3}ga}$.\n\nOne end of a light spring of natural length $a$ and modulus of elasticity $4mg$ is attached to a fixed point $O$. The other end of the spring is attached to a particle $A$ of mass $km$, where $k$ is a constant. Initially the spring lies at rest on a smooth horizontal surface and has length $a$. A second particle $B$, of mass $m$, is moving towards $A$ with speed $\\sqrt{\\frac{4}{3}ga}$ along the line of the spring from the opposite direction to $O$ (see diagram).\n\nThe particles $A$ and $B$ collide and coalesce. At a point $C$ in the subsequent motion, the length of the spring is $\\frac{3}{4}a$ and the speed of the combined particle is half of its initial speed.\n\n(a) Find the value of $k$. [6]\n\nAt the point $C$ the horizontal surface becomes rough, with coefficient of friction $\\mu$ between the combined particle and the surface. The deceleration of the combined particle at $C$ is $\\frac{9}{20}g$.\n\n(b) Find the value of $\\mu$. [4]",
+    "scheme": "7(a)  Collision: $(k+1)mv = mu$ so $v = \\frac{u}{k+1}$  B1\nLoss in KE = $\\frac{1}{2}m(k+1)\\left[v^2 - \\frac{1}{4}v^2\\right]$  B1\nGain in EPE = $\\frac{1}{2} \\cdot \\frac{4mg}{a} \\cdot \\left(\\frac{a}{4}\\right)^2$  B1\nSo, $\\frac{1}{2} \\cdot \\frac{3}{4} \\cdot m(k+1)\\frac{u^2}{(k+1)^2} = \\frac{mga}{8}$  M1\nUse value of $u$ and solve  M1\n$k = 3$  A1  |  6\n7(b)  $T + F = 4m \\cdot \\frac{9g}{20}$  M1\n$4mg \\cdot \\frac{\\frac{a}{4}}{a} + F = \\frac{9mg}{5}$  M1\n$\\mu R = 4mg/5$ and compare with $R = 4mg$  B1\n$\\mu = \\frac{1}{5}$  A1  |  4",
+    "why": "题干改正了初速度根号范围(应为 $\\sqrt{\\frac{4}{3}ga}$),补上题号、分值 [6][4],图片改为文字描述;评分细则补回 7(b) 弹力式中漏掉的分母 $a$,并按规定格式排列评分码和分值。"
+   }
+  },
+  "9231_w20_32_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4938,
+    "output": 1157,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w20_32_q01",
+    "question": "1\n\nDiagram: A circle with centre $O$ (the cross-section of the sphere). A dashed line goes vertically upwards from $O$ to the top of the circle. A dashed line $OA$, labelled with length $a$, goes from $O$ up and to the right to the point $A$ on the circle. The angle between the upward vertical and $OA$ is marked $\\alpha$. The particle is at $A$, and an arrow beside it, along the tangent and pointing downwards to the right (away from the top of the sphere), is labelled $\\sqrt{\\frac{1}{6}ag}$.\n\nA fixed smooth solid sphere has centre $O$ and radius $a$. A particle of mass $m$ is projected downwards with speed $\\sqrt{\\frac{1}{6}ag}$ from the point $A$ on the surface of the sphere, where $OA$ makes an angle $\\alpha$ with the upward vertical through $O$ (see diagram). The particle moves in part of a vertical circle on the surface of the sphere. It loses contact with the sphere at the point $B$, where $OB$ makes an angle $\\beta$ with the upward vertical through $O$.\n\nGiven that $\\cos\\alpha = \\frac{2}{3}$, find the value of $\\cos\\beta$. [5]",
+    "scheme": "1  At $B$, $mg\\cos\\beta = \\frac{mv^2}{a}$ : $(v^2 = ag\\cos\\beta)$  B1\n$\\frac{1}{2}mv^2 = \\frac{1}{2}mu^2 + mga(\\cos\\alpha - \\cos\\beta)$  M1A1\nGuidance: Energy equation with 4 terms and correct dimensions $(v^2 = \\frac{3ga}{2} - 2ag\\cos\\beta)$\nSubstitute for $u$, $\\cos\\alpha$ and $v$: $ag\\cos\\beta = \\frac{ag}{6} + 2ag\\left(\\frac{2}{3} - \\cos\\beta\\right)$  M1\nGuidance: Eliminate to find $\\cos\\beta$\n$\\cos\\beta = \\frac{1}{2}$  A1  |  5",
+    "why": "题干补上题号、分值 [5],并把图片改为文字描述;评分细则补全 Guidance 中遗漏的“terms and correct dimensions”,按规定格式排版并写明总分 5。"
+   }
+  },
+  "9709_w22_33_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4014,
+    "output": 96,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w22_33_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_s21_32_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2563,
+    "output": 580,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s21_32_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_s20_31_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4743,
+    "output": 1654,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s20_31_q07",
+    "question": "7 A hollow cylinder of radius $a$ is fixed with its axis horizontal. A particle $P$, of mass $m$, moves in part of a vertical circle of radius $a$ and centre $O$ on the smooth inner surface of the cylinder. The speed of $P$ when it is at the lowest point $A$ of its motion is $\\sqrt{\\frac{7}{2}ga}$.\n\nThe particle $P$ loses contact with the surface of the cylinder when $OP$ makes an angle $\\theta$ with the upward vertical through $O$.\n\n(a) Show that $\\theta = 60^{\\circ}$. [5]\n\n(b) Show that in its subsequent motion $P$ strikes the cylinder at the point $A$. [5]",
+    "scheme": "7(a)  $(N+)mg\\cos\\theta = \\frac{mv^{2}}{a}$  B1\n$\\frac{1}{2}mv^{2} - \\frac{1}{2}m\\frac{7ag}{2} = -mg(a + a\\cos\\theta)$  M1A1\nLoses contact when $N = 0$, so combine and simplify  M1\n$\\cos\\theta = \\frac{1}{2}$: $\\theta = 60^{\\circ}$ AG  A1  |  5\n\n7(b)  When $P$ is vertically below $O$, its horizontal displacement is $a\\sin 60$, so time $T = \\frac{a\\sin 60}{v\\cos 60} = a\\sqrt{3}/v = \\sqrt{\\frac{6a}{g}}$  M1\nFrom (a), $v^{2} = \\frac{1}{2}ag$  A1\nVert: $h = \\frac{v\\sqrt{3}}{2}T - \\frac{1}{2}g.T^{2}$  M1\n$\\frac{3}{2}a - 3a = -\\frac{3a}{2}$  A1\nThis corresponds to the point $A$  A1\nAlternative method for question 7(b)\n$y = x\\sqrt{3} - \\frac{4x^{2}}{a}$  M1A1\nCoordinates of $A$: $x = \\frac{1}{2}a\\sqrt{3}$, $y = -\\frac{3}{2}a$  B1\nSubstitute coordinates into $y = x\\sqrt{3} - \\frac{4x^{2}}{a}$ and show that these satisfy this equation  M1A1  |  5",
+    "why": "题干补回两个小问的分值 [5] 及句末标点、变量公式格式;评分细则按规定格式重排评分码与各小问分值。"
+   }
+  },
+  "9231_w20_32_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5540,
+    "output": 1474,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w20_32_q05",
+    "question": "5 A particle $P$ is projected with speed $u\\,\\mathrm{m\\,s^{-1}}$ at an angle of $\\theta$ above the horizontal from a point $O$ on a horizontal plane and moves freely under gravity. The horizontal and vertical displacements of $P$ from $O$ at a subsequent time $t\\,$s are denoted by $x\\,$m and $y\\,$m respectively.\n\n(a) Starting from the equation of the trajectory given in the List of formulae (MF19), show that\n\n$$y=x\\tan\\theta-\\frac{gx^{2}}{2u^{2}}(1+\\tan^{2}\\theta).$$ [1]\n\nWhen $\\theta=\\tan^{-1}2$, $P$ passes through the point with coordinates $(10, 16)$.\n\n(b) Show that there is no value of $\\theta$ for which $P$ can pass through the point with coordinates $(18, 30)$. [6]",
+    "scheme": "5(a)  Quote trajectory equation from MF19 and use $\\cos\\theta = 1/\\sec\\theta$\n$y = x\\tan\\theta - \\frac{gx^{2}}{2u^{2}}(1+\\tan^{2}\\theta)$  B1\nGuidance: Must include step with $\\sec^{2}\\theta$\nAllow derived from first principles\nAG  |  1\n5(b)  $16 = 20 - \\frac{10\\times 100}{2u^{2}}(1+4)$  M1\nGuidance: Substitute into result (a)\n$u^{2} = 625$, $(u = 25)$  A1\nUse equation again: $30 = 18\\tan\\theta - \\frac{10\\times 324}{2\\times 625}\\left(1+(\\tan\\theta)^{2}\\right)$  M1\n$2.592(\\tan\\theta)^{2} - 18\\tan\\theta + 32.592 = 0$  A1\nGuidance: 3 term quadratic.\nAlternatives include: $54t^{2} - 375t + 679 = 0$,\n$324t^{2} - 2250t + 4074 = 0$\nDiscriminant = $324 - 4\\times 2.592\\times 32.592 = -13.91$  M1\nGuidance: Discriminant for alternatives: $-6039$ and $-217404$\nAs this is less than 0, no real solutions for $\\theta$  A1\nGuidance: CWO  |  6",
+    "why": "题干补上分值 [1]、[6] 并修正单位 t s、x m、y m 的写法;评分细则补全被截断的 Guidance 和备选方程,整理评分码格式,并删去原页二次方程中多余的右括号。"
+   }
+  },
+  "9231_w22_31_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5584,
+    "output": 354,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w22_31_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_w20_31_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7423,
+    "output": 1653,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w20_31_q06",
+    "question": "6 Two smooth spheres $A$ and $B$ have equal radii and masses $m$ and $2m$ respectively. Sphere $B$ is at rest on a smooth horizontal floor. Sphere $A$ is moving on the floor with velocity $u$ and collides directly with $B$. The coefficient of restitution between the spheres is $e$.\n\n(a) Find, in terms of $u$ and $e$, the velocities of $A$ and $B$ after the collision. [3]\n\nSubsequently, $B$ collides with a fixed vertical wall which makes an angle $\\theta$ with the direction of motion of $B$, where $\\tan\\theta = \\frac{3}{4}$.\n\nThe coefficient of restitution between $B$ and the wall is $\\frac{2}{3}$. Immediately after $B$ collides with the wall, the kinetic energy of $A$ is $\\frac{5}{32}$ of the kinetic energy of $B$.\n\n(b) Find the possible values of $e$. [7]",
+    "scheme": "6(a)  $mu = mw + 2mv$  B1\nGuidance: Momentum equation (with m)\n$v - w = eu$  B1\nGuidance: Restitution with consistent signs\n$v = \\frac{u}{3}(e+1)$\n$w = \\frac{u}{3}(1-2e)$  B1\nGuidance: Both correct.  |  3\n6(b)  Perpendicular to plane: $y = ev\\sin\\theta$\nParallel to plane: $x = v\\cos\\theta$  B1\nGuidance: Both\nSpeed of $B = \\sqrt{x^2+y^2} = \\sqrt{v^2\\left(\\left(\\frac{4}{5}\\right)^2 + \\left(\\frac{2}{3}\\cdot\\frac{3}{5}\\right)^2\\right)}$ $\\left(= \\frac{2}{\\sqrt{5}}v\\right)$  M1\nGuidance: Speed of B\nKE of $B = \\frac{1}{2}\\cdot 2m\\,\\frac{4}{5}\\cdot\\frac{u^2}{9}(e+1)^2$  M1\nGuidance: KE of B in terms of $u$. $\\frac{1}{2}$ and $2m$ needed\nKE of $A = \\frac{1}{2}\\cdot m\\cdot\\frac{u^2}{9}(1-2e)^2$\nSo $\\frac{1}{2}\\cdot m\\cdot\\frac{u^2}{9}(1-2e)^2 = \\frac{5}{32}\\cdot\\frac{1}{2}\\cdot 2m\\,\\frac{4}{5}\\cdot\\frac{u^2}{9}(e+1)^2$  M1 A1\nGuidance: Relate the two KEs\n$4(1-2e)^2 = (e+1)^2$ or $15e^2 - 18e + 3 = 0$  M1\nGuidance: Rearrange and simplify to quadratic\n$1+e = \\pm 2(1-2e)$\n$e = \\frac{1}{5},\\ 1$  A1\nGuidance: Both values  |  7",
+    "why": "题干补上两处分值 [3]、[7] 并给变量加公式格式;评分细则修正根号内括号、sin/cos 写法和末行连在一起的两个式子,并按规定格式重排评分码与分值。"
+   }
+  },
+  "9709_s25_32_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5569,
+    "output": 149,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s25_32_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_w20_32_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4559,
+    "output": 958,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w20_32_q03",
+    "question": null,
+    "scheme": "3(a)  \n| | Volume | Centre of mass from base |\n|---|---|---|\n| Cone | $\\frac{1}{3}\\pi(3r)^{2} . 4r$ | $4r + r$ |\n| Cylinder | $\\pi(3r)^{2} . 4r$ | $2r$ |\n| Combined | $\\frac{4}{3}\\pi(3r)^{2} . 4r$ | $\\overline{x}$ |\n\nGuidance: Distances correct  B1\nTaking moments about base of cylinder:\n$\\overline{x}.\\frac{4}{3}\\pi(3r)^{2}.4r = \\frac{1}{3}\\pi(3r)^{2}.4r.5r + \\pi(3r)^{2}.4r.2r$  M1 A1\nGuidance: Moments equation\n$\\overline{x} = \\frac{11}{4}r$  A1  |  4\n3(b)  Condition: $OG\\cos\\theta < OA$ (where $O$ is vertex of cone and $OA$ is slant height of cone)  B1\nGuidance: Correct condition for equilibrium\n$\\left(4r + \\frac{5r}{4}\\right) \\times \\frac{4}{5} < 5r$  M1\nGuidance: Expression in terms of $r$\n$21 < 25$ True  A1\nGuidance: Correct conclusion, with correct working  |  3",
+    "why": "题干无误;评分细则补全了被截断的说明(equilibrium、with correct working),并按规定格式重排表格、评分码与各小问分值。"
+   }
+  },
+  "9709_w21_33_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3784,
+    "output": 142,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w21_33_q04",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_s20_31_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5574,
+    "output": 1705,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s20_31_q04",
+    "question": "4\n\nDiagram:\n- Square $ABCD$ with $B$ at the top left, $A$ at the top right, $D$ at the bottom right and $C$ at the bottom left; $BA$ and $CD$ are horizontal, $CB$ and $DA$ are vertical.\n- $E$ is on the side $BC$ and $F$ is on the side $DC$. $EF$ is a straight line.\n- $EC$ is labelled 7.5 cm and $CF$ is labelled $x$ cm; $EC$ and $CF$ are drawn as dashed lines.\n- The shaded region is $ABEFD$ (the square with triangle $EFC$ removed).\n\nA uniform square lamina $ABCD$ has sides of length 10 cm. The point $E$ is on $BC$ with $EC = 7.5$ cm, and the point $F$ is on $DC$ with $CF = x$ cm. The triangle $EFC$ is removed from $ABCD$ (see diagram). The centre of mass of the resulting shape $ABEFD$ is a distance $\\bar{x}$ cm from $CB$ and a distance $\\bar{y}$ cm from $CD$.\n\n(a) Show that $\\bar{x} = \\dfrac{400 - x^2}{80 - 3x}$ and find a corresponding expression for $\\bar{y}$. [4]\n\nThe shape $ABEFD$ is in equilibrium in a vertical plane with the edge $DF$ resting on a smooth horizontal surface.\n\n(b) Find the greatest possible value of $x$, giving your answer in the form $a + b\\sqrt{2}$, where $a$ and $b$ are constants to be determined. [3]",
+    "scheme": "4(a)  \n\n| | Area | Centre of mass from $BC$ | Centre of mass from $DC$ |\n|---|---|---|---|\n| Square | 100 | 5 | 5 |\n| Triangle | $\\frac{1}{2}x \\cdot 15/2$ | $\\frac{1}{3}x$ | $\\frac{5}{2}$ |\n| Shape $ABEFD$ | $100 - \\frac{15}{4}x$ | $\\bar{x}$ | $\\bar{y}$ |\n\nTake moments about $BC$:\n$\\left(100 - \\frac{15}{4}x\\right)\\sigma \\cdot \\bar{x} = 500\\sigma - \\frac{15}{4}x\\sigma \\cdot \\frac{1}{3}x$  M1\n(M1 for all terms present)\n$\\bar{x} = \\dfrac{400 - x^2}{80 - 3x}$ AG  A1\nTake moments about $DC$:\n$\\left(100 - \\frac{15}{4}x\\right) \\cdot \\bar{y} = 100 \\times 5 - \\frac{15}{4}x \\cdot \\frac{5}{2}$  M1\n$\\bar{y} = \\dfrac{800 - 15x}{160 - 6x}$  A1  |  4\n4(b)  Use condition: $\\bar{x} \\geqslant x$  B1\n$2x^2 - 80x + 400 \\geqslant 0$  M1\n$x = 20 - 10\\sqrt{2}$  A1  |  3",
+    "why": "题干补上 (a) 的分值 [4],并将图片改为文字描述;评分细则把表格改为 Markdown 表格,补上第一个 M1 的位置并按格式排列评分码与分值。"
+   }
+  },
+  "9709_w23_31_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4106,
+    "output": 406,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w23_31_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_w20_31_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5357,
+    "output": 799,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w20_31_q03",
+    "question": "3 One end of a light elastic string, of natural length $a$ and modulus of elasticity $4mg$, is attached to a fixed point $O$. The other end of the string is attached to a particle of mass $m$. The particle moves in a horizontal circle with a constant angular speed $\\sqrt{\\dfrac{g}{a}}$ with the string inclined at an angle $\\theta$ to the downward vertical through $O$. The length of the string during this motion is $(k+1)a$.\n\n(a) Find the value of $k$. [4]\n\n(b) Find the value of $\\cos\\theta$. [2]",
+    "scheme": "3(a)  $T = 4mg.\\dfrac{ka}{a}$  B1\nGuidance: Use Hooke’s law\n$T\\sin\\theta = \\left(\\dfrac{mrg}{a}\\right) = m(k+1)a\\sin\\theta.\\dfrac{g}{a}$  M1\nGuidance: N2L horizontally. Must see $T$ and $k$.\n$T = mg(k+1)$  A1\nEquate: $k = \\dfrac{1}{3}$  A1  |  4\n\n3(b)  $\\uparrow T\\cos\\theta = mg$  M1\n$(T = \\dfrac{4}{3}mg)\\quad \\cos\\theta = \\dfrac{mg}{\\frac{4}{3}mg} = \\dfrac{3}{4}$  A1  |  2",
+    "why": "删去题干中由答题横线产生的乱码,补回两小问分值 [4]、[2],并按格式整理评分细则的评分码、Guidance 与分值。"
+   }
+  },
+  "9231_s20_31_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3996,
+    "output": 551,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s20_31_q01",
+    "question": null,
+    "scheme": "1  For greatest height, $T = \\frac{u}{2g}$  B1\nAt $t = \\frac{2T}{3}$, $\\uparrow v_v = \\frac{u}{2} - \\frac{2Tg}{3} = \\frac{u}{6}$  M1\n$\\rightarrow v_h = \\frac{u\\sqrt{3}}{2}$  A1\nSpeed $= \\sqrt{{v_v}^2 + {v_h}^2} = \\sqrt{\\frac{u^2}{36} + \\frac{3u^2}{4}}$  M1\n$= \\frac{\\sqrt{7}}{3}u$  A1  |  5",
+    "why": "评分细则按格式调整:评分码移到各行末尾,总分 5 以分值标记写在块末;题干无误。"
+   }
+  },
+  "9709_s24_33_q11": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 28520,
+    "output": 568,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s24_33_q11",
+    "question": null,
+    "scheme": null,
+    "why": "题干与题图一致未改;所附评分细则原页(第 2–19 页,共 19 页)只到第 10(b) 题,没有第 11 题,无法据原页转写,故评分细则未改(仍为空),需另行核查评分细则 PDF 并补录。"
+   }
+  },
+  "9709_s25_33_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3755,
+    "output": 589,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s25_33_q03",
+    "question": null,
+    "scheme": "3  Use correct double angle formula  M1*\nGuidance: $\\frac{1}{2}(1 + \\cos 10x)$\nObtain $\\frac{3}{20}\\sin 10x + \\frac{3}{2}x$  A1\nGuidance: OE\nUse correct limits correctly  DM1\nGuidance: $\\frac{3}{20}(1-0) + \\frac{15\\pi}{40} - \\frac{12\\pi}{40}$\nObtain $\\frac{3}{20} + \\frac{3}{40}\\pi$  A1\nGuidance: Or exact simplified equivalent.  |  4",
+    "why": "评分细则 DM1 的 Guidance 原页印作 (−0),漏了 1,按代入上下限 sin(5π/2)=1、sin 2π=0 改为 (1−0)。"
+   }
+  },
+  "9231_s20_31_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6516,
+    "output": 1556,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s20_31_q06",
+    "question": "6 A particle $P$ of mass $m$ is moving with speed $u$ on a fixed smooth horizontal surface. The particle strikes a fixed vertical barrier. At the instant of impact the direction of motion of $P$ makes an angle $\\alpha$ with the barrier. The coefficient of restitution between $P$ and the barrier is $e$. As a result of the impact, the direction of motion of $P$ is turned through $90^{\\circ}$.\n\n(a) Show that $\\tan^{2}\\alpha = \\frac{1}{e}$. [3]\n\nThe particle $P$ loses two-thirds of its kinetic energy in the impact.\n\n(b) Find the value of $\\alpha$ and the value of $e$. [5]",
+    "scheme": "6(a)  Let components of velocity (parallel to plane and perpendicular) after impact be $(x, y)$\n$y = v\\cos\\alpha = eu\\sin\\alpha$  B1\n$x = v\\sin\\alpha = u\\cos\\alpha$  B1\nDivide: $\\tan\\alpha = \\frac{1}{e\\tan\\alpha}$ : $\\tan^{2}\\alpha = \\frac{1}{e}$.  B1  |  3\n\n6(b)  $v^{2} = \\frac{1}{3}u^{2}$  B1\n$\\left(\\frac{u\\cos\\alpha}{\\sin\\alpha}\\right)^{2} = \\frac{1}{3}u^{2}$  M1\n$\\left(\\tan\\alpha\\right)^{2} = 3$  M1\n$\\alpha = 60^{\\circ}$  A1\n$e = \\frac{1}{3}$  A1\nAlternative method for 6(b)\nKE after impact = $\\frac{1}{2}m\\left(x^{2}+y^{2}\\right) = \\frac{1}{2}m\\left(\\left(u\\cos\\alpha\\right)^{2}+e^{2}\\left(u\\sin\\alpha\\right)^{2}\\right)$  M1\nFrom (a) $\\sin\\alpha = 1/\\sqrt{(1+e)}$ and $\\cos\\alpha = \\sqrt{e}/\\sqrt{(1+e)}$  B1\nKE = $\\frac{1}{2}mu^{2}\\left(\\frac{e}{1+e}+\\frac{e^{2}}{1+e}\\right)$ = $\\frac{1}{2}mu^{2}e$  A1\nThis is equal to $\\frac{1}{3}\\times\\frac{1}{2}mu^{2}$ so $e = \\frac{1}{3}$  M1\n$\\tan\\alpha = \\sqrt{3}$, $\\alpha = 60^{\\circ}$  A1  |  5",
+    "why": "题干补上两小问分值 [3]、[5];评分细则修正 6(b) 中漏反斜杠的 sin,并按规定格式排列评分码与小问分值。"
+   }
+  },
+  "9231_w20_32_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4456,
+    "output": 851,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w20_32_q04",
+    "question": "4 A particle $P$ of mass $m$ is moving in a horizontal circle with angular speed $\\omega$ on the smooth inner surface of a hemispherical shell of radius $r$. The angle between the vertical and the normal reaction of the surface on $P$ is $\\theta$.\n\n(a) Show that $\\cos\\theta = \\dfrac{g}{\\omega^2 r}$. [3]\n\nThe plane of the circular motion is at a height $x$ above the lowest point of the shell. When the angular speed is doubled, the plane of the motion is at a height $4x$ above the lowest point of the shell.\n\n(b) Find $x$ in terms of $r$. [4]",
+    "scheme": "4(a)  $\\uparrow N\\cos\\theta = mg$  B1\n$\\leftarrow N\\sin\\theta = mr\\sin\\theta\\,\\omega^2$  B1\n$\\cos\\theta = \\dfrac{mg}{N}$ so $\\cos\\theta = \\dfrac{g}{\\omega^2 r}$  B1\nGuidance: AG  |  3\n4(b)  $\\cos\\theta = \\dfrac{r-x}{r} = \\dfrac{g}{\\omega^2 r}$  B1\nGuidance: Using trig of situation: must involve $x$\nIn new situation: $r - 4x = r \\times \\dfrac{g}{4\\omega^2 r}$  M1\nGuidance: Using new situation with $4x$ and $2\\omega$ seen\n$r - x = 4(r - 4x)$  M1\nGuidance: Combining\n$x = \\dfrac{1}{5}r$  A1  |  4",
+    "why": "题干补上分值 [3]、[4];评分细则补全 (b) 中被截断的两条 Guidance(must involve x;with 4x and 2ω seen),并整理分值与评分码格式。"
+   }
+  },
+  "9709_w25_42_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 9648,
+    "output": 3794,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w25_42_q07",
+    "question": null,
+    "scheme": "7(a)  NO MISREADS IN THIS QUESTION\nFor attempt to resolve in any direction to form an expression or equation  *M1\nGuidance: Correct number of terms; allow sign errors and sin/cos mix ONLY.\n$[X =] \\pm(30\\cos 30 + 15\\cos 45 - 20\\cos 20)$\nOR $[S\\cos\\alpha =] \\pm(30\\cos 30 + 15\\cos 45 - 20\\cos 20)$  A1\nGuidance: OE.\nGuidance: $\\pm 17.79351142\\ldots$\n$[Y =] \\pm(25 + 15\\sin 45 - 20\\sin 20 - 30\\sin 30)$\nOR $[S\\sin\\alpha =] \\pm(25 + 15\\sin 45 - 20\\sin 20 - 30\\sin 30)$  A1\nGuidance: OE.\nGuidance: $\\pm 13.76619885\\ldots$\n$S = \\sqrt{(\\text{their } 17.7935\\ldots)^2 + (\\text{their } 13.7661\\ldots)^2}$\nOR $S = \\frac{\\text{their } 17.7935\\ldots}{\\cos(\\text{their } 37.7278\\ldots)}$ OR $S = \\frac{\\text{their } 13.7661\\ldots}{\\sin(\\text{their } 37.7278\\ldots)}$  DM1\nGuidance: For attempt to find force from equations with the correct number of relevant terms (only sign errors and sin/cos mix allowed).\n$\\alpha = \\tan^{-1}\\left(\\frac{\\text{their } 13.7661\\ldots}{\\text{their } 17.7935\\ldots}\\right)$\nOR $\\alpha = \\cos^{-1}\\left(\\frac{\\text{their } 17.7935\\ldots}{\\text{their } 22.4970\\ldots}\\right)$ OR $\\alpha = \\sin^{-1}\\left(\\frac{\\text{their } 13.7661\\ldots}{\\text{their } 22.4970\\ldots}\\right)$  DM1\nGuidance: Allow reciprocal in $\\tan^{-1}$ only.\nGuidance: For attempt to find angle from equations with the correct number of relevant terms (only sign errors and sin/cos mix allowed).\n$[S =]$ 22.5 $[\\alpha =]$ 37.7  A1\nGuidance: $S = 22.497050406\\ldots$ $\\alpha = 37.72782933\\ldots$\nGuidance: Condone $\\alpha = 37.8$.\nGuidance: Allow $S = -22.5$ becoming 22.5 with no explanation.\nGuidance: Allow $\\alpha = -37.7$ becoming 37.7 with no explanation.\nGuidance: A0 for $\\alpha = -37.7$ ONLY, A0 for $S = -22.5$ ONLY  |  6\n7(b)  $(\\text{their } 17.7935\\ldots) - F = 0.6a$\nOR $30\\cos 30 + 15\\cos 45 - 20\\cos 20 - F = 0.6a$\nOR $(\\text{their } S)\\cos(\\text{their } \\alpha) - F = 0.6a$ $[17.8025 - F = 0.6a]$  *M1\nGuidance: Using N2L with correct number of dimensionally correct terms, allow sign errors, allow sin/cos mix. their 17.7935 must have come from horizontal component from 7(a) with only sign errors and sin/cos mix allowed. May be using their $F$ and/or their $a$ which may be incorrect.\nGuidance: OR $(\\text{their } S)\\cos(\\text{their } \\alpha) - F = 0.6 \\times a$ so in this case dependent on all 3 M marks in part (a) and must be using cosine.\n$2 = 0 + \\frac{1}{2}a \\times 3^2$ $\\left[a = \\frac{4}{9}\\right]$  *M1\nGuidance: Use of $s = ut + \\frac{1}{2}at^2$ or other complete method to get an equation in $a$, using $s = 2$, $u = 0$ and $t = 3$.\n$R = \\text{their}(13.7661\\ldots) + 0.6g$ $[= 19.7661\\ldots]$\nOR $R = 25 + 15\\sin 45 - 20\\sin 20 - 30\\sin 30 + 0.6g$\nOR $R = (\\text{their } S)\\sin(\\text{their } \\alpha) + 0.6g$ $[R = 13.759 + 0.6g]$  *B1FT\nGuidance: their 13.7661 must have come from vertical component from 7(a) with only sign errors and sin/cos mix allowed.\nGuidance: OR $R = (\\text{their } S)\\sin(\\text{their } \\alpha) + 0.6g$ so in this case dependent on all 3 M marks in 7(a) and must be using sine\n$(\\text{their } 17.7935\\ldots) - \\mu \\times 19.7661 = 0.6 \\times \\left(\\text{their } \\frac{4}{9}\\right)$  DM1\nGuidance: Dependent on all previous marks. Use of $F = \\mu R$ to get an equation in $\\mu$ only.\n$\\mu = 0.887$  A1\nGuidance: 0.886711$\\ldots$\nGuidance: Condone 0.886.\nGuidance: Condone 0.888.\nAlternative scheme for using energy\n$\\frac{1}{2} \\times 0.6 \\times v^2 = (\\text{their } 17.7935) \\times 2 - F \\times 2$\nOR $\\frac{1}{2} \\times 0.6 \\times v^2 = (30\\cos 30 + 15\\cos 45 - 20\\cos 20) \\times 2 - F \\times 2$\nOR $\\frac{1}{2} \\times 0.6 \\times v^2 = (\\text{their } S)\\cos(\\text{their } \\alpha) \\times 2 - F \\times 2$  *M1\nGuidance: Work energy equation with correct number of dimensionally correct terms, allow sign errors, allow sin/cos mix.\nGuidance: their 17.7935 must have come from horizontal component from 7(a) with only sign errors and sin/cos mix allowed.\nGuidance: May be using their $F$ and/or their $v$ which may be incorrect.\nGuidance: $\\frac{1}{2} \\times 0.6 \\times v^2 = (\\text{their } S)\\cos(\\text{their } \\alpha) \\times 2 - F \\times 2$, so in this case dependent on all 3 M marks in 7(a) and must be using cosine.\n$2 = \\frac{1}{2}(0 + v) \\times 3$ $\\left[v = \\frac{4}{3}\\right]$  *M1\nGuidance: Use of $s = \\frac{1}{2}(u + v)t$ or other complete method to get an equation in $v$, using $s = 2$, $u = 0$ and $t = 3$.\n$R = \\text{their}(13.7661\\ldots) + 0.6g$ $[= 19.7661\\ldots]$\nOR $R = 25 + 15\\sin 45 - 20\\sin 20 - 30\\sin 30 + 0.6g$\nOR $R = (\\text{their } S)\\sin(\\text{their } \\alpha) + 0.6g$ $[R = 13.759 + 0.6g]$  *B1FT\nGuidance: their 13.7661 must have come from vertical component from 7(a) with only sign errors and sin/cos mix allowed.\nGuidance: Or $R = (\\text{their } S)\\sin(\\text{their } \\alpha) + 0.6g$ so in this case dependent on all M marks in 7(a) and must be using sine.\n$\\frac{1}{2} \\times 0.6 \\times \\left(\\text{their } \\frac{4}{3}\\right)^2 = (\\text{their } 17.7935) \\times 2 - 19.7661 \\times \\mu \\times 2$  DM1\nGuidance: Dependent on all previous marks. Use of $F = \\mu R$ to get an equation in $\\mu$ only.\n$\\mu = 0.887$  A1\nGuidance: 0.886711$\\ldots$\nGuidance: Condone 0.886.\nGuidance: Condone 0.888.  |  5",
+    "why": "评分细则原页 7(a) 求 S 的两处把竖直分量印成 13.76661…,按 25+15sin45−20sin20−30sin30=13.766198… 改为 13.7661…;7(b) DM1 行中放在括号外的省略号移到数值 17.7935 之后;题干无改动。"
+   }
+  },
+  "9231_w20_32_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4401,
+    "output": 1379,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w20_32_q06",
+    "question": "6  One end of a light elastic string, of natural length $a$ and modulus of elasticity $k$, is attached to a particle $P$ of mass $m$. The other end of the string is attached to a fixed point $Q$. The particle $P$ is projected vertically upwards from $Q$. When $P$ is moving upwards and at a distance $\\frac{4}{3}a$ directly above $Q$, it has a speed $\\sqrt{2ga}$. At this point, its acceleration is $\\frac{7}{3}g$ downwards.\n\nShow that $k = 4mg$ and find in terms of $a$ the greatest height above $Q$ reached by $P$. [8]",
+    "scheme": "6  $T + mg = m.\\frac{7}{3}g$  M1\nWith $T = k\\dfrac{\\frac{a}{3}}{a}$ giving $k = 4mg$  A1\nGuidance: AG\nLet greatest height above $Q$ be $\\frac{4}{3}a + x$\nGain in GPE = $mgx$ and Loss in KE = $\\frac{1}{2}m.2ga$  B1\nGuidance: The length being found may be expressed as the total extension of the string or the greatest height above $Q$. GPE and KE\nGain in EPE = $\\dfrac{1}{2}.\\dfrac{4mg}{a}\\left(\\left(x+\\dfrac{a}{3}\\right)^{2}-\\left(\\dfrac{a}{3}\\right)^{2}\\right)$  B1\nGuidance: EPE Note: initial EPE = $\\dfrac{2mga}{9}$\n$\\dfrac{4mg}{2a}\\left(x^{2}+\\dfrac{2ax}{3}+\\dfrac{a^{2}}{9}-\\dfrac{a^{2}}{9}\\right)+mgx = mga$  M1 A1\nGuidance: Energy equation, correct number of terms\n$2x^{2}+\\dfrac{7ax}{3}-a^{2}=0$  M1\nGuidance: Simplify to quadratic\n$x = \\frac{1}{3}a$ so greatest height is $\\frac{5}{3}a$  A1  |  8",
+    "why": "题干补上题号并把末句公式写成 LaTeX;评分细则修正张力式为 k(a/3)/a、初始 EPE 为 2mga/9,补全被截断的 Guidance,并按格式排列评分码和总分 8。"
+   }
+  },
+  "9231_s20_31_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3065,
+    "output": 963,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s20_31_q02",
+    "question": "2\n\nDiagram:\n- A fixed ring $R$ is at the top.\n- Particle $A$ hangs vertically below $R$ on a straight section of string $RA$; the length $RA$ is labelled $x$.\n- A second straight section of string $RB$ slopes down from $R$ to particle $B$.\n- The angle at $R$ between $RA$ (the downward vertical) and $RB$ is marked $\\theta$.\n- $B$ lies on a dashed horizontal circle, drawn below the level of $A$, with its centre vertically below $R$.\n\nA light inextensible string of length $a$ is threaded through a fixed smooth ring $R$. One end of the string is attached to a particle $A$ of mass $3m$. The other end of the string is attached to a particle $B$ of mass $m$. The particle $A$ hangs in equilibrium at a distance $x$ vertically below the ring. The angle between $AR$ and $BR$ is $\\theta$ (see diagram). The particle $B$ moves in a horizontal circle with constant angular speed $2\\sqrt{\\dfrac{g}{a}}$.\n\nShow that $\\cos\\theta = \\frac{1}{3}$ and find $x$ in terms of $a$. [5]",
+    "scheme": "2  For $A$: $T = 3mg$\nFor $B$: $\\uparrow$ $T\\cos\\theta = mg$  M1\nEquate: $3mg\\cos\\theta = mg$\n$\\cos\\theta = \\dfrac{1}{3}$  A1\n$\\rightarrow$ $T\\sin\\theta = mr\\omega^{2}$ with $r = (a - x)\\sin\\theta$  M1\nEquate: $3mg = m(a - x)\\omega^{2}$  A1\n$x = \\dfrac{a}{4}$  A1  |  5",
+    "why": "题干补上题号并把图片改写为文字描述;评分细则按格式整理,评分码置于行末,总分并入末行。"
+   }
+  },
+  "9231_w21_23_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2093,
+    "output": 513,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w21_23_q01",
+    "question": null,
+    "scheme": "1  $\\mathrm{e}^x\\left(\\tan x+\\sec^2x\\right)$  B1\nGuidance: Finds first derivative.\n$\\mathrm{e}^x\\left(\\tan x+2\\sec^2x+2\\sec^2x\\tan x\\right)$  M1 A1\nGuidance: Finds second derivative.\n$y(0)=0,\\ y'(0)=1,\\ y''(0)=2$  M1\nGuidance: Evaluates derivatives at $x=0$.\n$y=x+x^2$  A1  |  5",
+    "why": "题干无误;评分细则内容未变,仅按规定格式把评分码移到行末、Guidance 另起一行。"
+   }
+  },
+  "9231_s20_31_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5963,
+    "output": 928,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s20_31_q03",
+    "question": "3 One end of a light elastic spring, of natural length $a$ and modulus of elasticity $5mg$, is attached to a fixed point $A$. The other end of the spring is attached to a particle $P$ of mass $m$. The spring hangs with $P$ vertically below $A$. The particle $P$ is released from rest in the position where the extension of the spring is $\\frac{1}{2}a$.\n\n(a) Show that the initial acceleration of $P$ is $\\frac{3}{2}g$ upwards. [3]\n\n(b) Find the speed of $P$ when the spring first returns to its natural length. [4]",
+    "scheme": "3(a)  $T - mg = m.a$  M1\n$T = 5mg.\\frac{1}{2}a / a = \\frac{5}{2}mg$  M1\n$a = \\frac{3}{2}g$ (upwards) AG  A1  |  3\n3(b)  Gain in KE = $\\frac{1}{2}mv^2$  Gain in GPE = $\\frac{1}{2}mga$  B1\nLoss in EPE = $\\frac{1}{2}\\dfrac{5mg.\\left(\\frac{1}{2}a\\right)^2}{a}$  B1\n$\\frac{1}{2}mv^2 + \\frac{1}{2}mga = \\frac{1}{2}\\dfrac{5mg.\\left(\\frac{1}{2}a\\right)^2}{a}$ [$\\Rightarrow \\frac{1}{2}mv^2 + \\frac{1}{2}mga = \\frac{5}{8}mga$]  M1\n$v = \\frac{1}{2}\\sqrt{ga}$  A1  |  4",
+    "why": "题干补上两个小问的分值 [3]、[4];评分细则按规定格式调整评分码位置和各小问分值。"
+   }
+  },
+  "9231_w20_31_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2505,
+    "output": 434,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w20_31_q01",
+    "question": null,
+    "scheme": "1  Gain in EPE = $\\frac{1}{2} \\cdot \\frac{3mgx^2}{a}$  B1\nGuidance: EPE gain.\nLoss in GPE = $mgx\\sin\\theta$\nEquate  M1\nGuidance: Equate energies\n$x = \\frac{2}{3}a\\sin\\theta$  A1\nGuidance: Using forces scores B0M0A0  |  3",
+    "why": "题干无误;评分细则按规定格式重排(评分码移至行末、Guidance 另起一行、块末标总分),并用 LaTeX 写出 mgx sin θ。"
+   }
+  },
+  "9709_m21_32_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4314,
+    "output": 263,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_m21_32_q07",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w25_32_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4085,
+    "output": 167,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w25_32_q04",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_w21_22_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 8001,
+    "output": 1635,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w21_22_q06",
+    "question": null,
+    "scheme": "6(a)  $(\\lambda-1)(\\lambda-2)(\\lambda+3)=\\lambda^3-7\\lambda+6\\,[=0]$  M1 A1\nGuidance: Finds characteristic equation.\n$\\mathbf{P}^2-7\\mathbf{I}+6\\mathbf{P}^{-1}=0$  M1\nGuidance: Substitutes $\\mathbf{P}$ and multiplies through by $\\mathbf{P}^{-1}$.\n$\\mathbf{P}^2=\\begin{pmatrix}1&18&24\\\\0&4&-6\\\\0&0&9\\end{pmatrix}$ leading to $\\mathbf{P}^{-1}=\\begin{pmatrix}1&-3&-4\\\\0&\\frac{1}{2}&1\\\\0&0&-\\frac{1}{3}\\end{pmatrix}$  M1 A1  |  5\n6(b)  $\\mathbf{A}=\\mathbf{P}\\begin{pmatrix}4&0&0\\\\0&5&0\\\\0&0&6\\end{pmatrix}\\mathbf{P}^{-1}$  M1\nGuidance: Applies $\\mathbf{A}=\\mathbf{PDP}^{-1}$.\n$\\begin{pmatrix}4&30&36\\\\0&10&36\\\\0&0&-18\\end{pmatrix}\\begin{pmatrix}1&-3&-4\\\\0&\\frac{1}{2}&1\\\\0&0&-\\frac{1}{3}\\end{pmatrix}$ or $\\begin{pmatrix}1&6&6\\\\0&2&6\\\\0&0&-3\\end{pmatrix}\\begin{pmatrix}4&-12&-16\\\\0&\\frac{5}{2}&5\\\\0&0&-2\\end{pmatrix}$  M1 A1\nGuidance: Multiplies two adjacent matrices.\n$\\begin{pmatrix}4&3&2\\\\0&5&-2\\\\0&0&6\\end{pmatrix}$  A1\nGuidance: A1 linked to first M1.  |  4\n6(c)  Eigenvectors: $\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix},\\begin{pmatrix}6\\\\2\\\\0\\end{pmatrix},\\begin{pmatrix}6\\\\6\\\\-3\\end{pmatrix}$  B1\nGuidance: Accept any non-zero multiples of these.\nEigenvalues: 64, 125, 216  B1  |  2",
+    "why": "题干无误;评分细则内容经验算正确,仅按规定格式把评分码移到行末、Guidance 另起一行。"
+   }
+  },
+  "9231_s22_22_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7260,
+    "output": 2056,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s22_22_q08",
+    "question": null,
+    "scheme": "8(a)  $\\begin{vmatrix}3&a&0\\\\5&-1&0\\\\1&3&2\\end{vmatrix}=0\\Rightarrow-10a-6=0$  M1\nGuidance: Sets determinant equal to zero.\n$a=-\\dfrac{3}{5}$  A1  |  2\n8(b)  Eigenvalues of $\\mathbf{A}$ are $3,\\ -1$ and $2$.  B1\nGuidance: Lower diagonal matrix or characteristic equation.\n$\\lambda=3$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\5&-4&0\\\\1&3&-1\\end{vmatrix}=\\begin{pmatrix}4\\\\5\\\\19\\end{pmatrix}$  M1 A1\nGuidance: Uses vector product (or equations) to find corresponding eigenvectors.\n$\\lambda=-1$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\4&0&0\\\\1&3&3\\end{vmatrix}=\\begin{pmatrix}0\\\\-12\\\\12\\end{pmatrix}\\sim\\begin{pmatrix}0\\\\-1\\\\1\\end{pmatrix}$  A1\n$\\lambda=2$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\1&0&0\\\\1&3&0\\end{vmatrix}=\\begin{pmatrix}0\\\\0\\\\3\\end{pmatrix}\\sim\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$  A1\nThus $\\mathbf{P}=\\begin{pmatrix}4&0&0\\\\5&-1&0\\\\19&1&1\\end{pmatrix}$ and $\\mathbf{D}=\\begin{pmatrix}9&0&0\\\\0&1&0\\\\0&0&4\\end{pmatrix}$  M1 A1\nGuidance: Or correctly matched permutations of columns.  |  7\n8(c)  $(\\lambda-3)(\\lambda+1)(\\lambda-2)=\\lambda^{3}-4\\lambda^{2}+\\lambda+6=0$  B1\nGuidance: Characteristic equation.\n$\\mathbf{A}+6\\mathbf{I}=-\\mathbf{A}^{3}+4\\mathbf{A}^{2}$  M1\nGuidance: Substitutes for $\\mathbf{A}$ and makes $\\mathbf{A}+6\\mathbf{I}$ the subject.\n$(\\mathbf{A}+6\\mathbf{I})^{2}=\\left(-\\mathbf{A}^{3}+4\\mathbf{A}^{2}\\right)^{2}=\\mathbf{A}^{4}(\\mathbf{A}-4\\mathbf{I})^{2}$  M1 A1\nGuidance: Squares and factorises.  |  4",
+    "why": "题干无误;评分细则内容无误,仅把评分码移到行末、Guidance 另起一行以符合格式要求。"
+   }
+  },
+  "9231_w24_22_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4198,
+    "output": 140,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w24_22_q03",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w25_41_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5572,
+    "output": 1041,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w25_41_q02",
+    "question": null,
+    "scheme": "2(a)  $3 \\times 4 = 3 \\times (-1) + 5 \\times v$\nor $3 \\times 4 = 3 \\times 1 + 5v$  M1\nGuidance: Attempt at conservation of linear momentum; three non-zero terms – allow sign errors. M1 only if using weight rather than mass.\n$v = 3\\,\\mathrm{m\\,s}^{-1}$  A1\n$v = 1.8\\,\\mathrm{m\\,s}^{-1}$  A1\nGuidance: If A0 A0 SC B1 for both $-3$ and $-1.8$.  |  3\n2(b)  $\\mathrm{KE} = \\frac{1}{2} \\times 3 \\times 4^2$ $(= 24)$ or $\\mathrm{KE} = \\frac{1}{2} \\times 3 \\times 1^2 + \\frac{1}{2} \\times 5 \\times 1.8^2$ $(= 9.6)$\nor $\\mathrm{KE} = \\frac{1}{2} \\times 3 \\times 1^2 + \\frac{1}{2} \\times 5 \\times 3^2$ $(= 24)$  M1\nGuidance: Attempt at either the total kinetic energy before or after the collision. The total KE (before and after) could be embedded in a calculation for the KE loss. M1 may be awarded just on sight of 24, 9.6 or 14.4.\n$\\lambda = 14.4$ ONLY  A1\nGuidance: Allow $-14.4$. Must have discarded $\\lambda = 0$ if mentioned.  |  2",
+    "why": "评分细则 2(b) 原页的“19.6”改为“9.6”(碰后动能 1.5+8.1=9.6 J,与同页算式一致),并将漏词的“M1 be awarded”改为“M1 may be awarded”。"
+   }
+  },
+  "9709_m21_32_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3927,
+    "output": 123,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_m21_32_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_m25_32_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3920,
+    "output": 219,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_m25_32_q04",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_s23_23_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6090,
+    "output": 1250,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s23_23_q02",
+    "question": "2 The variables $x$ and $t$ are related by the differential equation\n\n$$6\\frac{\\mathrm{d}^{2}x}{\\mathrm{d}t^{2}}+5\\frac{\\mathrm{d}x}{\\mathrm{d}t}+x=t^{2}+10t+13.$$\n\n(a) Find the general solution for $x$ in terms of $t$. [6]\n\n(b) State an approximate solution for large positive values of $t$. [1]",
+    "scheme": "2(a)  $6m^{2}+5m+1=0\\Rightarrow m=-\\frac{1}{2},-\\frac{1}{3}$  M1\nGuidance: Auxiliary equation.\n$x=A\\mathrm{e}^{-\\frac{1}{2}t}+B\\mathrm{e}^{-\\frac{1}{3}t}$  A1\nGuidance: Complementary function. Allow with ‘$x=$’ missing.\n$x=p+qt+rt^{2}\\Rightarrow x'=q+2rt\\Rightarrow x''=2r$  B1\nGuidance: Particular integral and its derivatives.\n$12r+5q+10rt+p+qt+rt^{2}=t^{2}+10t+13$  M1\nGuidance: Substitutes and equates coefficients.\n$r=1,\\quad q=0,\\quad p=1$  A1\n$x=A\\mathrm{e}^{-\\frac{1}{2}t}+B\\mathrm{e}^{-\\frac{1}{3}t}+t^{2}+1$  A1\nGuidance: Must have $x=$.  |  6\n2(b)  $x=t^{2}+1$  B1FT\nGuidance: Must have ‘$x=$’. Accept ‘$x$ is approximately’ but do not accept ‘$x\\rightarrow$’. FT on their PI.  |  1",
+    "why": "原卷题干误印为“x and y”,按微分方程中的变量 x、t 改为“x and t”;评分细则按规定格式将评分码移到行末并标明 Guidance,内容未变。"
+   }
+  },
+  "9231_w23_21_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5954,
+    "output": 1877,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w23_21_q07",
+    "question": null,
+    "scheme": "7(a)  $\\lambda=-6,\\quad\\lambda=-2,\\quad\\lambda=8$  B1\n$\\lambda=-6$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\0&4&5\\\\0&0&2\\end{vmatrix}=\\begin{pmatrix}8\\\\0\\\\0\\end{pmatrix}\\sim\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$  M1 A1\nGuidance: Uses vector product (or equations) to find corresponding eigenvectors.\n$\\lambda=-2$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\-4&2&13\\\\0&0&5\\end{vmatrix}=\\begin{pmatrix}10\\\\20\\\\0\\end{pmatrix}\\sim\\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix}$  A1\n$\\lambda=8$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\-14&2&13\\\\0&-10&5\\end{vmatrix}=\\begin{pmatrix}140\\\\70\\\\140\\end{pmatrix}\\sim\\begin{pmatrix}2\\\\1\\\\2\\end{pmatrix}$  A1\nThus $\\mathbf{P}=\\begin{pmatrix}1&1&2\\\\0&2&1\\\\0&0&2\\end{pmatrix}$ and $\\mathbf{D}=\\begin{pmatrix}-\\frac{1}{6}&0&0\\\\0&-\\frac{1}{2}&0\\\\0&0&\\frac{1}{8}\\end{pmatrix}$  M1 A1\nGuidance: Or correctly matched permutations of columns.\nM1 for their (non-zero) eigenvectors matched to their eigenvalues.  |  7\n7(b)  $\\mathbf{A}^{3}-52\\mathbf{A}-96\\mathbf{I}=\\mathbf{0}$  M1\nGuidance: Substitutes $\\mathbf{A}$ into characteristic equation.\n$96\\mathbf{A}^{-1}=\\mathbf{A}^{2}-52\\mathbf{I}$  M1\nGuidance: Multiplies through by $\\mathbf{A}^{-1}$.\n$\\mathbf{A}^{2}=\\begin{pmatrix}36&-16&36\\\\0&4&30\\\\0&0&64\\end{pmatrix}$  B1\n$\\mathbf{A}^{-1}=\\begin{pmatrix}-\\frac{1}{6}&-\\frac{1}{6}&\\frac{3}{8}\\\\0&-\\frac{1}{2}&\\frac{5}{16}\\\\0&0&\\frac{1}{8}\\end{pmatrix}$  A1  |  4",
+    "why": "将评分细则 7(b) 指引中原页的错别字 “Multiples” 改为 “Multiplies”(此处指两边乘以 A⁻¹),题干无需改动。"
+   }
+  },
+  "9709_w22_33_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3620,
+    "output": 105,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w22_33_q01",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w24_31_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3917,
+    "output": 151,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w24_31_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_s24_31_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2301,
+    "output": 125,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s24_31_q01",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w25_32_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6480,
+    "output": 483,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w25_32_q08",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_w20_31_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4655,
+    "output": 1030,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w20_31_q02",
+    "question": "2\n\nDiagram:\nA dashed circle with centre $O$ represents a vertical circle. A string of length $a$ (labelled $a$) joins $O$ to the particle $P$ (a solid dot), which lies on the circle to the right of $O$ and slightly below the level of $O$. A dashed line is drawn vertically downwards from $O$, and the angle between this downward vertical and the string $OP$ is marked $\\theta$. At $P$, an arrow perpendicular to $OP$, pointing downwards (and slightly to the left), is labelled $\\frac{4}{5}\\sqrt{5ag}$.\n\nA particle $P$ is attached to one end of a light inextensible string of length $a$. The other end of the string is attached to a fixed point $O$. The particle $P$ is held with the string taut and making an angle $\\theta$ with the downward vertical. The particle $P$ is then projected with speed $\\frac{4}{5}\\sqrt{5ag}$ perpendicular to the string and just completes a vertical circle (see diagram).\n\nFind the value of $\\cos\\theta$. [5]",
+    "scheme": "2  At top, tension $= 0$, so $mg = \\frac{mv^{2}}{a}$ $(v^{2} = ag)$  B1\n$\\frac{1}{2}mv^{2} = \\frac{1}{2}mu^{2} - mga(1 + \\cos\\theta)$  M1 A1\nGuidance: Energy equation\nSubstitute for $u$ and $v$: $ag = \\frac{16}{25}.5ag - 2ag(1 + \\cos\\theta)$  M1\nGuidance: Eliminate\n$\\cos\\theta = \\frac{1}{10}$  A1  |  5",
+    "why": "题干将图片改为文字描述并补上分值 [5];评分细则按格式重排评分码与 Guidance,并把总分 5 标在块末。"
+   }
+  },
+  "9231_w20_31_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5480,
+    "output": 1744,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w20_31_q04",
+    "question": "4\n\nDiagram:\n- Trapezium $ABCD$, symmetrical about its vertical axis, drawn with solid lines: $AB$ is the horizontal bottom side (longer), $DC$ is the horizontal top side (shorter), $D$ is above the $A$ end and $C$ is above the $B$ end.\n- Dashed lines from $D$ and from $C$ meet at the point $E$ above the middle of $DC$; $ADE$ and $BCE$ are straight lines.\n- Length $AB = 6r$; length $DC = 2r$.\n- A vertical double-headed arrow from the middle of $AB$ to the middle of $DC$ is labelled $h$.\n\nThe diagram shows the cross-section $ABCD$ of a uniform solid object which is formed by removing a cone with cross-section $DCE$ from the top of a larger cone with cross-section $ABE$. The perpendicular distance between $AB$ and $DC$ is $h$, the diameter $AB$ is $6r$ and the diameter $DC$ is $2r$.\n\n(a) Find an expression, in terms of $h$, for the distance of the centre of mass of the solid object from $AB$. [4]\n\nThe object is freely suspended from the point $B$ and hangs in equilibrium. The angle between $AB$ and the downward vertical through $B$ is $\\theta$.\n\n(b) Given that $h = \\frac{13}{4}r$, find the value of $\\tan\\theta$. [2]",
+    "scheme": "4(a)  \n| | Volume | Centre of mass from $AB$ |\n|---|---|---|\n| Small cone | $\\frac{1}{3}\\pi r^{2} \\cdot \\frac{h}{2}$ | $h + \\frac{1}{4} \\cdot \\frac{h}{2} \\left( = \\frac{9h}{8} \\right)$ |\n| Large cone | $\\frac{1}{3}\\pi (3r)^{2} \\cdot \\frac{3h}{2}$ | $\\frac{1}{4} \\cdot \\frac{3h}{2} \\left( = \\frac{3h}{8} \\right)$ |\n| Object | $\\frac{26}{6}\\pi (r)^{2} h$ | $\\bar{x}$ |\n\nB1\nGuidance: For $9h/8$ or $3h/8$ (unsimplified)\nTake moments about $AB$\n$\\frac{13}{3}\\pi r^{2} h \\cdot \\bar{x} = \\frac{27}{6}\\pi r^{2} h \\cdot \\frac{3h}{8} - \\frac{1}{6}\\pi r^{2} h \\cdot \\frac{9h}{8}$  M1 A1\nGuidance: Moments equation: Allow use of relative masses 1, 26, 27\n$\\bar{x} = \\frac{9h}{26}$  A1  |  4\n\n4(b)  $\\tan\\theta = \\frac{\\bar{x}}{3r}$  M1\n$\\left(= \\frac{3h}{26r}\\right)$ Use $h = \\frac{13}{4}r$\n$\\tan\\theta = \\frac{3}{8}$  A1  |  2",
+    "why": "题干将图片改为文字描述并补上分值 [4]、[2] 和题号;评分细则把表格改为 Markdown 表格,并按规定格式整理评分码、Guidance 和各小问分值。"
+   }
+  },
+  "9709_w22_31_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3996,
+    "output": 250,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w22_31_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_s22_31_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4454,
+    "output": 251,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s22_31_q06",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w25_33_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4491,
+    "output": 452,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w25_33_q04",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_s21_31_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4005,
+    "output": 145,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s21_31_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_s21_33_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2172,
+    "output": 142,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s21_33_q01",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_s20_33_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2308,
+    "output": 433,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s20_33_q01",
+    "question": null,
+    "scheme": "1  $T = 4mg = ma\\omega^{2}$ so $\\omega^{2} = \\dfrac{4g}{a}$  B1\nTime per revn $= \\dfrac{2\\pi}{\\omega} = \\pi\\sqrt{\\dfrac{a}{g}}$  B1  |  2",
+    "why": "评分细则按规定格式重排：评分码移到行末，不再用竖线分隔，总分 2 写在块末；题干内容无误。"
+   }
+  },
+  "9231_s21_32_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4005,
+    "output": 176,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s21_32_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_s21_32_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5894,
+    "output": 1426,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s21_32_q04",
+    "question": null,
+    "scheme": "4  Commence integration and reach $ax\\tan^{-1}\\frac{1}{2}x + b\\int x\\cdot\\frac{1}{c+x^2}\\,dx$  *M1\nGuidance: OE. Denominator might be $1 + \\frac{x^2}{4}$ or $2 + \\frac{x^2}{2}$.\nObtain $x\\tan^{-1}\\left(\\frac{1}{2}x\\right) - \\int x\\cdot\\frac{2}{4+x^2}\\,dx$  A1\nGuidance: OE\nComplete integration and obtain $x\\tan^{-1}\\left(\\frac{1}{2}x\\right) - \\ln(4+x^2)$  A1\nGuidance: OE e.g. with $\\ln\\left(1 + \\frac{x^2}{4}\\right)$\nSubstitute limits correctly in an expression of the form $px\\tan^{-1}\\left(\\frac{1}{2}x\\right) + q\\ln(c+x^2)$  DM1\nGuidance: $2\\tan^{-1}1 - \\ln 8 + \\ln 4$ OE\nObtain final answer $\\frac{1}{2}\\pi - \\ln 2$  A1\nGuidance: OE exact answer.\nNeeds a value for $\\tan^{-1}1$ and a single log term\nAlternative method for Question 4\nUse the substitution $\\theta = \\tan^{-1}\\frac{x}{2}$ to obtain $\\lambda\\int 2\\theta\\sec^2\\theta\\,d\\theta$ and reach $p\\theta\\tan\\theta + q\\int\\tan\\theta\\,d\\theta$  *M1\nObtain $2\\theta\\tan\\theta - 2\\int\\tan\\theta\\,d\\theta$  A1\nGuidance: OE\nComplete integration and obtain $2\\theta\\tan\\theta + 2\\ln(\\cos\\theta)$  A1\nGuidance: OE\nSubstitute correct limits correctly in an expression of the form $r\\theta\\tan\\theta + s\\ln(\\cos\\theta)$  DM1\nGuidance: Limits should be $\\frac{\\pi}{4}$ and 0. Limits must be in radians.\nObtain final answer $\\frac{1}{2}\\pi - \\ln 2$  A1\nGuidance: OE exact answer.\nNeed values for trig. functions and a single log term.  |  5",
+    "why": "评分细则 DM1 行原页印作 $px\\tan^{-1}x$,按题干及前面的积分结果应为 $px\\tan^{-1}\\left(\\frac{1}{2}x\\right)$,已改正;另删去 Guidance 续行中多余的前缀。"
+   }
+  },
+  "9709_w24_33_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7430,
+    "output": 801,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w24_33_q05",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w21_32_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4305,
+    "output": 217,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w21_32_q06",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_s26_35_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6368,
+    "output": 392,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s26_35_q01",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w24_41_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 8070,
+    "output": 227,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w24_41_q05",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w25_33_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4192,
+    "output": 239,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w25_33_q06",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_w23_23_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5896,
+    "output": 1802,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w23_23_q07",
+    "question": null,
+    "scheme": "7(a)  $\\lambda=-6,\\ \\lambda=-2,\\ \\lambda=8$  B1\n$\\lambda=-6$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\0&4&5\\\\0&0&2\\end{vmatrix}=\\begin{pmatrix}8\\\\0\\\\0\\end{pmatrix}\\sim\\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$  M1 A1\nGuidance: Uses vector product (or equations) to find corresponding eigenvectors.\n$\\lambda=-2$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\-4&2&13\\\\0&0&5\\end{vmatrix}=\\begin{pmatrix}10\\\\20\\\\0\\end{pmatrix}\\sim\\begin{pmatrix}1\\\\2\\\\0\\end{pmatrix}$  A1\n$\\lambda=8$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\-14&2&13\\\\0&-10&5\\end{vmatrix}=\\begin{pmatrix}140\\\\70\\\\140\\end{pmatrix}\\sim\\begin{pmatrix}2\\\\1\\\\2\\end{pmatrix}$  A1\nThus $\\mathbf{P}=\\begin{pmatrix}1&1&2\\\\0&2&1\\\\0&0&2\\end{pmatrix}$ and $\\mathbf{D}=\\begin{pmatrix}-\\frac16&0&0\\\\0&-\\frac12&0\\\\0&0&\\frac18\\end{pmatrix}$  M1 A1\nGuidance: Or correctly matched permutations of columns. M1 for their (non-zero) eigenvectors matched to their eigenvalues.  |  7\n7(b)  $\\mathbf{A}^3-52\\mathbf{A}-96\\mathbf{I}=0$  M1\nGuidance: Substitutes $\\mathbf{A}$ into characteristic equation.\n$96\\mathbf{A}^{-1}=\\mathbf{A}^2-52\\mathbf{I}$  M1\nGuidance: Multiplies through by $\\mathbf{A}^{-1}$.\n$\\mathbf{A}^2=\\begin{pmatrix}36&-16&36\\\\0&4&30\\\\0&0&64\\end{pmatrix}$  B1\n$\\mathbf{A}^{-1}=\\begin{pmatrix}-\\frac16&-\\frac16&\\frac38\\\\0&-\\frac12&\\frac5{16}\\\\0&0&\\frac18\\end{pmatrix}$  A1  |  4",
+    "why": "评分细则 7(b) 的 Guidance 中原页错别字“Multiples”按文意改为“Multiplies”,其余经核算无误。"
+   }
+  },
+  "9709_s25_32_q10": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7494,
+    "output": 367,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s25_32_q10",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_s21_31_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5056,
+    "output": 126,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s21_31_q04",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_s21_22_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5902,
+    "output": 655,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s21_22_q02",
+    "question": null,
+    "scheme": "2(a)  $m^{2}+3m+2=0$ leading to $m=-1,-2$  M1\nGuidance: Auxiliary equation.\n$y=A\\mathrm{e}^{-x}+B\\mathrm{e}^{-2x}$  A1\nGuidance: Complementary function.\n$y=p+qx$ leading to $y'=q$ leading to $y''=0$  B1\nGuidance: Particular integral and its derivatives.\n$3q+2(p+qx)=2x+1$  M1\nGuidance: Substitutes and equates coefficients.\n$q=1$, $p=-1$  A1\n$y=A\\mathrm{e}^{-x}+B\\mathrm{e}^{-2x}+x-1$  A1\nGuidance: Must see ‘$y=$’.  |  6\n2(b)  $y=x-1$  B1 FT\nGuidance: Accept $y\\approx x-1$.  |  1",
+    "why": "评分细则按规定格式把评分码移到答案行末、说明另起 Guidance 行,并将原卷拼写错误 Complimentary 改为 Complementary(指余函数);题干无需改动。"
+   }
+  },
+  "9709_s25_32_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4188,
+    "output": 220,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s25_32_q03",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_w22_33_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5580,
+    "output": 414,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w22_33_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w25_35_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2329,
+    "output": 271,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w25_35_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_s22_31_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4391,
+    "output": 145,
+    "write": 2802,
+    "read": 0
+   },
+   "answer": {
+    "id": "9709_s22_31_q08",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w23_43_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6379,
+    "output": 189,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w23_43_q03",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w25_31_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2222,
+    "output": 144,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w25_31_q01",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w23_31_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5278,
+    "output": 1094,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w23_31_q04",
+    "question": null,
+    "scheme": "4(a)  Multiply numerator and denominator by $a + 5\\mathrm{i}$  M1\nGuidance: OE\nUse $\\mathrm{i}^{2} = -1$  M1\nGuidance: At least once.\nObtain answer $\\frac{3a - 10}{a^{2} + 25} + \\frac{2a + 15}{a^{2} + 25}\\mathrm{i}$  A1\nAlternative Method for Question 4(a)\nMultiply $x + \\mathrm{i}y$ by $a - 5\\mathrm{i}$ and use $\\mathrm{i}^{2} = -1$  M1\nCompare real and imaginary parts  M1\nGuidance: $3 = ax + 5y$, $2 = ay - 5x$.\nObtain answer $\\frac{3a - 10}{a^{2} + 25} + \\frac{2a + 15}{a^{2} + 25}\\mathrm{i}$  A1  |  3\n4(b)  State or imply $\\text{Im}(u) \\div \\text{Re}(u) = 1$  M1\nGuidance: Or $\\text{Im}(u) = \\text{Re}(u)$ or equivalent for *their* $u$.\nObtain answer $a = 25$  A1  |  2",
+    "why": "4(b) 原页印作 Im(a)、Re(a)(指 (a) 问所得结果),但 a 是实数,易误解,按题干 arg u 及 Guidance 中的 their u 改为 Im(u)、Re(u)。"
+   }
+  },
+  "9709_s25_35_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 10119,
+    "output": 3342,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s25_35_q05",
+    "question": null,
+    "scheme": "5(a)  Attempt at method for calculating the distance from the origin to the centre of the circle  M1\nGuidance: E.g. $\\sqrt{4^2 + 5^2}$ or $\\sqrt{41}$ may be seen on diagram.\nObtain distance $\\sqrt{41} - 3$  A1\nGuidance: ISW\nGuidance: AWRT 3.4(0).\nGuidance: Need not identify as maximum and minimum, but if swapped, M1 SCB1 max 2/3.\nObtain distance $\\sqrt{41} + 3$  A1\nGuidance: ISW\nGuidance: AWRT 9.4(0).\nGuidance: Note: $\\sqrt{\\left(5 + \\frac{3\\sqrt{2}}{2}\\right)^2 + \\left(4 + \\frac{3\\sqrt{2}}{2}\\right)^2} = 9.391$ scores M0A0A0.  |  3\n5(b)  Correct tangent and sight of correct trigonometry  B1FT\nIdentify or imply correct point on the circle and sight of\n$\\tan^{-1}\\frac{4}{5}$ or 0.674(7) or 38.7\nor $\\tan^{-1}\\frac{5}{4}$ or 0.896 or 51.3\nor $\\sin^{-1}\\frac{3}{\\sqrt{41}}$ OE, or 0.487(6) or 27.9\nAllow $\\sin^{-1}\\frac{5\\text{ or }4}{\\sqrt{41}}$ or $\\cos^{-1}\\frac{5\\text{ or }4}{\\sqrt{41}}$ instead of inverse tan\nIf no correct tangent on diagram:\n$\\tan^{-1}\\frac{4}{5}$ or $\\tan^{-1}\\frac{5}{4}$ or $\\tan^{-1}\\frac{4}{-5}$ (or above alternative trigonometry)\nAND $\\sin^{-1}\\frac{3}{\\sqrt{41}}$ OE B1FT\n$\\tan^{-1}\\frac{4}{5} - \\sin^{-1}\\frac{3}{\\sqrt{41}}$ scores B1FT M0 A0\n$\\tan^{-1}\\frac{4}{-5} - \\sin^{-1}\\frac{3}{\\sqrt{41}}$ scores B1FT M1 1.98 A1\n$-2\\sin^{-1}\\frac{3}{\\sqrt{41}} - \\tan^{-1}\\frac{1}{5}$ scores B0 M0 A0\nGuidance: Diagram: the circle in the second quadrant with centre $-5 + 4\\mathrm{i}$; horizontal distance 5 and vertical distance 4 from $O$ to the centre are marked; the line from $O$ to the centre has length $\\sqrt{41}$; the radius to the tangent point has length 3; the tangent from $O$ touching the upper right of the circle has length $4\\sqrt{2}$; the angle between the tangent and the line from $O$ to the centre is 0.488; the angle between the line from $O$ to the centre and the negative real axis is 0.675.\nGuidance: FT their $\\sqrt{41}$ found from a correct method for B1 and M1 marks, e.g. by drawing correct tangent and sight of $\\tan^{-1}\\frac{4}{5}$ or $\\tan^{-1}\\frac{5}{4}$ or $\\sin^{-1}\\frac{3}{\\sqrt{41}}$ OE.\nGuidance: Note $\\sin^{-1}\\frac{3}{\\sqrt{41}}$ may be $\\cos^{-1}\\frac{4\\sqrt{2}}{\\sqrt{41}}$ or $\\tan^{-1}\\frac{3}{4\\sqrt{2}}$ or $\\tan^{-1}\\frac{3\\sqrt{2}}{8}$.\nGuidance: SC Thinks min $\\arg z$ is actually max $\\arg z$: $\\frac{\\pi}{2} + \\tan^{-1}\\frac{5}{4} + \\sin^{-1}\\frac{3}{\\sqrt{41}}$ B1FT 2.95447 rad or $169.279^\\circ$ B1.\nAttempt at correct method to find the required argument, e.g. $\\pi - \\tan^{-1}\\frac{4}{5} - \\sin^{-1}\\frac{3}{\\sqrt{41}}$  M1\nGuidance: Or $\\frac{\\pi}{2} + \\tan^{-1}\\frac{5}{4} - \\sin^{-1}\\frac{3}{\\sqrt{41}}$.\nGuidance: FT their $\\sqrt{41}$ found from a correct method for B1 and M1 marks.\nGuidance: Previous B1 may be implied by a correct method here.\nObtain 1.98 or 113.4  A1\nGuidance: AWRT\nGuidance: E.g. 1.97923... or 113.401...  |  3",
+    "why": "评分细则 5(a) 的 Note 原印为 $(5+\\frac{\\sqrt3}{2})^2+(4+\\frac{\\sqrt3}{2})^2=9.391$(左边实际约为 58.1),按重算应为 $\\sqrt{(5+\\frac{3\\sqrt2}{2})^2+(4+\\frac{3\\sqrt2}{2})^2}\\approx9.391$,已改正;另在 5(b) 首条评分点行末补上对应的 B1FT。"
+   }
+  },
+  "9709_m22_42_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6129,
+    "output": 294,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_m22_42_q05",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_s24_31_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5322,
+    "output": 385,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s24_31_q07",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_s22_31_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5827,
+    "output": 661,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_s22_31_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w23_32_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6177,
+    "output": 676,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w23_32_q05",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9709_w25_43_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3820,
+    "output": 254,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w25_43_q01",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_s20_33_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3870,
+    "output": 699,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s20_33_q02",
+    "question": "2 A particle $Q$ of mass $m$ kg falls from rest under gravity. The motion of $Q$ is resisted by a force of magnitude $mkv$ N, where $v\\,\\text{ms}^{-1}$ is the speed of $Q$ at time $t$ s and $k$ is a positive constant.\n\nFind an expression for $v$ in terms of $g$, $k$ and $t$. [6]",
+    "scheme": "2  $\\frac{\\mathrm{d}v}{g-kv}=\\mathrm{d}t$  M1\n$-\\frac{1}{k}\\ln(g-kv)=t+A$  M1\n$t=0, v=0$: $A=-\\frac{1}{k}\\ln g$  A1\n$t=-\\frac{1}{k}\\ln\\frac{g-kv}{g}$  M1\n$v=\\frac{g}{k}\\left(1-e^{-kt}\\right)$  M1A1  |  6",
+    "why": "题干将连写的「mkg」「vms」分开并统一公式排版;评分细则按格式把评分码移到行末,分值 6 按规定写在块末。"
+   }
+  },
+  "9231_s22_21_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7260,
+    "output": 1958,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s22_21_q08",
+    "question": null,
+    "scheme": "8(a)  $\\begin{vmatrix}3&a&0\\\\5&-1&0\\\\1&3&2\\end{vmatrix}=0\\Rightarrow-10a-6=0$  M1\nGuidance: Sets determinant equal to zero.\n$a=-\\dfrac{3}{5}$  A1  |  2\n8(b)  Eigenvalues of $\\mathbf{A}$ are $3,\\ -1$ and $2$.  B1\nGuidance: Lower diagonal matrix or characteristic equation.\n$\\lambda=3$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\5&-4&0\\\\1&3&-1\\end{vmatrix}=\\begin{pmatrix}4\\\\5\\\\19\\end{pmatrix}$  M1 A1\nGuidance: Uses vector product (or equations) to find corresponding eigenvectors.\n$\\lambda=-1$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\4&0&0\\\\1&3&3\\end{vmatrix}=\\begin{pmatrix}0\\\\-12\\\\12\\end{pmatrix}\\sim\\begin{pmatrix}0\\\\-1\\\\1\\end{pmatrix}$  A1\n$\\lambda=2$: $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\1&0&0\\\\1&3&0\\end{vmatrix}=\\begin{pmatrix}0\\\\0\\\\3\\end{pmatrix}\\sim\\begin{pmatrix}0\\\\0\\\\1\\end{pmatrix}$  A1\nThus $\\mathbf{P}=\\begin{pmatrix}4&0&0\\\\5&-1&0\\\\19&1&1\\end{pmatrix}$ and $\\mathbf{D}=\\begin{pmatrix}9&0&0\\\\0&1&0\\\\0&0&4\\end{pmatrix}$  M1 A1\nGuidance: Or correctly matched permutations of columns.  |  7\n8(c)  $(\\lambda-3)(\\lambda+1)(\\lambda-2)=\\lambda^{3}-4\\lambda^{2}+\\lambda+6=0$  B1\nGuidance: Characteristic equation.\n$\\mathbf{A}+6\\mathbf{I}=-\\mathbf{A}^{3}+4\\mathbf{A}^{2}$  M1\nGuidance: Substitutes for $\\mathbf{A}$ and makes $\\mathbf{A}+6\\mathbf{I}$ the subject.\n$(\\mathbf{A}+6\\mathbf{I})^{2}=\\left(-\\mathbf{A}^{3}+4\\mathbf{A}^{2}\\right)^{2}=\\mathbf{A}^{4}(\\mathbf{A}-4\\mathbf{I})^{2}$  M1 A1\nGuidance: Squares and factorises.  |  4",
+    "why": "题干无误;评分细则内容无误,仅按规定格式将评分码移至行末、Guidance 另起一行。"
+   }
+  },
+  "9709_m25_32_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4779,
+    "output": 448,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_m25_32_q08",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "9231_s20_33_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4199,
+    "output": 658,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_s20_33_q03",
+    "question": null,
+    "scheme": "3  $T_A - mg\\cos 60 = m.\\dfrac{4ag}{a}$  ($T_A = \\dfrac{9}{2}mg$)  B1\n$T_B + mg\\cos 60 = m.\\dfrac{v^2}{a}$  B1\nEnergy: $\\dfrac{1}{2}m\\left(4ag - v^2\\right) = mg.2a\\cos 60$\n$v^2 = 2ag$  M1A1\n$T_B = \\dfrac{3mg}{2}$  A1\nRatio is 3 : 1  A1  |  6",
+    "why": "评分细则改为规定格式:评分码写在各行末尾,只在块末用竖线标总分 6;题干无误。"
+   }
+  },
+  "9231_w21_21_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2094,
+    "output": 481,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9231_w21_21_q01",
+    "question": null,
+    "scheme": "1  $e^{x}\\left(\\tan x+\\sec^{2}x\\right)$  B1\nGuidance: Finds first derivative.\n$e^{x}\\left(\\tan x+2\\sec^{2}x+2\\sec^{2}x\\tan x\\right)$  M1 A1\nGuidance: Finds second derivative.\n$y(0)=0,\\quad y'(0)=1,\\quad y''(0)=2$  M1\nGuidance: Evaluates derivatives at $x=0$.\n$y=x+x^{2}$  A1  |  5",
+    "why": "评分细则中评分码与答案行错位、Guidance 标记混乱,按原页把 B1、M1 A1、M1、A1 对应到各行并重排说明;题干无需改动。"
+   }
+  },
+  "9709_w22_33_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2116,
+    "output": 138,
+    "write": 0,
+    "read": 2802
+   },
+   "answer": {
+    "id": "9709_w22_33_q03",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  }
+ },
  "failed": {},
- "problems": {}
+ "problems": {},
+ "spent": 0.9313185999999999
 }
