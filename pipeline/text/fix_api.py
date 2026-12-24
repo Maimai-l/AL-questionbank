@@ -306,8 +306,8 @@ def ping(a):
         api.messages.batches.list(limit=1)
     except anthropic.APIStatusError as e:
         sys.exit(f"不可用:HTTP {e.status_code} {e.message}")
-    except anthropic.AnthropicError as e:
-        sys.exit(f"不可用:{type(e).__name__}")
+    except (anthropic.AnthropicError, TypeError) as e:         # TypeError: no key found
+        sys.exit(f"不可用:{str(e)[:200]}")
     print(f"可用:输入 {msg.usage.input_tokens}、输出 {msg.usage.output_tokens} token,批处理接口可访问")
 
 
