@@ -268,11 +268,11 @@ def take(entry, result):
 
 def missing_marks(answers):
     """Problems the sub-agent check does not look for: a part's marks "[3]" that appear in
-    neither the new text nor, where the answer kept it, the current one (CAIE papers only)."""
+    neither the new text nor, where the answer kept it, the current one (papers with a mark scheme, CAIE only)."""
     con, out = db.connect(), {}
     for x in answers:
         r = con.execute("SELECT * FROM questions WHERE id = ?", (x["id"],)).fetchone()
-        if r["syllabus"] == "WPH" or r["qtype"] == "mcq":
+        if r["syllabus"] == "WPH" or not r["ms_pdf"] or r["qtype"] == "mcq":
             continue
         text = x["question"] or r[fix_batches.qcol(r)] or ""
         want = collections.Counter(json.loads(r["marks_parts"] or "[]"))

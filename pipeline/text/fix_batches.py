@@ -426,6 +426,7 @@ def check_scheme_wph(text, r):
 
 
 SCHEME_EXEMPT = {
+    "WPH_sb1_ch08_q08": "the book prints one tariff for the question, the scheme one per part",
     "WPH_o25_14a_q14": "the scheme prints 2 marks for 14(c), the paper 3 (wph_papers.SOURCE_DIFFERS)",
     "WPH_j20_11_q16": "16(a)(i) prints one (1) twice, in the text and in its column",
 }
@@ -433,6 +434,9 @@ SCHEME_EXEMPT = {
 
 # Questions whose PDF text layer is too garbled to compare with, checked by hand.
 LAYER_EXEMPT = {
+    "9702_pwb_ch08_x1_q02": "two tables of a matching exercise written as lists",
+    "9702_pwb_ch30_q01": "constants of another question had run into the text",
+    "WPH_kmcq_q24": "the first line of the next question had run into the text",
     "WPH_o23_14_q17": "the label of the field region is in the picture; View from above is kept",
     "WPH_o23_14_q14": "the labels of the figure (View from above, path of car) are in the picture",
     "WPH_s26_12_q02": "the <img> was a crop of the four tick boxes; the option letters are in the table now",
@@ -461,7 +465,13 @@ def check_question(text, r):
     heads = [h for i, h in enumerate(heads) if not (i + 1 < len(heads) and re.fullmatch(r"\([a-h]\)\s*", h)
              and re.sub(r"\s", "", heads[i + 1]).startswith(h.strip() + "("))]   # "(a) stem", then "(a)(i)": the 1A papers of 2026
     labels = [x for h in heads for x in re.findall(r"\(([a-z]+)\)", h)]
-    if len(tariffs) > 1:
+    practice = not r["ms_pdf"] and r["syllabus"] in ("WPH", "9702") or r["id"].startswith("WPH_sb1_")
+    if practice:
+        # textbooks label "a)" and give one tariff to a part with (i) and (ii): only the total is compared
+        printed = sum(int(m) for m in re.findall(r"(?<!\{)\[(\d+)\]", text)) or sum(int(m) for m in re.findall(r"\[Total (\d+) Marks?\]", text))
+        if len(tariffs) > 1 and None not in tariffs and printed != sum(tariffs):
+            problems.append(f"小问分值合计 {printed},原为 {sum(tariffs)}")
+    elif len(tariffs) > 1:
         lowest = 0
         for i, x in enumerate(labels):            # a letter followed by a roman is not lowest-level
             nxt = labels[i + 1] if i + 1 < len(labels) else None
