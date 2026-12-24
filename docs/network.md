@@ -17,6 +17,7 @@
 | `paddleocr.aistudio-app.com` | PaddleOCR-VL 接口，全部 OCR 依赖它 | `ocr/*.py`、`books/ocr_book_pages.py` |
 | `*.bcebos.com` | OCR 结果与插图的下载地址 | 同上 |
 | `github.com`、`*.githubusercontent.com` | 推送代码与数据；教材 PDF（release）；复习页的字体 | `git`、`explain/concept_pages.py` |
+| `api.anthropic.com` | 审校题目的 Message Batches API；从限制网络的云端会话调用会被拒绝，在自己的电脑上运行，不列入白名单 | `text/fix_api.py` |
 | `cdn.jsdelivr.net` | KaTeX 的备用加载源，页面已内置离线副本 | `assets/*.html` |
 | `pypi.org`、`files.pythonhosted.org` | Python 依赖 | `pip` |
 | `archive.ubuntu.com`、`security.ubuntu.com` | poppler-utils | `apt-get` |

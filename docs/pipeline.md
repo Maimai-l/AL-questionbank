@@ -94,6 +94,7 @@ python3 sync.py push -m "<说明>"
 | 6 文本 `text/` | `clean_encoding.py`、`fix_newlines.py`、`html_tables.py` | 字形、换行、表格规整，按此顺序 |
 | | `flag_quality.py`、`mark_partial.py` | 写 `q_quality`、`ms_quality` |
 | | `fix_batches.py` | 审校批次的生成、检查、记录与重放，见 [review.md](review.md) |
+| | `fix_api.py` | 把审校批次交给 Claude API（批处理），另需 `pip install anthropic`，见 [review.md](review.md) |
 | | `normalize_text.py` | 机械更正：公式外的 `\$`、9231 的评分码位置、公式外的 LaTeX |
 | | `split_parts.py` | 题干与评分细则按小问切开，写 `part_data` |
 | 7 主题 `tags/` | `syllabus.py`、`syllabus_wph.py` | 考纲 PDF 写入 `syllabus.json` |

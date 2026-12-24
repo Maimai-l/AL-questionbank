@@ -43,6 +43,27 @@ python3 pipeline/text/fix_batches.py apply --write
 `plan` 的常用参数：`--syllabus`、`--component` 限定范围；`--skip-done` 跳过已有更正的题；`--focus diagrams` 只复核图示描述；
 `--focus errata` 配合 `--notes` 更正原卷本身的错误。
 
+### 用 Claude API 审校
+
+`text/fix_api.py` 把同样的批次文件改由 Message Batches API 处理：每题一次请求，图片直接附上，价格为标准价的一半，
+没有子 agent 的系统提示，也不重复读取上文。结果格式不变，仍用 `verify` 与 `apply` 写回。
+
+```bash
+python3 pipeline/text/fix_api.py submit raw/text_fix/<批次名> --dry-run
+```
+
+```bash
+python3 pipeline/text/fix_api.py submit raw/text_fix/<批次名> --limit 20 --max-usd 2 --ask-key
+```
+
+```bash
+python3 pipeline/text/fix_api.py fetch raw/text_fix/<批次名> --ask-key
+```
+
+- 须在云端会话之外运行：2026-12-24 从限制网络的云端会话调用，API 返回 403 `Access restricted by network policy`。
+- `--dry-run` 只估算，不需要 key；估计费用超过 `--max-usd` 时不提交；`fetch` 报告实测费用；`submit --retry` 重做未通过核对的题。
+- 默认 Sonnet、effort medium。估算为每题 0.022–0.025 美元，还没有实测。
+
 ## 3. 更正的规则
 
 - 以正确为准：原卷印错的地方改为正确写法，依据写在 `why` 中。
@@ -78,6 +99,7 @@ python3 pipeline/text/fix_batches.py apply --write
 同一组 20 道 9702 卷 2、4 的题分别交给 Sonnet 与 Haiku，两份结果都通过 `verify`。Sonnet 用 47 万当量、2 分 14 秒，
 Haiku 用 114 万当量、4 分 27 秒：Haiku 的调用次数多，每次重读上文。评分细则有实质分歧的两处对照原页，都是 Sonnet 正确
 （`9702_s26_23_q05` 的 $q\bar{q}$ 漏横线，`9702_w24_43_q09` 的 `=` 写成 `≈`）。因此有小问的题用 Sonnet 审校。
+当量没有计入单价：按 API 标准价，Haiku 每 token 是 Sonnet 的 1/20，费用低于 Sonnet；选 Sonnet 的依据是准确度。
 
 ## 7. 批次大小实验（2026-11-14）
 
