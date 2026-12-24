@@ -11,12 +11,89 @@
     "WPH_sb2_ch12_q10",
     "WPH_sb2_ch13_q06"
    ],
-   "done": false,
+   "done": true,
    "estimate": 0.0651,
    "created": "2026-12-24T19:13:12"
   }
  ],
- "results": {},
+ "results": {
+  "WPH_sb2_ch12_q10": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2247,
+    "output": 40,
+    "write": 3732,
+    "read": 0
+   },
+   "answer": {
+    "id": "WPH_sb2_ch12_q10",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "WPH_sb2_ch13_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2600,
+    "output": 992,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch13_q06",
+    "question": null,
+    "scheme": "6  QWC – Work must be clear and organised in a logical manner using technical wording where appropriate\nParallax:\nThe star is viewed from two positions at 6 month intervals Or the star is viewed from opposite ends of its orbit diameter about the Sun  |  (1)\nThe (change in) angular position of the star relative to fixed/distant stars is measured  |  (1)\nThe diameter/radius of the Earth’s orbit about the Sun must be known and trigonometry is used (to calculate the distance to the star) [Do not accept Pythagoras]  |  (1)\n[the marks above may be obtained with the aid of a suitably annotated diagram]\ne.g.\nDiagram: the Sun is at the centre of the Earth's orbit, of radius $r$. The Earth is shown at two opposite ends of the orbit, with a line from each position to the nearby star. A dashed line from the Sun to the nearby star is labelled $d$. A dashed line from each Earth position points to fixed/distant stars. The angle between this dashed line and the line to the nearby star is $\\theta_1$ at one Earth position and $\\theta_2$ at the other.\n[Accept the symmetrical diagram seen in many text books]\nStandard candle:\nFlux/brightness/intensity of standard candle is measured  |  (1)\nLuminosity of standard candle is known [accept reference to absolute magnitude Or total power output of star]  |  (1)\nInverse square law is used (to calculate distance to standard candle)  |  (1)",
+    "why": "题干无误;评分细则把标准烛光部分三个错位的 (1) 归到对应评分点行末,并将示例图写成文字。"
+   }
+  },
+  "WPH_sb1_ch02_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2854,
+    "output": 889,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch02_q07",
+    "question": null,
+    "scheme": "7(a)  Describe how you could measure $g$\nQWC – Work must be clear and organised in a logical manner using technical wording where appropriate\nMax 6 marks\nstate sufficient quantities to be measured (e.g. $s$ and $t$ OR $v$, $u$ and $t$ OR $u$, $v$ and $s$)  |  (1)\nrelevant apparatus (includes ruler and timer/data logger/light gates)  |  (1)\ndescribe how a distance is measured  |  (1)\ndescribe how a speed or time is measured  |  (1)\nfurther detail of measurement of speed or time  |  (1)\nvary for described quantities and plot appropriate graph  |  (1)\nstate how result calculated  |  (1)\nrepeat and mean (one mark max for any relevant quantity/result)  |  (1)\n7(b)  Precaution – a precaution relating to experimental procedure  |  (1)",
+    "why": "题干无误;评分细则将「repeat and mean」归回 (a)(原页 15b 标号错位),删去原页多印的一个右括号和总分行,并按 WPH 格式标注分值。"
+   }
+  },
+  "WPH_sb2_ch09_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4541,
+    "output": 1688,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch09_q06",
+    "question": null,
+    "scheme": "6(a)  Temperature (of gas) [treat references to oil/room as neutral]  |  (1)\nMass of air/gas Or number of atoms/molecules/moles of air/gas  |  (1)\n[accept amount of air/gas, number of particles of air/gas]\n6(b)  Assumption: idea that volume occupied by trapped air $\\propto$ length of air in tube [e.g. volume = cross-sectional area × length]  |  (1)\n$pL$ = a constant [accept $pV$ = a constant] Or if $p$ doubles, $L$ halves  |  (1)\nAt least 2 pairs of $p$, $L$ values correctly read from graph  |  (1)\nReadings show that $pL = 4500$ (kPa cm) [± 100 kPa cm]\nOr Readings show that $p$ doubles when $L$ is halved  |  (1)\n[Accept references to $V$ instead of $L$]\nExample of calculation\n$p = 400$ kPa, $L = 11.0$ cm    $pL = 400 \\times 11.0 = 4400$\n$p = 200$ kPa, $L = 23.0$ cm    $pL = 200 \\times 23.0 = 4600$\n6(c)  Use of $pV = NkT$ [Allow use of $pV = nRT$ and $N = nN_{A}$]  |  (1)\nConversion of temperature to kelvin  |  (1)\n$N = 8.4 \\times 10^{20}$ [Accept answers in range $8.1 \\times 10^{20}$ to $8.4 \\times 10^{20}$]  |  (1)\n[Answer in range but with an incorrect temperature conversion score max 2]\nExample of calculation\n$N = \\dfrac{450 \\times 10^{3}\\,\\text{Pa} \\times 0.10\\,\\text{m} \\times 7.5 \\times 10^{-5}\\,\\text{m}^{2}}{1.38 \\times 10^{-23}\\,\\text{J K}^{-1} \\times (273 + 20)\\,\\text{K}} = 8.35 \\times 10^{20}$\n6(d)(i)  No change  |  (1)\n6(d)(ii)  Similar curve  |  (1)\nShifted higher Or shifted to the right  |  (1)\n[an annotated diagram can score full marks]",
+    "why": "题干与原图一致未改;评分细则补回丢失的正比符号 ∝,修复 6(c) 打散的计算式,并把 6(a) 第二个评分点的分值移到对应行。"
+   }
+  },
+  "WPH_sb2_ch10_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2960,
+    "output": 212,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch10_q08",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  }
+ },
  "failed": {},
- "problems": {}
+ "problems": {},
+ "spent": 0.0397184
 }
