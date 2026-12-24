@@ -67,7 +67,8 @@ OUTPUT = r"""## 输出
 - 题干中每个小问末尾的分值 `[n]` 都在,且位置与原图相同;
 - 答题行印有名称或单位的,保留成 `名称 = ……… 单位 [n]`,只有纯横线的行才不写;
 - 符号上的横线(反粒子 `\bar{q}`)、上下标、正负号、`=` 与 `≈`、下划线强调的词(`$\underline{\text{change}}$`);
-- 表格的行列与每个数。
+- 表格的行列与每个数;题末的 `[Total: n]`;
+- 评分细则中另一种答法的评分码带括号,照写 `(C1)`、`(A1)`。
 
 有任何一处不同就写完整的新文本。评分码与它所在的行对应:一个评分点的几种说法(`either … or …`)写在同一行,评分码写在行末。
 
@@ -252,6 +253,8 @@ def take(entry, result):
         answer = json.loads(text)
     except ValueError:
         return rec, "返回内容不是 JSON"
+    for k in ("question", "scheme"):          # KaTeX has no superscript on a space: 34\,^{\circ}
+        answer[k] = answer.get(k) and re.sub(r"\\,\s*\^", lambda m: r"\,{}^", answer[k])
     answer["id"] = result.custom_id           # one question per request; the model may return just "10"
     return dict(rec, answer=answer), None
 
