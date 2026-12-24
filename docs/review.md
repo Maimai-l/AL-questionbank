@@ -63,7 +63,7 @@ python3 pipeline/text/fix_batches.py apply --write
 
 ## 3. 更正的规则
 
-- 以正确为准：原卷印错的地方改为正确写法，依据写在 `why` 中。
+- 以正确为准：原卷印错的地方改为正确写法，依据写在 `why` 中。中间值舍入造成的末位差异、官方的接受范围和题目中的约数不算印错，照原卷保留。
 - `text_fixes.jsonl` 每行记录 `id`、`column`、`base`、`text`、`why`。`base` 是改动前文本的 sha1 开头，只有当前文本与之相符时才会重放。
 - 人工更正也写成同样格式的结果文件，经 `verify` 与 `apply` 写入，不直接改数据库。
 - 9702 的更正写入 `question_latex`、`ms_latex`，文字层保留在 `question_text`、`ms_text`。

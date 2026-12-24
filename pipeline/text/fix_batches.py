@@ -172,6 +172,7 @@ TASK = """# 题干与评分细则更正批次 {n}
 题库要的是正确,不是与原卷逐字一致。原卷(题目卷或评分细则)本身印错的地方:数值算错、符号或指数印错、
 漏项、错别字、评分细则与题干互相矛盾、小计印错,一律改为正确写法,不要照抄。正确写法必须有依据(重新计算、
 按题干推导、按评分码与分值核对),在 `why` 里写明原写法、改为什么和依据。无法确定正确写法时不改,在 `why` 里说明。
+因中间值舍入造成的末位差异(如 0.0162 与 0.0161)、官方给出的接受范围、「about …」一类的约数不算印错,照原卷保留。
 
 ## 输出
 
@@ -411,10 +412,12 @@ def check_scheme_wph(text, r):
     print none). Where ms_text has the same labels, no "(1)" of it may be missing either."""
     def parts(t):
         cut = WPH_LABEL.split(t or "")
-        return {a: (sum(map(int, re.findall(r"\((\d)\)(?=\s*(?:$|\||\[))", b, re.M))), "ndicative content" in b)
+        return {a: (sum(map(int, re.findall(r"\((\d)\)(?=\s*(?:$|\||\[|\(\d\)))", b, re.M))), "ndicative content" in b)
                 for a, b in zip(cut[1::2], cut[2::2])}
     old, new = parts(r["ms_text"]), parts(text)
     tariffs = json.loads(r["marks_parts"] or "[]") or [r["marks"]]
+    if r["id"] in SCHEME_EXEMPT:
+        return []
     if len(new) != len(tariffs):
         return [f"小问标签 {list(new)},原卷分值 {tariffs}"] if list(old) != list(new) else []
     return [f"{k} 的分值合计 {n},原卷为 {t}" for (k, (n, ic)), t in zip(new.items(), tariffs) if n < t and not ic] + \
@@ -422,8 +425,17 @@ def check_scheme_wph(text, r):
          if list(old) == list(new) and new[k][0] < old[k][0] and new[k][0] != t]
 
 
+SCHEME_EXEMPT = {
+    "WPH_o25_14a_q14": "the scheme prints 2 marks for 14(c), the paper 3 (wph_papers.SOURCE_DIFFERS)",
+    "WPH_j20_11_q16": "16(a)(i) prints one (1) twice, in the text and in its column",
+}
+
+
 # Questions whose PDF text layer is too garbled to compare with, checked by hand.
 LAYER_EXEMPT = {
+    "WPH_o23_14_q17": "the label of the field region is in the picture; View from above is kept",
+    "WPH_o23_14_q14": "the labels of the figure (View from above, path of car) are in the picture",
+    "WPH_s26_12_q02": "the <img> was a crop of the four tick boxes; the option letters are in the table now",
     "9702_m21_12_q37": "the text layer is mostly the labels of the circuit; checked on the page",
     "9709_s24_31_q04": "the text layer reads every θ as i",
     "9709_mwb_ch06_q04": "the current text is OCR with split-up formulas (`v \\cdot m \\cdot s`); checked on the crop",
@@ -445,7 +457,9 @@ def check_question(text, r):
         problems.append("还有 [DIAGRAM]")
     tariffs = json.loads(r["marks_parts"] or "[]")
     label = r"\((?:[a-h]|i{1,3}|iv|vi{0,3}|ix|x)\)"
-    heads = re.findall(rf"(?m)^\s*(?:\d+\s+)?((?:{label}\s*)+)", text)   # "(a) (i)" on one line counts as two
+    heads = re.findall(rf"(?m)^\s*(?:\d+\s+)?\*?\s*((?:{label}\s*)+)", text)   # "(a) (i)" on one line counts as two
+    heads = [h for i, h in enumerate(heads) if not (i + 1 < len(heads) and re.fullmatch(r"\([a-h]\)\s*", h)
+             and re.sub(r"\s", "", heads[i + 1]).startswith(h.strip() + "("))]   # "(a) stem", then "(a)(i)": the 1A papers of 2026
     labels = [x for h in heads for x in re.findall(r"\(([a-z]+)\)", h)]
     if len(tariffs) > 1:
         lowest = 0
@@ -456,7 +470,7 @@ def check_question(text, r):
                 lowest += 1
         if lowest != len(tariffs):
             problems.append(f"最低一级小问 {lowest} 个,原卷分值 {len(tariffs)} 个({tariffs})")
-    if len(re.findall(r"<img\b", text)) != len(re.findall(r"<img\b", r["question_latex"] or "")):
+    if r["id"] not in LAYER_EXEMPT and len(re.findall(r"<img\b", text)) != len(re.findall(r"<img\b", r["question_latex"] or "")):
         problems.append("插图标签 <img> 的个数与当前题干不同")
     if r["id"] in LAYER_EXEMPT:
         return problems
