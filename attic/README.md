@@ -24,5 +24,6 @@
 | `caie-design-2026-09.md` | 9709、9231、9618 建库时的设计与数据质量记录 | [docs/sources/caie-papers.md](../docs/sources/caie-papers.md) |
 | `wph-plan-2026-12.md` | WPH 题库的构建计划与各阶段进度 | [docs/sources/wph-papers.md](../docs/sources/wph-papers.md) |
 | `review-plan-2026-10.md` | 剑桥三科全量审校计划，2026-10-02 完成 | [docs/review.md](../docs/review.md) |
+| `review-plan-2026-12.md` | 用 Claude API 审校数学四卷与全部物理的计划与各批费用，2026-12-24 完成 | [docs/review.md](../docs/review.md) |
 | `tagging-plan-2026-09.md` | 主题标签重做的方案与实测 | [docs/review.md](../docs/review.md) |
 | `integration-proposal-2026-08.md` | 用户状态表与 REST 接口的建议，未采用 | [docs/INTEGRATION.md](../docs/INTEGRATION.md) |

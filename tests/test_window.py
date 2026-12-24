@@ -45,9 +45,12 @@ class Window(unittest.TestCase):
         mods = {"AppKit": self.ak, "PyObjCTools": tools, "PyObjCTools.AppHelper": self.helper,
                 "webview": types.ModuleType("webview"),
                 "webview.platforms": types.ModuleType("webview.platforms"), "webview.platforms.cocoa": self.cocoa}
-        patcher = mock.patch.dict(sys.modules, mods)
-        patcher.start()
-        self.addCleanup(patcher.stop)
+        # only the stand-ins are put back: mock.patch.dict would also drop modules first
+        # imported during a test, and numpy cannot be loaded twice in one process
+        before = {k: sys.modules.get(k) for k in mods}
+        sys.modules.update(mods)
+        self.addCleanup(lambda: [sys.modules.pop(k) if v is None else sys.modules.update({k: v})
+                                 for k, v in before.items()])
         self.win = mock.MagicMock(uid="master")
         self.native = self.win.native
         self.native.styleMask.return_value = 0

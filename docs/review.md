@@ -6,7 +6,7 @@
 
 | 任务 | 生成批次的脚本 | 子 agent | 结果存放 |
 |---|---|---|---|
-| 题干与评分细则审校 | `text/fix_batches.py plan` | general-purpose，Haiku | `pipeline/text/text_fixes.jsonl` |
+| 题干与评分细则审校 | `text/fix_batches.py plan` | Claude API（见第 2 节），或 general-purpose | `pipeline/text/text_fixes.jsonl` |
 | WPH 题干校对（只处理筛出的题） | `text/wph_screen.py batches` | 同上 | 同上 |
 | 扫描练习册题干校对（只处理筛出的题） | `text/book_screen.py batches` | 同上 | 同上 |
 | 公式更正 | `ocr/latex_fix_batches.py plan` | 同上 | `pipeline/ocr/ms_fixes.jsonl` |
