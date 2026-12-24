@@ -276,7 +276,7 @@ def dropped(answers):
     """Words and numbers of the current mark scheme that a rewrite no longer has: often an
     alternative answer left out (9702_s26_23_q05). A list to check by eye, not a failure."""
     def tokens(t):
-        t = re.sub(r"\\\\[a-zA-Z]+", " ", t or "")
+        t = re.sub(r"\\[a-zA-Z]+", " ", t or "")
         return collections.Counter(re.findall(r"[A-Za-z]{3,}|\d+(?:\.\d+)?", t.lower()))
     con = db.connect()
     for x in answers:
