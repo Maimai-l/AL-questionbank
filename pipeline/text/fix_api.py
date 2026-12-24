@@ -47,7 +47,9 @@ PRICES = {"claude-sonnet-5-6": (2, 10, 2.5, 0.10),
           "claude-opus-5-6": (4, 20, 5, 0.20),
           "claude-haiku-5-5": (0.10, 0.50, 0.125, 0.01)}
 BATCH_RATE = 0.5
-OUTPUT_GUESS = {"mcq": 1500, "other": 3500}     # tokens with thinking, until a run has been measured
+# output tokens with thinking, until the run itself has been measured (Sonnet: 20 questions, 1200 on average)
+OUTPUT_GUESS = {"mcq": 1000, "other": 1500}
+HAIKU_FACTOR = 3                                # Haiku thinks longer: 2900 at medium, 6000 at high
 MAX_TOKENS = 32000
 MAX_HEIGHT, OVERLAP = 2400, 80                  # the API shrinks images longer than 2576 px
 MAX_BYTES = 200 * 1024 * 1024                   # a batch may hold 256 MB
@@ -70,7 +72,7 @@ OUTPUT = r"""## 输出
 - 表格的行列与每个数;题末的 `[Total: n]`;
 - 评分细则中另一种答法的评分码带括号,照写 `(C1)`、`(A1)`。
 
-有任何一处不同就写完整的新文本。评分码与它所在的行对应:一个评分点的几种说法(`either … or …`)写在同一行,评分码写在行末。
+内容有任何一处不同就写完整的新文本;只是公式的空格、斜体、等价写法不同时写 `null`,不要重写。评分码与它所在的行对应:一个评分点的几种说法(`either … or …`)写在同一行,评分码写在行末。
 
 返回之前自查:小问标签与分值和给出的列表一致;评分细则的分值合计等于题目总分;没有 `[DIAGRAM]`;每个公式都能用 KaTeX 渲染。
 """
@@ -157,7 +159,8 @@ def build(qid, rules, text, problems, model, effort):
               "output_config": {"effort": effort, "format": {"type": "json_schema", "schema": SCHEMA}},
               "messages": [{"role": "user", "content": content}]}
     kind = "mcq" if "不需要(选择题" in text else "other"
-    return {"custom_id": qid, "params": params}, tokens, OUTPUT_GUESS[kind]
+    guess = OUTPUT_GUESS[kind] * (HAIKU_FACTOR if "haiku" in model else 1)
+    return {"custom_id": qid, "params": params}, tokens, guess
 
 
 def state(run):
@@ -228,6 +231,7 @@ def submit(a):
         b = api.messages.batches.create(requests=group)
         ids = [r["custom_id"] for r in group]
         st["batches"].append({"id": b.id, "model": a.model, "effort": a.effort, "ids": ids, "done": False,
+                              "estimate": round(usd * len(ids) / len(todo), 4),
                               "created": datetime.datetime.now().isoformat(timespec="seconds")})
         for q in ids:
             st["failed"].pop(q, None)

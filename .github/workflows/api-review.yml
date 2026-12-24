@@ -3,7 +3,7 @@
 # starts the run described there:
 #   run      name; the state and answers are kept in pipeline/text/api_runs/<run>.json
 #   plan     arguments of fix_batches.py plan (question ids or options)
-#   model, effort, max_usd, retry   as in fix_api.py submit
+#   model, effort, max_usd, retry   as in fix_api.py submit; api_review.py also holds a limit for all runs
 # Pushing the same file again with another change resumes the run: answered questions are not resent.
 name: api-review
 
@@ -14,9 +14,6 @@ on:
 
 permissions:
   contents: write
-
-concurrency:
-  group: api-review
 
 jobs:
   review:
