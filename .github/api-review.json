@@ -25,5 +25,6 @@
  "model": "claude-haiku-5-5",
  "effort": "high",
  "max_usd": 1,
- "retry": false
+ "retry": false,
+ "note": "attempt 2"
 }

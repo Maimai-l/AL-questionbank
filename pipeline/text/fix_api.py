@@ -53,7 +53,7 @@ MAX_HEIGHT, OVERLAP = 2400, 80                  # the API shrinks images longer 
 MAX_BYTES = 200 * 1024 * 1024                   # a batch may hold 256 MB
 
 ITEM = re.compile(r"(?m)^### (?=\S+?\(.*?共 .*? 分)")
-OUTPUT = """## 输出
+OUTPUT = r"""## 输出
 
 本次只给一道题。题图与评分细则原页已作为图片附在消息中,每张图片前有名称;上文所说的「用 Read 打开」就是看这些图片。
 按给定的 JSON 结构返回这道题的结果:
