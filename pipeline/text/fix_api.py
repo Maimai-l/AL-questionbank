@@ -252,8 +252,7 @@ def take(entry, result):
         answer = json.loads(text)
     except ValueError:
         return rec, "返回内容不是 JSON"
-    if answer.get("id") != result.custom_id:
-        return rec, f"返回的题号不符:{answer.get('id')}"
+    answer["id"] = result.custom_id           # one question per request; the model may return just "10"
     return dict(rec, answer=answer), None
 
 
@@ -271,6 +270,21 @@ def missing_marks(answers):
         if lost:
             out[r["id"]] = [f"{r['id']} 题干:缺少小问分值 " + "、".join(f"[{n}]" for n in lost.elements())]
     return out
+
+
+def dropped(answers):
+    """Words and numbers of the current mark scheme that a rewrite no longer has: often an
+    alternative answer left out (9702_s26_23_q05). A list to check by eye, not a failure."""
+    def tokens(t):
+        t = re.sub(r"\\\\[a-zA-Z]+", " ", t or "")
+        return collections.Counter(re.findall(r"[A-Za-z]{3,}|\d+(?:\.\d+)?", t.lower()))
+    con = db.connect()
+    for x in answers:
+        if x["scheme"]:
+            r = con.execute("SELECT * FROM questions WHERE id = ?", (x["id"],)).fetchone()
+            lost = tokens(r[fix_batches.mcol(r)] or r["ms_text"]) - tokens(x["scheme"])
+            if lost:
+                yield f"{x['id']} 评分细则少了:{' '.join(sorted(lost.elements()))[:120]}"
 
 
 def fetch(a):
@@ -321,6 +335,8 @@ def fetch(a):
           f"改评分细则 {sum(bool(x['scheme']) for x in done)};未通过核对 {len(st['problems'])} 题")
     for lines in st["problems"].values():
         print("  " + "\n  ".join(lines))
+    for line in dropped(done):
+        print("  需对照原页:" + line)
     for q, reason in st["failed"].items():
         print(f"  {q} 没有结果:{reason}")
     if done:

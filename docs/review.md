@@ -58,7 +58,7 @@ python3 pipeline/text/fix_batches.py apply --write
 
 - 云端会话不能调用 Claude API：2026-12-24 用两个 key 测试，都返回 403 `Access restricted by network policy`。
 - `submit --dry-run` 只估算，不需要 key；估计费用超过上限时不提交；`"retry": true` 重做未通过核对的题。
-- 默认 Haiku（用户指定）、effort medium；另可选 `claude-sonnet-5-6`，估算每题 0.022–0.025 美元。
+- 默认 Haiku（用户指定）；另可选 `claude-sonnet-5-6`，估算每题 0.022–0.025 美元，未实测。
 - 在自己的电脑上也可以直接运行 `submit` 与 `fetch`，用 `--ask-key` 输入 key。
 
 ## 3. 更正的规则
@@ -97,6 +97,18 @@ python3 pipeline/text/fix_batches.py apply --write
 Haiku 用 114 万当量、4 分 27 秒：Haiku 的调用次数多，每次重读上文。评分细则有实质分歧的两处对照原页，都是 Sonnet 正确
 （`9702_s26_23_q05` 的 $q\bar{q}$ 漏横线，`9702_w24_43_q09` 的 `=` 写成 `≈`）。因此有小问的题用 Sonnet 审校。
 当量没有计入单价：按 API 标准价，Haiku 每 token 是 Sonnet 的 1/20，费用低于 Sonnet；选 Sonnet 的依据是准确度。
+
+2026-12-24 用 API 上的 Haiku 重审这 20 题，与上述 Sonnet 结果比较。五处错误都已对照原页：
+
+| 错误 | Sonnet | Haiku medium | Haiku high，提示列出易漏项 |
+|---|---|---|---|
+| `9702_s25_43_q03` 缺小问分值 | 改正 | 漏 | 改正 |
+| `9702_m26_22_q07` 缺小问分值 | 改正 | 漏 | 改正 |
+| `9702_s26_23_q05` 反夸克横线 | 改正 | 漏 | 改正 |
+| `9702_w24_43_q09` 的 `≈` 应为 `=` | 改正 | 漏 | 漏 |
+| `9702_m26_22_q07` 评分细则的下划线词 | 改正 | 漏 | 漏 |
+| 新增的错误 | 未发现 | 未发现 | 2 处：`9702_s26_23_q05` 删去一种答法；`9702_w24_43_q09` 的 B3 写成四个 B1 |
+| 每题费用（美元） | 约 0.025（估算） | 0.0011 | 0.0020 |
 
 ## 7. 批次大小实验（2026-11-14）
 
