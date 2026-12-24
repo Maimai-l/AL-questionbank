@@ -66,9 +66,16 @@ MATCH = 0.6                     # least word overlap (Jaccard) for a past-paper 
 # does match a paper's the options differ (momentum: the paper's A is the book's B)
 SKIP = {"header", "number", "doc_title", "footer_image", "header_image", "vision_footnote", "aside_text"}
 QSTART = re.compile(r"^\s*(\d{1,2})\s+(?=\S)")
-QTOTAL = re.compile(r"\(\s*Total\s+for\s+Question\s+(\d+)\s*=\s*(\d+)\s*marks?\s*\)", re.I)
+QTOTAL = re.compile(r"\(\s*Total\s+(?:marks\s+)?for\s+Question\s+(\d+)\s*=\s*(\d+)\s*marks?\s*\)", re.I)
 MARK = re.compile(r"^\[\s*(\d{1,2})\s*\]$")
-LABEL = re.compile(r"^\(\s*([a-h]|i{1,3}|iv|vi{0,3}|ix|x)\s*\)\s*")
+LABEL = re.compile(r"^(?:\*|\$\s*\^\{\*\}\s*\$)?\(\s*([a-h]|i{1,3}|iv|vi{0,3}|ix|x)\s*\)\s*")
+# parts and marks read from the page itself, where neither reading adds up to the total
+TARIFFS = {"WPH_sb2_ch02_q05": "a2 b3 c3 d2 e2", "WPH_sb2_ch06_q05": "a2 b3",
+           "WPH_sb2_ch06_q06": "a i1 ii1 b2 c i1 ii2 iii2", "WPH_sb2_ch06_q08": "a1 b i1 ii2 iii1 iv2 c3",
+           "WPH_sb2_ch06_q09": "a i3 ii3 b2", "WPH_sb2_ch10_q07": "a3 b6 c1 d5 e2", "WPH_sb2_ch10_q08": "a2 b3",
+           "WPH_sb2_ch11_q05": "a2 b i2 ii3 iii2", "WPH_sb2_ch11_q06": "a2 b3 c3",
+           "WPH_sb2_ch11_q07": "a1 b3 c1 d i2 ii5 iii2", "WPH_sb2_ch13_q05": "a2 b2",
+           "WPH_sb2_ch13_q09": "a i1 ii2 iii1 iv1 b i2 ii1"}
 WORD = re.compile(r"[a-z]{3,}|\d+(?:\.\d+)?")
 STOP = set("the and for with that this which what from are was were has have its into not "
            "you your use show their there then than when how why".split())
@@ -124,6 +131,14 @@ def stream(pages, ocr):
                                                              x0, y0, x1, y1, b["block_label"], t))
         for c in cols:
             items += sorted(c, key=lambda r: (r[3], r[2]))
+    # the first question of the right column read into the last block of the left one (its own
+    # block is then empty): back to its place
+    for i in range(len(items) - 1):
+        lines, nxt = items[i][7].split("\n"), items[i + 1]
+        if (len(lines) > 1 and items[i][6] == nxt[6] == "text" and not nxt[7] and nxt[1] != items[i][1]
+                and re.search(r"\[\d+\]\s*$", lines[-2]) and QSTART.match(lines[-1])):
+            items[i] = (*items[i][:7], "\n".join(lines[:-1]))
+            items[i + 1] = (*nxt[:7], lines[-1])
     # a block that holds the end of one question and the start of the next is cut between
     # its lines (the cut's height in proportion)
     out = []
@@ -145,8 +160,9 @@ def stream(pages, ocr):
 def segment(items):
     """[(n, total, [items])] in order; items outside any question are dropped. A question
     ends at "(Total for Question ...)" or, where the OCR has dropped that line, where the
-    next question starts (total None)."""
-    qs, cur, expect = [], None, 1
+    next question starts (total None). Where it has dropped the number itself, the question
+    is what lies between the last end (or the "[Note: ...]") and its own Total line."""
+    qs, cur, expect, loose = [], None, 1, []
     for it in items:
         t = it[7]
         m = QSTART.match(t)
@@ -155,14 +171,18 @@ def segment(items):
                 qs.append(tuple(cur))
             cur = [expect, None, []]
             expect += 1
-        if cur is None:
-            continue
-        cur[2].append(it)
         e = QTOTAL.search(t)
+        if cur is None:
+            loose = [] if t.startswith("[Note") else loose + [it]
+            if not (e and int(e.group(1)) == expect and len(loose) > 1):
+                continue
+            cur, loose = [expect, None, loose[:-1]], []
+            expect += 1
+        cur[2].append(it)
         if e:
             cur[1] = int(e.group(2))
             qs.append(tuple(cur))
-            cur = None
+            cur, loose = None, []
     if cur:
         qs.append(tuple(cur))
     return qs
@@ -330,31 +350,38 @@ def paper_text(path):
     return out
 
 
+def paper_questions(f):
+    """The questions of one paper that have a mark scheme, and a message."""
+    from pipeline.split import wph_papers as wp
+    name = os.path.basename(f)
+    ms = os.path.join(paths.RAW, "wph", "ms", name.replace("_qp_", "_ms_"))
+    if not os.path.exists(ms):
+        return [], None
+    try:
+        scheme = wp.split_ms(ms)
+    except Exception as e:                       # noqa: BLE001  a few old layouts
+        return [], f"  跳过 {name}: {e}"
+    try:                                         # the 2011-2019 layouts: the cleaner text
+        qs = {q["n"]: (q["text"], q["total"]) for q in wp.split_qp(f, name[-5])[1]}
+    except Exception:                            # noqa: BLE001
+        qs = {}
+    if len(qs) < 5:                              # 2009-2010 (A3 pages) and a few others
+        qs = paper_text(f)
+    return [{"paper": name[:-4].replace("_qp_", "_"), "qp": name, "ms_pdf": os.path.basename(ms), "n": n,
+             "total": total, "words": words(text), "ms": scheme[n]}
+            for n, (text, total) in qs.items() if n in scheme], None
+
+
 def past_questions():
     """Questions of the units' papers (UNITS) that have a mark scheme: [{paper, n, words, total, ms}]."""
-    from pipeline.split import wph_papers as wp
+    from multiprocessing import Pool
     out = []
-    for f in sorted(glob.glob(os.path.join(paths.RAW, "wph", "qp", f"WPH_*_qp_[01][{UNITS}]*.pdf"))):
-        name = os.path.basename(f)
-        ms = os.path.join(paths.RAW, "wph", "ms", name.replace("_qp_", "_ms_"))
-        if not os.path.exists(ms):
-            continue
-        try:
-            scheme = wp.split_ms(ms)
-        except Exception as e:                   # noqa: BLE001  a few old layouts
-            print(f"  跳过 {name}: {e}")
-            continue
-        try:                                     # the 2011-2019 layouts: the cleaner text
-            qs = {q["n"]: (q["text"], q["total"]) for q in wp.split_qp(f, name[-5])[1]}
-        except Exception:                        # noqa: BLE001
-            qs = {}
-        if len(qs) < 5:                          # 2009-2010 (A3 pages) and a few others
-            qs = paper_text(f)
-        for n, (text, total) in qs.items():
-            if n in scheme:
-                out.append({"paper": name[:-4].replace("_qp_", "_"), "qp": name,
-                            "ms_pdf": os.path.basename(ms), "n": n, "total": total,
-                            "words": words(text), "ms": scheme[n]})
+    with Pool(max(1, (os.cpu_count() or 2) - 1)) as pool:
+        files = sorted(glob.glob(os.path.join(paths.RAW, "wph", "qp", f"WPH_*_qp_[01][{UNITS}]*.pdf")))
+        for qs, note in pool.imap(paper_questions, files):
+            out += qs
+            if note:
+                print(note)
     return out
 
 
@@ -381,6 +408,10 @@ def extract():
             used = render(doc, ocr, cols, items, os.path.join(IMG, qid + ".png"))
             body, toks, fig = text_of(doc, ocr, qid, n, items)
             o_toks, o_total = other.get(n, ([], None))
+            if qid in TARIFFS:
+                toks = []
+                for lab, mk in re.findall(r"([a-z]+)(\d*)", TARIFFS[qid]):
+                    toks += [("label", lab)] + ([("marks", int(mk))] if mk else [])
             total = total or o_total
             # the parts and marks from whichever reading adds up to the total
             labels, marks = None, None

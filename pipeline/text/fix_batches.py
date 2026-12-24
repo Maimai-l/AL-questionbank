@@ -102,6 +102,9 @@ WORKBOOK = ("练习册的题,评分细则取自真题原卷第 {q} 题;小问标
 PRACTICE = ("练习题,没有评分细则原页:`scheme` 写 null。题号、分值、总分行、答题行都以题图为准,题图上没有印的不要补,"
             "题图上印了而文本没有的补上;上面的「各小问分值」中 null 表示该小问旁没有印分值。")
 
+BOOK_SCHEME = ("教材练习题,评分细则取自 {src}。`scheme` 照评分细则原页改写,但题号沿用当前评分细则的(教材中的题号),"
+               "小问标号与教材题面不同时照题面写;教材没有收入的小问不写。题号、分值、总分行以题图为准,题图上没有印的不要补。")
+
 ERRATA = """## 本批是原卷错误更正
 
 这些题已经审校过,文本与原页一致。但原卷本身有印刷错误或笔误,上一轮按原页保留了;每题下面的「已知问题」
@@ -327,7 +330,7 @@ def plan(a):
             if "_mwb_" in r["id"]:
                 known.append(WORKBOOK.format(q=scheme_q(r)) if ms else "练习册的题,没有评分细则,`scheme` 写 null。")
             elif "精选" in (r["tags"] or "") and not re.match(r"\w+_[jsowm]\d\d_", r["id"]):
-                known.append(PRACTICE)
+                known.append(BOOK_SCHEME.format(src=(r["topic_note"] or "").split("出处 ")[-1].split("(")[0]) if pages else PRACTICE)
             text.append(
                 f"\n### {r['id']}({bank.paper_code(r)} 第 {r['q']} 题,共 {r['marks']} 分;各小问分值 {tariffs})\n\n"
                 f"题图:{rel(crop) if crop else '无'}\n评分细则原页:{', '.join(rel(p) for p in pages) or where}\n"
@@ -427,6 +430,11 @@ def check_scheme_wph(text, r):
 
 
 SCHEME_EXEMPT = {
+    "WPH_j21_16_q02": "2(c) prints one (1) more than it has points",
+    "WPH_j26_16_q03": "3(b)(i) lists the same two points in two orders; the text layer counts one (1) twice",
+    "WPH_o21_15_q15": "marked by indicative content",
+    "WPH_s22_15_q13": "13(b) has six points; the text layer repeats a (1)",
+    "WPH_s22_15_q14": "marked by indicative content",
     "WPH_sb1_ch08_q08": "the book prints one tariff for the question, the scheme one per part",
     "WPH_o25_14a_q14": "the scheme prints 2 marks for 14(c), the paper 3 (wph_papers.SOURCE_DIFFERS)",
     "WPH_j20_11_q16": "16(a)(i) prints one (1) twice, in the text and in its column",
@@ -450,6 +458,8 @@ LAYER_EXEMPT = {
     "9702_pwb_ch28_x3_q03": "the KEY WORDS entry (transition) had run into the text; checked on the page",
     "9702_pwb_ch28_x4_q06": "the KEY WORDS entry (electronvolt) had run into the text; checked on the page",
 }
+LAYER_EXEMPT.update(dict.fromkeys("WPH_s21_16_q04 WPH_s23_15_q21 WPH_s26_15a_q16".split(),
+                                 "labels of the figure had run into the text; they are in the picture"))
 LAYER_EXEMPT.update(dict.fromkeys("""
     WPH_j21_14_q05 9702_w25_14_q25 9702_m24_12_q17 9702_s21_11_q23 9702_s22_11_q08 9702_s22_11_q23 9702_s22_12_q24
     9702_s22_13_q05 9702_s22_13_q23 9702_s23_11_q20 9702_s23_12_q22 9702_s23_13_q25
@@ -477,7 +487,7 @@ def check_question(text, r):
     heads = [h for i, h in enumerate(heads) if not (i + 1 < len(heads) and re.fullmatch(r"\([a-h]\)\s*", h)
              and re.sub(r"\s", "", heads[i + 1]).startswith(h.strip() + "("))]   # "(a) stem", then "(a)(i)": the 1A papers of 2026
     labels = [x for h in heads for x in re.findall(r"\(([a-z]+)\)", h)]
-    practice = not r["ms_pdf"] and r["syllabus"] in ("WPH", "9702") or r["id"].startswith("WPH_sb1_")
+    practice = not r["ms_pdf"] and r["syllabus"] in ("WPH", "9702") or r["id"].startswith(("WPH_sb1_", "WPH_sb2_"))
     if practice:
         # textbooks label "a)" and give one tariff to a part with (i) and (ii): only the total is compared
         printed = sum(int(m) for m in re.findall(r"(?<!\{)\[(\d+)\]", text)) or sum(int(m) for m in re.findall(r"\[Total (\d+) Marks?\]", text))

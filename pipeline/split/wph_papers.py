@@ -236,6 +236,9 @@ def render(doc, pieces, path):
 
 # ------------------------------------------------------------------ question paper
 
+SHARED = re.compile(r"^Questions (\d+) and (\d+) (?:both )?(?:refer|relate)\b")
+
+
 def split_qp(path, unit):
     """[{n, total, pieces[(page, y0, y1)], lines[...], tokens[...]}] of one question paper."""
     import pymupdf
@@ -264,22 +267,15 @@ def split_qp(path, unit):
                 expect += 1
             for e in QTOTAL.finditer(t):
                 marks.append(("end", i, y1, int(e.group(1)), int(e.group(2))))
-    qs = []
-    for k, m in enumerate(marks):
-        if m[0] != "start":
-            continue
-        end = next((e for e in marks[k + 1:] if e[0] == "end" and e[3] == m[3]), None)
-        if end is None:
-            raise ValueError(f"{os.path.basename(path)}: 第 {m[3]} 题找不到 Total")
-        nxt = next((e for e in marks[k + 1:] if e[0] == "start"), None)
-        if nxt and (end[1], end[2]) > (nxt[1], nxt[2]):
-            raise ValueError(f"{os.path.basename(path)}: 第 {m[3]} 题的 Total 在第 {nxt[3]} 题开始之后")
+
+    def cut(p0, top, p1, bottom):
+        """[(page, y0, y1)] of what is printed from top of page p0 to bottom of page p1."""
         pieces = []
-        for p in range(m[1], end[1] + 1):
+        for p in range(p0, p1 + 1):
             if p in blank:
                 continue
-            y0 = m[2] - 3 if p == m[1] else frame(doc[p])[2]
-            y1 = end[2] + 3 if p == end[1] else frame(doc[p])[3]
+            y0 = top if p == p0 else frame(doc[p])[2]
+            y1 = bottom if p == p1 else frame(doc[p])[3]
             ink = ink_rows(doc[p], y0, y1)
             # text lines count as well as ink: some marks are printed in light grey ("(2)" at
             # grey 169 on October 2019 unit 2 p. 25), lighter than the ink threshold
@@ -291,10 +287,37 @@ def split_qp(path, unit):
                 ink = (min(ink[0], lo), max(ink[1], hi)) if ink else (lo, hi)
             if ink:
                 pieces.append((p, max(y0, ink[0] - 4), min(y1, ink[1] + 4)))
+        return pieces
+
+    def plain(pieces):
+        return "\n".join(re.sub(r"\.{6,}", "", r[4]).rstrip() for p, y0, y1 in pieces for r in pages[p]
+                         if r[3] > y0 and r[1] < y1 and re.sub(r"[.\s…]", "", r[4]))      # answer lines left out
+
+    # "Questions 9 and 10 refer to the following information. ...": what is printed from there to
+    # the start of the first of them belongs to each
+    shared = {}
+    for i, ls in enumerate(pages):
+        for x0, y0, x1, y1, t in ls:
+            if h := SHARED.match(t):
+                a, b = int(h.group(1)), int(h.group(2))
+                at = next((m for m in marks if m[0] == "start" and m[3] == a), None)
+                if not at or (at[1], at[2]) < (i, y0):
+                    raise ValueError(f"{os.path.basename(path)}: 第 {a}、{b} 题的共用题干不在第 {a} 题之前")
+                shared.update(dict.fromkeys(range(a, b + 1), cut(i, y0 - 3, at[1], at[2] - 3)))
+    qs = []
+    for k, m in enumerate(marks):
+        if m[0] != "start":
+            continue
+        end = next((e for e in marks[k + 1:] if e[0] == "end" and e[3] == m[3]), None)
+        if end is None:
+            raise ValueError(f"{os.path.basename(path)}: 第 {m[3]} 题找不到 Total")
+        nxt = next((e for e in marks[k + 1:] if e[0] == "start"), None)
+        if nxt and (end[1], end[2]) > (nxt[1], nxt[2]):
+            raise ValueError(f"{os.path.basename(path)}: 第 {m[3]} 题的 Total 在第 {nxt[3]} 题开始之后")
+        pieces = cut(m[1], m[2] - 3, end[1], end[2] + 3)
         lines = [(p, r) for p, y0, y1 in pieces for r in pages[p] if r[3] > y0 and r[1] < y1]
-        qs.append({"n": m[3], "total": end[4], "pieces": pieces,
-                   "text": "\n".join(re.sub(r"\.{6,}", "", r[4]).rstrip() for _, r in lines
-                                     if re.sub(r"[.\s…]", "", r[4])),          # answer lines left out
+        qs.append({"n": m[3], "total": end[4], "pieces": shared.get(m[3], []) + pieces,
+                   "text": "\n".join(plain(c) for c in (shared.get(m[3], []), pieces) if c),
                    "tokens": tokens([r for _, r in lines], m[3])})
     return doc, qs
 
