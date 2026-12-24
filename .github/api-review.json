@@ -1,5 +1,5 @@
 {
- "run": "api-trial-1",
+ "run": "api-trial-2",
  "plan": [
   "9702_m23_22_q07",
   "9702_m25_22_q07",
@@ -23,7 +23,7 @@
   "9702_w24_43_q09"
  ],
  "model": "claude-haiku-5-5",
- "effort": "medium",
+ "effort": "high",
  "max_usd": 1,
  "retry": false
 }

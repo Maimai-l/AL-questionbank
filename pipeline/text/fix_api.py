@@ -24,6 +24,7 @@ sessions with limited network access are refused by the API (403): run this else
 """
 import argparse
 import base64
+import collections
 import datetime
 import getpass
 import glob
@@ -38,7 +39,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from PIL import Image  # noqa: E402
 
-from lib import paths  # noqa: E402
+from lib import db, paths  # noqa: E402
 from pipeline.text import fix_batches  # noqa: E402
 
 # USD per million tokens at the standard rate: input, output, cache write (5 min), cache read
@@ -60,6 +61,15 @@ OUTPUT = """## 输出
 - `id`:题号,原样照抄。
 - `question`、`scheme`:完整的新题干、新评分细则(不是片段);当前文本已经完全正确时写 `null`。
 - `why`:一句中文,写改了什么;没有改动时写「无」。
+
+写 `null` 之前,把当前文本与图片从头到尾逐行比对,下面几项最容易漏看:
+
+- 题干中每个小问末尾的分值 `[n]` 都在,且位置与原图相同;
+- 答题行印有名称或单位的,保留成 `名称 = ……… 单位 [n]`,只有纯横线的行才不写;
+- 符号上的横线(反粒子 `\bar{q}`)、上下标、正负号、`=` 与 `≈`、下划线强调的词(`$\underline{\text{change}}$`);
+- 表格的行列与每个数。
+
+有任何一处不同就写完整的新文本。评分码与它所在的行对应:一个评分点的几种说法(`either … or …`)写在同一行,评分码写在行末。
 
 返回之前自查:小问标签与分值和给出的列表一致;评分细则的分值合计等于题目总分;没有 `[DIAGRAM]`;每个公式都能用 KaTeX 渲染。
 """
@@ -247,6 +257,22 @@ def take(entry, result):
     return dict(rec, answer=answer), None
 
 
+def missing_marks(answers):
+    """Problems the sub-agent check does not look for: a part's marks "[3]" that appear in
+    neither the new text nor, where the answer kept it, the current one (CAIE papers only)."""
+    con, out = db.connect(), {}
+    for x in answers:
+        r = con.execute("SELECT * FROM questions WHERE id = ?", (x["id"],)).fetchone()
+        if r["syllabus"] == "WPH" or r["qtype"] == "mcq":
+            continue
+        text = x["question"] or r[fix_batches.qcol(r)] or ""
+        want = collections.Counter(json.loads(r["marks_parts"] or "[]"))
+        lost = want - collections.Counter(int(n) for n in re.findall(r"\[(\d+)\]", text))
+        if lost:
+            out[r["id"]] = [f"{r['id']} 题干:缺少小问分值 " + "、".join(f"[{n}]" for n in lost.elements())]
+    return out
+
+
 def fetch(a):
     st = state(a.run)
     st.setdefault("spent", 0)
@@ -287,6 +313,8 @@ def fetch(a):
             json.dump(answers, f, ensure_ascii=False, indent=1)
         for line in fix_batches.verify_file(path)[1]:
             st["problems"].setdefault(line.split()[0].rstrip(":"), []).append(line)
+        for q, lines in missing_marks(answers).items():
+            st["problems"].setdefault(q, []).extend(lines)
     save(a.run, st)
     done = [r["answer"] for r in st["results"].values()]
     print(f"有结果 {len(done)} 题:改题干 {sum(bool(x['question']) for x in done)},"
