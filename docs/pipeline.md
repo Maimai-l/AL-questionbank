@@ -121,6 +121,7 @@ python3 sync.py push -m "<说明>"
 | `tags/eval_tags.py` | 新旧标签方法对比 |
 | `split/rebuild_text.py`、`split/rebuild_ms.py`、`split/recrop.py` | 切分或裁切规则改动后，就地重建题干、评分细则、题图 |
 | `split/wph_papers.py schemes` | WPH 评分方案的解析规则改动后，只重写已入库题的 `ms_text` |
+| `books/wph_exam_practice.py match` | 旧规格原卷有增补或更换后，重新匹配两册 Student Book 练习题的评分方案 |
 | `split/ms_total_from_ocr.py` | 文字层读不出或读不全评分细则时，从审校后的 `ms_latex` 计算 `ms_total`、`totals_agree` |
 | `text/fix_ms_prefix.py` | 把错放到下一题开头的评分细则移回原题 |
 | `ocr/rescue_ocr_job.py`、`ocr/map_ocr_pages.py` | 重新下载已完成的 OCR 任务；核对 OCR 页与 PDF 页的对应 |

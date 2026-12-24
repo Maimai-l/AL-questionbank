@@ -47,11 +47,28 @@ python3 pipeline/books/book_questions.py add --write
 - 电子书把图表排在 `[Total]` 之后，因此 `[Total]` 与下一题之间的内容归前一题；写明题号的材料归它点名的题。
 - 第 6 章第 3 题的选项原书印成 A、B、C、C，照印。第 11 章第 16 题没有印分值，`marks` 为空。
 
-### Edexcel IAL Student Book 1 Exam practice
+### Edexcel IAL Student Book 1、2 Exam practice
 
-- 版面分析后按栏切题，从题号到「(Total for Question N = n marks)」。分值用两份 OCR 互补，仍对不上的 15 题只记总分。
-- 评分方案：`fetch_pearson.py --spec 2013` 下载旧规格 WPH01、WPH02，与 WPH11、WPH12 一起按 Jaccard 匹配，门槛 0.6。
-  单分选择题不匹配，因为对上题干的题选项顺序与原卷不同。出处写在 `topic_note`。
+原件下载地址见 [textbooks.md](textbooks.md) 第 1 节，存为 `raw/textbooks/edx_ial_phy1.pdf`、`edx_ial_phy2.pdf`。以第二册为例，
+第一册去掉 `--book 2`、单元改为 `1 2`：
+
+```bash
+python3 -I pipeline/books/ocr_book_pages.py ocr raw/textbooks/edx_ial_phy2.pdf ep_edx_ial_phy2 --from <页> --to <页>
+python3 pipeline/fetch/fetch_pearson.py list --spec 2013
+python3 pipeline/fetch/fetch_pearson.py get --spec 2013 --units 4 5 --docs qp ms
+python3 -I pipeline/books/wph_exam_practice.py extract --book 2
+python3 pipeline/books/wph_exam_practice.py add --book 2 --write
+```
+
+- 每节的 Exam practice 占两页，第二册 13 节共 26 页，每节各运行一次 OCR。
+- 版面分析后按栏切题，从题号到「(Total for Question N = n marks)」。分值用两份 OCR 互补；仍对不上的，第二册照原页写在 `TARIFFS`，
+  第一册先只记总分，审校之后由 `match` 从题干补出小问。
+- 题图裁切后要确认末尾有总分行：图片之后的设问可能被切掉。
+- 评分方案按题干词集的 Jaccard 相似度匹配旧规格与现行规格同单元的真题，门槛 0.6。单分选择题不匹配，因为对上题干的题选项顺序与原卷不同。
+  出处写在 `topic_note`。
+- `match --book N --write` 用库中的题干重新匹配，不需要教材 PDF 与 OCR。下载了更多旧卷，或发现试卷与评分方案不配套时使用。
+- 旧规格同一考季有两到三套不同的卷，文件名以后缀区分：英国卷 6PH0n 从 2014 年起为 `g`（2013 年及以前没有后缀），1R 卷为 `r`，国际卷 WPH0n 没有后缀。
+- 第二册第 11A 节第 5、6 题的总分行原书印错题号，文本已改正。
 
 ### Kinematics、Forces
 
