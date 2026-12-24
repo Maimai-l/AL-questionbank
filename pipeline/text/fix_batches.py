@@ -153,7 +153,8 @@ TASK = """# 题干与评分细则更正批次 {n}
    图中有、作答需要的信息必须全部写出。
 
    **当前题干里已有插图标签 `<div …><img src=…></div>` 时**,该图不写成文字:标签整行原样保留在图的位置,不增删、不改路径,
-   也不另写 `Diagram:`;插图里的坐标轴、标注文字混进题干时删去。
+   也不另写 `Diagram:`;插图里的坐标轴、标注文字混进题干时删去。插图文件的编号是识别次序,不代表选项字母:
+   选项是插图、而当前题干没有给出字母与插图的对应时,补上字母并在 `why` 里注明「选项插图待核对」。
 
 ## 评分细则的写法
 
@@ -449,6 +450,17 @@ LAYER_EXEMPT = {
     "9702_pwb_ch28_x3_q03": "the KEY WORDS entry (transition) had run into the text; checked on the page",
     "9702_pwb_ch28_x4_q06": "the KEY WORDS entry (electronvolt) had run into the text; checked on the page",
 }
+LAYER_EXEMPT.update(dict.fromkeys("""
+    WPH_j21_14_q05 9702_w25_14_q25 9702_m24_12_q17 9702_s21_11_q23 9702_s22_11_q08 9702_s22_11_q23 9702_s22_12_q24
+    9702_s22_13_q05 9702_s22_13_q23 9702_s23_11_q20 9702_s23_12_q22 9702_s23_13_q25
+    9702_s25_12_q07 9702_s25_14_q18 9702_s26_11_q04 9702_s26_13_q05 9702_s26_13_q15
+    9702_s26_14_q29 9702_w22_12_q05 9702_w22_12_q26 9702_w23_12_q05 9702_w24_12_q05
+    9702_w25_11_q28 9702_w25_12_q25 9702_w25_12_q26 9702_w25_13_q28
+""".split(), "the crop, and so the OCR, had taken in part of the question next to it (crop.clips); its text and pictures are out"))
+LAYER_EXEMPT.update(dict.fromkeys("""
+    9702_w22_21_q01 9702_s23_13_q08 9702_s25_11_q35 9702_s26_11_q22 9702_w22_11_q19
+    9702_w25_11_q08 9702_w25_13_q08 9702_w25_14_q33
+""".split(), "the text layer is mostly the labels of the pictures; checked on the crop"))
 
 
 # rows from scanned books, whose question_text is the OCR rather than a text layer

@@ -1352,9 +1352,9 @@
    },
    "answer": {
     "id": "9702_w22_12_q22",
-    "question": "22 A wave pulse moves along a stretched rope in the direction shown.\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w22_12_q22_01.jpg\" alt=\"Image\" width=\"48%\" /></div>\n\nWhich diagram shows the variation with time t of the displacement s of the particle P in the rope?\n\nA\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w22_12_q22_02.jpg\" alt=\"Image\" width=\"35%\" /></div>\n\nB\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w22_12_q22_03.jpg\" alt=\"Image\" width=\"36%\" /></div>\n\nC\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w22_12_q22_04.jpg\" alt=\"Image\" width=\"35%\" /></div>\n\nD\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w22_12_q22_05.jpg\" alt=\"Image\" width=\"35%\" /></div>",
+    "question": "22 A wave pulse moves along a stretched rope in the direction shown.\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w22_12_q22_01.jpg\" alt=\"Image\" width=\"48%\" /></div>\n\nWhich diagram shows the variation with time t of the displacement s of the particle P in the rope?\n\nA\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w22_12_q22_02.jpg\" alt=\"Image\" width=\"35%\" /></div>\n\nB\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w22_12_q22_04.jpg\" alt=\"Image\" width=\"35%\" /></div>\n\nC\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w22_12_q22_03.jpg\" alt=\"Image\" width=\"36%\" /></div>\n\nD\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w22_12_q22_05.jpg\" alt=\"Image\" width=\"35%\" /></div>",
     "scheme": null,
-    "why": "原题干缺选项标签 C 且 B 标签位置错误,已按原图 A、B、C、D 顺序调整标签;插图文件本身未能单独查看,按编号顺序对应四个选项,建议核对。"
+    "why": "原题干缺选项标签 C 且 B 标签位置错误,已按原图 A、B、C、D 顺序调整标签;插图文件本身未能单独查看,按编号顺序对应四个选项,建议核对。（选项 B、C 的插图已按题图对调。）"
    }
   },
   "9702_w23_52_q01": {
@@ -7787,9 +7787,9 @@
    },
    "answer": {
     "id": "9702_s25_13_q18",
-    "question": "18 A ball is released from rest and falls vertically to the ground.\n\nThe kinetic energy $E_{\\text{K}}$ of the ball varies as the height $h$ of the ball above the ground changes.\n\nAir resistance is negligible.\n\nWhich graph shows the variation of $E_{\\text{K}}$ with $h$?\n\nA\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_s25_13_q18_01.jpg\" alt=\"Image\" width=\"21%\" /></div>\n\nC\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_s25_13_q18_02.jpg\" alt=\"Image\" width=\"21%\" /></div>\n\nB\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_s25_13_q18_03.jpg\" alt=\"Image\" width=\"21%\" /></div>\n\nD\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_s25_13_q18_04.jpg\" alt=\"Image\" width=\"21%\" /></div>",
+    "question": "18 A ball is released from rest and falls vertically to the ground.\n\nThe kinetic energy $E_{\\text{K}}$ of the ball varies as the height $h$ of the ball above the ground changes.\n\nAir resistance is negligible.\n\nWhich graph shows the variation of $E_{\\text{K}}$ with $h$?\n\nA\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_s25_13_q18_01.jpg\" alt=\"Image\" width=\"21%\" /></div>\n\nB\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_s25_13_q18_02.jpg\" alt=\"Image\" width=\"21%\" /></div>\n\nC\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_s25_13_q18_03.jpg\" alt=\"Image\" width=\"21%\" /></div>\n\nD\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_s25_13_q18_04.jpg\" alt=\"Image\" width=\"21%\" /></div>",
     "scheme": null,
-    "why": "将动能符号的下标由小写 k 改为原图的大写 K，并按原图分段；插图标签原样保留。"
+    "why": "将动能符号的下标由小写 k 改为原图的大写 K，并按原图分段；插图标签原样保留。（选项插图已按题图排序。）"
    }
   },
   "9702_w22_22_q03": {
@@ -8987,9 +8987,9 @@
    },
    "answer": {
     "id": "9702_w21_12_q15",
-    "question": "15 A metal cylinder, totally immersed in water, is hung from a newton meter.\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w21_12_q15_01.jpg\" alt=\"Image\" width=\"35%\" /></div>\n\nThe cylinder, of height $L$, is slowly raised vertically by lifting the newton meter.\n\nAs the base of the cylinder moves from line X in the water to line Y above the surface of the water, the reading $R$ on the newton meter is recorded. The velocity of the cylinder is constant.\n\nWhich graph best shows the variation of $R$ with the distance $d$ of the base of the cylinder from line X?\n\nA\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w21_12_q15_02.jpg\" alt=\"Image\" width=\"27%\" /></div>\n\nB\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w21_12_q15_04.jpg\" alt=\"Image\" width=\"27%\" /></div>\n\nC\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w21_12_q15_03.jpg\" alt=\"Image\" width=\"27%\" /></div>\n\nD\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w21_12_q15_05.jpg\" alt=\"Image\" width=\"27%\" /></div>",
+    "question": "15 A metal cylinder, totally immersed in water, is hung from a newton meter.\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w21_12_q15_01.jpg\" alt=\"Image\" width=\"35%\" /></div>\n\nThe cylinder, of height $L$, is slowly raised vertically by lifting the newton meter.\n\nAs the base of the cylinder moves from line X in the water to line Y above the surface of the water, the reading $R$ on the newton meter is recorded. The velocity of the cylinder is constant.\n\nWhich graph best shows the variation of $R$ with the distance $d$ of the base of the cylinder from line X?\n\nA\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w21_12_q15_02.jpg\" alt=\"Image\" width=\"27%\" /></div>\n\nB\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w21_12_q15_03.jpg\" alt=\"Image\" width=\"27%\" /></div>\n\nC\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w21_12_q15_04.jpg\" alt=\"Image\" width=\"27%\" /></div>\n\nD\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w21_12_q15_05.jpg\" alt=\"Image\" width=\"27%\" /></div>",
     "scheme": null,
-    "why": "原题干选项顺序错乱（B、D 标签与插图分离），按 A、B、C、D 重排插图（依 OCR 按左列、右列读取的顺序对应，插图文件本身未能查看），并补上题号。"
+    "why": "原题干选项顺序错乱（B、D 标签与插图分离），按 A、B、C、D 重排插图（依 OCR 按左列、右列读取的顺序对应，插图文件本身未能查看），并补上题号。（选项 B、C 的插图已按题图对调。）"
    }
   },
   "9702_w24_12_q35": {
@@ -9408,8 +9408,8 @@
    "answer": {
     "id": "9702_m23_42_q01",
     "question": "(a) Define gravitational potential at a point. [2]\n\n(b) Artemis is a spherical planet that may be assumed to be isolated in space. The variation with distance $x$ from the centre of Artemis of the gravitational potential $\\phi$ is shown in Fig. 1.1.\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_m23_42_q01_01.jpg\" alt=\"Image\" width=\"73%\" /></div>\n\nFig. 1.1\n\n(i) The radius of Artemis is 4800 km.\n\nDetermine the value of $\\phi$ on the surface of Artemis.\n\n$\\phi$ = ……… J kg$^{-1}$ [1]\n\n(ii) Show that the mass of Artemis is $2.55 \\times 10^{24}$ kg. [1]\n\n(iii) Calculate the gravitational field strength $g$ on the surface of Artemis.\n\n$g$ = ……… N kg$^{-1}$ [2]\n\n(iv) A satellite is in an orbit at a fixed position above a point on the surface of Artemis. The satellite is located above the equator of Artemis at a height above the surface where the gravitational potential is $-0.65 \\times 10^{7}$ J kg$^{-1}$.\n\nCalculate the period, in hours, of rotation of Artemis.\n\nperiod = ……… hours [4]\n\n(c) State **one** similarity and **one** difference between gravitational potential due to a point mass and electric potential due to a point charge.\n\nsimilarity ………\n\ndifference ……… [2]\n\n[Total: 12]",
-    "scheme": "1(a)  work done per unit mass  |  B1\nwork (done on mass) moving mass from infinity (to the point)  |  B1\n1(b)(i)  $-3.55 \\times 10^{7}$ J kg$^{-1}$  |  B1\n1(b)(ii)  $\\phi = -\\frac{GM}{r}$\n$M = -\\frac{-3.55 \\times 10^{7} \\times 4800000}{6.67 \\times 10^{-11}}$\n$= 2.55 \\times 10^{24}$ kg  |  B1\n1(b)(iii)  $g = \\frac{GM}{r^{2}}$ or $g = -\\frac{\\phi}{r}$  |  C1\n$= \\frac{6.67 \\times 10^{-11} \\times 2.55 \\times 10^{24}}{4800000^{2}}$ or $= \\frac{3.55 \\times 10^{7}}{4800000}$\n$= 7.4$ N kg$^{-1}$  |  A1\n1(b)(iv)  $r$ in range $2.60 \\times 10^{7}$ to $2.65 \\times 10^{7}$ m  |  C1\n$\\frac{mv^{2}}{r} = \\frac{GMm}{r^{2}}$ and $v = \\frac{2\\pi r}{T}$ or $mr\\omega^{2} = \\frac{GMm}{r^{2}}$ and $\\omega = \\frac{2\\pi}{T}$  |  C1\n$T^{2} = \\frac{4\\pi^{2}r^{3}}{GM} = \\frac{4\\pi^{2} \\times (2.625 \\times 10^{7})^{3}}{6.67 \\times 10^{-11} \\times 2.55 \\times 10^{24}} = 4.20 \\times 10^{9}$  |  C1\n$T$ = 64 800 s\n= 18 hours  |  A1\n1(c)  similarity – any one point from\n• inversely proportional to distance (from point)\n• points of equal potential lie on concentric spheres\n• zero at infinite distance  |  B1\ndifference – any one point from\n• gravitational potential is (always) negative\n• electric potential can be positive or negative  |  B1",
-    "why": "题干补上各小问分值、答题行的名称与单位、similarity 行和总分;评分细则 (b)(iv) 原页代入值印作 2.65×10^7,按它算得 T²≈4.32×10^9,与所给 4.20×10^9、64 800 s 矛盾,改为能得出这两个结果且在接受范围内的 2.625×10^7。"
+    "scheme": "1(a)  work done per unit mass  |  B1\nwork (done on mass) moving mass from infinity (to the point)  |  B1\n1(b)(i)  $-3.55 \\times 10^{7}$ J kg$^{-1}$  |  B1\n1(b)(ii)  $\\phi = -\\frac{GM}{r}$\n$M = -\\frac{-3.55 \\times 10^{7} \\times 4800000}{6.67 \\times 10^{-11}}$\n$= 2.55 \\times 10^{24}$ kg  |  B1\n1(b)(iii)  $g = \\frac{GM}{r^{2}}$ or $g = -\\frac{\\phi}{r}$  |  C1\n$= \\frac{6.67 \\times 10^{-11} \\times 2.55 \\times 10^{24}}{4800000^{2}}$ or $= \\frac{3.55 \\times 10^{7}}{4800000}$\n$= 7.4$ N kg$^{-1}$  |  A1\n1(b)(iv)  $r$ in range $2.60 \\times 10^{7}$ to $2.65 \\times 10^{7}$ m  |  C1\n$\\frac{mv^{2}}{r} = \\frac{GMm}{r^{2}}$ and $v = \\frac{2\\pi r}{T}$ or $mr\\omega^{2} = \\frac{GMm}{r^{2}}$ and $\\omega = \\frac{2\\pi}{T}$  |  C1\n$T^{2} = \\frac{4\\pi^{2}r^{3}}{GM} = \\frac{4\\pi^{2} \\times (2.65 \\times 10^{7})^{3}}{6.67 \\times 10^{-11} \\times 2.55 \\times 10^{24}} = 4.20 \\times 10^{9}$  |  C1\n$T$ = 64 800 s\n= 18 hours  |  A1\n1(c)  similarity – any one point from\n• inversely proportional to distance (from point)\n• points of equal potential lie on concentric spheres\n• zero at infinite distance  |  B1\ndifference – any one point from\n• gravitational potential is (always) negative\n• electric potential can be positive or negative  |  B1",
+    "why": "题干补上各小问分值、答题行的名称与单位、similarity 行和总分;评分细则 (b)(iv) 的代入值 2.65×10^7 与所给结果的差异来自读图取值,照原卷保留。"
    }
   },
   "9702_s26_12_q03": {
@@ -14147,9 +14147,9 @@
    },
    "answer": {
     "id": "9702_m23_12_q06",
-    "question": "6 The graph shows the variation with time t of the displacement s of an object.\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_m23_12_q06_01.jpg\" alt=\"Image\" width=\"32%\" /></div>\n\nWhich graph represents the variation with time t of the acceleration a of the object?\n\nA\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_m23_12_q06_02.jpg\" alt=\"Image\" width=\"32%\" /></div>\n\nB\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_m23_12_q06_04.jpg\" alt=\"Image\" width=\"32%\" /></div>\n\nC\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_m23_12_q06_03.jpg\" alt=\"Image\" width=\"32%\" /></div>\n\nD\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_m23_12_q06_05.jpg\" alt=\"Image\" width=\"32%\" /></div>",
+    "question": "6 The graph shows the variation with time t of the displacement s of an object.\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_m23_12_q06_01.jpg\" alt=\"Image\" width=\"32%\" /></div>\n\nWhich graph represents the variation with time t of the acceleration a of the object?\n\nA\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_m23_12_q06_02.jpg\" alt=\"Image\" width=\"32%\" /></div>\n\nB\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_m23_12_q06_03.jpg\" alt=\"Image\" width=\"32%\" /></div>\n\nC\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_m23_12_q06_04.jpg\" alt=\"Image\" width=\"32%\" /></div>\n\nD\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_m23_12_q06_05.jpg\" alt=\"Image\" width=\"32%\" /></div>",
     "scheme": null,
-    "why": "将选项标签与插图按 A、B、C、D 顺序重新排列;插图文件本身未提供,_03 对应 C、_04 对应 B 是按当前文本的读取顺序推断的,建议核对。"
+    "why": "将选项标签与插图按 A、B、C、D 顺序重新排列;插图文件本身未提供,_03 对应 C、_04 对应 B 是按当前文本的读取顺序推断的,建议核对。（选项 B、C 的插图已按题图对调。）"
    }
   },
   "9702_m24_42_q06": {
@@ -14942,9 +14942,9 @@
    },
    "answer": {
     "id": "9702_w25_12_q36",
-    "question": null,
+    "question": "36 A potentiometer circuit is used to determine the electromotive force (e.m.f.)  $ E_{x} $ of a cell. The circuit includes a second cell of known e.m.f.  $ E_{0} $ and negligible internal resistance, and a uniform resistance wire PQ of known length.\n\n $ E_x $ is less than  $ E_0 $.\n\nThe movable connection J can be positioned anywhere along the length of the resistance wire.\n\nWhich circuit is suitable for determining  $ E_{x} $?\n\nA\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w25_12_q36_01.jpg\" alt=\"Image\" width=\"36%\" /></div>\n\nB\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w25_12_q36_03.jpg\" alt=\"Image\" width=\"36%\" /></div>\n\nC\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w25_12_q36_02.jpg\" alt=\"Image\" width=\"36%\" /></div>\n\nD\n\n<div style=\"text-align: center;\"><img src=\"img9702/fig/9702_w25_12_q36_04.jpg\" alt=\"Image\" width=\"36%\" /></div>",
     "scheme": null,
-    "why": "题干文字与原图一致，评分细则 D 保持不变；但当前题干里只有一个孤立的选项标签 C，缺 A、B、D 标签，而所给材料看不到四张插图各自对应哪个电路（及图内是否带字母），为免标错选项未作改动，建议人工核对插图顺序与标签。"
+    "why": "题干文字与原图一致，评分细则 D 保持不变；但当前题干里只有一个孤立的选项标签 C，缺 A、B、D 标签，而所给材料看不到四张插图各自对应哪个电路（及图内是否带字母），为免标错选项未作改动，建议人工核对插图顺序与标签。（选项插图已按题图排序。）"
    }
   },
   "9702_s23_13_q04": {

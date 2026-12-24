@@ -284,7 +284,7 @@ def split_qp(path, unit):
             # text lines count as well as ink: some marks are printed in light grey ("(2)" at
             # grey 169 on October 2019 unit 2 p. 25), lighter than the ink threshold
             txt = [r for r in pages[p] if r[1] >= y0 - 1 and r[3] <= y1 + 1
-                   and (not ink or r[1] > ink[1] or r[3] < ink[0])       # only lines the ink missed,
+                   and (not ink or r[1] + r[3] > 2 * ink[1] or r[1] + r[3] < 2 * ink[0])   # only lines the ink missed,
                    and re.sub(r"[.\s…]", "", r[4])]                      # not the dotted answer lines
             if txt:
                 lo, hi = min(r[1] for r in txt), max(r[3] for r in txt)
@@ -849,7 +849,7 @@ def rows_for(paper, cache, topics):
             "topic_all": json.dumps(t.get("topic_all") or []) if t else None,
             "topic_source": t.get("source"), "topic_note": None,
             "subtopic": t.get("subtopic"), "subtopic_name": t.get("subtopic_name"),
-            "question_text": STAR.sub("(", q["text"]), "question_latex": latex if grade in ("ok", "partial") else None,
+            "question_text": STAR.sub("(", q["text"]), "question_latex": latex,   # kept when poor too: it carries the figures, and the review rewrites it
             "q_quality": (grade if grade in ("ok", "partial") else "partial"),
             "ms_text": q.get("ms_text"), "ms_latex": None,
             "ms_quality": "ok" if q.get("ms_text") and (q.get("ms_total") == q["total"] or q["mcq"])
