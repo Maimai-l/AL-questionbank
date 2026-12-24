@@ -33,6 +33,7 @@ import math
 import os
 import re
 import sys
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from PIL import Image  # noqa: E402
@@ -251,8 +252,9 @@ def fetch(a):
     st.setdefault("spent", 0)
     if not st["batches"]:
         sys.exit("还没有提交过")
-    if any(not b["done"] for b in st["batches"]):
-        api = client(a)
+    api = client(a) if any(not b["done"] for b in st["batches"]) else None
+    until = time.time() + 60 * a.wait
+    while api:
         for entry in st["batches"]:
             if entry["done"]:
                 continue
@@ -271,6 +273,9 @@ def fetch(a):
                     st["problems"].pop(r.custom_id, None)
             entry["done"] = True
             save(a.run, st)
+        if all(b["done"] for b in st["batches"]) or time.time() > until:
+            break
+        time.sleep(30)
     os.makedirs(os.path.join(a.run, "out"), exist_ok=True)
     st["problems"] = {}
     for name, (_, items) in read_batches(a.run).items():
@@ -326,6 +331,7 @@ def main():
     p.set_defaults(fn=submit)
     p = sub.add_parser("fetch")
     p.add_argument("run")
+    p.add_argument("--wait", type=float, default=0, help="keep asking for this many minutes")
     p.add_argument("--ask-key", action="store_true", help="type the key in")
     p.set_defaults(fn=fetch)
     p = sub.add_parser("ping")
