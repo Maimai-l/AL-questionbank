@@ -48,21 +48,18 @@ python3 pipeline/text/fix_batches.py apply --write
 `text/fix_api.py` 把同样的批次文件改由 Message Batches API 处理：每题一次请求，图片直接附上，价格为标准价的一半，
 没有子 agent 的系统提示，也不重复读取上文。结果格式不变，仍用 `verify` 与 `apply` 写回。
 
-```bash
-python3 pipeline/text/fix_api.py submit raw/text_fix/<批次名> --dry-run
-```
+在 GitHub Actions 上运行（`.github/workflows/api-review.yml`），key 存在仓库 Secret `CLAUDE_API_KEY`：
 
-```bash
-python3 pipeline/text/fix_api.py submit raw/text_fix/<批次名> --limit 20 --max-usd 2 --ask-key
-```
+1. 改 `.github/api-review.json` 并推送到工作分支：`run` 为批次名，`plan` 为 `fix_batches.py plan` 的参数，`max_usd` 为费用上限。
+   推送后自动生成批次、提交、等待结果。
+2. 答案、批次号与费用提交回工作分支的 `pipeline/text/api_runs/<批次名>.json`；运行摘要在该次运行的 notice 中。
+3. 在本地用同样的参数运行 `plan`，把上述文件复制为 `raw/text_fix/<批次名>/api.json`，再运行 `fetch`（不需要 key），
+   得到 `out/batch_NN.json`，然后照常抽查、`verify`、`apply`。
 
-```bash
-python3 pipeline/text/fix_api.py fetch raw/text_fix/<批次名> --ask-key
-```
-
-- 须在云端会话之外运行：2026-12-24 从限制网络的云端会话调用，API 返回 403 `Access restricted by network policy`。
-- `--dry-run` 只估算，不需要 key；估计费用超过 `--max-usd` 时不提交；`fetch` 报告实测费用；`submit --retry` 重做未通过核对的题。
-- 默认 Haiku（用户指定）、effort medium。估算每题约 0.0012 美元，还没有实测；`--model claude-sonnet-5-6` 为每题 0.022–0.025 美元。
+- 云端会话不能调用 Claude API：2026-12-24 用两个 key 测试，都返回 403 `Access restricted by network policy`。
+- `submit --dry-run` 只估算，不需要 key；估计费用超过上限时不提交；`"retry": true` 重做未通过核对的题。
+- 默认 Haiku（用户指定）、effort medium；另可选 `claude-sonnet-5-6`，估算每题 0.022–0.025 美元。
+- 在自己的电脑上也可以直接运行 `submit` 与 `fetch`，用 `--ask-key` 输入 key。
 
 ## 3. 更正的规则
 
