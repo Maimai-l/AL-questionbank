@@ -62,7 +62,7 @@ python3 pipeline/text/fix_api.py fetch raw/text_fix/<批次名> --ask-key
 
 - 须在云端会话之外运行：2026-12-24 从限制网络的云端会话调用，API 返回 403 `Access restricted by network policy`。
 - `--dry-run` 只估算，不需要 key；估计费用超过 `--max-usd` 时不提交；`fetch` 报告实测费用；`submit --retry` 重做未通过核对的题。
-- 默认 Sonnet、effort medium。估算为每题 0.022–0.025 美元，还没有实测。
+- 默认 Haiku（用户指定）、effort medium。估算每题约 0.0012 美元，还没有实测；`--model claude-sonnet-5-6` 为每题 0.022–0.025 美元。
 
 ## 3. 更正的规则
 
