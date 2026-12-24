@@ -38,7 +38,7 @@ import pymupdf  # noqa: E402
 
 from lib import db, paths, scheme  # noqa: E402
 from manager import bank  # noqa: E402
-from pipeline.ocr.latex_fix_batches import _pdf, scheme_pages  # noqa: E402
+from pipeline.ocr.latex_fix_batches import _pdf, scheme_pages, upright  # noqa: E402
 from pipeline.text import check_latex  # noqa: E402
 from pipeline.text.audit_text import classify_ms, classify_q  # noqa: E402
 
@@ -76,6 +76,9 @@ FOCUS = """## 本批是图示复核
 `why` 里写明核对了哪几幅图、改了哪些值。
 
 """
+
+WORKBOOK = ("练习册的题,评分细则取自真题原卷第 {q} 题;小问标签照评分细则原页写。原页每行右侧有评分码、Guidance 与小计,"
+            "`Total:` 行不写。括号里的评分码如 `(B1`、`A1)` 只表示几种方法的起止,写成 `B1`、`A1`。")
 
 ERRATA = """## 本批是原卷错误更正
 
@@ -126,6 +129,9 @@ TASK = """# 题干与评分细则更正批次 {n}
    - 统计图、树状图:写出各组数据、概率与分支;
    - 照片、装饰性图片:一句话说明内容。
    图中有、作答需要的信息必须全部写出。
+
+   **当前题干里已有插图标签 `<div …><img src=…></div>` 时**,该图不写成文字:标签整行原样保留在图的位置,不增删、不改路径,
+   也不另写 `Diagram:`;插图里的坐标轴、标注文字混进题干时删去。
 
 ## 评分细则的写法
 
@@ -181,7 +187,15 @@ def ms_name(r):
     """The mark scheme's file. ms_pdf is set by split_ms.py, which reads no row of
     some schemes (9709_s26_ms_13 and 35 other questions); the file is still there,
     named after the question paper."""
-    return r["ms_pdf"] or (r["qp_pdf"] or "").replace("_qp_", "_ms_") or None
+    name = r["ms_pdf"] or (r["qp_pdf"] or "").replace("_qp_", "_ms_") or None
+    return os.path.basename(name) if name else None      # the workbook rows hold a path under raw/
+
+
+def scheme_q(r):
+    """The question's number in its mark scheme: a workbook question has the number of the past
+    paper question it was taken from, which topic_note names (9709_mwb_*)."""
+    m = re.search(r"原卷第 (\d+) 题", r["topic_note"] or "")
+    return int(m.group(1)) if m and "_mwb_" in r["id"] else r["q"]
 
 
 def rel(p):
@@ -191,6 +205,7 @@ def rel(p):
 def render(path, pages, stem):
     out = []
     with pymupdf.open(path) as doc:
+        upright(doc)
         for n in pages:
             f = os.path.join(PAGES, f"{stem}_p{n + 1}.png")
             if not os.path.exists(f) or not os.path.getsize(f):   # an interrupted render leaves an empty file
@@ -231,16 +246,19 @@ def plan(a):
             pages = []
             if ms and r["qtype"] != "mcq":        # a multiple-choice scheme is one letter
                 with pymupdf.open(ms) as d:
-                    pages = render(ms, scheme_pages(d, r["q"]), os.path.splitext(os.path.basename(ms))[0])
+                    pages = render(ms, scheme_pages(d, scheme_q(r)), os.path.splitext(os.path.basename(ms))[0])
             # some schemes have no text layer to find the question by (9709_s26_ms_22, _23, _25, _55)
             where = f"未能定位,请用 pdftoppm 从 {rel(ms)} 渲染,按左列题号找到本题" if ms else "无"
             if r["qtype"] == "mcq":
                 where = f"不需要(选择题,答案 {r['answer'] or '未给出'})"
             tariffs = json.loads(r["marks_parts"] or "[]")
+            known = list(notes.get(r["id"], []))
+            if "_mwb_" in r["id"]:
+                known.append(WORKBOOK.format(q=scheme_q(r)) if ms else "练习册的题,没有评分细则,`scheme` 写 null。")
             text.append(
                 f"\n### {r['id']}({bank.paper_code(r)} 第 {r['q']} 题,共 {r['marks']} 分;各小问分值 {tariffs})\n\n"
                 f"题图:{rel(crop) if crop else '无'}\n评分细则原页:{', '.join(rel(p) for p in pages) or where}\n"
-                + "".join(f"\n已知问题:{x}\n" for x in notes.get(r["id"], []))
+                + "".join(f"\n已知问题:{x}\n" for x in known)
                 + f"\nPDF 文本层:\n\n````\n{r['question_text'] or ''}\n````\n"
                 f"\n当前题干({qcol(r)}):\n\n````\n{r[qcol(r)] or ''}\n````\n"
                 f"\n当前评分细则({mcol(r) if r[mcol(r)] else 'ms_text'}):\n\n````\n{r[mcol(r)] or r['ms_text'] or ''}\n````\n")
@@ -345,6 +363,8 @@ def check_question(text, r):
                 lowest += 1
         if lowest != len(tariffs):
             problems.append(f"最低一级小问 {lowest} 个,原卷分值 {len(tariffs)} 个({tariffs})")
+    if len(re.findall(r"<img\b", text)) != len(re.findall(r"<img\b", r["question_latex"] or "")):
+        problems.append("插图标签 <img> 的个数与当前题干不同")
     if r["id"] in LAYER_EXEMPT:
         return problems
     if r["syllabus"] == "WPH" or r["id"].startswith(SCANNED):
@@ -357,8 +377,6 @@ def check_question(text, r):
         lost = [w for w in old if w not in have]
         if len(lost) > 2 and len(lost) > 0.03 * len(old):
             problems.append(f"当前题干中 {len(lost)} 个词不在新题干里({', '.join(sorted(set(lost))[:6])})")
-        if len(re.findall(r"<img\b", text)) != len(re.findall(r"<img\b", r["question_latex"] or "")):
-            problems.append("插图标签 <img> 的个数与当前题干不同")
         return problems
     layer_text = re.sub(r"(?m)^.*(©|UCLES|Cambridge University Press).*$", "", r["question_text"] or "")   # page footer
     layer = [w.lower() for w in WORD.findall(layer_text)]
