@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""The Exam practice questions of the Edexcel IAL Physics Student Book 1, with the mark
-schemes of the past papers they come from.
+"""The Exam practice questions of the Edexcel IAL Physics Student Books 1 and 2, with the
+mark schemes of the past papers they come from. `--book 2` for Student Book 2.
 
     python3 -I pipeline/books/ocr_book_pages.py ocr raw/textbooks/edx_ial_phy1.pdf ep_edx_ial_phy1 --from 43 --to 44
         (and so on for each Exam practice: raw/wph/ep_ocr.sh)
     python3 pipeline/fetch/fetch_pearson.py list --spec 2013
     python3 pipeline/fetch/fetch_pearson.py get --spec 2013 --units 1 2 --docs qp ms
-    python3 -I pipeline/books/wph_exam_practice.py extract
-    python3 pipeline/books/wph_exam_practice.py add [--write]
+    python3 -I pipeline/books/wph_exam_practice.py extract [--book 2]
+    python3 pipeline/books/wph_exam_practice.py add [--book 2] [--write]
 
 Book 1 (raw/textbooks/edx_ial_phy1.pdf, the clean scan; the annotated copy in
 data/sources carries the user's handwriting) ends each of its eleven chapters 1A-4B
@@ -15,7 +15,9 @@ with two pages of "Exam practice", in two columns. The scan has no text layer, s
 pages are read by PaddleOCR-VL (ocr_book_pages.py, book id ep_edx_ial_phy1), whose
 layout blocks give each paragraph, figure and right-aligned "[2]" a box. Their pages
 are the Exam practice sections of data/sources/index.json, one PDF page earlier
-(the annotated copy has one more page at the front).
+(the annotated copy has one more page at the front). Book 2 (raw/textbooks/edx_ial_phy2.pdf,
+a clean scan as well; book id ep_edx_ial_phy2) has them on the last two pages of its
+thirteen chapters 5A-11B, and its questions are matched to units 4 and 5.
 
 extract  reads the blocks of each page column by column (left, then right, each top
          to bottom). A question starts at a text block "N ..." (N in order) and ends at
@@ -40,14 +42,23 @@ import argparse, glob, json, os, re, shutil, sqlite3, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from lib import db, paths, png16  # noqa: E402
 
-BOOK = "ep_edx_ial_phy1"
-PDF = os.path.join(paths.TEXTBOOKS, "edx_ial_phy1.pdf")
-OCR = os.path.join(paths.RAW, "book_ocr", BOOK, "parts")
-OUT = os.path.join(paths.RAW, "book_questions", BOOK, "questions.json")
 IMG = os.path.join(paths.DATA, "imgWPH")
-SERIES, YEAR = "sb1", 2018
-TITLE = "Pearson Edexcel International AS Physics Student Book 1"
-TAGS = ["精选", "Edexcel IAL Student Book 1"]
+
+
+def use_book(n):
+    """The names of Student Book n (1 or 2)."""
+    global N, KEY, PDF, OCR, OUT, SERIES, YEAR, TITLE, TAGS, UNITS
+    N, KEY, SERIES = n, f"edx_ial_phy{n}", f"sb{n}"
+    PDF = os.path.join(paths.TEXTBOOKS, f"{KEY}.pdf")
+    OCR = os.path.join(paths.RAW, "book_ocr", f"ep_{KEY}", "parts")
+    OUT = os.path.join(paths.RAW, "book_questions", f"ep_{KEY}", "questions.json")
+    YEAR = {1: 2018, 2: 2019}[n]
+    TITLE = f"Pearson Edexcel International {'AS' if n == 1 else 'A Level'} Physics Student Book {n}"
+    TAGS = ["精选", f"Edexcel IAL Student Book {n}"]
+    UNITS = {1: "12", 2: "45"}[n]
+
+
+use_book(1)
 ZOOM = 150 / 72
 PAD = 6                         # image px around a piece
 MATCH = 0.6                     # least word overlap (Jaccard) for a past-paper question
@@ -64,10 +75,14 @@ STOP = set("the and for with that this which what from are was were has have its
 
 
 def sections():
-    """[(chapter, title, [pdf pages 1-based])] of the Exam practice sections of Book 1."""
+    """[(chapter, title, [pdf pages 1-based])] of the Exam practice sections of the book."""
+    if N == 2:
+        chs = json.load(open(os.path.join(paths.DATA, "books", KEY, "_index.json"), encoding="utf-8"))
+        return [(c["chapter"], c["title"].split()[0], [c["page_to"] - 1, c["page_to"]])
+                for c in chs if re.match(r"\d+[A-D] ", c["title"])]
     ix = json.load(open(os.path.join(paths.DATA, "sources", "index.json"), encoding="utf-8"))
     src = next(s for s in ix["sources"] if s["id"] == "edx_ial_phy1")
-    chs = json.load(open(os.path.join(paths.DATA, "books", "edx_ial_phy1", "_index.json"), encoding="utf-8"))
+    chs = json.load(open(os.path.join(paths.DATA, "books", KEY, "_index.json"), encoding="utf-8"))
     out = []
     for sec in src["sections"]:
         if sec["kind"] != "exam_practice":
@@ -155,11 +170,11 @@ def segment(items):
 
 def book_tokens(ch):
     """{n: (tokens, total)} of the chapter's Exam practice in the textbook's own OCR
-    (data/books/edx_ial_phy1, a separate reading of the same pages), whose "[n]" marks are
+    (data/books/, a separate reading of the same pages), whose "[n]" marks are
     often where this reading lost them."""
-    chs = json.load(open(os.path.join(paths.DATA, "books", "edx_ial_phy1", "_index.json"), encoding="utf-8"))
+    chs = json.load(open(os.path.join(paths.DATA, "books", KEY, "_index.json"), encoding="utf-8"))
     f = next(c["file"] for c in chs if c["chapter"] == ch)
-    t = open(os.path.join(paths.DATA, "books", "edx_ial_phy1", f), encoding="utf-8").read()
+    t = open(os.path.join(paths.DATA, "books", KEY, f), encoding="utf-8").read()
     k = t.upper().find("EXAM PRACTICE")
     if k < 0:
         return {}
@@ -316,10 +331,10 @@ def paper_text(path):
 
 
 def past_questions():
-    """Questions of the unit 1 and 2 papers that have a mark scheme: [{paper, n, words, total, ms}]."""
+    """Questions of the units' papers (UNITS) that have a mark scheme: [{paper, n, words, total, ms}]."""
     from pipeline.split import wph_papers as wp
     out = []
-    for f in sorted(glob.glob(os.path.join(paths.RAW, "wph", "qp", "WPH_*_qp_[01][12]*.pdf"))):
+    for f in sorted(glob.glob(os.path.join(paths.RAW, "wph", "qp", f"WPH_*_qp_[01][{UNITS}]*.pdf"))):
         name = os.path.basename(f)
         ms = os.path.join(paths.RAW, "wph", "ms", name.replace("_qp_", "_ms_"))
         if not os.path.exists(ms):
@@ -422,12 +437,12 @@ def session(paper):
 
 def rows_for(data):
     chs = {c["chapter"]: c["title"] for c in json.load(open(
-        os.path.join(paths.DATA, "books", "edx_ial_phy1", "_index.json"), encoding="utf-8"))}
+        os.path.join(paths.DATA, "books", KEY, "_index.json"), encoding="utf-8"))}
     rows = []
     for r in data["questions"]:
         mt = r["match"]
         mcq = bool(r["options"]) or (r["marks"] == 1 and not r["parts"] and bool(mt and mt["answer"]))
-        note = f"Student Book 1 {r['section']} Exam practice 第 {r['q']} 题"
+        note = f"Student Book {N} {r['section']} Exam practice 第 {r['q']} 题"
         ms = {"ms_text": None, "ms_total": None, "totals_agree": None, "ms_quality": "missing", "ms_pdf": None,
               "answer": None}
         if mt:
@@ -447,7 +462,7 @@ def rows_for(data):
             "parts": json.dumps(r["labels"]) if r["labels"] else None,
             "marks": r["marks"], "marks_parts": json.dumps(r["marks_parts"]),
             "topic_note": note, "question_text": r["text"], "question_latex": r["text"],
-            "q_quality": "ok", "image": r["image"], "qp_pdf": "edx_ial_phy1.pdf",
+            "q_quality": "ok", "image": r["image"], "qp_pdf": f"{KEY}.pdf",
             "qp_pages": json.dumps([p - 1 for p in r["pages"]]), "has_diagram": int(r["has_diagram"]),
             "qtype": "mcq" if mcq else None,
             "options": json.dumps(sorted(r["options"]) if r["options"] else list("ABCD")) if mcq else None,
@@ -485,8 +500,10 @@ def add(write):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("cmd", choices=["extract", "add"])
+    ap.add_argument("--book", type=int, choices=[1, 2], default=1)
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
+    use_book(a.book)
     extract() if a.cmd == "extract" else add(a.write)
 
 

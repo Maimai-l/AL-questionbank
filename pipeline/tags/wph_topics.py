@@ -45,6 +45,7 @@ BOOK_TOPICS = {
     "kpmt": "1.3", "ktop": "1.3", "kmcq": "1.3", "frc": "1.3",
 }
 BOOK_TOPICS["sb1"] = CHAPTER_TOPICS["edx_ial_phy1"]      # Student Book 1 Exam practice, by chapter
+BOOK_TOPICS["sb2"] = CHAPTER_TOPICS["edx_ial_phy2"]      # Student Book 2 Exam practice, by chapter
 SECTION = re.compile(r"^#{1,2} (?:\d{1,2}[A-D] )?\d{1,2} [A-Z][A-Z'’\-]+\b.*$", re.M)
 STOP = set("the a an of to and in is are be by for on at as with that this which what from "
            "it its or not their they was were has have will can each than then when where how "
