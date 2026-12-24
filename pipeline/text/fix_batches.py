@@ -26,6 +26,8 @@ The text written is what the pages and the exports read: question_latex (else
 question_text) and ms_latex (else ms_text).
 """
 import argparse
+import collections
+import functools
 import glob
 import hashlib
 import json
@@ -56,6 +58,23 @@ PHYSICS = """## 9702 评分细则的格式(优先于下文「评分细则的写�
 **当前评分细则格式正确、内容与原页一致时写 `null`,不要只为了改格式而重写。**
 题干同样:不要只为了统一公式里的空格、斜体等写法而重写;有错字、漏字、漏分值、公式或表格读错时才写新文本。
 选择题的评分细则只有答案字母,一律写 `null`;答案与题干不符时在 `why` 里说明。
+
+"""
+
+WPH = """## WPH(Edexcel)的格式(优先于上文的写法)
+
+题干:小问分值写成 `[3]`,放在小问末尾;题末的 `(Total for Question 15 = 14 marks)` 保留。选择题四个选项各占一行,
+以 `A `、`B `、`C `、`D ` 开头。原图的答题横线、`DO NOT WRITE IN THIS AREA` 等页边文字不写;答题行印有名称或单位的,写成 `名称 = ………`。
+
+评分细则:当前文本取自 PDF 文字层,分式、上下标与矢量符号常被拆散。对照原页写出**完整**的新文本:
+
+1. 每个小问第一行以标签加两个空格开头,如 `15(b)(ii)  `,标签与当前文本相同;`*15(a)` 的星号不写。
+2. 每个评分点占一行,行末写 `  |  (1)`(两个空格、竖线、两个空格、分值);原页 `(1)` 在哪一个评分点旁就写在哪一行。
+   一个评分点有几行时,`(1)` 写在原页所在的那一行。`Or`、`Accept`、`MP2 dependent on MP1`、`allow ecf` 等说明照原页写,另起一行时不带分值。
+3. Mark 列的小问合计与 `Total for question` 不写。
+4. `Example of calculation` 及其算式写在该小问的评分点之后,每步一行,公式用 LaTeX,不带分值。
+5. 六分的论述题:评分说明照写,`IC points` 等表格写成 Markdown 表格,`Indicative content` 的每一点以 `• ` 开头,`Or` 单独一行。
+6. 选择题的 `scheme` 写 `null`。
 
 """
 
@@ -180,7 +199,8 @@ def qcol(r):
 
 
 def mcol(r):
-    return "ms_latex" if r["ms_latex"] or r["syllabus"] == "9702" else "ms_text"
+    """9702, WPH and the workbook rows keep the PDF text layer in ms_text the same way."""
+    return "ms_latex" if r["ms_latex"] or r["syllabus"] in ("9702", "WPH") or "_mwb_" in r["id"] else "ms_text"
 
 
 def ms_name(r):
@@ -196,6 +216,50 @@ def scheme_q(r):
     paper question it was taken from, which topic_note names (9709_mwb_*)."""
     m = re.search(r"原卷第 (\d+) 题", r["topic_note"] or "")
     return int(m.group(1)) if m and "_mwb_" in r["id"] else r["q"]
+
+
+def _phrases(text):
+    w = re.findall(r"[a-z]{2,}|\d+", (text or "").lower())
+    return {tuple(w[i:i + 3]) for i in range(len(w) - 2)}
+
+
+@functools.lru_cache(maxsize=None)
+def _wph_paper(ms):
+    """{question: [page]} of one Edexcel mark scheme. The question column has no fixed layout over
+    the years, so a question is found by its text (ms_text comes from the same PDF): the page
+    sharing most of its three-word phrases, and the neighbours that share some. A page no question
+    claims (a sample graph, the end of a long answer) goes to the question before it."""
+    con = db.connect()
+    with pymupdf.open(ms) as doc:
+        pages = [_phrases(p.get_text()) for p in doc]
+    out = {}
+    rows = con.execute("SELECT id, q, series, ms_text FROM questions WHERE syllabus = 'WPH' AND ms_pdf = ? "
+                       "AND qtype IS NOT 'mcq' ORDER BY q", (os.path.basename(ms),)).fetchall()
+    for r in rows:
+        want = _phrases(r["ms_text"])
+        seen = collections.Counter(x for p in pages for x in p & want)
+        hit = [sum(1 / seen[x] for x in p & want) for p in pages]     # a phrase on many pages says little
+        if not sum(hit):
+            continue
+        lo = hi = max(range(len(pages)), key=lambda i: hit[i])
+        need = max(1.5, 0.04 * len(want))
+        while lo and hit[lo - 1] >= need:
+            lo -= 1
+        while hi + 1 < len(pages) and hit[hi + 1] >= need:
+            hi += 1
+        out[r["id"]] = [lo, hi]
+    sat = [r["id"] for r in rows if re.fullmatch(r"[jso]\d\d", r["series"]) and r["id"] in out]
+    for a, b in zip(sat, sat[1:]):
+        out[a][1] = max(out[a][1], out[b][0] - 1)
+    if sat:
+        out[sat[-1]][1] = min(len(pages) - 1, out[sat[-1]][1] + 2)
+    return {q: list(range(lo, hi + 1)) for q, (lo, hi) in out.items()}
+
+
+def pages_of(ms, doc, r):
+    if r["syllabus"] == "WPH":
+        return _wph_paper(ms).get(r["id"], [])
+    return scheme_pages(doc, scheme_q(r))
 
 
 def rel(p):
@@ -240,13 +304,15 @@ def plan(a):
             text[0] = text[0].replace("## 每题的材料", focus + "## 每题的材料", 1)
         if rows[b]["syllabus"] == "9702":
             text[0] = text[0].replace("## 输出", PHYSICS + "## 输出", 1)
+        if rows[b]["syllabus"] == "WPH":
+            text[0] = text[0].replace("## 原卷本身的错误", WPH + "## 原卷本身的错误", 1)
         for r in rows[b:b + a.size]:
             crop = paths.resolve(r["image"])
             ms = _pdf(ms_name(r), "ms")
             pages = []
             if ms and r["qtype"] != "mcq":        # a multiple-choice scheme is one letter
                 with pymupdf.open(ms) as d:
-                    pages = render(ms, scheme_pages(d, scheme_q(r)), os.path.splitext(os.path.basename(ms))[0])
+                    pages = render(ms, pages_of(ms, d, r), os.path.splitext(os.path.basename(ms))[0])
             # some schemes have no text layer to find the question by (9709_s26_ms_22, _23, _25, _55)
             where = f"未能定位,请用 pdftoppm 从 {rel(ms)} 渲染,按左列题号找到本题" if ms else "无"
             if r["qtype"] == "mcq":
@@ -331,9 +397,25 @@ def check_scheme(text, marks):
     return problems
 
 
+WPH_LABEL = re.compile(r"(?m)^(\d+(?:\([a-z]+\))*)\s{2}")
+
+
+def check_scheme_wph(text, r):
+    """An Edexcel scheme against ms_text, whose marks split_ms checked against the paper:
+    the same parts, and as many "(1)" in each."""
+    def parts(t):
+        cut = WPH_LABEL.split(t or "")
+        return {a: sum(map(int, re.findall(r"\((\d)\)(?=\s*(?:$|\||\[))", b, re.M))) for a, b in zip(cut[1::2], cut[2::2])}
+    old, new = parts(r["ms_text"]), parts(text)
+    if list(old) != list(new):
+        return [f"小问标签 {list(new)},原页为 {list(old)}"]
+    return [f"{k} 的分值合计 {new[k]},原页为 {old[k]}" for k in old if old[k] != new[k]]
+
+
 # Questions whose PDF text layer is too garbled to compare with, checked by hand.
 LAYER_EXEMPT = {
     "9709_s24_31_q04": "the text layer reads every θ as i",
+    "9709_mwb_ch06_q04": "the current text is OCR with split-up formulas (`v \\cdot m \\cdot s`); checked on the crop",
     "9702_pwb_ch01_x3_q01": "the page's TIP box (11 words) had run into the text; removed, checked on the page",
     "9702_pwb_ch24_x2_q03": "the KEY WORDS entry (Fleming's left-hand rule) had taken the (b) label; checked on the page",
     "9702_pwb_ch26_x2_q02": "the KEY WORDS entry (Faraday's law) had run into the text; checked on the page",
@@ -414,7 +496,7 @@ def verify_file(path):
             s = x["scheme"].strip() + "\n"
             check = check_scheme_rows if r["syllabus"] == "9702" else check_scheme
             known = check(r[mcol(r)] or "", r["marks"]) if x.get("mechanical") else []
-            for p in check(s, r["marks"]):
+            for p in check_scheme_wph(s, r) if r["syllabus"] == "WPH" else check(s, r["marks"]):
                 if p not in known:
                     report.append(f"{r['id']} 评分细则:{p}")
             lines.append({"id": r["id"], "column": mcol(r), "base": sha(r[mcol(r)]), "text": s, "why": x.get("why", "")})

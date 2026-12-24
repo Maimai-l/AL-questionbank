@@ -284,17 +284,25 @@ def missing_marks(answers):
 
 def dropped(answers):
     """Words and numbers of the current mark scheme that a rewrite no longer has: often an
-    alternative answer left out (9702_s26_23_q05). A list to check by eye, not a failure."""
-    def tokens(t):
-        t = re.sub(r"\\[a-zA-Z]+", " ", t or "")
-        return collections.Counter(re.findall(r"[A-Za-z]{3,}|\d+(?:\.\d+)?", t.lower()))
+    alternative answer left out (9702_s26_23_q05). A list to check by eye, not a failure.
+    Against a PDF text layer (no ms_latex yet) only words count, and not its broken ones:
+    it writes 4² as 42 and cuts words at the end of a cell."""
+    def tokens(t, layer):
+        t = re.sub(r"\\(?!(?:arc)?(?:sin|cos|tan)|ln|log|max|min)[a-zA-Z]+", " ", t or "").lower()
+        return collections.Counter(re.findall(r"[a-z]{4,}" if layer else r"[a-z]{3,}|\d+(?:\.\d+)?", t))
     con = db.connect()
     for x in answers:
         if x["scheme"]:
             r = con.execute("SELECT * FROM questions WHERE id = ?", (x["id"],)).fetchone()
-            lost = tokens(r[fix_batches.mcol(r)] or r["ms_text"]) - tokens(x["scheme"])
+            old = r[fix_batches.mcol(r)]
+            new = tokens(x["scheme"], not old)
+            lost = tokens(old or r["ms_text"], not old) - new
+            if not old:
+                whole = x["scheme"].lower().replace(" ", "")
+                lost = {w: n for w, n in lost.items() if w not in whole and w != "total"}
             if lost:
-                yield f"{x['id']} 评分细则少了:{' '.join(sorted(lost.elements()))[:120]}"
+                words = collections.Counter(lost)
+                yield f"{x['id']} 评分细则少了:{' '.join(sorted(words.elements()))[:120]}"
 
 
 def fetch(a):
