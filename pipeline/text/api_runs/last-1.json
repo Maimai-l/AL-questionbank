@@ -175,12 +175,2562 @@
     "WPH_sb1_ch12_q08",
     "WPH_sb1_ch12_q09"
    ],
-   "done": false,
+   "done": true,
    "estimate": 1.8732,
    "created": "2026-12-24T18:01:04"
   }
  ],
- "results": {},
+ "results": {
+  "WPH_j21_15_q10": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1883,
+    "output": 1149,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_j21_15_q10",
+    "question": "## Questions 9 and 10 refer to the following information.\n\nThe graph shows how the acceleration $a$ varies with time $t$ for an object performing simple harmonic motion.\n\n<img src=\"imgWPH/fig/WPH_j21_15_q10_01.jpg\" alt=\"Image\" width=\"22%\" />\n\nFour graphs of a quantity plotted against $t$ are shown below. The scale on the $x$-axis is the same for each graph.\n\n<img src=\"imgWPH/fig/WPH_j21_15_q10_02.jpg\" alt=\"Image\" width=\"22%\" />\n\nA\n\n<img src=\"imgWPH/fig/WPH_j21_15_q10_03.jpg\" alt=\"Image\" width=\"22%\" />\n\nB\n\n<img src=\"imgWPH/fig/WPH_j21_15_q10_04.jpg\" alt=\"Image\" width=\"22%\" />\n\nC\n\n<img src=\"imgWPH/fig/WPH_j21_15_q10_05.jpg\" alt=\"Image\" width=\"22%\" />\n\nD\n\n10 Which graph shows how the velocity of the object varies with $t$?\n\nA\n\nB\n\nC\n\nD\n\n(Total for Question 10 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题末的总分行和标题句号,并将变量排为公式;选择题评分细则按规定写 null(答案 C 经核对无误,但当前评分文本末尾的「Use of g= GG r²」疑为串题残留)。"
+   }
+  },
+  "WPH_j26_12a_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2078,
+    "output": 541,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_j26_12a_q07",
+    "question": "Questions 6 and 7 refer to the following information.\n\nThe diagram shows a circuit used to determine the internal resistance $r$ and e.m.f. $\\varepsilon$ of a cell.\n\n<img src=\"imgWPH/fig/WPH_j26_12a_q07_01.jpg\" alt=\"Image\" width=\"59%\" />\n\n7 The resistance of the variable resistor is $R$.\n\nWhich of the following gives the current in the cell?\n\nA $\\frac{\\varepsilon}{R}$\n\nB $\\frac{\\varepsilon}{r}$\n\nC $\\frac{\\varepsilon}{(R+r)}$\n\nD $\\frac{\\varepsilon}{(R-r)}$\n\n(Total for Question 7 = 1 mark)",
+    "scheme": null,
+    "why": "删去重复的一句“The resistance of the variable resistor is R.”，并补上题末的总分行。"
+   }
+  },
+  "WPH_sb2_ch02_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2355,
+    "output": 877,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch02_q07",
+    "question": "7 The London Eye is a ferris wheel. It has a large vertical circle with 32 equally-spaced passenger cabins attached to it. The wheel rotates so that each cabin has a constant speed of $0.26\\,\\text{m}\\,\\text{s}^{-1}$ and moves around a circle of radius 61 m.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch02_q07_01.jpg\" alt=\"Image\" width=\"39%\" /></div>\n\n(a) Calculate the time taken for each cabin to make one complete revolution. [2]\n\n(b) Calculate the centripetal force acting on each cabin.\nMass of cabin = $9.7 \\times 10^{3}$ kg [2]\n\n(c)\n(i) The diagram shows just the circle and the cabins. Draw arrows to show the direction of the centripetal force acting on a person in a cabin when the person is at each of positions **A**, **B** and **C**. [1]\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch02_q07_02.jpg\" alt=\"Image\" width=\"41%\" /></div>\n\n*(ii) As the person in a cabin moves around the circle, the normal contact force between the person and the cabin varies.\nState the position at which this force will be a maximum and the position at which it will be a minimum. Explain your answers. [4]\n\n(Total for Question 7 = 9 marks)",
+    "scheme": null,
+    "why": "补上题号 7,将 (a) 的分值移回行末,小问 (c)(i) 的标签分行,并恢复 A、B、C 的粗体;本题无评分细则原页。"
+   }
+  },
+  "WPH_s26_11a_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1957,
+    "output": 525,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_s26_11a_q06",
+    "question": "Questions 5 and 6 refer to the following information.\n\nThe graph shows how force varies with extension for a spring.\n\n<img src=\"imgWPH/fig/WPH_s26_11a_q06_01.jpg\" alt=\"Image\" width=\"34%\" />\n\n6 A force of 5 N is applied to the spring.\n\nWhich of the following gives the energy stored, in J, in the spring?\n\nA $5\\,\\text{N} \\times 4\\,\\text{m}$\n\nB $\\dfrac{5\\,\\text{N}}{4\\,\\text{m}}$\n\nC $\\dfrac{4\\,\\text{m}}{5\\,\\text{N}}$\n\nD $0.5 \\times 5\\,\\text{N} \\times 4\\,\\text{m}$\n\n(Total for Question 6 = 1 mark)",
+    "scheme": null,
+    "why": "补上题末缺失的「(Total for Question 6 = 1 mark)」;选择题评分细则按规定写 null。"
+   }
+  },
+  "WPH_j26_12a_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1977,
+    "output": 628,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_j26_12a_q06",
+    "question": "Questions 6 and 7 refer to the following information.\n\nThe diagram shows a circuit used to determine the internal resistance $r$ and e.m.f. $\\varepsilon$ of a cell.\n\n<img src=\"imgWPH/fig/WPH_j26_12a_q06_01.jpg\" alt=\"Image\" width=\"59%\" />\n\n6 Corresponding values of potential difference $V$ and current $I$ were taken after adjusting the variable resistor. A graph of $V$ on the $y$-axis and $I$ on the $x$-axis was plotted.\n\nWhich of the following is correct?\n\nA The area underneath the graph is the total energy dissipated in the cell.\n\nB The gradient of the graph is $r$.\n\nC The graph shows that $V$ and $I$ are directly proportional.\n\nD The $y$-intercept of the graph is $\\varepsilon$.\n\n(Total for Question 6 = 1 mark)",
+    "scheme": null,
+    "why": "补上题末漏掉的「(Total for Question 6 = 1 mark)」,并将物理量符号排为公式。"
+   }
+  },
+  "WPH_sb1_ch09_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2911,
+    "output": 668,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch09_q06",
+    "question": null,
+    "scheme": "6(a)  Unpolarised light $\\underline{\\text{oscillates/vibrates}}$ in many planes/ directions while polarised $\\underline{\\text{oscillates/vibrates}}$ in one plane/direction only OR labelled diagram  |  (1)\n6(b)  Filters at $90^{\\circ}$ to the (polarised) reflected light.  |  (1)\nsunglasses cut out the reflected light/polarise light/glare  |  (1)\nBut not the light from the fish OR light from fish is unpolarised.  |  (1)\n6(c)  Sound is a longitudinal wave OR sound is not a transverse wave OR oscillations in one direction already OR only transverse waves can be polarised.  |  (1)",
+    "why": "题干与原图一致未改;评分细则按原页补上各评分点分值和下划线,统一小问标签,删去总分行。"
+   }
+  },
+  "WPH_s24_15_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1839,
+    "output": 229,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_s24_15_q09",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "WPH_sb2_ch12_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2531,
+    "output": 1264,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch12_q08",
+    "question": "8 Communications satellites were first proposed in 1945 by the science fiction author Arthur C. Clarke. In an article published in the magazine Wireless World he asked whether rocket stations could give worldwide radio coverage.\n\nIn the article Clarke states:\n\n‘There are an infinite number of possible stable orbits, circular and elliptical, in which a rocket would remain if the initial conditions were correct. A velocity of $8\\,\\text{km}\\,\\text{s}^{-1}$ applies only to the closest possible orbit, one just outside the atmosphere, and the period of revolution would be about 90 minutes. As the radius of the orbit increases the velocity decreases, since gravity is diminishing and less centrifugal force is needed to balance it.’\n\nWith permission of Electronics World $\\underline{\\text{www.electronicsworld.co.uk}}$\n\n(a) State what is meant in the article by the phrase ‘gravity is diminishing’, and criticise the statement that ‘less centrifugal force is needed to balance (the satellite)’. [3]\n\n(b) (i) By deriving an appropriate equation, show that the orbital speed of the satellite decreases as the radius of orbit increases. [3]\n\n(ii) By deriving an appropriate equation, show that the orbital period of a satellite increases as the orbital speed decreases. [2]\n\n(c) The period $T$ of a satellite in a circular orbit is given by the equation:\n\n$$T = \\sqrt{\\frac{4\\pi^{2}r^{3}}{GM}}$$\n\nwhere $r$ is the radius of orbit and $M$ is the mass of the Earth.\n\nCalculate the period of a satellite in an orbit $4.0 \\times 10^{5}\\,\\text{m}$ above the surface of the Earth.\n\nmass of the Earth $= 5.98 \\times 10^{24}\\,\\text{kg}$\n\nradius of the Earth $= 6.36 \\times 10^{6}\\,\\text{m}$ [2]\n\n(d) After a time the radius of the satellite's orbit will start to decrease due to the resistive forces acting on the satellite from the atmosphere. As this happens the satellite speeds up.\n\nDescribe the energy changes occurring as the radius of the orbit decreases. [2]\n\n(Total for Question 8 = 12 marks)",
+    "scheme": null,
+    "why": "补上题号 8 和引文的引号,修正周期公式中多余的花括号(原会导致渲染失败),并统一公式与单位的 LaTeX 写法;无评分细则原页,评分细则不写。"
+   }
+  },
+  "WPH_sb2_ch02_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 691,
+    "output": 354,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch02_q04",
+    "question": "4 A student did an experiment about the force on an object moving in a circle. The student spun a mass on a string in the air above his head so that the mass moved in a horizontal circle.\nWhich force caused the mass to keep moving around in a circle?\nA centrifugal\nB gravity\nC tension\nD weight [1]\n(Total for Question 4 = 1 mark)",
+    "scheme": null,
+    "why": "补上题图印有而当前题干缺少的题号 4,并按原图将设问另起一行。"
+   }
+  },
+  "WPH_s24_15_q10": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1837,
+    "output": 840,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_s24_15_q10",
+    "question": "## Questions 9 and 10 refer to the following information\n\nThe graph shows how the velocity $v$ varies with time $t$ for an object performing simple harmonic motion.\n\n<img src=\"imgWPH/fig/WPH_s24_15_q10_01.jpg\" alt=\"Image\" width=\"25%\" />\n\nFour graphs for the same period of time are shown below.\n\n<img src=\"imgWPH/fig/WPH_s24_15_q10_02.jpg\" alt=\"Image\" width=\"21%\" />\n\nA\n\n<img src=\"imgWPH/fig/WPH_s24_15_q10_03.jpg\" alt=\"Image\" width=\"21%\" />\n\nB\n\n<img src=\"imgWPH/fig/WPH_s24_15_q10_04.jpg\" alt=\"Image\" width=\"21%\" />\n\nC\n\n<img src=\"imgWPH/fig/WPH_s24_15_q10_05.jpg\" alt=\"Image\" width=\"21%\" />\n\nD\n\n10 Which graph shows how the displacement of the object varies with $t$?\n\nA \n\nB \n\nC \n\nD \n\n(Total for Question 10 = 1 mark)",
+    "scheme": null,
+    "why": "补上题末的总分行,并将变量 v、t 写成公式。"
+   }
+  },
+  "WPH_j22_14_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2110,
+    "output": 805,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_j22_14_q04",
+    "question": "Questions 3 and 4 refer to a collision between two trolleys.\n\nThe diagram shows the momentum of two trolleys, X and Y, before a collision. The mass of each trolley is 0.25 kg.\n\n<img src=\"imgWPH/fig/WPH_j22_14_q04_01.jpg\" alt=\"Image\" width=\"26%\" />\n\nThe two trolleys join together after the collision and move on with a velocity of  $ 1 \\, m s^{-1} $.\n\n<img src=\"imgWPH/fig/WPH_j22_14_q04_02.jpg\" alt=\"Image\" width=\"13%\" />\n\n4 Which row of the table is correct for this collision?\n\n|  | Momentum | Elastic or inelastic collision |\n|---|---|---|\n| A | conserved | elastic |\n| B | conserved | inelastic |\n| C | not conserved | elastic |\n| D | not conserved | inelastic |\n\n(Total for Question 4 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题末漏掉的“(Total for Question 4 = 1 mark)”，其余与原图一致。"
+   }
+  },
+  "WPH_s24_11_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2189,
+    "output": 566,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_s24_11_q06",
+    "question": "Questions 5 and 6 refer to the information below.\n\nA student stretches a spring of original length p to a length q by applying an increasing force. The graph shows how the length of the spring changes as the student increases the force from zero to a magnitude R.\n\n<img src=\"imgWPH/fig/WPH_s24_11_q06_01.jpg\" alt=\"Image\" width=\"52%\" />\n\n6 Which of the following expressions gives the work done stretching the spring from its original length p to length q?\n\nA $\\frac{p \\times R}{2}$\n\nB $\\frac{(q-p) \\times R}{2}$\n\nC $\\frac{(q+p) \\times R}{2}$\n\nD $(q-p) \\times R$\n\n(Total for Question 6 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题末漏掉的“(Total for Question 6 = 1 mark)”；评分细则按选择题要求写 null。"
+   }
+  },
+  "WPH_sb2_ch12_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1104,
+    "output": 1493,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch12_q03",
+    "question": "3 The Orion spacecraft consists of a capsule (mass = 8913 kg) and a service module (mass = 12 337 kg) and is designed to carry four astronauts (mass 80.0 kg each). Calculate the minimum energy needed to move the fully manned spacecraft completely outside the influence of the gravitational field of the Earth.\n\nMass of the Earth = $6.00 \\times 10^{24}$ kg\nRadius of the Earth = $6.40 \\times 10^{6}$ m\n$G = 6.67 \\times 10^{-11}\\ \\mathrm{N\\,m^{2}\\,kg^{-2}}$\n\nA $2.12 \\times 10^{3}$ J\nB $6.30 \\times 10^{6}$ J\nC $1.35 \\times 10^{12}$ J\nD $1.36 \\times 10^{12}$ J [1]",
+    "scheme": null,
+    "why": "原卷选项印错:总质量 21570 kg,E = GMm/R ≈ 1.349×10¹² J,应为 1.35×10¹² J,而原选项无此值,故将最接近的 C 由 1.34×10¹² 改为 1.35×10¹²;另删去题图上没有的 Mass of the Earth 一行的括号和总分行,补上题号,修正单位与公式排版。"
+   }
+  },
+  "WPH_sb1_ch07_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3305,
+    "output": 1077,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch07_q06",
+    "question": null,
+    "scheme": "6(a)  ANY THREE\nSound waves are longitudinal waves  |  (1)\nAir molecules vibrate  |  (1)\nParallel to the direction of travel of the wave  |  (1)\nIn a series of compressions and rarefactions  |  (1)\n6(b)  Frequency is the number of cycles/oscillations/waves per second/per unit time OR number of cycles/oscillations/waves passing a point per second.  |  (1)\n6(c)  Use of $v = f\\lambda$  |  (1)\n$v = 3000\\ \\mathrm{m\\,s^{-1}}$  |  (1)\nExample of answer\n$v = 1500\\ \\mathrm{m} \\times 2\\ \\mathrm{Hz}$\n$v = 3000\\ \\mathrm{m\\,s^{-1}}$\n6(d)  Animals detect infrasound / lower frequencies than humans / vibrations through the ground  |  (1)\nInfrasound travels faster than the tidal wave  |  (1)",
+    "why": "题干无需改动；评分细则补上各评分点分值、删去多余的总分行，并将原页示例中波长单位误印的 m s⁻¹ 改为 m（波长 1500 m，乘 2 Hz 得 3000 m s⁻¹），大写 V 改为 v。"
+   }
+  },
+  "WPH_sb1_ch10_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2995,
+    "output": 732,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch10_q06",
+    "question": null,
+    "scheme": "6  QOWC\nWork must be clear and organised in a logical sequence\nParticle theory\nReference to $E = hf$ or quanta of energy /packets of energy/photons  |  (1)\nIncreased $f$ means more energy of photon  |  (1)\nRelease of electron requires minimum energy /work function  |  (1)\nOne photon releases one electron  |  (1)\nGreater energy of photon means greater KE of electrons  |  (1)\nMore intense light means more photons, therefore more electrons  |  (1)\nWave theory\nWave energy depends on intensity  |  (1)\nMore intense light should give greater K.E of electrons  |  (1)\nEnergy is spread over the whole wave  |  (1)\nIf exposed for long enough electrons eventually released, doesn’t happen.  |  (1)\nMax 4 for particles and max 2 for waves.",
+    "why": "题干无误；评分细则按原页改为规定格式并删去总分行；原页“photons eventually released”有误，按光电效应中波动理论的预言（照射足够久后应释放的是电子）改为“electrons eventually released”。"
+   }
+  },
+  "WPH_o23_12_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1305,
+    "output": 410,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_o23_12_q06",
+    "question": "Questions 6 and 7 refer to the standing wave pattern on a string as shown.\n\n<img src=\"imgWPH/fig/WPH_o23_12_q06_01.jpg\" alt=\"Image\" width=\"76%\" />\n\n6 The length of the string VY is 0.6 m.\n\nWhich of the following is the wavelength of the standing wave?\n\nA 0.2 m\n\nB 0.4 m\n\nC 0.6 m\n\nD 0.9 m\n\n(Total for Question 6 = 1 mark)",
+    "scheme": null,
+    "why": "题干补回题末漏掉的「(Total for Question 6 = 1 mark)」,并按原图在数值与单位 m 之间加空格;评分细则为选择题,不改。"
+   }
+  },
+  "WPH_sb2_ch09_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 729,
+    "output": 337,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch09_q02",
+    "question": "2 How much energy is needed to melt 100 g of lead at 600 K?\nSpecific latent heat of fusion of lead = 23 kJ kg$^{-1}$\nMelting point of lead = 327 $^{\\circ}$C\nA 2.3 J\nB 23 J\nC 2300 kJ\nD 2300 J [1]\n\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "题干开头补上题图中印有的题号 2；选择题无评分细则。"
+   }
+  },
+  "WPH_sb2_ch07_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3980,
+    "output": 940,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch07_q05",
+    "question": null,
+    "scheme": "5(a)  Force on (charged) particles at right angles to motion  |  (1)\nCauses circular motion [not spiral / curved]\nOR force/acceleration is centripetal  |  (1)\n[credit first mark if clear from diagram]\n5(b)(i)  Momentum: $p = mv$ or $r = mv/Be$  |  (1)\n$v = 2\\pi r/T$ or $v = r\\omega$ or $\\omega = Be/m$  |  (1)\nUse of $f = 1/T$ or $\\omega/2\\pi$  |  (1)\n[allow $q$ for $e$]\nExample of calculation\n$Ber = mv$\n$Ber = m2\\pi r/T$\n$Be = m2\\pi f$\n5(b)(ii)  (Protons) accelerated / given energy,\nin the gaps / between D’s/from one D to the other  |  (1)\nEvery half rotation/semicircle later\n(polarity of D’s) needs a change  |  (1)\n5(b)(iii)  Relativistic effect / $v$ approaching $c$/mass increases  |  (1)\nso frequency decreases  |  (1)\n[second mark consequent on first]\n5(c)  must be accelerating due to circular motion  |  (1)\n(Speed constant but) direction/velocity changing  |  (1)",
+    "why": "题干与原图一致未改;评分细则删去混入的页脚文字,公式改用 LaTeX 书写。"
+   }
+  },
+  "WPH_sb2_ch05_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2516,
+    "output": 1113,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch05_q07",
+    "question": "7 A teacher demonstrates electromagnetic induction by dropping a bar magnet through a flat coil of wire connected to a datalogger.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch05_q07_01.jpg\" alt=\"Image\" width=\"22%\" /></div>\n\nThe data from the datalogger is used to produce a graph of induced e.m.f. across the coil against time.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch05_q07_02.jpg\" alt=\"Image\" width=\"39%\" /></div>\n\n$ ^{*} $(a) Explain the shape of the graph and the relative values on both axes. [6]\n\n(b) The teacher then sets up another demonstration using a large U-shaped magnet and a very small coil of wire, which is again connected to a datalogger.\n\nThe north pole is vertically above the south pole and the coil is moved along the line AB, which is midway between the poles. The magnetic field due to the U-shaped magnet has been drawn. The plane of the coil is horizontal.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch05_q07_03.jpg\" alt=\"Image\" width=\"41%\" /></div>\n\nSketch a graph to show how the e.m.f. induced across the coil varies as the coil moves from A to B at a constant speed. [4]\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch05_q07_04.jpg\" alt=\"Image\" width=\"42%\" /></div>\n\n(Total for Question 7 = 10 marks)",
+    "scheme": null,
+    "why": "补上题号 7 和题末总分行,并按原图把磁铁示意图移到「Sketch a graph」之前、分值 [4] 放在该句末尾。"
+   }
+  },
+  "WPH_sb2_ch09_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4633,
+    "output": 1453,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch09_q06",
+    "question": "6 A student uses the apparatus shown to investigate the relationship between pressure and volume of a gas.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch09_q06_01.jpg\" alt=\"Image\" width=\"33%\" /></div>\n\nAir is trapped in a glass tube of uniform cross-sectional area. As the pressure of the trapped air is increased, the length of trapped air decreases. The student collects data and plots the following graph.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch09_q06_02.jpg\" alt=\"Image\" width=\"43%\" /></div>\n\n(a) State the variables that should be controlled in this investigation. [2]\n\n(b) Theory suggests that, for the air trapped in the tube, the pressure $p$ is inversely proportional to the volume $V$.\nUse the graph to show that this relationship is correct.\nState an assumption that you are making. [4]\n\n(c) On the day that the investigation was carried out, the temperature in the laboratory was $20\\ °C$.\nCalculate the number of air molecules trapped in the tube.\ncross-sectional area of tube $= 7.5 \\times 10^{-5}\\,m^{2}$ [3]\n\n(d) State how the graph would change if\n\n(i) the air molecules in the tube were replaced by the same number of molecules of hydrogen gas. [1]\n\n(ii) the temperature of the laboratory was much higher. [2]\n\n(Total for Question 6 = 12 marks)",
+    "scheme": null,
+    "why": "题干补上题号 6 和 (d)(i) 漏掉的分值 [1];评分细则未改:所给原页(WPH05 June 2013 第 16 题,标准烛光、红移、暗物质)与本题气体压强—体积实验完全不符,属配错评分细则,当前内容不可用于判分,需另找本题的正确评分细则。"
+   }
+  },
+  "WPH_sb1_ch12_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4183,
+    "output": 1361,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch12_q09",
+    "question": null,
+    "scheme": "9(a)  Use of $P = V^2/R$ OR $P = IV$ and $V = IR$  |  (1)\n$R = 48.4\\ \\Omega$ (accept $48\\ \\Omega$ or $50\\ \\Omega$)  |  (1)\nExample of calculation\n$R = V^2/P$\n$R = 220 \\times 220 / 1000$\n$R = 48.4\\ \\Omega$\n\n9(b)  Use of $E = Pt$ OR $E = VIt$ OR $E = V^2t/R$ with 3 or $3 \\times 60$ as the time  |  (1)\n$E = 180\\,000$ J  |  (1)\n(ecf values of $R$ and/or $I$ from (a))\n(3000 J scores 1 mark)\n\n9(c)(i)  Attempts to calculate power  |  (1)\nPower = 250 W  |  (1)\nTime to boil 12 mins / 720 s  |  (1)\nOR\nCalculates new current 2.27 A  |  (1)\nUse of Energy $= VIt$ with their current  |  (1)\nTime = 12 mins / 720 s (because of rounding, accept 700 s - 740 s if method correct)  |  (1)\nOR\n$P \\propto V^2 \\propto \\frac{1}{4}$  |  (1)\n$t \\propto 1/P \\propto 4$  |  (1)\ntime 12 mins  |  (1)\n(for any method, an answer of 6 mins scores 1 mark)\n\n9(c)(ii)  Use of equation, $V = IR$ or $P = V^2/R$ or $P = VI$ leading to increased current or power.  |  (1)\nCause damage / fuse to melt / circuit breaker to trip / element to burn out / wire to melt  |  (1)\nDo not credit ‘short circuit’ and ‘explosions’\nDo not give 2nd mark if reference to overheating or fuses is related to resistance increasing",
+    "why": "题干无需改动(原图 (b) 的“220 V supplied”为印误,当前已正确写作 supply);评分细则用 LaTeX 整理公式与比例符号,统一分值标注,并删去页脚文字。"
+   }
+  },
+  "WPH_sb2_ch12_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 21320,
+    "output": 690,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch12_q05",
+    "question": "5 In a physics lesson a student learns that the Earth is 81 times more massive than the Moon. Searching the Internet, he is surprised to discover that the gravitational field strength at the surface of the Earth is only 6 times greater than that at the surface of the Moon.\n\nUse the above data to compare the radius of the Earth with that of the Moon. [3]\n\n(Total for Question 5 = 3 marks)",
+    "scheme": null,
+    "why": "题干补上题号 5;总分行原印为「Question 4」,与本题题号 5 不符,改为「Question 5」;评分细则按要求写 null。"
+   }
+  },
+  "WPH_sb2_ch08_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 534,
+    "output": 231,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch08_q03",
+    "question": "3 Which of the following is a lepton?\nA A baryon\nB An electron neutrino\nC A neutral $\\pi$ meson\nD A proton [1]\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "按题图补上题号 3 和选项 D 行末的分值 [1];选择题且无评分细则原页,scheme 为 null。"
+   }
+  },
+  "WPH_sb2_ch06_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 545,
+    "output": 240,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch06_q07",
+    "question": "7 Draw a diagram and explain: (i) the structure of the atom that was proposed after the results from Rutherford's alpha particle scattering experiment were published, and (ii) the evidence for this model of the atom. [6]\n\n(Total for Question 7 = 6 marks)",
+    "scheme": null,
+    "why": "仅在题干开头补上题图印有的题号 7,其余文字、分值与总分行与原图一致。"
+   }
+  },
+  "WPH_sb2_ch09_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5490,
+    "output": 1763,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch09_q08",
+    "question": "8 The picture shows an inflatable globe. This is a flexible plastic sphere on which a map of the world is printed. It is inflated by blowing into it like a balloon.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch09_q08_01.jpg\" alt=\"Image\" width=\"26%\" /></div>\n\nWhen fully inflated the globe has a volume of $6.55 \\times 10^{-2} \\, \\text{m}^3$. At a temperature of $22\\,{}^\\circ\\text{C}$ the pressure exerted by the air in the globe is $1.05 \\times 10^5 \\, \\text{Pa}$.\n\n(a) On average there are $1.25 \\times 10^{22}$ molecules in each breath of air that we take. Show that the number of breaths needed to fully inflate the globe is about 140. [3]\n\n(b) The fully inflated globe is left outside and its temperature rises from $22\\,{}^\\circ\\text{C}$ to $30\\,{}^\\circ\\text{C}$. The volume of the globe remains constant.\n\nCalculate the new pressure exerted by the air in the globe. [2]\n\n(c) Including ideas of momentum, explain why the pressure exerted by the air in the globe increases. [4]\n\n(Total for Question 8 = 9 marks)",
+    "scheme": "8(a)  Use of $pV = NkT$  |  (1)\nConversion of temperature to K  |  (1)\nNumber of breaths = 135  |  (1)\n(reverse calculation starting with 140 breaths gives $V = 6.79 \\times 10^{-2}\\,\\text{m}^3$\n2 marks max here)\nExample of calculation\n$N = \\dfrac{pV}{kT} = \\dfrac{1.05 \\times 10^{5}\\,\\text{Pa} \\times 6.55 \\times 10^{-2}\\,\\text{m}^3}{1.38 \\times 10^{-23}\\,\\text{J K}^{-1} \\times (273 + 22)\\,\\text{K}} = 1.69 \\times 10^{24}$\n$\\text{Number of breaths} = \\dfrac{1.69 \\times 10^{24}}{1.25 \\times 10^{22}} = 135$\n8(b)  Use of $pV = NkT$  |  (1)\n$p = 1.08 \\times 10^{5}\\,\\text{Pa}$  |  (1)\n(Only penalise Kelvin conversion once in (a) & (b)\naccept $p = 1.43 \\times 10^{5}\\,\\text{Pa}$ if temperature not converted to K and this error already penalised in (a))\nExample of calculation\n$\\dfrac{p_2}{p_1} = \\dfrac{T_2}{T_1}$\n$p_2 = 1.05 \\times 10^{5}\\,\\text{Pa} \\times \\dfrac{(273 + 30)\\,\\text{K}}{(273 + 22)\\,\\text{K}} = 1.078 \\times 10^{5}\\,\\text{Pa}$\n8(c)  (QWC Spelling of technical terms must be correct and the answer must be organised in a logical sequence.)\n(Average) $\\underline{\\text{kinetic}}$ energy of molecules/atoms is greater\nOr molecules/atoms move faster  |  (1)\nCollision rate with walls of container is greater  |  (1)\nThere is more momentum/impulse (exchanged) per collision\nOr the rate of change of momentum is greater  |  (1)\nTherefore a greater force on the container walls  |  (1)\n(dependent upon MP2 or MP3)",
+    "why": "题干补上题号 8 并删去 (c) 分值前多余的方括号;评分细则修复了被打散的公式与算式(补回等号、分式和呼吸次数算式),并整理了分值行。"
+   }
+  },
+  "WPH_s24_14_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2103,
+    "output": 1053,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_s24_14_q04",
+    "question": "Questions 3 and 4 refer to the information below.\n\nA current-carrying wire is placed between two bar magnets, as shown.\n\n<img src=\"imgWPH/fig/WPH_s24_14_q04_01.jpg\" alt=\"Image\" width=\"16%\" />\n\nwire\n\n<img src=\"imgWPH/fig/WPH_s24_14_q04_02.jpg\" alt=\"Image\" width=\"4%\" />\n\n<img src=\"imgWPH/fig/WPH_s24_14_q04_03.jpg\" alt=\"Image\" width=\"16%\" />\n\nThe current in the wire is into the page.\n\n4 When the magnetic flux density is 0.024 T, the force on the wire is $4.8 \\times 10^{-4}$ N.\n\nThe length of wire in the field is 0.010 m.\n\nWhich of the following gives the current, in amps, in the wire?\n\nA $4.8 \\times 10^{-4} \\times 0.010 \\times 0.024$\n\nB $\\dfrac{0.024}{0.010 \\times 4.8 \\times 10^{-4}}$\n\nC $\\dfrac{4.8 \\times 10^{-4}}{0.010 \\times 0.024}$\n\nD $\\dfrac{0.024 \\times 0.010}{4.8 \\times 10^{-4}}$\n\n(Total for Question 4 = 1 mark)",
+    "scheme": null,
+    "why": "补上题末遗漏的“(Total for Question 4 = 1 mark)”,并按原图分段;插图标签原样保留。"
+   }
+  },
+  "WPH_sb2_ch10_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 742,
+    "output": 559,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch10_q03",
+    "question": "3 The half-life of carbon-14 is 5730 years. What is the decay constant for a nucleus of carbon-14?\n\nA $3.84 \\times 10^{-12}\\,\\text{s}^{-1}$\n\nB $1.21 \\times 10^{-4}\\,\\text{s}^{-1}$\n\nC $2.52 \\times 10^{-4}\\,\\text{s}^{-1}$\n\nD $8268\\,\\text{y}^{-1}$ [1]\n\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "补上题干开头缺失的题号 3，并将选项单位整理为完整公式。"
+   }
+  },
+  "WPH_sb2_ch06_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 587,
+    "output": 325,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch06_q03",
+    "question": "3 Heating a metal wire can cause electrons to escape from the metal. This process is called:\nA electron excitation\nB fluorescence\nC the photoelectric effect\nD thermionic emission. [1]\n\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "题干开头补上题图印有的题号 3,其余与原图一致;选择题无评分细则原页,scheme 为 null。"
+   }
+  },
+  "WPH_sb2_ch02_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 715,
+    "output": 377,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch02_q03",
+    "question": "3 A particle moves in a circle, completing 14.5 complete revolutions in one minute. What is its angular velocity?\nA $0.24\\,\\text{rad}\\,\\text{s}^{-1}$\nB $1.52\\,\\text{rad}\\,\\text{s}^{-1}$\nC $14.5\\,\\text{rad}\\,\\text{s}^{-1}$\nD $87\\,\\text{rad}\\,\\text{s}^{-1}$\n[1]\n\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "补上题干开头缺失的题号 3，并统一单位的公式写法。"
+   }
+  },
+  "WPH_sb2_ch05_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2650,
+    "output": 772,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch05_q04",
+    "question": "4 The diagram shows a horizontal wire which is at right angles to a magnetic field. The magnetic field is produced by a horseshoe magnet, which is on a balance adjusted to read zero when the current in the wire is zero.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch05_q04_01.jpg\" alt=\"Image\" width=\"28%\" /></div>\n\nWhen the current is 4 A, the reading on the balance is 0.8 gram. The length of wire in the magnetic field is 0.05 m.\nCalculate the average magnetic flux density along the length of the wire. [3]\n\n(Total for Question 4 = 3 marks)",
+    "scheme": "4  Use of $W = mg$  |  (1)\nUse of $F = BIL$  |  (1)\n$B = 0.04$ T  |  (1)",
+    "why": "题干开头补上题号 4;评分细则按原页第 11 题补上每个评分点的分值 (1),并将公式改为 LaTeX。"
+   }
+  },
+  "WPH_sb2_ch04_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4352,
+    "output": 1754,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch04_q05",
+    "question": null,
+    "scheme": "5(a)(i)  Capacitor charges up Or p.d. across capacitor becomes (equal to) p.d. of\ncell  |  (1)\nNegative charge on one plate and positive charge on the other\nOr opposite charges on each plate\nOr movement of electrons from one plate and to the other (around the\ncircuit)  |  (1)\n(Reference to positive charges moving or to charge moving directly\nbetween the plates negates the second mark)\n5(a)(ii)  As capacitor charges current decreases\nOr As capacitor charges current drops to zero\nOr p.d. across capacitor becomes (equal to) p.d. of cell  |  (1)\nNo current through R (means no p.d.)\nOr $V_{\\text{cell}} = V_{\\text{capacitor}} + V_{\\text{resistor}}$  |  (1)\n5(b)  (QWC – Work must be clear and organised in a logical manner using technical\nwording where appropriate)\nSee $Q = CV$  |  (1)\nAs C increased then charge flows (Or more charge stored) on capacitor  |  (1)\nSo p.d. across R  |  (1)\nCharge flow / current / output signal reversed when plates move apart  |  (1)\nOr\nSee $Q = CV$  |  (1)\nAs C increased p.d. across capacitor decreased  |  (1)\nSo p.d. across R must increase  |  (1)\np.d. reverses when plates move apart  |  (1)\n5(c)  Use of time constant $= RC$ Or attempt to find half life  |  (1)\nTime constant = 0.005 (s) Or $t_{1/2}$ = 0.0035 (s)  |  (1)\nUse of $T = 1/f$ (to give $T$ = 0.05 s for the lowest audible frequency)  |  (1)\nCapacitor completes discharging/charging during cycle of signal  |  (1)\n(last mark can only be gained if supported by calculations)\n($f = 1/CR$ may be used to find the ‘frequency of the microphone’, rather\nthan time. In this case candidates may just calculate $f$ = 200 Hz rather than\na time. Only first 3 marks are available)\nExample of calculation\n$RC = 10 \\times 10^{6}\\ \\Omega \\times 500 \\times 10^{-12}\\ \\text{F}$\n$RC = 0.005\\ \\text{s}$\n$T = 1/f = 1/20 = 0.05\\ \\text{s}$",
+    "why": "题干与原图一致未改;评分细则中示例计算原页误印为「F = 1/T = 1/20 = 0.05 s」,按 T = 1/f(f = 20 Hz)改为「T = 1/f = 1/20 = 0.05 s」,并将公式与下标改为 LaTeX。"
+   }
+  },
+  "WPH_sb2_ch13_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 536,
+    "output": 257,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch13_q04",
+    "question": "4 What do scientists believe will happen at the end of the Universe?\nA The Big Bang\nB The Big Crunch\nC The Big Rip\nD Scientists don't have enough evidence to decide. [1]",
+    "scheme": null,
+    "why": "补上题图中印有而当前题干缺少的题号 4。"
+   }
+  },
+  "WPH_sb2_ch13_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1028,
+    "output": 398,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch13_q03",
+    "question": "3 In the laboratory, sodium absorbs light with a wavelength of $5.893 \\times 10^{-7}\\,\\text{m}$. The light from a star shows the same sodium absorption line at a wavelength of $5.895 \\times 10^{-7}\\,\\text{m}$.\nA The star is approaching the Earth at a speed of $0.06\\,\\text{m s}^{-1}$.\nB The star is going away from the Earth at a speed of $0.06\\,\\text{m s}^{-1}$.\nC The star is approaching the Earth at a speed of $100\\,\\text{km s}^{-1}$.\nD The star is going away from the Earth at a speed of $100\\,\\text{km s}^{-1}$.\n[1]\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号 3 和分值 [1],并把单位改为正体写法。"
+   }
+  },
+  "WPH_j21_15_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1901,
+    "output": 912,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_j21_15_q09",
+    "question": "Questions 9 and 10 refer to the following information.\n\nThe graph shows how the acceleration $a$ varies with time $t$ for an object performing simple harmonic motion.\n\n<img src=\"imgWPH/fig/WPH_j21_15_q09_01.jpg\" alt=\"Image\" width=\"22%\" />\n\nFour graphs of a quantity plotted against $t$ are shown below. The scale on the $x$-axis is the same for each graph.\n\n<img src=\"imgWPH/fig/WPH_j21_15_q09_02.jpg\" alt=\"Image\" width=\"22%\" />\n\nA\n\n<img src=\"imgWPH/fig/WPH_j21_15_q09_03.jpg\" alt=\"Image\" width=\"22%\" />\n\nB\n\n<img src=\"imgWPH/fig/WPH_j21_15_q09_04.jpg\" alt=\"Image\" width=\"22%\" />\n\nC\n\n<img src=\"imgWPH/fig/WPH_j21_15_q09_05.jpg\" alt=\"Image\" width=\"22%\" />\n\nD\n\n9 Which graph shows how the displacement of the object varies with $t$?\n\nA\n\nB\n\nC\n\nD\n\n(Total for Question 9 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题末遗漏的“(Total for Question 9 = 1 mark)”,并将变量写成公式。"
+   }
+  },
+  "WPH_sb1_ch09_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5217,
+    "output": 1567,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch09_q07",
+    "question": "7 A student carries out an experiment to measure the refractive index of glass. He does this by shining a ray of light through a semicircular glass block and into the air as shown.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb1_ch09_q07_01.jpg\" alt=\"Image\" width=\"23%\" /></div>\n\n(a) Calculate the refractive index from air to glass, ${}_{a}n_{g}$. [2]\n\n(b) (i) The student steadily increases the angle $x$ in glass and finds that eventually the light does not pass into the air. Explain this observation. [3]\n\n(ii) Calculate the largest value of angle $x$ that allows the light to pass out of the block into the air. [2]\n\n(Total for Question 7 = 7 marks)",
+    "scheme": "7(a)  $n = \\sin 48^\\circ / \\sin 30^\\circ$  |  (1)\n$n = 1.5$ (common answer will be 1.49)  |  (1)\n($n = 0.67$ scores 1 mark for idea of ratio of sin of angles)\n7(b)(i)  QWC – spelling of technical terms must be correct and the answer must be organised in a logical sequence\nAs $x$ increases, $y$ increases\nOR\nAt a certain angle / critical angle, $y = 90^\\circ$ / the light travels along the boundary (do not allow reflects at $90^\\circ$)  |  (1)\nFor angles greater than the $\\underline{\\text{critical}}$ angle (in glass)  |  (1)\n$\\underline{\\text{total internal reflection}}$ occurs  |  (1)\n(do not accept TIR)\n7(b)(ii)  Use of $\\sin c = 1/n$  |  (1)\n$c = 42^\\circ$  |  (1)\necf $n$ from (a) unless $n = 0.67$ which scores 0 here",
+    "why": "题干补上题号 7;评分细则补齐各评分点分值与下划线强调,整理公式并删去页脚编号;插图保留原标签,图中角度标注印作「x − 30°、y − 48°」(应表示 x = 30°、y = 48°),位于图片内未改。"
+   }
+  },
+  "WPH_sb2_ch04_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 935,
+    "output": 603,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch04_q06",
+    "question": "6 A student needs to order a capacitor for a project. He sees this picture on a website accompanied by this information: capacitance tolerance $\\pm 20\\%$.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch04_q06_01.jpg\" alt=\"Image\" width=\"9%\" /></div>\n\nTaking the tolerance into account, calculate\n\n(a) the maximum charge a capacitor of this type can hold [3]\n\n(b) the maximum energy it can store. [2]\n\n(Total for Question 6 = 5 marks)",
+    "scheme": null,
+    "why": "题干开头补上题号 6;插图标签原样保留(作答所需的 16 V、10 000 µF 只印在插图上),本题无评分细则原页,scheme 为 null。"
+   }
+  },
+  "WPH_o20_15_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1654,
+    "output": 543,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_o20_15_q06",
+    "question": "## Questions 6 and 7 both relate to an experiment carried out by a student to investigate the absorption of gamma radiation by lead.\n\nThe student used a GM-tube to measure the background count for 10 minutes. She then used the apparatus below to measure the count for 2 minutes for different thicknesses of lead.\n\n<img src=\"imgWPH/fig/WPH_o20_15_q06_01.jpg\" alt=\"Image\" width=\"55%\" />\n\n6 To correct the readings for the effect of background radiation she should\n\nA add the background count to each count.\n\nB add the background count rate to each count rate.\n\nC subtract the background count from each count.\n\nD subtract the background count rate from each count rate.\n\n(Total for Question 6 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上了遗漏的题末总分行和引言标题末尾的句号;选择题评分细则按规定返回 null。"
+   }
+  },
+  "WPH_sb1_ch07_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4345,
+    "output": 1635,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch07_q08",
+    "question": "8\n(a) Ultrasound has a frequency above the limit of human hearing. Ultrasound scanning can be used by doctors to obtain information about the internal structures of the human body without the need for surgery. Pulses of ultrasound are sent into the body from a transmitter placed on the skin.\n\n(i) The ultrasound used has a frequency of 4.5 MHz. State why waves of this frequency are called ultrasound. [1]\n\n(ii) A pulse of ultrasound enters the body and its reflection returns to the transmitter after a total time of $1.6 \\times 10^{-4}\\,\\mathrm{s}$.\nCalculate how far the reflecting surface is below the skin.\nAverage speed of ultrasound in the body $= 1500\\,\\mathrm{m\\,s^{-1}}$\n[3]\n\n(iii) State why the ultrasound is transmitted in pulses. [1]\n\n(b) Another way of obtaining information about the internal structures of the human body is by the use of X-rays.\n\n(i) Give one property of X-rays which makes them more hazardous to use than ultrasound. [1]\n\n(ii) State two other differences between X-rays and ultrasound. [2]\n\n(Total for Question 8 = 8 marks)",
+    "scheme": "8(a)(i)  (Ultrasound because) they are above the audible range/frequency  |  (1)\n(‘not in the range’ or ‘out of the range’, is not precise enough, need the clear idea that it is above the audible range. Accept greater than 20,000 Hz)\n8(a)(ii)  Substitution into speed = distance/time  |  (1)\nUse of $t = 0.8 \\times 10^{-4}\\,\\mathrm{s}$\n**OR** halving distance found with $t = 1.6 \\times 10^{-4}\\,\\mathrm{s}$  |  (1)\nDistance = 0.12 m  |  (1)\n(answer of 0.24 m scores 1)\nExample of calculation\nDistance = speed × time\nDistance $= 1500\\,\\mathrm{m\\,s^{-1}} \\times 0.8 \\times 10^{-4}\\,\\mathrm{s}$\nDistance = 0.12 m\n8(a)(iii)  The idea that one pulse must return before the next is sent  |  (1)\n(ignore references to interference/stationary waves)\n8(b)(i)  X rays cause ionisation OR can damage DNA/cells/tissue OR cause mutation  |  (1)\n(do not allow ‘causes cancer’)\n8(b)(ii)  **Max 2**\nX rays transverse, US longitudinal OR X rays can be polarised, US can’t  |  (1)\nX rays travel in vacuum, US doesn’t  |  (1)\nX ray Electromagnetic, US mechanical  |  (1)\nX rays have (much) higher $f$ / shorter $\\lambda$ / greater speed.  |  (1)",
+    "why": "题干补上题号及 (a)(i) 的 [1]、(a)(ii) 的 [3],规范单位公式;评分细则补齐分值竖线格式、公式改用 LaTeX,并删去页脚文字。"
+   }
+  },
+  "WPH_sb2_ch10_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1028,
+    "output": 570,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch10_q08",
+    "question": "8 The graph shows how the binding energy per nucleon varies with nucleon number for a range of isotopes.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch10_q08_01.jpg\" alt=\"Image\" width=\"42%\" /></div>\n\n(a) Explain why an alpha particle ($\\text{He}^4$) is more likely than any other small nucleus to be emitted from a large unstable nucleus. [2]\n\n(b) Explain why fission reactors use isotopes such as U-235 as fuel. Your answer should include reference to the graph. [3]\n\n(Total for Question 8 = 5 marks)",
+    "scheme": null,
+    "why": "补上题号 8 和缺失的 (a) 小问全文,其分值 [2] 移回 (a) 末尾;无评分细则原页,scheme 为 null。"
+   }
+  },
+  "WPH_sb2_ch06_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 983,
+    "output": 432,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch06_q05",
+    "question": "5 The de Broglie wave equation can be written $\\lambda = \\sqrt{\\dfrac{h^2}{2mE_\\text{k}}}$, where $m$ is the mass of a particle and $E_\\text{k}$ is its kinetic energy.\n\n(a) Derive this equation. Use the list of equations provided on the formulae sheet (Appendix 7 of the specification). [2]\n\n(b) An electron is accelerated through a potential difference of 2500 V.\nUsing the equation $\\lambda = \\sqrt{\\dfrac{h^2}{2mE_\\text{k}}}$, calculate the de Broglie wavelength of this electron. [3]\n\n(Total for Question 5 = 5 marks)",
+    "scheme": null,
+    "why": "补上题号 5，删去 (b) 末尾重复的分值 [3]，并把 m、E_k 写成公式格式；本题为练习题，没有评分细则原页。"
+   }
+  },
+  "WPH_sb2_ch02_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 685,
+    "output": 316,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch02_q08",
+    "question": "8 Describe an experiment you could carry out in a school laboratory to verify the equation for the centripetal force:\n\n$$F=\\frac{mv^{2}}{r}$$\n\nInclude details of the measurements to be made, and the precautions that would minimise experimental errors. Also include explanations of the analysis of the experimental results that would confirm the verification. [6]\n\n(Total for Question 8 = 6 marks)",
+    "scheme": null,
+    "why": "题干开头补上题图中印有的题号 8,其余与原图一致;无评分细则原页。"
+   }
+  },
+  "WPH_sb2_ch10_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 831,
+    "output": 403,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch10_q01",
+    "question": "1 In an experiment to test the penetrating power of alpha particles, a Geiger–Müller counter was placed in front of the source and registered 234 counts in three minutes. A 4 cm thick block of lead was placed between the source and the GM counter and the count reduced to 26 counts in one minute.\nWhat was the background radiation level?\nA 0.433 Bq\nB 0.866 Bq\nC 1.30 Bq\nD 1.73 Bq [1]\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号 1 和选项 D 行末的分值 [1]，并按原图调整换行。"
+   }
+  },
+  "WPH_sb2_ch03_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 532,
+    "output": 183,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch03_q02",
+    "question": "2 Which of these particles is **not** affected by an electric field?\nA electron\nB neutron\nC proton\nD $Cu^{2+}$ ion [1]\n\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号 2、分值 [1],并按原图将 not 加粗。"
+   }
+  },
+  "WPH_sb2_ch12_q10": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2361,
+    "output": 438,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch12_q10",
+    "question": null,
+    "scheme": null,
+    "why": "题干与原图一致未改;评分细则配错,当前文本和所附原页是水加热与电流计算(原页第 13 题 (a)、(b)),与本题“比较引力场和电场”(6 分)无关,无依据写出正确细则,故保留未改,需重新匹配本题的评分细则。"
+   }
+  },
+  "WPH_sb2_ch06_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1217,
+    "output": 449,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch06_q09",
+    "question": "9 The electron in a hydrogen atom can be described by a stationary wave which is confined within the atom. This means that the de Broglie wavelength associated with it must be similar to the size of the atom, which is of the order of $10^{-10}$ m.\n\n(a) (i) Calculate the speed of an electron whose de Broglie wavelength is $1.00 \\times 10^{-10}$ m. [3]\n\n(ii) Calculate the kinetic energy of this electron in electronvolts. [3]\n\n(b) When $\\beta$ radiation was first discovered, it was suggested that there were electrons in the atomic nucleus, but it was soon realised that this was impossible because the energy of such an electron would be too great.\n\nExplain why an electron confined within a nucleus would have a much greater energy than the energy calculated in part (a)(ii). [2]\n\n(Total for Question 9 = 8 marks)",
+    "scheme": null,
+    "why": "题干开头补上题号 9；本题无评分细则原页，评分细则不作改动。"
+   }
+  },
+  "WPH_sb1_ch11_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2706,
+    "output": 928,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch11_q08",
+    "question": null,
+    "scheme": "8(a)  Resistivity is a constant for the material / metal\nOR resistivity depends on / is a property of the material / metal  |  (1)\nResistance depends on (resistivity and) length / area / dimensions  |  (1)\nOR $R = \\rho l/A$ with terms defined (do not credit rearranged equation)\n8(b)  Correct substitution into the $R = \\rho l/A$ formula  |  (1)\n$R = 0.0085\\ \\Omega$  |  (1)\n[ue applies. Common error is to rearrange eqn and confuse $R$ and $\\rho$ gives answer $3.4 \\times 10^{-14}$ scores zero]\nExample of calculation\n$R = (1.7 \\times 10^{-8}\\ \\Omega\\,\\text{m} \\times 0.5\\ \\text{m}) / 1 \\times 10^{-6}\\ \\text{m}^2$\n$R = 0.0085\\ \\Omega$",
+    "why": "题干无误;评分细则补上各评分点的 (1) 分值,公式改用 LaTeX,合并断行,并删去混入的页脚「6PH02_01 1006」。"
+   }
+  },
+  "WPH_sb2_ch11_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1536,
+    "output": 623,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch11_q06",
+    "question": "6 A student makes the ‘ruler piano’ shown.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch11_q06_01.jpg\" alt=\"Image\" width=\"34%\" /></div>\n\nOne end of each ruler is held flat on the desk whilst the other end is set into oscillation.\n\nEach ruler oscillates at a different frequency. Some of the rulers produce an audible sound.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch11_q06_02.jpg\" alt=\"Image\" width=\"19%\" /></div>\n\n(a) State the condition for an oscillation to be simple harmonic. [2]\n\n(b) The end of one ruler moves through 5.0 cm from one extreme position to the other, and makes 10 complete oscillations in 4.5 s.\n\nCalculate the maximum velocity of this end. [3]\n\n(c) A standing wave is set up on each oscillating ruler.\nExplain why each length of ruler oscillates at a different frequency. [3]\n\n(Total for Question 6 = 8 marks)",
+    "scheme": null,
+    "why": "补上题干开头的题号 6 和 (a) 小问末尾漏掉的分值 [2]；本题无评分细则原页，scheme 不改。"
+   }
+  },
+  "WPH_sb1_ch08_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4753,
+    "output": 1033,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch08_q06",
+    "question": null,
+    "scheme": "6  QWC – spelling of technical terms must be correct and the answer must be organised in a logical sequence\nIdentifies two rays of light  |  (1)\nTwo rays have same frequency/come from same source/are coherent  |  (1)\nPath difference (between the two reflected rays)  |  (1)\nThey superpose (when they meet) /constructive and destructive interference occur  |  (1)\nIf they meet in phase/$n\\lambda$ /$\\lambda$ path difference, constructive interference/bright fringe  |  (1)\nIf they meet in antiphase / $(n + \\frac{1}{2})\\lambda$ / $\\frac{1}{2}\\lambda$ path difference, destructive interference/dark fringe  |  (1)\n(max 5)",
+    "why": "题干无需改动;评分细则补上各评分点的 (1),合并断行、公式改用 LaTeX 并删去页脚;另注:原细则的程差条件未计反射时的半波损失(空气—油—水情形下严格应计),属该级别的简化处理,照原卷保留。"
+   }
+  },
+  "WPH_sb1_ch09_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4854,
+    "output": 1328,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch09_q09",
+    "question": "9 Rainbows are seen when sunlight is dispersed by raindrops. The light is separated into different colours because they each take different paths through raindrops.\n\nA ray of white light is incident on a raindrop. The diagram shows the subsequent path of the red light.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb1_ch09_q09_01.jpg\" alt=\"Image\" width=\"32%\" /></div>\n\n(a) Name the effect that is experienced by the red light at A. [1]\n\n(b) (i) On the diagram, label an angle of incidence with an $i$ and an angle of refraction with an $r$. [2]\n\n(ii) On the diagram, draw the path that a violet ray of light would take, through the raindrop and into the air. [2]\n\n(c) (i) State what is meant by the critical angle. [1]\n\n(ii) Calculate the critical angle for red light in the raindrop.\n\nrefractive index for red light in water = 1.3 [2]\n\n(d) Red light has a frequency of $4.2 \\times 10^{14}$ Hz and travels at a speed of $2.2 \\times 10^{8}\\,\\text{m s}^{-1}$ in the raindrop.\nCalculate the wavelength of the red light in the raindrop. [2]\n\n(Total for Question 9 = 10 marks)",
+    "scheme": null,
+    "why": "题干开头补上题号 9;评分细则与原页一致,未改。"
+   }
+  },
+  "WPH_sb2_ch12_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 905,
+    "output": 434,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch12_q07",
+    "question": "7 The Hubble Space Telescope (HST) was launched in 1990 into an orbit of radius 6940 km. The satellite makes 15 complete orbits of the Earth every 24 hours and its position high above the Earth's atmosphere has allowed high quality images of extremely distant objects to be produced.\n\n(a) Show that the HST has a centripetal acceleration of about $8\\,\\text{m s}^{-2}$ [4]\n\n(b) The HST is kept in orbit by the gravitational pull of the Earth. Use your answer to (a) to calculate a value for the mass of the Earth. [3]\n\n(Total for Question 7 = 7 marks)",
+    "scheme": null,
+    "why": "补上题干开头的题号 7,并将单位 m s⁻² 改为正体排版;本题无评分细则原页,scheme 为 null。"
+   }
+  },
+  "WPH_j22_14_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1645,
+    "output": 527,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_j22_14_q06",
+    "question": "Questions 5 and 6 refer to a cathode ray tube.\n\nThe diagram shows some of the components in a cathode ray tube.\n\n<img src=\"imgWPH/fig/WPH_j22_14_q06_01.jpg\" alt=\"Image\" width=\"65%\" />\n\n6 When a potential difference is applied across the parallel metal plates, the electrons are deflected.\n\nWhich of the following changes would decrease the deflection of the electrons?\n\nA increasing the current in the metal filament\n\nB increasing the distance between the plates\n\nC increasing the length of the plates\n\nD increasing the potential difference across the plates\n\n(Total for Question 6 = 1 mark)",
+    "scheme": null,
+    "why": "补上题末遗漏的 (Total for Question 6 = 1 mark)。"
+   }
+  },
+  "WPH_s24_11_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2046,
+    "output": 676,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_s24_11_q05",
+    "question": "Questions 5 and 6 refer to the information below.\n\nA student stretches a spring of original length p to a length q by applying an increasing force. The graph shows how the length of the spring changes as the student increases the force from zero to a magnitude R.\n\n<img src=\"imgWPH/fig/WPH_s24_11_q05_01.jpg\" alt=\"Image\" width=\"52%\" />\n\n5 Which of the following expressions gives the stiffness of the spring?\n\nA  $\\frac{q-p}{R}$\n\nB  $\\frac{q}{R}$\n\nC  $\\frac{R}{q}$\n\nD  $\\frac{R}{q-p}$\n\n(Total for Question 5 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题末的「(Total for Question 5 = 1 mark)」,其余与原图一致;选择题评分细则按规定写 null。"
+   }
+  },
+  "WPH_sb2_ch06_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1064,
+    "output": 546,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch06_q01",
+    "question": "1 Electrons are accelerated from rest to a kinetic energy of 2.50 keV.\n\n(a) Calculate the potential difference that the electrons were accelerated through.\n\nA 2.50 V\n\nB 2500 V\n\nC $1.56 \\times 10^{19}$ V\n\nD $1.56 \\times 10^{22}$ V [1]\n\n(b) Calculate the energy of these electrons in joules.\n\nA $4.00 \\times 10^{-19}$ J\n\nB $4.00 \\times 10^{-16}$ J\n\nC $1.56 \\times 10^{19}$ J\n\nD $1.56 \\times 10^{22}$ J [1]\n\n(Total for Question 1 = 2 marks)",
+    "scheme": null,
+    "why": "题干开头补上题号 1;本题为练习题,没有评分细则原页,scheme 为 null。"
+   }
+  },
+  "WPH_sb1_ch10_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3440,
+    "output": 669,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch10_q05",
+    "question": null,
+    "scheme": "5(a)  LED 1 colour green\nLED 2 colour orange\nLED 3 colour red\nAll three correct  |  (1)\n5(b)  Least energetic photon\nUse of $E = hf$ or $hc/\\lambda$ must see correct value of $h$  |  (1)\nUse of $f = 4.41 \\times (10^{14})$ Hz or equivalent $\\lambda$  |  (1)\n$E = 2.92 \\times 10^{-19}$ J  |  (1)\n($E = 1.83$ eV gets full credit)\nExample of calculation\n$E = 6.63 \\times 10^{-34}\\,\\text{J s} \\times 4.41 \\times 10^{14}\\,\\text{Hz}$\n$E = 2.92 \\times 10^{-19}\\,\\text{J}$",
+    "why": "题干与题图一致,未改;评分细则按原页和 WPH 格式重排,补上各评分点分值与 5(b) 标签,公式改为 LaTeX,删去 Total 行。"
+   }
+  },
+  "WPH_sb1_ch11_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3390,
+    "output": 702,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch11_q07",
+    "question": null,
+    "scheme": "7(a)  Use of $I = nqvA$ with $e$ $\\underline{1.6 \\times 10^{-19}}$ C and $\\underline{8 \\times 10^{-3}}$ A  |  (1)\n$v = 2.8 \\times 10^{-7}\\,\\text{m s}^{-1}$  |  (1)\n7(b)  Value for semiconductor is $\\underline{\\text{much}}$ greater  |  (1)\n$n$ for semiconductor (much) less than for conductor  |  (1)\n7(c)  Its resistance decreases  |  (1)\nbecause (as temperature increases) $n$ increases OR there are more electrons /charge carriers.  |  (1)",
+    "why": "题干与原图一致未改；评分细则按原页补上各评分点的分值、下划线和公式排版，并把小问标签统一为 7(a)、7(b)、7(c)。"
+   }
+  },
+  "WPH_sb2_ch11_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3955,
+    "output": 2577,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch11_q05",
+    "question": "5\n(a) Define a simple harmonic motion. [2]\n\n(b) The graph shows the variation in water level displacement with time for the water in a harbour. The water level displacement varies with simple harmonic motion.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch11_q05_01.jpg\" alt=\"Image\" width=\"41%\" /></div>\n\n(i) Use the graph to calculate the amplitude and the time period of the variation in the water level displacement. [2]\n\n(ii) Show that the maximum rate of change of water level displacement is about $0.6\\,\\text{m hour}^{-1}$. [3]\n\n(iii) On a copy of the graph shown in part (b), sketch how the rate of change of water level displacement varies with time for the interval 0–30 hours. The variation in water level displacement with time has been drawn for you. You need not add any numerical values to the $y$-axis. [2]\n\n(Total for Question 5 = 9 marks)",
+    "scheme": "5(a)  Acceleration is:\n• (directly) proportional to displacement from equilibrium position  |  (1)\n• (always) acting towards the equilibrium position Or idea that acceleration is in the opposite direction to displacement  |  (1)\n[accept undisplaced point/fixed point/central point for equilibrium position]\nOr\nForce is:\n• (directly) proportional to displacement from equilibrium position  |  (1)\n• (always) acting towards the equilibrium position Or idea that force is a restoring force e.g. “in the opposite direction”  |  (1)\n[accept towards undisplaced point/fixed point/central point for equilibrium position]\n[An equation with symbols defined correctly is a valid response for both marks. e.g. $a \\propto -x$ or $F \\propto -x$]\n\n5(b)(i)  Amplitude = 2.3 m [allow ±0.1 m]  |  (1)\nTime period = 24 hours [allow ±0.5 hour]  |  (1)\n[24 hours = 86 400 s]\nExample of calculation\nAmplitude = (6.1 m – 1.5 m)/2 = 2.3 m\nPeriod = (48 hr – 0 hr)/2 = 24 hr\n\n5(b)(ii)  Use of $\\omega = \\dfrac{2\\pi}{T}$  |  (1)\nUse of $v = (-)A\\omega \\sin \\omega t$ [$v_{\\max} = \\omega A$]  |  (1)\n$v_{\\max} = 0.60\\,\\text{m hr}^{-1}$  |  (1)\nExample of calculation:\n$\\omega = \\dfrac{2\\pi}{T} = \\dfrac{2\\pi\\,\\text{rad}}{24\\,\\text{hr}} = 0.262\\,\\text{rad hr}^{-1}$\n$v_{\\max} = 0.262\\,\\text{rad hr}^{-1} \\times 2.3\\,\\text{m} = 0.602\\,\\text{m hr}^{-1}$\nOr\nAttempt to calculate gradient with a max $\\Delta t$ = 12 hours, and max $\\Delta x$ = 6 m  |  (1)\nRate of change of depth in range (0.54 – 0.66) $\\text{m hr}^{-1}$  |  (1)\nRate of change of depth in range (0.57 – 0.63) $\\text{m hr}^{-1}$  |  (1)\nExample of calculation\nRate of change of depth = $\\dfrac{(6.5 - 1.0)}{(11.0 - 1.5)} = 0.58$\n\n5(b)(iii)  Graph with correct shape [minus sine curve, at least 30 hours]  |  (1)\nSame time period as graph given, constant amplitude  |  (1)",
+    "why": "题干补上题号和(a)的分值[2];评分细则修复被打散的公式,并按原页改正振幅代入值(3.2 m 应为 2.3 m)和梯度算式(应为 (6.5−1.0)/(11.0−1.5));原页梯度结果 0.57 算错,5.5/9.5=0.579,改为 0.58。"
+   }
+  },
+  "WPH_sb2_ch04_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 950,
+    "output": 418,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch04_q04",
+    "question": "4 Which row in the table correctly shows how the charge on and voltage across a capacitor change over time as the capacitor discharges?\n\n| | Charge | Voltage |\n|---|---|---|\n| A | Increases exponentially | Increases exponentially |\n| B | Increases exponentially | Decreases exponentially |\n| C | Decreases exponentially | Increases exponentially |\n| D | Decreases exponentially | Decreases exponentially |\n\n[1]\n\n(Total for Question 4 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号 4 和分值 [1],并将 HTML 表格改为 Markdown 表格。"
+   }
+  },
+  "WPH_sb2_ch08_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6540,
+    "output": 2978,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch08_q07",
+    "question": "7 In 1961 Murray Gell-Mann predicted the existence of a new particle called an omega ($\\Omega$) minus. It was subsequently discovered in 1964.\nAt this time the quark model consisted of three particles, the properties of which are given in the table.\n\n| Quark | Charge | Predicted mass in MeV/$c^2$ |\n|---|---|---|\n| up (u) | $+\\frac{2}{3}$ | 4 |\n| down (d) | $-\\frac{1}{3}$ | 4 |\n| strange (s) | $-\\frac{1}{3}$ | 80 |\n\n(a) Explain what a charge of $+\\frac{2}{3}$ means. [1]\n(b) State the predicted mass of, and the charge on, an $\\bar{\\text{s}}$ particle. [2]\n(c) Convert 4 MeV/$c^2$ to kg. [3]\n(d) The event that led to the discovery of the omega minus particle can be summarised as follows. A negative kaon collided with a stationary proton and produced a positive kaon, a neutral kaon and the omega minus.\n(i) Kaons consist of either an up or down quark plus a strange quark. The omega minus consists of three strange quarks.\nCopy and complete the following table by ticking the appropriate boxes. [2]\n\n| | Meson | Baryon | Nucleon | Lepton |\n|---|---|---|---|---|\n| negative kaon | | | | |\n| omega minus | | | | |\n\n(ii) Write an equation using standard particle symbols to summarise this event. [2]\n(iii) The negative kaon consists of $\\bar{\\text{u}}\\text{s}$. Deduce the quark structure of two other kaons involved in this event. [2]\n(iv) The total mass of the three particles created after this event is larger than the total mass of the two particles before. Discuss the quantities that must be conserved in interactions between particles and use an appropriate conservation law to explain this increase in mass. [5]\n(Total for Question 7 = 17 marks)",
+    "scheme": "7(a)  2/3 that of a proton / $\\frac{2}{3} \\times 1.6 \\times 10^{-19}$ (C)  |  (1)\n7(b)  Mass = 80 MeV/$c^2$  |  (1)\ncharge = $+1/3$  |  (1)\n7(c)  Recognition M means $10^6$  |  (1)\nConvert eV to J or divide by $c^2$  |  (1)\neg $4 \\times 10^6$, $\\times 1.6 \\times 10^{-19}$ or $/9 \\times 10^{16}$\nAnswer $7.1 \\times 10^{-30}$ (kg)  |  (1)\n7(d)(i)  Kaon Meson  |  (1)\nOmega baryon  |  (1)\n7(d)(ii)  $\\text{K}^- + \\text{p}$  |  (1)\n$= \\text{K}^+ + \\text{K}^0 + \\Omega^-$  |  (1)\n[accept p or $\\text{p}^+$; do not accept K for $\\text{K}^0$; signs must be top right]\n7(d)(iii)  Kaon plus = $\\text{u}\\bar{\\text{s}}$  |  (1)\nKaon neutral = $\\text{d}\\bar{\\text{s}}$  |  (1)\n[both marks can be inferred if equation in d(ii) is fully written in quark combinations]\n7(d)(iv)  QWC i and iii – Spelling of technical terms must be correct and the answer must be organised in a logical sequence\nMomentum conserved  |  (1)\nCharge conserved  |  (1)\nEnergy / mass conserved  |  (1)\n$E = mc^2$  |  (1)\n$\\underline{\\text{Kinetic}}$ Energy (of kaon minus) is responsible  |  (1)\nMomentum of three particles after = momentum of kaon before  |  (1)\nTotal charge 0 / charge before and after is 0  |  (1)\nConservation of Baryon no, quark no, strangeness  |  (1)\n(allow only 1 mark max from these 3)\n5 max",
+    "why": "题干表格改为 Markdown 并整理换行;评分细则按原页重排、补回分值、改用题面小问标号并删去页脚杂项;原细则中性 K 介子写作「d s̄ or s d̄」,按本反应的夸克数与奇异数守恒只能是 d s̄,故删去 s d̄。"
+   }
+  },
+  "WPH_sb2_ch11_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3819,
+    "output": 1402,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch11_q07",
+    "question": "7 A bar magnet is suspended by a thread attached to a wooden support. The bar magnet hangs horizontally as shown and lines up with the Earth's magnetic field.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch11_q07_01.jpg\" alt=\"Image\" width=\"18%\" /></div>\n\n(a) State why the support should be made of wood and not steel. [1]\n\n(b) The magnet is rotated horizontally about its centre through approximately $20^{\\circ}$ from its equilibrium position. When it is released it oscillates in a horizontal plane about the string.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch11_q07_02.jpg\" alt=\"Image\" width=\"24%\" /></div>\n\nDescribe how you would measure the period of these oscillations as accurately as possible. [3]\n\n(c) You are told that these oscillations are lightly damped. State what you would observe if the oscillations were heavily damped. [1]\n\n(d) A large coil of wire is now placed vertically around the centre of the magnet.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch11_q07_03.jpg\" alt=\"Image\" width=\"33%\" /></div>\n\nWhen current is passed through the coil it produces a magnetic field **in the same direction** as the Earth's magnetic field. When the magnet is again rotated horizontally, it oscillates at an increased frequency.\n\n(i) A student thinks that the period $T$ of the oscillations is related to the current in the coil $I$ by\n\n$$\\frac{1}{T^{2}}=kI$$\n\nwhere $k$ is a constant.\n\nExplain why this suggests that a graph of $\\frac{1}{T^{2}}$ against $I$ will produce a straight line through the origin. [2]\n\n(ii) The student carries out an experiment to measure $T$ as $I$ is varied. He obtains the following data.\n\n| $I$/A | Mean $T$/s |\n|---|---|\n| 0 | 1.230 |\n| 1.00 | 0.827 |\n| 2.00 | 0.673 |\n| 3.00 | 0.581 |\n| 4.02 | 0.520 |\n| 5.01 | 0.475 |\n\nPlot a graph that would test the relationship:\n\n$$\\frac{1}{T^{2}}=kI$$\n\nDraw your own table to show any processed data. [5]\n\n(iii) The student's teacher suggests that the equation\n\n$$\\frac{1}{T^{2}}=kI+b$$\n\nis a better mathematical model for the data.\n\nExplain why his teacher is right. [2]\n\n(Total for Question 7 = 14 marks)",
+    "scheme": null,
+    "why": "补上题号 7 和 (c) 的分值 [1],将 (iii) 的 [2] 移到末句行末,恢复加粗文字,表格改为 Markdown,变量改用公式格式;无评分细则原页,scheme 为 null。"
+   }
+  },
+  "WPH_sb2_ch06_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 831,
+    "output": 448,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch06_q02",
+    "question": "2 Calculate the speed of electrons which have a kinetic energy of 3000 eV.\nA $7.39 \\times 10^{-14}\\,\\text{m}\\,\\text{s}^{-1}$\nB $2.30 \\times 10^{7}\\,\\text{m}\\,\\text{s}^{-1}$\nC $3.25 \\times 10^{7}\\,\\text{m}\\,\\text{s}^{-1}$\nD $1.05 \\times 10^{15}\\,\\text{m}\\,\\text{s}^{-1}$ [1]\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "题干开头补上题图印有的题号 2,其余内容与原图一致;选择题评分细则为 null。"
+   }
+  },
+  "WPH_j22_14_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1967,
+    "output": 860,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_j22_14_q03",
+    "question": "## Questions 3 and 4 refer to a collision between two trolleys.\n\nThe diagram shows the momentum of two trolleys, X and Y, before a collision. The mass of each trolley is 0.25 kg.\n\n<img src=\"imgWPH/fig/WPH_j22_14_q03_01.jpg\" alt=\"Image\" width=\"26%\" />\n\nThe two trolleys join together after the collision and move on with a velocity of $1 \\, \\text{m s}^{-1}$.\n\n<img src=\"imgWPH/fig/WPH_j22_14_q03_02.jpg\" alt=\"Image\" width=\"13%\" />\n\n3 Which of the following is the kinetic energy of trolley X before the collision?\n\nA 0.5 J\n\nB 1 J\n\nC 2 J\n\nD 4 J\n\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题号 3、标题句号和题末总分行,插图标签原样保留;选择题评分细则按规定写 null。"
+   }
+  },
+  "WPH_sb2_ch10_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 745,
+    "output": 420,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch10_q02",
+    "question": "2 One definition of the unified atomic mass unit has the value of 1 u as being equivalent to that of 1820 electrons. Using this definition, if an electron's mass is converted entirely into energy, how much energy would this be?\nA $7.91 \\times 10^{-6}$ eV\nB 0.513 MeV\nC 281 eV\nD 1 700 000 MeV [1]\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "按题图补上题号 2 和分值 [1]，并将选项 D 的数字分组改为 1 700 000。"
+   }
+  },
+  "WPH_j22_14_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1525,
+    "output": 421,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_j22_14_q05",
+    "question": "Questions 5 and 6 refer to a cathode ray tube.\n\nThe diagram shows some of the components in a cathode ray tube.\n\n<img src=\"imgWPH/fig/WPH_j22_14_q05_01.jpg\" alt=\"Image\" width=\"65%\" />\n\n5 Electrons are released from the heated metal filament.\n\nWhich of the following is the name of this process?\n\nA ionisation\n\nB photoelectric emission\n\nC relativistic effect\n\nD thermionic emission\n\n(Total for Question 5 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题末的总分行“(Total for Question 5 = 1 mark)”。"
+   }
+  },
+  "WPH_sb2_ch10_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2221,
+    "output": 845,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch10_q07",
+    "question": "7 You are planning an experiment to investigate the ability of gamma rays to penetrate lead. You are then going to analyse a set of data from such an experiment.\n\n(a) You have a source of radiation and a detector and counter. Describe briefly a simple experiment to confirm that the source emits gamma radiation. [3]\n\n(b) You are provided with sheets of lead and apparatus to support them safely between the source and the detector. The thickness of lead affects the count rate. Describe the measurements you would make to investigate this.\nYour description should include:\n\n• a variable you will control to make it a fair investigation\n\n• how you will make your results as accurate as possible\n\n• one safety precaution. [6]\n\n(c) For gamma rays passing through lead of thickness $x$, the count rate $A$ is given by:\n\n$A = A_0\\,e^{-\\mu x}$\n\nwhere $A_0$ is the count rate when there is no lead between source and detector, and $\\mu$ is a constant.\nExplain why a graph of $\\ln A$ against $x$ should be a straight line. [1]\n\n(d) The following data were obtained in such an investigation.\nThe background count was $40\\ \\text{minute}^{-1}$.\n\n| $x$/mm | Measured count rate/$\\text{minute}^{-1}$ |\n|---|---|\n| 0 | 1002 |\n| 6.30 | 739 |\n| 12.74 | 553 |\n| 19.04 | 394 |\n| 25.44 | 304 |\n| 31.74 | 232 |\n\nProcess the data as appropriate and then plot a suitable graph to show that these data are consistent with $A = A_0\\,e^{-\\mu x}$. [5]\n\n(e) Use your graph to determine a value for the constant $\\mu$. [2]\n\n(Total for Question 7 = 17 marks)",
+    "scheme": null,
+    "why": "补上题号 7 和 (d) 中缺失的「Process the data … plot a suitable graph …」整句,表格改为 Markdown,并整理公式与总分行;无评分细则原页,scheme 为 null。"
+   }
+  },
+  "WPH_sb2_ch05_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 788,
+    "output": 309,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch05_q02",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "WPH_sb2_ch07_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 474,
+    "output": 249,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch07_q06",
+    "question": "6 Explain the structure of linear particle accelerators and cyclotron accelerators, including the role of electric and magnetic fields in each. [6]\n\n(Total for Question 6 = 6 marks)",
+    "scheme": null,
+    "why": "按题图在题干开头补上题号 6,其余文字与分值无误;练习题无评分细则原页,故 scheme 为 null。"
+   }
+  },
+  "WPH_sb2_ch11_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 764,
+    "output": 293,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch11_q02",
+    "question": "2 If an oscillator is performing simple harmonic motion:\nA Its acceleration is proportional to its velocity and in the same direction.\nB Its acceleration is proportional to its displacement and in the opposite direction.\nC Its velocity is proportional to its displacement and in the same direction.\nD Its acceleration is inversely proportional to its displacement and in the opposite direction. [1]\n\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "按题图补上题号 2 和选项 D 末尾的分值 [1]。"
+   }
+  },
+  "WPH_o24_15_q10": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1989,
+    "output": 991,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_o24_15_q10",
+    "question": "## Questions 9 and 10 refer to the following information.\n\nThe graph shows how the force $F$ varies with time $t$ for an object performing simple harmonic motion.\n\n<img src=\"imgWPH/fig/WPH_o24_15_q10_01.jpg\" alt=\"Image\" width=\"31%\" />\n\nFour graphs of different quantities plotted against time, for the same period of time, are shown below.\n\nThe scale on the $x$-axis is the same for each graph.\n\n<img src=\"imgWPH/fig/WPH_o24_15_q10_02.jpg\" alt=\"Image\" width=\"21%\" />\n\nA\n\n<img src=\"imgWPH/fig/WPH_o24_15_q10_03.jpg\" alt=\"Image\" width=\"21%\" />\n\nB\n\n<img src=\"imgWPH/fig/WPH_o24_15_q10_04.jpg\" alt=\"Image\" width=\"21%\" />\n\nC\n\n<img src=\"imgWPH/fig/WPH_o24_15_q10_05.jpg\" alt=\"Image\" width=\"21%\" />\n\nD\n\n10 Which graph shows how the velocity of the object varies with $t$?\n\nA\n\nB\n\nC\n\nD\n\n(Total for Question 10 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上标题末尾的句号和题末的总分行，并将变量写成公式；选择题评分细则按要求写 null。"
+   }
+  },
+  "WPH_sb1_ch12_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5912,
+    "output": 817,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch12_q08",
+    "question": null,
+    "scheme": "8(a)  Use of potential divider formula with 40 Ω in numerator and 120 Ω in denominator  |  (1)\n$V = 3.0$ V  |  (1)\nOR ohm’s law to whole circuit to find current  (1)\n$V = IR$ applied to 40 Ω resistor  (1)\nExample of answer\n$\\text{p.d.} = 40 \\times 9.0 / (40 + 80)$\n$\\text{p.d.} = 3.0\\ \\text{V}$\n8(b)  QOWC\nWork must be clear and organised in a logical sequence\nResistance of parallel combination increases as temperature decreases  |  (1)\nTotal resistance of circuit increases  |  (1)\ne.m.f./p.d. remains constant therefore current decreases.  |  (1)",
+    "why": "题干与题图一致未改;评分细则补上 8(b) 标签和各评分点分值,整理公式排版,并删去总分行。"
+   }
+  },
+  "WPH_sb2_ch05_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 701,
+    "output": 274,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch05_q05",
+    "question": "5 Faraday's and Lenz's laws are summarised in the list of formulae as\n\n$$\\varepsilon=-\\frac{\\mathrm{d}(N\\Phi)}{\\mathrm{d}t}$$\n\n(a) State the meaning of the term $N\\Phi$. [2]\n\n(b) Explain the significance of the minus sign. [3]\n\n(Total for Question 5 = 5 marks)",
+    "scheme": null,
+    "why": "题干开头补上题号 5;本题为练习题,无评分细则原页,scheme 为 null。"
+   }
+  },
+  "WPH_sb2_ch03_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1361,
+    "output": 600,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch03_q07",
+    "question": "7 Two identical table tennis balls, M and N, are attached to non-conducting threads and suspended from a point P. The balls are each given the same positive charge and they hang as shown in the diagram. The mass of each ball is 2.7 g.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch03_q07_01.jpg\" alt=\"Image\" width=\"17%\" /></div>\n\n(a) Draw a free-body force diagram for ball M. Label your diagram with the names of the forces. [2]\n\n(b)(i) Show that the tension in one of the threads is about $3 \\times 10^{-2}$ N. [3]\n\n(ii) Show that the electrostatic force between the balls is about $2 \\times 10^{-2}$ N. [2]\n\n(iii) Calculate the charge on each ball. [3]\n\n(c) Explain what would have happened if the charge given to ball M was greater than the charge given to ball N. [2]\n\n(Total for Question 7 = 12 marks)",
+    "scheme": null,
+    "why": "补上题号 7 以及 (b)(i)、(ii)、(iii)、(c) 缺失的分值;无评分细则原页,scheme 为 null。"
+   }
+  },
+  "WPH_sb2_ch08_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 506,
+    "output": 249,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch08_q01",
+    "question": "1 Which of these is a force exchange particle?\nA photon\nB muon\nC kaon\nD meson [1]\n\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "题干开头补上题图印有的题号“1”。"
+   }
+  },
+  "WPH_sb2_ch01_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2963,
+    "output": 751,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch01_q05",
+    "question": "5 A spacecraft called Deep Space 1, mass 486 kg, uses an ‘ion-drive’ engine. This type of engine is designed to be used in deep space.\n\nThe following statement appeared in a website.\n\nThe ion propulsion system on Deep Space 1 expels 0.13 kg of xenon propellant each day. The xenon ions are expelled from the spacecraft at a speed of $30\\,\\text{km}\\,\\text{s}^{-1}$. The speed of the spacecraft is predicted to initially increase by about $8\\,\\text{m}\\,\\text{s}^{-1}$ each day.\n\nUse a calculation to comment on the prediction made in this statement. [4]\n\n(Total for Question 5 = 4 marks)",
+    "scheme": null,
+    "why": "题干开头补上题号 5;评分细则与原页一致,计算复核无误。"
+   }
+  },
+  "WPH_sb1_ch02_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3528,
+    "output": 1122,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch02_q08",
+    "question": null,
+    "scheme": "8(a)  Use the displacement-time graph to find the speed of the object at time $t = 4$ s.\nDraw a tangent (accuracy marked in final part) or state use gradient  |  (1)\nUse of speed = distance/time for values from graph (i.e. on gradient or curve)  |  (1)\nCorrect answer [$8.0 \\pm 0.5\\ \\mathrm{m\\,s^{-1}}$] [no ecf for values taken]  |  (1)\nPossible alternative – state or use $s = (u + v)t/2$ (1), correct substitution (1), correct answer (1) (speed from curve values then $\\times 2$ gains these 3 marks)\nExample of calculation\n$v = (32\\ \\mathrm{m} - 0\\ \\mathrm{m}) / (6.0\\ \\mathrm{s} - 2.0\\ \\mathrm{s})$\n$= 8.0\\ \\mathrm{m\\,s^{-1}}$\n8(b)  Calculate the acceleration.\nUse of $v = u + at$ with previous answer OR use of $s = ut + \\frac{1}{2}at^2$ with values from graph  |  (1)\nCorrect answer [$2\\ \\mathrm{m\\,s^{-2}}$] [allow ecf]  |  (1)\nExample of calculation\n$a = (v - u) / t$\n$= (8.0\\ \\mathrm{m\\,s^{-1}} - 0) / 4\\ \\mathrm{s}$\n$= 2\\ \\mathrm{m\\,s^{-2}}$",
+    "why": "题干与原图一致未改;评分细则按 WPH 格式重排评分点分值、公式改用 LaTeX,并删去小问合计行「Total for question」。"
+   }
+  },
+  "WPH_sb2_ch05_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 543,
+    "output": 310,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch05_q01",
+    "question": "1 Which of these is the correct SI unit for magnetic field strength?\nA Wb\nB weber-turns\nC T\nD Wb m$^{-3}$ [1]\n\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "补上题图中印有而当前题干缺少的题号 1，并按原图在 Wb 与 m⁻³ 之间加空格。"
+   }
+  },
+  "WPH_s25_15_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2370,
+    "output": 1100,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_s25_15_q09",
+    "question": "## Questions 9 and 10 refer to the following information.\n\nThe graph shows how the displacement varies with time for an object performing simple harmonic motion.\n\n<img src=\"imgWPH/fig/WPH_s25_15_q09_01.jpg\" alt=\"Image\" width=\"29%\" />\n\nFour graphs of a quantity plotted against time, for the same period of time, are shown below.\n\n<img src=\"imgWPH/fig/WPH_s25_15_q09_02.jpg\" alt=\"Image\" width=\"27%\" />\n\n**A**\n\n<img src=\"imgWPH/fig/WPH_s25_15_q09_03.jpg\" alt=\"Image\" width=\"27%\" />\n\n**B**\n\n<img src=\"imgWPH/fig/WPH_s25_15_q09_04.jpg\" alt=\"Image\" width=\"27%\" />\n\n**C**\n\n<img src=\"imgWPH/fig/WPH_s25_15_q09_05.jpg\" alt=\"Image\" width=\"27%\" />\n\n**D**\n\n9 Which graph shows how the velocity of the object varies with time?\n\nA \n\nB \n\nC \n\nD \n\n(Total for Question 9 = 1 mark)",
+    "scheme": null,
+    "why": "补上引导语标题末尾的句号和题末总分行，并删去混入题干的坐标轴标签“Displacement”。"
+   }
+  },
+  "WPH_sb2_ch09_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 828,
+    "output": 1102,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch09_q03",
+    "question": "3 The molar mass of oxygen molecules is 16 g. Assuming oxygen behaves as an ideal gas, what is the root-mean-square speed of oxygen molecules in a sample kept at $15\\,{}^{\\circ}\\mathrm{C}$?\nA $21\\,\\mathrm{m\\,s^{-1}}$\nB $150\\,\\mathrm{m\\,s^{-1}}$\nC $670\\,\\mathrm{m\\,s^{-1}}$\nD $440\\,000\\,\\mathrm{m\\,s^{-1}}$ [1]\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号 3;另外原题疑有错误:氧分子(O₂)的摩尔质量应为 32 g 而非 16 g,但按 32 g 算得约 470 m s⁻¹,不在选项中(选项 C 的 670 m s⁻¹ 按 16 g 算出),无法确定应如何改正,故保留原文。"
+   }
+  },
+  "WPH_sb2_ch02_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 603,
+    "output": 337,
+    "write": 3732,
+    "read": 0
+   },
+   "answer": {
+    "id": "WPH_sb2_ch02_q01",
+    "question": "1 Which of the following is **not** a correct unit for angular velocity?\n\nA $\\text{rad}\\,\\text{min}^{-1}$\n\nB degrees per minute\n\nC $\\text{rad}\\,\\text{s}$\n\nD $^{\\circ}\\,\\text{s}^{-1}$ [1]\n\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "补上题图中的题号 1 和 not 的加粗,并统一各选项单位的排版。"
+   }
+  },
+  "WPH_sb2_ch03_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1007,
+    "output": 446,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch03_q05",
+    "question": "5 Which row in the table correctly shows the properties of both uniform and radial electric fields?\n\n| | Uniform fields | Radial fields |\n|---|---|---|\n| A | Field lines + to – | Equipotentials equally spaced |\n| B | Field lines + to – | Field lines equally spaced |\n| C | Field lines equally spaced | Equipotentials equally spaced |\n| D | Equipotentials equally spaced | Field lines + to – |\n\n[1]\n\n(Total for Question 5 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号 5、选项字母 A–D 和分值 [1]，并将 HTML 表格改为 Markdown 表格。"
+   }
+  },
+  "WPH_j21_12_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1986,
+    "output": 553,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_j21_12_q06",
+    "question": "Questions 5 and 6 refer to the following information.\n\nThe diagram shows a circuit used to determine the internal resistance $r$ and e.m.f. $\\varepsilon$ of a cell.\n\n<img src=\"imgWPH/fig/WPH_j21_12_q06_01.jpg\" alt=\"Image\" width=\"51%\" />\n\n6 The resistance of the variable resistor is $R$.\n\nWhich of the following gives the current in the cell?\n\nA $\\frac{\\varepsilon}{R}$\n\nB $\\frac{\\varepsilon}{r}$\n\nC $\\frac{\\varepsilon}{(R+r)}$\n\nD $\\frac{\\varepsilon}{(R-r)}$\n\n(Total for Question 6 = 1 mark)",
+    "scheme": null,
+    "why": "补上题末遗漏的「(Total for Question 6 = 1 mark)」,并将变量 r、R 写成公式;评分细则为选择题,按要求不重写。"
+   }
+  },
+  "WPH_sb1_ch05_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 8526,
+    "output": 2837,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch05_q09",
+    "question": null,
+    "scheme": "9(a)(i)  Upthrust/$U$\nWeight/$W$/$mg$/gravitational force/force due to gravity\n(Viscous) drag/fluid resistance/friction/$F$/$D$/$V$\n(3 correct = 2 marks, 2 correct = 1 mark. All arrows must touch the dot and straight, vertical lines required, no curving around dot, arrows can be of any length)  |  (2)\nExample diagrams:\n• Upward line from the dot labelled 'Drag' and 'Upthrust' (two arrowheads), downward arrow from the dot labelled 'weight': 2 marks\n• Two separate upward arrows labelled '$U$' and '$F$', drawn to either side above the dot and not touching it, downward arrow from the dot labelled '$W$': 0 marks\n• Upward arrow from the dot labelled 'upthrust + Drag', downward arrow labelled 'weight': 2 marks\n• Upward arrow from the dot labelled 'Upthrust', downward arrow labelled 'Weight − drag': 2 marks\n• Upward arrow from the dot labelled 'Upthrust', downward arrow labelled 'Weight': 1 mark\n9(a)(ii)  (QWC – Work must be clear and organised in a logical manner using technical wording where appropriate)\nInitially viscous drag = 0 OR viscous drag is very small OR resultant force is downwards OR $W > U$ OR $W > U + D$  |  (1)\nViscous drag increases  |  (1)\n(Until) forces balanced OR resultant/net force zero OR forces in equilibrium  |  (1)\n(Therefore) no $\\underline{\\text{acceleration}}$  |  (1)\n(To gain all 4 marks, any letters used to indicate forces must be defined in either parts (a)(i) or (a)(ii)).\n9(a)(iii)  $W = U + D$ (allow ecf from diagram in part (a)(i))  |  (1)\n9(b)(i)  Use of mass = density × volume  |  (1)\nUpthrust $= 2.1 \\times 10^{-5}$ (N)  |  (1)\nExample of calculation\nMass $= 1.0 \\times 10^{3}\\ \\text{kg m}^{-3} \\times 2.1 \\times 10^{-9}\\ \\text{m}^{3}$\n$= 2.1 \\times 10^{-6}\\ \\text{kg}$\nUpthrust $= 2.1 \\times 10^{-6}\\ \\text{kg} \\times 9.81\\ \\text{N kg}^{-1}$\n$= 2.1 \\times 10^{-5}\\ \\text{N}$\n9(b)(ii)  State or use viscous drag $= W - U$ ($F = 3.6 \\times 10^{-5}$ N)  |  (1)\nUse of $F = 6\\pi\\eta rv$  |  (1)\nSpeed $= 2.0\\ \\text{m s}^{-1}$ (ecf from (b)(i))  |  (1)\nExample of calculation\n$F = 5.7 \\times 10^{-5}\\ \\text{N} - 2.1 \\times 10^{-5}\\ \\text{N} = 3.6 \\times 10^{-5}\\ \\text{N}$\n$v = \\dfrac{3.6 \\times 10^{-5}\\ \\text{N}}{6\\pi\\eta r}$\n$= \\dfrac{3.6 \\times 10^{-5}\\ \\text{N}}{6 \\times \\pi \\times 1.2 \\times 10^{-3}\\ \\text{Pa s} \\times 8 \\times 10^{-4}\\ \\text{m}}$\n$= 2.0\\ \\text{m s}^{-1}$\n9(c)  larger particles have higher terminal/maximum/average velocity OR smaller particles reach terminal velocity quicker  |  (1)\nMAX 2\nViscous drag varies in proportion to radius (or area in proportion to radius squared)  |  (1)\nbut weight varies in proportion to radius cubed  |  (1)\n(terminal) velocity proportional to radius squared  |  (1)",
+    "why": "题干无误未改;评分细则补回 (a)(i) 的分值与示例图说明、(b)(ii) 缺失的算式(原页算式字形模糊,半径按直径 $1.6\\times10^{-3}$ m 的一半取 $8\\times10^{-4}$ m,代入得 2.0 m s⁻¹),删去混入的多余数字并整理分值位置与公式。"
+   }
+  },
+  "WPH_sb2_ch09_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1567,
+    "output": 713,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch09_q07",
+    "question": "7 A student wants to determine the specific heat capacity of aluminium. He heats a block of aluminium by supplying electrical energy to a heater that is inserted into the block as shown.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch09_q07_01.jpg\" alt=\"Image\" width=\"23%\" /></div>\n\n(a) Draw the electrical circuit he should use. [1]\n\n(b) He writes the following plan:\n\nMeasure the temperature of the block at the start\n\nTurn on the electric current\n\nDetermine the energy flowing for a certain time\n\nTurn off the current and measure the temperature\n\nThis will give me the specific heat capacity if I divide the total energy by the mass and temperature rise\n\nWrite an improved plan that includes details of the method to be used and any precautions needed to produce an accurate value for the specific heat capacity of aluminium. [6]\n\n(Total for Question 7 = 7 marks)",
+    "scheme": null,
+    "why": "补上开头的题号 7，删去代表笔记本装订圈的装饰性波浪线；本题为练习题，没有评分细则原页。"
+   }
+  },
+  "WPH_sb2_ch08_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 980,
+    "output": 447,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch08_q04",
+    "question": "4 'Positron' is the name for an anti-electron. The properties of the positron are:\n\n| | Mass/kg | Lepton number | Charge |\n|---|---|---|---|\n| A | $-9.11 \\times 10^{-31}$ | $0$ | $-1$ |\n| B | $-9.11 \\times 10^{-31}$ | $+1$ | $+1$ |\n| C | $9.11 \\times 10^{-31}$ | $0$ | $-1$ |\n| D | $9.11 \\times 10^{-31}$ | $-1$ | $+1$ |\n\n[1]\n\n(Total for Question 4 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号和选项字母 A–D，并将 HTML 表格改为 Markdown 表格。"
+   }
+  },
+  "WPH_sb1_ch12_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4249,
+    "output": 744,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch12_q06",
+    "question": null,
+    "scheme": "6(a)  Current in A is $\\underline{\\text{equal to}}$ current in B  |  (1)\np.d. across A is $\\underline{\\text{less than}}$ p.d. across B  |  (1)\nResistance of A is $\\underline{\\text{less than}}$ the resistance of lamp B  |  (1)\n6(b)  Resistors in parallel have same p.d.  |  (1)\nIdentifies $P = V^2/R$ OR $P = VI$ and $I_A > I_B$  |  (1)\nUses this equation to state $P_A > P_B$\nOR bulb A brighter than bulb B. Consequent on 2nd marking point  |  (1)",
+    "why": "评分细则对照原页整理格式:分值改为行末标记,补上下划线强调与公式排版,删去多余的“Total for question”,“p.d”补为“p.d.”;题干与原图一致,未改。"
+   }
+  },
+  "WPH_sb2_ch06_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3968,
+    "output": 1489,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch06_q06",
+    "question": "6 In an experiment to investigate the structure of the atom, $\\alpha$-particles are fired at a thin metal foil, which causes the $\\alpha$-particles to scatter.\n\n(a) (i) State the direction in which the number of $\\alpha$-particles detected will be a maximum. [1]\n\n(ii) State what this suggests about the structure of the atoms in the metal foil. [1]\n\n(b) Some $\\alpha$-particles are scattered through $180^{\\circ}$.\nState what this suggests about the structure of the atoms in the metal foil. [2]\n\n(c) The diagram shows the path of an $\\alpha$-particle passing near to a single nucleus in the metal foil.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch06_q06_01.jpg\" alt=\"Image\" width=\"37%\" /></div>\n\n(i) Name the force that causes the deflection of the $\\alpha$-particle. [1]\n\n(ii) On a copy of the diagram, draw an arrow to show the direction of the force acting on the $\\alpha$-particle at the point where the force is a maximum. Label the force F. [2]\n\n(iii) The foil is replaced by a metal which has greater proton number.\n\nDraw the path of an $\\alpha$-particle that has the same initial starting point and velocity as the one which is drawn in the diagram. [2]\n\n(Total for Question 6 = 9 marks)",
+    "scheme": "6(a)(i)  Straight through, zero deflection, direction fired in.\n(Do not accept 'through' or ‘directly behind’ on its own)  |  (1)\n6(a)(ii)  (Atom consists) mainly/mostly of $\\underline{\\text{empty space}}$\nOr\nVolume of atom very much greater than volume of nucleus.  |  (1)\n(do not credit if part of a list)\n6(b)  Most of the mass is in the nucleus/centre  |  (1)\n[it is not enough to say that the nucleus is dense/concentrated. Looking for idea that nearly all of the atom's mass is in the nucleus]\nNucleus/centre is $\\underline{\\text{charged}}$  |  (1)\n[ignore references to the charge being positive. Just saying the nucleus is positive does not get the mark.]\n6(c)(i)  Electrostatic/electromagnetic/electric/coulomb  |  (1)\n6(c)(ii)  Arrow starting on the path at closest point to the nucleus  |  (1)\nArrow pointing radially away from nucleus  |  (1)\n(correct direction starting on the nucleus scores 2nd mark only)\n6(c)(iii)  Deflection starts earlier  |  (1)\nFinal deflection is greater  |  (1)\n(paths should diverge)",
+    "why": "题干补上题号 6 和 (c)(i) 漏掉的分值 [1];评分细则删去 (c)(i) 答案前多余的字母 E,恢复 empty space 与 charged 的下划线,并修正 2nd 的写法。"
+   }
+  },
+  "WPH_sb2_ch04_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3829,
+    "output": 1663,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch04_q07",
+    "question": "7 A designer needs a circuit that will cause a delay in switching off the interior light in a car after the door is shut.\n\nShe uses a circuit with a resistor and a capacitor. She knows that the time constant $T$ is given by:\n\n$$T = RC$$\n\nwhere $R$ is the resistance in ohms and $C$ is the capacitance in farads.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch04_q07_01.jpg\" alt=\"Image\" width=\"40%\" /></div>\n\nWith the switch in position X, the capacitor is charged to 12 V. When the switch is moved to position Y, the capacitor discharges through the resistor and the potential difference (p.d.) across the resistor falls steadily from 12 V.\n\n(a) (i) Calculate a theoretical value for the time constant for this circuit. [1]\n\n(ii) What is the significance of the time constant for such a discharge? [1]\n\n(b) The designer decides to check the theoretical value for the time constant $T$ using a stopwatch, with a precision of 0.01 s.\n\n(i) State why the voltmeter needs to have a high resistance. [1]\n\n(ii) State why a stopwatch is suitable for measuring the time in this context. [1]\n\n(iii) State what she should do to make her value for $T$ as reliable as possible. [1]\n\n(c) For a capacitor discharging through a resistor, the potential difference $V$ across the resistor at time $t$ is given by\n\n$$V = V_0\\,\\mathrm{e}^{-t/RC}$$\n\nExplain why a graph of $\\ln V$ against $t$ should be a straight line. [2]\n\n(d) The designer uses the circuit to obtain the following data.\n\n| $t$/s | $V$/V | |\n|---|---|---|\n| 0 | 12.00 | |\n| 5 | 9.41 | |\n| 10 | 7.16 | |\n| 15 | 5.49 | |\n| 20 | 4.55 | |\n| 25 | 3.49 | |\n| 30 | 2.68 | |\n| 35 | 2.04 | |\n\nPlot a graph to show that these data are consistent with $V = V_0\\,\\mathrm{e}^{-t/RC}$.\n\nUse the extra column in a table like that above for your processed data. [4]\n\n(e) (i) Use your graph to determine another value for the time constant. [2]\n\n(ii) Calculate the percentage difference between your value from the graph and the theoretical value from (a) (i). [1]\n\n(f) (i) Use your graph to determine how long it takes for the p.d. to decrease to 5.0 V.\nAdd to your graph to show how you did this. [2]\n\n(ii) The designer wants the p.d. to decrease to 5 V in about 12 s.\nChoose the value of $R$ she should use. [1]\n\nA 47 kΩ\n\nB 100 kΩ\n\nC 150 kΩ\n\nD 330 kΩ\n\n(Total for Question 7 = 17 marks)",
+    "scheme": null,
+    "why": "补上题号 7,表格改为 Markdown,变量加公式格式;原卷 (e)(i)“for time constant”漏了冠词,按文意改为“for the time constant”。"
+   }
+  },
+  "WPH_sb2_ch10_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1114,
+    "output": 489,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch10_q05",
+    "question": "5 All living organisms contain $^{12}$C and radioactive $^{14}$C. The concentration of $^{14}$C in the organism is maintained while the organism is alive, but starts to fall once death has occurred.\n\n(a) The count rate obtained from wood from an old Viking ship is $14.7\\,\\text{min}^{-1}$ per gram of wood, after being corrected for background radiation. The corrected count rate from similar living wood is $16.5\\,\\text{min}^{-1}$ per gram of wood.\nCalculate the age of the ship in years.\n$^{14}$C has a half-life of 5700 years. [4]\n\n(b) The concentration of $^{14}$C in living organisms might have been greater in the past.\nExplain how this would affect the age that you have calculated. [2]\n\n(Total for Question 5 = 6 marks)",
+    "scheme": null,
+    "why": "题干补上开头的题号 5，并整理公式与换行；本题没有评分细则原页，scheme 为 null。"
+   }
+  },
+  "WPH_j26_15a_q10": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1692,
+    "output": 493,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_j26_15a_q10",
+    "question": null,
+    "scheme": null,
+    "why": "无(题干与原图一致;答案 C 经核对正确,a 为正弦时 v 为负余弦;当前评分细则末尾两行疑为串题杂字,按选择题规定 scheme 写 null)"
+   }
+  },
+  "WPH_sb2_ch11_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 591,
+    "output": 230,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch11_q01",
+    "question": "1 What is the length of a simple pendulum that has a time period of 1.24 s on Earth?\nA 0.00397 m\nB 0.308 m\nC 0.382 m\nD 2.4 m [1]\n\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "题干开头补上题图中印有的题号「1」,其余内容与原图一致。"
+   }
+  },
+  "WPH_sb1_ch03_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5609,
+    "output": 2711,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch03_q05",
+    "question": "5 The photograph shows a wind turbine. Kinetic energy of the wind is transferred to electrical energy as the turbine blades rotate.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb1_ch03_q05_01.jpg\" alt=\"Image\" width=\"30%\" /></div>\n\n(a) Explain why we can say that the wind is doing work on the blades. [2]\n\n(b) The area swept out by one blade, as it turns through $360^{\\circ}$, is $6000\\,\\text{m}^2$. Wind at a speed of $9\\,\\text{m}\\,\\text{s}^{-1}$ passes the turbine.\n\n(i) Show that the volume of air passing through this area in 5 seconds is about $300\\,000\\,\\text{m}^3$. [2]\n\n(ii) Calculate the mass of this air.\nDensity of air $= 1.2\\,\\text{kg}\\,\\text{m}^{-3}$ [2]\n\n(iii) Calculate the kinetic energy of this mass of air. [2]\n\n(iv) Betz's law states that a turbine cannot usefully transfer more than 59% of the kinetic energy of the wind.\nUse this law to find the maximum output of the wind turbine. [2]\n\n(c) Suggest a reason why it is not possible to usefully transfer 100% of the kinetic energy of the wind. [1]\n\n(d) Suggest the limitations of using wind turbines to provide power. [2]\n\n(Total for Question 5 = 13 marks)",
+    "scheme": "5(a)  Wind exerts a force/push(on the blades)  |  (1)\nblades move (through a distance in the direction of the force)  |  (1)\nOr\nEnergy is transferred  |  (1)\nFrom kinetic energy of wind to (KE of ) the blades  |  (1)\n5(b)(i)  Use of volume = area x length  |  (1)\nVolume = 270 000 ($\\text{m}^3$)  |  (1)\nExample of calculation\nVolume per second $= 6\\,000\\,\\text{m}^2 \\times 9\\,\\text{m}\\,\\text{s}^{-1} = 54\\,000\\,\\text{m}^3\\,\\text{s}^{-1}$\nTotal volume in 5 seconds $= 54\\,000\\,\\text{m}^3\\,\\text{s}^{-1} \\times 5\\,\\text{s} = 270\\,000\\,(\\text{m}^3)$\n5(b)(ii)  Use of mass = density x volume  |  (1)\nMass = 324 000 kg (ecf)  |  (1)\nExample of calculation\nMass $= 1.2\\,\\text{kg}\\,\\text{m}^{-3} \\times 270\\,000\\,\\text{m}^3 = 324\\,000\\,\\text{kg}$\n5(b)(iii)  Use of $E_k = \\frac{1}{2}mv^2$  |  (1)\n$E_k = 1.3 \\times 10^7\\,\\text{J}$ (ecf)  |  (1)\nExample of calculation\n$E_k = \\frac{1}{2} \\times 324\\,000\\,\\text{kg} \\times (9\\,\\text{m}\\,\\text{s}^{-1})^2 = 13\\,122\\,000\\,\\text{J}$\n5(b)(iv)  Use of either\nEnergy from wind over 5 second period = 59 % x $E_k$\nOr\nKE divided by 5(s)  |  (1)\nPower = 1.5 MW  |  (1)\n[Range of correct answers 1.5 MW to 1.8MW]\nExample of calculation\nEnergy from the wind in 5 seconds $= 0.59 \\times 13\\,122\\,000\\,\\text{J} = 7\\,741\\,980\\,\\text{J}$\nPower = energy/second $= 7\\,741\\,980\\,\\text{J} / 5\\,\\text{s} = 1.548\\,\\text{MW}$\n5(c)  Would need to stop wind entirely/Wind or air still moving/Wind or air still has KE/Not all the air hits the blades  |  (1)\n5(d)  Max 2\n• Wind doesn’t always blow/if there is no wind they don’t work/ wind speeds are variable/ need minimum amount of wind to generate the electricity/need a large amount of wind/can’t be used in very high winds  |  (1)\n• Only 59 % max efficiency  |  (1)\n• Low power output/Need a lot of turbines/ Need a lot of space  |  (1)",
+    "why": "题干补上题号和 (b)(iii) 漏掉的 [2];评分细则修正 (b)(ii) 标号、删去末尾串入的乱码,并改正原页两处错误:每秒体积算式的单位原作 9 m、54 000 m³,应为 9 m s⁻¹、54 000 m³ s⁻¹;(b)(iv) 原作 0.59 × 13 100 000 J,按结果 7 741 980 J 及 (b)(iii) 应为 13 122 000 J。"
+   }
+  },
+  "WPH_sb2_ch01_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 823,
+    "output": 403,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch01_q04",
+    "question": "4 In an experiment to accelerate a trolley along a runway, a light gate measured the time the trolley took to pass through it. There were five repeats of the same acceleration test and it took the following readings:\n\n0.87 s, 0.89 s, 0.65 s, 0.76 s, 0.77 s\n\nWhich of these is the correct percentage error for this set of time readings?\n\nA 0.12%\n\nB 0.15%\n\nC 15%\n\nD 30% [1]\n\n(Total for Question 4 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号 4 和题图中的分值 [1]。"
+   }
+  },
+  "WPH_s26_11a_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1865,
+    "output": 685,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_s26_11a_q05",
+    "question": "Questions 5 and 6 refer to the following information.\n\nThe graph shows how force varies with extension for a spring.\n\n<img src=\"imgWPH/fig/WPH_s26_11a_q05_01.jpg\" alt=\"Image\" width=\"34%\" />\n\n5 Which of the following gives the stiffness of the spring?\n\nA  $5\\,\\text{N} \\times 4\\,\\text{m}$\n\nB  $\\dfrac{5\\,\\text{N}}{4\\,\\text{m}}$\n\nC  $\\dfrac{4\\,\\text{m}}{5\\,\\text{N}}$\n\nD  $0.5 \\times 5\\,\\text{N} \\times 4\\,\\text{m}$\n\n(Total for Question 5 = 1 mark)",
+    "scheme": null,
+    "why": "补上题末遗漏的 (Total for Question 5 = 1 mark),单位改为正体;选择题评分细则按规定写 null。"
+   }
+  },
+  "WPH_sb2_ch03_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 607,
+    "output": 426,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch03_q04",
+    "question": "4 The force between two protons held 1 nm apart is:\n\nA $2.6 \\times 10^{-20}$ N\nB $2.3 \\times 10^{-19}$ N\nC $2.3 \\times 10^{-10}$ N\nD $1.44 \\times 10^{9}$ N [1]\n\n(Total for Question 4 = 1 mark)",
+    "scheme": null,
+    "why": "按题图在题干开头补上题号 4。"
+   }
+  },
+  "WPH_sb2_ch12_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 676,
+    "output": 270,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch12_q01",
+    "question": "1 Which statement is correct?\nA Gravitational field strength is a scalar quantity.\nB Electrostatic field strength is a scalar quantity.\nC Gravitational and electrostatic forces both follow an inverse square law.\nD Gravitational and electrostatic forces are both contact forces. [1]\n\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "补上题图中印有而当前题干缺失的题号 1。"
+   }
+  },
+  "WPH_o20_15_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2039,
+    "output": 658,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_o20_15_q07",
+    "question": "## Questions 6 and 7 both relate to an experiment carried out by a student to investigate the absorption of gamma radiation by lead.\n\nThe student used a GM-tube to measure the background count for 10 minutes. She then used the apparatus below to measure the count for 2 minutes for different thicknesses of lead.\n\n<img src=\"imgWPH/fig/WPH_o20_15_q07_01.jpg\" alt=\"Image\" width=\"55%\" />\n\n7 The student discovered that a thickness of 1.0 cm of lead reduced the corrected count rate to 50% of its initial value with no lead.\n\nWhich of the following statements is correct?\n\nA A thickness of 0.5 cm would reduce the corrected count rate to 75% of its initial value.\n\nB A thickness of 0.5 cm would reduce the corrected count rate to 25% of its initial value.\n\nC A thickness of 2.0 cm would reduce the corrected count rate to 25% of its initial value.\n\nD A thickness of 2.0 cm would reduce the corrected count rate to zero.\n\n(Total for Question 7 = 1 mark)",
+    "scheme": null,
+    "why": "补上选项 A 缺失的字母标记和标题末尾的句号;本题为选择题,评分细则按要求写 null。"
+   }
+  },
+  "WPH_sb2_ch12_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 868,
+    "output": 350,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch12_q04",
+    "question": "4 Which of the following expressions correctly gives the distance, $R$, from a mass, $M$, where its gravitational potential will equal $V$?\n\nA $R = -GMV_{grav}$\n\nB $R = -\\dfrac{GM}{V_{grav}}$\n\nC $R = -\\dfrac{M}{GV_{grav}}$\n\nD $R = -\\dfrac{G}{MV_{grav}}$ [1]\n\n(Total for Question 4 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号，删去重复的 D 项公式行，并将 D 项分母改为原图的 $MV_{grav}$，分值 [1] 移至 D 项行末。"
+   }
+  },
+  "WPH_s24_14_q10": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1675,
+    "output": 171,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_s24_14_q10",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "WPH_sb2_ch09_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3607,
+    "output": 1289,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch09_q05",
+    "question": null,
+    "scheme": "5(a)  Any two from: (max 2)\nAir behaves as an ideal gas  |  (1)\nTemperature (in the lungs) stays constant  |  (1)\nImplication of no change in mass of gas  |  (1)\n5(b)(i)  Use of $\\rho = m/V$  |  (1)\nCorrect answer ($1.3 \\times 10^{-4}\\ \\text{kg s}^{-1}$)  |  (1)\nExample of calculation:\n$m = V\\rho = 2.5 \\times 10^{-4}\\ \\text{m}^3 \\times 1.2\\ \\text{kg m}^{-3} = 3 \\times 10^{-4}\\ \\text{kg}$\n$\\dfrac{\\Delta m}{\\Delta t} = 3 \\times 10^{-4}\\ \\text{kg} \\times \\dfrac{25}{60\\ \\text{s}} = 1.25 \\times 10^{-4}\\ \\text{kg s}^{-1}$\n5(b)(ii)  Use of $\\Delta E = mc\\Delta\\theta$  |  (1)\nCorrect answer (2.2 W) ecf  |  (1)\nExample of calculation:\n$P = 1.25 \\times 10^{-4}\\ \\text{kg s}^{-1} \\times 1000\\ \\text{J kg}^{-1}\\,\\text{K}^{-1} \\times (37.6 - 20.0)\\ \\text{K} = 2.2\\ \\text{W}$",
+    "why": "题干与题图一致未改;评分细则按原页修复了被打散的公式、分式与上下标,并将「max 2」移到 (a) 的说明行。"
+   }
+  },
+  "WPH_sb2_ch08_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5975,
+    "output": 880,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch08_q06",
+    "question": "6 The diagram shows tracks produced by charged particles in a bubble chamber.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch08_q06_01.jpg\" alt=\"Image\" width=\"22%\" /></div>\n\nAt X, an incoming charged particle interacts with a stationary proton to produce a neutral lambda particle and a neutral kaon particle. Both these particles later decay into other particles.\nWith reference to the diagram, explain the evidence provided for this event. [4]\n\n(Total for Question 6 = 4 marks)",
+    "scheme": "6  (QWC – Work must be clear and organised in a logical manner using technical wording where appropriate)\n(After X) no tracks / track ceases (at X) / tracks can’t be seen (after X)  |  (1)\n[allow lines for tracks]\n(so) uncharged/neutral particles produced\nOR only charged particles give tracks.  |  (1)\nAt least one of the correct further events identified. [i.e. at the ‘V’ points]\n[in words or on diagram]  |  (1)\nBoth of the correct further events identified.  |  (1)",
+    "why": "题干补上题号 6；评分细则按原页整理各评分点的分值格式，并删去混入的页脚文字。"
+   }
+  },
+  "WPH_sb2_ch10_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2437,
+    "output": 1410,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch10_q06",
+    "question": "6 Fission and fusion are both nuclear processes that release energy. About 20% of the UK's energy need is currently provided by the controlled fission of uranium. Intensive research continues to capture the energy released from the fusion of hydrogen.\n\n(a) (i) Fission of uranium-235 takes place after the absorption of a thermal neutron.\nAssume such neutrons behave as an ideal gas at a temperature of 310 K.\nShow that the square root of the mean square speed of the neutrons is about $3000\\,\\text{m s}^{-1}$.\nmass of neutron = 1.0087 u [3]\n\n(ii) Complete the equation for the fission of uranium-235. [2]\n\n$${}^{235}_{92}\\text{U} + {}^{1}_{0}\\text{n} \\rightarrow {}^{\\ldots}_{92}\\text{U} \\rightarrow {}^{138}_{\\ldots}\\text{Cs} + {}^{96}_{37}\\text{Rb} + \\ldots\\,{}^{1}_{0}\\text{n}$$\n\n(iii) Calculate the energy released in a single fission. Then determine the rate of fission necessary to maintain a power output of 2.5 GW.\n\n| | Mass/u |\n|---|---|\n| ${}^{235}\\text{U}$ | 235.0439 |\n| ${}^{138}\\text{Cs}$ | 137.9110 |\n| ${}^{96}\\text{Rb}$ | 95.9343 |\n\n[4]\n\n(b) *(i) State the conditions for fusion and go on to explain why it has proved difficult to maintain a sustainable reaction in a practical fusion reactor. [4]\n\n(ii) The nuclear reaction below represents the fusion of two deuterium nuclei.\nComplete the equation and identify particle X. [1]\n\n$${}^{2}_{1}\\text{D} + {}^{2}_{1}\\text{D} \\rightarrow {}^{3}_{1}\\text{H} + {}^{\\ldots}_{\\ldots}\\text{X}$$\n\n(iii) Despite the difficulties, the search for a practical fusion reactor continues.\nState $\\textbf{two}$ advantages that fusion power might have compared to fission power. [2]\n\n(Total for Question 6 = 16 marks)",
+    "scheme": null,
+    "why": "补上题号 6,修正两个核反应方程中乱码及缺失的上下标和空位,将表格改为 Markdown 格式,并保留 two 的加粗;无评分细则原页,评分细则不改。"
+   }
+  },
+  "WPH_sb1_ch10_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3796,
+    "output": 1265,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch10_q07",
+    "question": null,
+    "scheme": "7(a)  $\\underline{\\text{Photon}}$ energy is too small / less than work function  |  (1)\n( do not credit the frequency is less than the threshold frequency or\nelectrons have not been given enough energy)\n7(b)  Method 1: Use of intercept x-axis\nUse of $E = hf$ with $\\underline{f = 10 \\times 10^{14}\\ \\text{Hz}}$  |  (1)\nDivide by $1.6 \\times 10^{-19}$ to convert to eV (this mark can be scored even if\nwrong frequency used )  |  (1)\n$\\Phi = 4.1$ (eV)  |  (1)\nUnit given on paper so no ue and ignore reference to J\nOR\nMethod 2: Use of Photoelectric Equation\nUse of $hf = \\Phi + E_{\\text{max}}$ with any pair of values  |  (1)\nDivide by $1.6 \\times 10^{-19}$ to convert to eV  |  (1)\n$\\Phi = 4.1 - 4.5$ (eV)  |  (1)\nUnit given on paper so no ue and ignore reference to J\n(max 3)\n7(c)  Gradient of graph is Planck’s constant/$e$  |  (1)\n(accept just Planck’s constant)\n7(d)  Graph parallel to original graph  |  (1)\ncutting X axis with a value less than 10  |  (1)",
+    "why": "题干与原图一致未改;评分细则补上各评分点的分值和下划线,公式改用 LaTeX,并删去混入的页脚 6PH02_01 1006。"
+   }
+  },
+  "WPH_o21_15_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2027,
+    "output": 912,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_o21_15_q09",
+    "question": "Questions 8 and 9 relate to the Hertzsprung–Russell diagram shown below.\n\nThe letters W, X, Y and Z represent stars at these positions on the diagram.\n\n<img src=\"imgWPH/fig/WPH_o21_15_q09_01.jpg\" alt=\"Image\" width=\"70%\" />\n\n9 Which of the following statements about stars in positions W, X, Y and Z is correct?\n\nA W and Y have the same mass.\n\nB W has a lower surface temperature than Z.\n\nC Y is more massive than W.\n\nD Y has a lower surface temperature than X.\n\n(Total for Question 9 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题末漏掉的「(Total for Question 9 = 1 mark)」;评分细则按选择题要求写 null,但现有 C 项解释以白矮星为理由,与该选项(主序星 Y 与 W 比较质量,应为 W 质量更大)不对应,建议另行核对。"
+   }
+  },
+  "WPH_sb2_ch13_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2828,
+    "output": 1020,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch13_q05",
+    "question": "5 The planet Mars has a mean distance from the Sun of $2.3 \\times 10^{11}\\,\\text{m}$ compared with the Earth's mean distance from the Sun of $1.5 \\times 10^{11}\\,\\text{m}$.\n\n(a) Calculate the ratio $\\dfrac{\\text{Sun's radiation flux at distance of Mars}}{\\text{Sun's radiation flux at distance of Earth}}$. [2]\n\n(b) With reference to your answer to (a), comment on the suggestion that Mars could be capable of supporting life. [2]\n\n(Total for Question 5 = 4 marks)",
+    "scheme": "5(a)  Use of $L/4\\pi d^2$ or $F \\propto 1/d^2$  |  (1)\n$F_{\\text{mars}} / F_{\\text{earth}} = 0.43$  |  (1)\nAccept 1 : 2.35 or other ratio simplifying to 0.43\nExample of calculation\n$F = \\dfrac{L}{4\\pi d^2}$\n$\\dfrac{F_{\\text{mars}}}{F_{\\text{earth}}} = \\dfrac{d_{\\text{earth}}^2}{d_{\\text{mars}}^2} = \\left(\\dfrac{1.5 \\times 10^{11}\\,\\text{m}}{2.3 \\times 10^{11}\\,\\text{m}}\\right)^2 = 0.43$\n5(b)  Observation that (radiation) flux is about half that on the Earth OR Earth has about double the (radiation) flux of Mars (ecf answer to (a))  |  (1)\nSensible comment that makes reference to energy/intensity/number of photons  |  (1)\nOR sensible comparison with polar or deep sea regions on the Earth\nOR reference to a thinner atmosphere (allowing a greater fraction of photons to get through to surface)",
+    "why": "题干补回题号、句末句号并修正分式排版和总分行位置;评分细则整理公式并删去页脚,原页算式 F = L/4ππ² 印错,按同页 L/4πd² 改为 F = L/4πd²,另将「photons get through」补正为「photons to get through」。"
+   }
+  },
+  "WPH_sb2_ch01_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5572,
+    "output": 2062,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch01_q07",
+    "question": null,
+    "scheme": "7(a)  Conversion of MeV to J  |  (1)\nUse of $E_k = \\frac{1}{2}mv^2$  |  (1)\nMax velocity = $4.1 \\times 10^{6}$ (m s$^{-1}$)  |  (1)\nExample of calculation\n$v = \\sqrt{\\dfrac{2 \\times 1.2\\,\\text{MeV} \\times 1.6 \\times 10^{-13}\\,\\text{J MeV}^{-1}}{14 \\times 1.66 \\times 10^{-27}\\,\\text{kg}}}$\nvelocity = $4.06 \\times 10^{6}$ m s$^{-1}$\n7(b)(i)  Correct momentum of any particle seen e.g. N$ux$ (must contain $u$)  |  (1)\nCorrect equation from conservation of momentum (allow even if $u$ not shown)  |  (1)\nRearrange for $z$ (dependent on second mark)  |  (1)\nExample of calculation\n$\\text{N}ux = 14uy + \\text{N}uz$\n$\\text{N}z = \\text{N}x - 14y$\n7(b)(ii)  $\\underline{\\text{Kinetic}}$ energy is conserved  |  (1)\n7(b)(iii)  See $\\frac{1}{2}\\text{N}ux^2$ Or $\\frac{1}{2}\\text{N}uz^2$ Or $\\frac{1}{2}14uy^2$  |  (1)\nClear statement that\n$E_k$ nitrogen atom = $E_k$ neutron before – $E_k$ neutron after\nOr $E_k$ nitrogen atom = $E_k$ lost by neutron  |  (1)\n7(c)(i)  Use of equation, N in the denominator must be included,\ngiven with $y = 3.0 \\times 10^{7}$ Or $y = 4.1 \\times 10^{6}$  |  (1)\nIn equation given use of:\nN + 1 with $y = 3.0 \\times 10^{7}$\nOr\nN + 14 with $y = 4.1 \\times 10^{6}$  |  (1)\nIn equation given use of:\nN + 1 with $y = 3.0 \\times 10^{7}$\nAnd\nN + 14 with $y = 4.1 \\times 10^{6}$  |  (1)\nExample of calculation\nFor hydrogen $2\\text{N}x = 3.0 \\times 10^{7}(\\text{N} + 1)$\nFor nitrogen $2\\text{N}x = 4.1 \\times 10^{6}(\\text{N} + 14)$\nEquating gives $4.1 \\times 10^{6}(\\text{N} + 14) = 3.0 \\times 10^{7}(\\text{N} + 1)$\n(so N = 1.06)\n7(c)(ii)  Collision might not be elastic\nOr Speed (of particles) approaches speed of light (so mass increases)  |  (1)",
+    "why": "题干无误;评分细则修复了被打散且数字错乱的算式和上下标,删去页脚的出版信息,并将原页算式中换算因子的单位 J 改为 J MeV⁻¹(原写法量纲不成立)。"
+   }
+  },
+  "WPH_sb2_ch07_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 748,
+    "output": 366,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch07_q03",
+    "question": "3 In order to investigate the structure of the nucleus, high energies are needed. One reason for this is that:\n\nA The radius of circular motion of a particle in a cyclotron is proportional to the kinetic energy.\n\nB The nucleus can only be ionised by high energy particles.\n\nC The nucleus will absorb low energy particles.\n\nD The de Broglie wavelength is inversely proportional to a particle's velocity. [1]\n\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "补上题图中印有而当前题干缺失的题号 3。"
+   }
+  },
+  "WPH_o20_11_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1479,
+    "output": 606,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_o20_11_q09",
+    "question": "Questions 9 and 10 refer to the information below.\n\nThe velocity-time graph for the motion of a ball is shown.\n\n<img src=\"imgWPH/fig/WPH_o20_11_q09_01.jpg\" alt=\"Image\" width=\"30%\" />\n\n9 Which of the following correctly describes the motion of the ball?\n\nA The ball is dropped and rebounds to its original position.\n\nB The ball is dropped and rebounds to a lower position.\n\nC The ball is thrown upwards and is caught at its original position.\n\nD The ball is thrown upwards and is caught at a higher position.\n\n(Total for Question 9 = 1 mark)",
+    "scheme": null,
+    "why": "删去混入题干的坐标轴标注「velocity」「time」,插图标签原样保留;选择题评分细则不改。"
+   }
+  },
+  "WPH_sb2_ch11_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 702,
+    "output": 482,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch11_q03",
+    "question": "3 A mass suspended on a spring can undergo simple harmonic motion because:\nA The spring obeys Hooke's law that $F = -kx$.\nB The weight of the mass will be $W = mg$.\nC The spring's elastic force will form a Newton's third law pair with the weight of the mass.\nD The spring will act as a damper. [1]\n\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号 3；原卷选项 B 印作 W = mag，按重力公式（重量等于质量乘重力场强度）改为 W = mg；公式改用 LaTeX。"
+   }
+  },
+  "WPH_sb2_ch02_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 619,
+    "output": 376,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch02_q02",
+    "question": "2 Considering the centripetal force to make a car drive around a bend, it is more likely to skid outwards if:\n\nA it has fewer passengers\n\nB it has worn tyres\n\nC it travels more slowly\n\nD it drives further from the inside of the curve. [1]\n\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "补上题图印有而当前题干缺失的题号 2,其余文字与原图一致。"
+   }
+  },
+  "WPH_s25_15_q10": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2395,
+    "output": 1205,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_s25_15_q10",
+    "question": "## Questions 9 and 10 refer to the following information.\n\nThe graph shows how the displacement varies with time for an object performing simple harmonic motion.\n\nDisplacement\n\n<img src=\"imgWPH/fig/WPH_s25_15_q10_01.jpg\" alt=\"Image\" width=\"29%\" />\n\nFour graphs of a quantity plotted against time, for the same period of time, are shown below.\n\n<img src=\"imgWPH/fig/WPH_s25_15_q10_02.jpg\" alt=\"Image\" width=\"27%\" />\n\nA\n\n<img src=\"imgWPH/fig/WPH_s25_15_q10_03.jpg\" alt=\"Image\" width=\"27%\" />\n\nB\n\n<img src=\"imgWPH/fig/WPH_s25_15_q10_04.jpg\" alt=\"Image\" width=\"27%\" />\n\nC\n\n<img src=\"imgWPH/fig/WPH_s25_15_q10_05.jpg\" alt=\"Image\" width=\"27%\" />\n\nD\n\n10 Which graph shows how the acceleration of the object varies with time?\n\nA \n\nB \n\nC \n\nD \n\n(Total for Question 10 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上了漏掉的题末总分行及引导句末的句号;评分细则按选择题要求填 null。"
+   }
+  },
+  "WPH_sb1_ch03_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3082,
+    "output": 267,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch03_q09",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "WPH_sb2_ch05_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 755,
+    "output": 455,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch05_q03",
+    "question": "3 When a magnet is moved into a coil of 50 turns at $0.12\\,\\text{m s}^{-1}$, an e.m.f. of 3.60 V is generated in the coil. What will be the e.m.f. generated when the magnet is removed from the coil at $0.48\\,\\text{m s}^{-1}$?\nA −0.90 V\nB 0.90 V\nC −14.4 V\nD 14.4 V [1]\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号 3 和选项 D 行末的分值 [1],并按原图整理单位与负号的写法。"
+   }
+  },
+  "WPH_s24_14_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1445,
+    "output": 144,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_s24_14_q09",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "WPH_sb2_ch12_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1278,
+    "output": 840,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch12_q09",
+    "question": "9\n(a) State what is meant by the term gravitational field and write an equation for the gravitational strength acting on a mass in this room. [2]\n(b) Sketch a graph of the gravitational potential, $V_{\\text{grav}}$ at increasing distance, $r$, from a mass, $M$. [2]\n(c) Calculate the gravitational potentials at the surface of the Earth due to:\n(i) the Sun [1]\n(ii) the Earth. [1]\nMass of the Earth $= 6.0 \\times 10^{24}\\,\\text{kg}$\nMass of the Sun $= 2.0 \\times 10^{30}\\,\\text{kg}$\nRadius of the Earth $= 6.4 \\times 10^{6}\\,\\text{m}$\nRadius of the Earth's orbit $= 1.5 \\times 10^{11}\\,\\text{m}$\n$\\text{G} = 6.67 \\times 10^{-11}\\,\\text{N}\\,\\text{m}^{2}\\,\\text{kg}^{-2}$\n(Total for Question 9 = 6 marks)",
+    "scheme": null,
+    "why": "补上题号 9,删去重复的总分行,整理公式排版;原题 (a) 的 “gravitational strength” 疑指 gravitational field strength,但照原图保留。"
+   }
+  },
+  "WPH_sb2_ch11_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 661,
+    "output": 328,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch11_q04",
+    "question": "4 Which of these is a correct equation for the acceleration in simple harmonic motion?\nA $a = -\\omega^{2}x$\nB $a = -\\omega x^{2}$\nC $a = -A\\omega\\cos\\omega t$\nD $a = \\omega^{2}x$ [1]\n\n(Total for Question 4 = 1 mark)",
+    "scheme": null,
+    "why": "题干开头补上题图印有而文本缺失的题号 4。"
+   }
+  },
+  "WPH_j22_12_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1744,
+    "output": 915,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_j22_12_q06",
+    "question": "## Questions 5 and 6 refer to the following information.\n\nThe diagram shows refraction of a ray of light as it passes through three transparent substances, L, M and N. The speeds of light in the three substances are $v_L$, $v_M$ and $v_N$, respectively.\n\n<img src=\"imgWPH/fig/WPH_j22_12_q06_01.jpg\" alt=\"Image\" width=\"64%\" />\n\n6 Which of the following could result in a ray of light undergoing total internal reflection?\n\nA light travelling from L to M\n\nB light travelling from L to N\n\nC light travelling from M to L\n\nD light travelling from N to M\n\n(Total for Question 6 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题末漏掉的“(Total for Question 6 = 1 mark)”和首行句号;评分细则为选择题,按要求不改。"
+   }
+  },
+  "WPH_sb2_ch02_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6007,
+    "output": 1907,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch02_q05",
+    "question": "5 Kingda Ka was the highest roller coaster in the world in 2007. A train is initially propelled along a horizontal track by a hydraulic system. It reaches a speed of $57 \\, \\text{m s}^{-1}$ from rest in 3.5 s. It then climbs a vertical tower before falling back towards the ground.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch02_q05_01.jpg\" alt=\"Image\" width=\"36%\" /></div>\n\n(a) Calculate the average force used to accelerate a fully loaded train along the horizontal track.\nTotal mass of fully loaded train = 12 000 kg [2]\n(b) Point X is just before the train leaves the horizontal track and moves into the first bend. Complete the free-body diagram below to show the two forces acting on a rider in the train at this point. [3]\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch02_q05_02.jpg\" alt=\"Image\" width=\"7%\" /></div>\n\n(c) The mass of the rider is $m$ and $g$ is the acceleration of free fall. Just after point X, the reaction force of the train on the rider is $4mg$ and can be assumed to be vertical.\nThis is referred to as a $g$-force of $4g$.\nShow that the radius of curvature of the track at this point is about 100 m. [3]\n(d) Show that the speed of the train as it reaches the top of the vertical tower is about $20 \\, \\text{m s}^{-1}$. Assume that resistance forces are negligible.\nThe height of the vertical tower is 139 m. [2]\n(e) Riders will feel momentarily weightless if the vertical reaction force becomes zero.\nThe track is designed so that this happens at point Y.\nCalculate the radius of the track at point Y. [2]\n(Total for Question 5 = 12 marks)",
+    "scheme": "5(a)  Use of $F = mv/t$ or $F = ma$  |  (1)\nAnswer $= 2.0 \\times 10^5$ N  |  (1)\nEg $F = 12000 \\times 57 / 3.5$\n5(b)  Arrow down labelled $mg$ / $W$  |  (1)\nArrow up labelled eg $R$ / reaction / force from seat  |  (1)\nEqual length vertical arrows from a clear single point / centre of mass and “bottom”  |  (1)\n5(c)  $4mg - mg$ OR $3mg$  |  (1)\n$(m)v^2/r$ seen  |  (1)\nAnswer = 110 (m)  |  (1)\nEg $3mg = mv^2/r$\n$r = (57)^2/3g$\n5(d)  Use of KE / PE conservation  |  (1)\nAnswer = 23 (m s$^{-1}$)  |  (1)\nEg $\\frac{1}{2}m(57)^2 = \\frac{1}{2}mv^2 + mg139$\n$v^2 = (57)^2 - 2 \\times 9.81 \\times 139$\n5(e)  Using $(m)g$ only  |  (1)\nAnswer $r = 54$ m [allow ecf]  |  (1)\nEg $mg = mv^2/r$\n$r = (23)^2 / 9.81$",
+    "why": "题干补题号和(c)的分值[3],将过山车插图移回(a)之前;评分细则按格式重排,并把(d)示例中印错的 v² = ½(57)² − 9.81×139 改为 v² = (57)² − 2×9.81×139(由能量守恒式推得,结果 v≈23 m s⁻¹ 与答案一致)。"
+   }
+  },
+  "WPH_sb2_ch13_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 834,
+    "output": 465,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch13_q02",
+    "question": "2 The intensity of the energy from the Sun arriving at the Earth is $1370 \\, \\text{W m}^{-2}$. The diameter of the Earth's orbit is $3.0 \\times 10^{11} \\, \\text{m}$.\nWhat is the luminosity of the Sun?\nA $4.85 \\times 10^{-21} \\, \\text{W}$\nB $2.58 \\times 10^{15} \\, \\text{W}$\nC $3.87 \\times 10^{26} \\, \\text{W}$\nD $1.55 \\times 10^{27} \\, \\text{W}$ [1]\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "补上题图中印有而当前题干缺少的题号「2」,并按原图将提问句另起一行。"
+   }
+  },
+  "WPH_sb2_ch06_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1324,
+    "output": 677,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch06_q08",
+    "question": "8\n(a) 'Fast moving electrons with a de Broglie wavelength of 0.11 nm are sometimes used to investigate the atomic structure of solids, such as rubber.'\n\nDescribe and explain what you can conclude from this statement about the wavelength of the electrons used? [1]\n\n(b) (i) Write the equation to calculate the de Broglie wavelength for a particle. [1]\n\n(ii) Calculate the momentum of electrons with this de Broglie wavelength. [2]\n\n(iii) Calculate the velocity of electrons with this momentum or wavelength. [1]\n\n(iv) Calculate the potential difference through which the electrons would have to be accelerated to give them this momentum or wavelength. [2]\n\n(c) 'A stream of neutrons could be used instead of the electrons.'\n\nExplain how the speed of neutrons with a de Broglie wavelength of 0.11 nm would compare with that of the electrons used in part (b). [3]\n\n(Total marks for question 8 = 10 marks)",
+    "scheme": null,
+    "why": "补上题号 8，以及 (a) 的分值 [1] 和 (b)(ii) 的分值 [2]；本题无评分细则原页，scheme 不改。"
+   }
+  },
+  "WPH_j21_12_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1947,
+    "output": 617,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_j21_12_q05",
+    "question": "Questions 5 and 6 refer to the following information.\n\nThe diagram shows a circuit used to determine the internal resistance $r$ and e.m.f. $\\varepsilon$ of a cell.\n\n<img src=\"imgWPH/fig/WPH_j21_12_q05_01.jpg\" alt=\"Image\" width=\"51%\" />\n\n5 Corresponding values of potential difference $V$ and current $I$ were taken after adjusting the variable resistor. A graph of $V$ on the $y$-axis against $I$ on the $x$-axis was plotted.\n\nWhich of the following is correct?\n\nA The area underneath the graph is the total energy dissipated in the cell.\n\nB The gradient of the graph is $r$.\n\nC The graph shows that $V$ and $I$ are directly proportional.\n\nD The $y$-intercept of the graph is $\\varepsilon$.\n\n(Total for Question 5 = 1 mark)",
+    "scheme": null,
+    "why": "删去选项 A 前误识别的勾选框符号,补上题末的总分行,并将物理量符号排为公式。"
+   }
+  },
+  "WPH_s24_14_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1724,
+    "output": 1309,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_s24_14_q03",
+    "question": "Questions 3 and 4 refer to the information below.\n\nA current-carrying wire is placed between two bar magnets, as shown.\n\n<img src=\"imgWPH/fig/WPH_s24_14_q03_01.jpg\" alt=\"Image\" width=\"16%\" />\n\n<img src=\"imgWPH/fig/WPH_s24_14_q03_02.jpg\" alt=\"Image\" width=\"4%\" />\n\nwire\n\n<img src=\"imgWPH/fig/WPH_s24_14_q03_03.jpg\" alt=\"Image\" width=\"17%\" />\n\nThe current in the wire is into the page.\n\n3 Which diagram shows the direction of the force on the wire due to the magnetic field?\n\nA <img src=\"imgWPH/fig/WPH_s24_14_q03_04.jpg\" alt=\"Image\" width=\"3%\" />\n\nB ←⊗\n\nC <img src=\"imgWPH/fig/WPH_s24_14_q03_05.jpg\" alt=\"Image\" width=\"3%\" />\n\nD <img src=\"imgWPH/fig/WPH_s24_14_q03_06.jpg\" alt=\"Image\" width=\"6%\" />\n\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "删去复选框与重复符号的识别杂项,将选项插图按次序对应到 A、C、D(选项插图待核对),并补上题末总分行。"
+   }
+  },
+  "WPH_sb2_ch04_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 886,
+    "output": 413,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch04_q03",
+    "question": "3 Which of the following equations could correctly connect the discharge current, $I$, from a capacitor, $C$, through a resistor, $R$, at a time, $t$, if the initial discharge current was $I_0$?\n\nA $I = \\ln I_0 - \\dfrac{t}{RC}$\n\nB $I = I_0 - \\dfrac{t}{RC}$\n\nC $\\ln I = \\ln I_0 - \\dfrac{t}{RC}$\n\nD $\\ln I = \\ln I_0 - \\ln \\dfrac{t}{RC}$ [1]\n\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "补上题图中印有而当前题干缺失的题号 3，并将各变量统一写为公式格式。"
+   }
+  },
+  "WPH_sb2_ch03_q11": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 433,
+    "output": 241,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch03_q11",
+    "question": "11 With the aid of a diagram, explain how the electrical potential varies within the space around a stationary electron. [5]\n\n(Total for Question 11 = 5 marks)",
+    "scheme": null,
+    "why": "按题图在题干开头补上题号 11;本题无评分细则原页,scheme 为 null。"
+   }
+  },
+  "WPH_sb2_ch13_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 695,
+    "output": 325,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch13_q01",
+    "question": "1 What is the peak wavelength of electromagnetic radiation emitted by a star which has a surface temperature of 12 000 K?\nA $2.42 \\times 10^{-7}$ m\nB 0.242 m\nC 34.8 m\nD $4.13 \\times 10^{6}$ m [1]\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "补上题干开头漏掉的题号 1。"
+   }
+  },
+  "WPH_sb2_ch11_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 481,
+    "output": 217,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch11_q08",
+    "question": "8 Explain how damping and the plastic deformation of ductile materials affects oscillations. Include explanations of overdamping, underdamping and critical damping. [6]\n\n(Total for Question 8 = 6 marks)",
+    "scheme": null,
+    "why": "按题图在题干开头补上题号 8;本题无评分细则原页,scheme 为 null。"
+   }
+  },
+  "WPH_sb2_ch13_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1213,
+    "output": 648,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch13_q08",
+    "question": "8 The graph shows how the velocity varies with distance for several distant galaxies. All the galaxies are moving away from Earth, and there appears to be a linear relationship between the velocity and the distance to the galaxy.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch13_q08_01.jpg\" alt=\"Image\" width=\"38%\" /></div>\n\n(a) Use the graph to estimate an age for the Universe. [4]\n\n$ ^{*} $(b) Describe how astronomers would have determined the velocity of each galaxy. [5]\n\n$ ^{*} $(c) Scientists are uncertain about the ultimate fate of the Universe. Explain why. [3]\n\n(Total for Question 8 = 12 marks)",
+    "scheme": null,
+    "why": "题干开头补上漏掉的题号 8；本题为练习题，没有评分细则原页，评分细则保持 null。"
+   }
+  },
+  "WPH_sb2_ch03_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2919,
+    "output": 1113,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch03_q08",
+    "question": "8 Liquid crystal displays (LCDs) are made from two parallel glass plates, $10\\,\\mu\\text{m}$ apart, with liquid crystal molecules between them. The glass is coated with a conducting material.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch03_q08_01.jpg\" alt=\"Image\" width=\"28%\" /></div>\n\nThe molecules are positive at one end and negative at the other. They are normally aligned parallel with the glass plates, as shown.\n\nThe switch S is closed and 1.5 V is applied across the glass plates.\n\n(a) Calculate the electric field strength between the plates. [2]\n\n(b) Explain what happens to the liquid crystal molecules. [3]\n\n(Total for Question 8 = 5 marks)",
+    "scheme": "8(a)  Use of $E = V/d$  |  (1)\nAnswer $= 1.5 \\times 10^{5}\\ \\text{V m}^{-1}$ or $\\text{N C}^{-1}$  |  (1)\nExample of calculation\n$E = 1.5 / (10 \\times 10^{-6})$\n8(b)  Opposite forces (act on either end of molecule)  |  (1)\nMolecule rotates / aligns with field  |  (1)\n− at top / + at bottom  |  (1)",
+    "why": "题干补上题号并将总分行单独成行;评分细则按评分点格式重排分值、公式改用 LaTeX,删去残留的「Total for question」。"
+   }
+  },
+  "WPH_sb2_ch01_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 824,
+    "output": 453,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch01_q02",
+    "question": "2 A tennis ball travelling with the momentum of $4.2\\,\\text{kg}\\,\\text{m}\\,\\text{s}^{-1}$ is hit by a tennis racquet. The force of $56\\,\\text{N}$ from the racquet causes the tennis ball to travel back in the opposite direction with the momentum of $5.8\\,\\text{kg}\\,\\text{m}\\,\\text{s}^{-1}$. How long is the ball in contact with the racquet?\nA $0.029\\,\\text{s}$\nB $0.10\\,\\text{s}$\nC $0.18\\,\\text{s}$\nD $5.6\\,\\text{s}$ [1]\n\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号 2，并将单位与指数统一排成可正确渲染的公式。"
+   }
+  },
+  "WPH_sb2_ch08_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5146,
+    "output": 2496,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch08_q08",
+    "question": "8\n(a) Physicists were able to confidently predict the existence of a sixth quark. State why. [1]\n\n(b) The mass of the top quark was determined by an experiment. Collisions between protons and anti-protons occasionally produce two top quarks.\n\n(i) How do the properties of a proton and an anti-proton compare? [2]\n\n(ii) After the collision the two top quarks move in opposite directions with the same speed.\nExplain why. [2]\n\n(c) The two top quarks decay rapidly into two muons and four jets of particles. These can be detected and their momenta measured.\n\nThe diagram shows an end-on view of the directions of the four jets (J1 to J4) of particles. The two muons are shown as $\\mu_1$ and $\\mu_2$. A muon neutrino is also produced but cannot be detected, so is not shown. Each momentum is measured in GeV/$c$.\n\nThe magnitude of the momentum for each particle or ‘jet’ is shown by the number printed at the end of each arrow.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch08_q08_01.jpg\" alt=\"Image\" width=\"38%\" /></div>\n\n(i) Explain why GeV/$c$ is a valid unit for momentum. [2]\n\n(ii) The vector diagram shown below is not complete. Copy the diagram and add arrows to represent the momenta of J3 and J4. [2]\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch08_q08_02.jpg\" alt=\"Image\" width=\"40%\" /></div>\n\n(iii) Complete the diagram to determine the magnitude of the momentum of the muon neutrino. [1]\n\n(iv) Show that the total energy of all the products of this event is about 300 GeV. [1]\n\n(v) Deduce the mass of a top quark in GeV/$c^2$. [1]\n\n(vi) Explain why it took a long time to find experimental evidence for the top quark. [2]\n\n(Total for Question 8 = 14 marks)",
+    "scheme": "8(a)  A sensible comment such as:\nA reference to symmetry\nQuarks in pairs (in the particle generations)\n6 leptons known but only 5 quarks  |  (1)\n(do not credit for each quark there has to be an anti-quark)\n8(b)(i)  Same mass  |  (1)\nOpposite charge  |  (1)\n8(b)(ii)  Conserve momentum  |  (1)\nInitial (total) momentum is zero  |  (1)\n(Ignore reference to other conservation laws)\n8(c)(i)  Recognise (G)eV units of energy  |  (1)\n($E = mc^2$ so) $E/c = mc$ = momentum (conditional mark)  |  (1)\nOr\nrecognise (G)eV/$c^2$ is unit of mass  |  (1)\nMomentum is mass × velocity (conditional mark)  |  (1)\n8(c)(ii)  Vectors added in sequence after $\\mu_2$  |  (1)\nDirection and magnitude of J3 and J4 accurate  |  (1)\nJudge by eye and do not penalise missing arrows\n8(c)(iii)  94 - 99 (GeV/$c$)  |  (1)\n8(c)(iv)  7 values added together including the value from (iii)\nOr total length of vectors and × 10  |  (1)\n(method mark)\n8(c)(v)  Value in (iv) or 300 divided by 2  |  (1)\n8(c)(vi)  Max 2\nLarge mass Or top quark (very) heavy  |  (1)\nLarge amount of energy required Or issue of providing sufficient energy  |  (1)\nAvailability of antimatter is poor  |  (1)\nDifficulty of storing antimatter  |  (1)",
+    "why": "题干补上题号和 (c)(iii) 遗漏的分值 [1],统一 $c$ 的公式写法;评分细则删去混入的试卷总分与出版信息,并修正公式排版。"
+   }
+  },
+  "WPH_sb2_ch04_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 892,
+    "output": 463,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch04_q02",
+    "question": "2 A 100 mF capacitor is charged by connecting to a 1.5 V cell and it stores 0.1125 J of energy. If the cell is replaced by a 3.0 V battery:\n\nA the charge stored halves and the energy stored increases to 0.225 J\n\nB the charge stored halves and the energy stored increases to 0.45 J\n\nC the charge stored doubles and the energy stored increases to 0.225 J\n\nD the charge stored doubles and the energy stored increases to 0.45 J. [1]\n\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "在题干开头补上题图印有而原文本缺失的题号 2，其余内容未改。"
+   }
+  },
+  "WPH_sb2_ch03_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2386,
+    "output": 776,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch03_q06",
+    "question": null,
+    "scheme": "6(a)  Space/area/region where a force acts on a charged particle  |  (1)\nThe force is the same at all points\nOr Field strength is constant\nOr Field lines equispaced  |  (1)\n(accept diagram with a minimum of three equispaced parallel lines, with arrows for 2nd mark)\n6(b)  Two $\\underline{\\text{parallel}}$ plates (accept wires for plates)  |  (1)\nConnected to a potential difference Or potential difference is applied  |  (1)\nPractical method to show force\nEg seeds in tray of glycerol,  |  (1)\nCharged foil on end of rule,\nCharged pith ball on thread,\nBeam of electrons (in teltron tube)\nCharged oil drops\n(do not credit charged object)\n(All 3 marks can be scored from a diagram. To score the third mark the set-up must be labelled.)",
+    "why": "评分细则中按原页给“parallel”补上下划线,并去掉多余缩进和断行;题干无改动。"
+   }
+  },
+  "WPH_j22_12_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1997,
+    "output": 710,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_j22_12_q05",
+    "question": "Questions 5 and 6 refer to the following information.\n\nThe diagram shows refraction of a ray of light as it passes through three transparent substances, L, M and N. The speeds of light in the three substances are $v_{L}$, $v_{M}$ and $v_{N}$, respectively.\n\n<img src=\"imgWPH/fig/WPH_j22_12_q05_01.jpg\" alt=\"Image\" width=\"63%\" />\n\n5 Which of the following shows the relationship between $v_{L}$, $v_{M}$ and $v_{N}$?\n\nA $v_{L} > v_{M} > v_{N}$\n\nB $v_{L} > v_{N} > v_{M}$\n\nC $v_{N} > v_{M} > v_{L}$\n\nD $v_{M} > v_{N} > v_{L}$\n\n(Total for Question 5 = 1 mark)",
+    "scheme": null,
+    "why": "题干补回题末缺失的「(Total for Question 5 = 1 mark)」;选择题评分细则按要求不改。"
+   }
+  },
+  "WPH_o23_12_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1134,
+    "output": 720,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_o23_12_q07",
+    "question": "Questions 6 and 7 refer to the standing wave pattern on a string as shown.\n\n<img src=\"imgWPH/fig/WPH_o23_12_q07_01.jpg\" alt=\"Image\" width=\"76%\" />\n\n7 Which of the following sections of the string would be in phase with each other?\n\nA VW and WX\n\nB WX and XY\n\nC VW and XY\n\nD No sections are in phase.\n\n(Total for Question 7 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上原图的题号 7 和题末总分行,插图标签与选项不变;选择题评分细则按规定写 null。"
+   }
+  },
+  "WPH_sb1_ch10_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5972,
+    "output": 2185,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch10_q09",
+    "question": "9 A gold leaf electroscope is used to detect very small amounts of charge. When the electroscope cap is negatively charged, electrons spread along the metal rod and the gold leaf so they both become negatively charged. The rod and leaf repel each other, so the gold leaf rises up.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb1_ch10_q09_01.jpg\" alt=\"Image\" width=\"11%\" /></div>\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb1_ch10_q09_02.jpg\" alt=\"Image\" width=\"21%\" /></div>\n\nA gold leaf electroscope can be used to demonstrate the photoelectric effect. A clean zinc plate is placed onto the cap of the electroscope and the plate and electroscope are charged negatively. Ultraviolet radiation is shone onto the zinc plate.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb1_ch10_q09_03.jpg\" alt=\"Image\" width=\"19%\" /></div>\n\n(a) The gold leaf slowly falls.\n\nExplain, with reference to the work function of zinc, why this happens. [4]\n\n(b) Why is the effect not observed if the ultraviolet radiation is replaced by visible light? [1]\n\n(c) Ultraviolet radiation of wavelength $2.00 \\times 10^{-7}$ m is shone onto the zinc plate.\n\nCalculate the maximum speed of the electrons emitted from the plate.\n\nwork function of zinc $= 6.88 \\times 10^{-19}$ J [4]\n\n(d) The source of ultraviolet radiation is moved further away from the zinc plate.\n\nState what will happen to the maximum speed of the electrons emitted from the plate. Justify your answer. [2]\n\n(Total for Question 9 = 11 marks)",
+    "scheme": "9(a)  (QWC – Work must be clear and organised in a logical manner using technical wording where appropriate)\nReference to photons (may be descriptive, e.g. quantum of energy / light arrives in small packets / light particles …)  |  (1)\nEnergy of photon greater than or equal to work function (of zinc) / $hf \\geq \\varphi$  |  (1)\nResults in electron being emitted  |  (1)\nSo (electroscope) loses charge / charge decreases (and leaf falls)  |  (1)\n9(b)  Photon energy (for visible light) is less than the work function OR frequency (of visible light) less than threshold frequency  |  (1)\n9(c)  Use of $c = f\\lambda$ to find frequency (award if $hc/\\lambda$ used)  |  (1)\nUse of $hf = \\Phi + \\frac{1}{2}mv^2$ to find KE  |  (1)\nUse of ke equation with $m_\\mathrm{e}$  |  (1)\n$v = 8.20 \\times 10^{5}\\ \\mathrm{m\\,s^{-1}}$  |  (1)\nExample of calculation\n$\\mathrm{KE} = (6.63 \\times 10^{-34} \\times 3 \\times 10^{8})/(200 \\times 10^{-9}) - 6.88 \\times 10^{-19}$\n$\\mathrm{KE} = 3.07 \\times 10^{-19}\\ \\mathrm{J}$\n$v = \\sqrt{(2 \\times 3.07 \\times 10^{-19})/(9.11 \\times 10^{-31})}$\n$v = 8.20 \\times 10^{5}\\ \\mathrm{m\\,s^{-1}}$\n9(d)  No change  |  (1)\nPhoton energy doesn’t change (with distance)\nOr photon energy depends (only) on frequency/wavelength  |  (1)",
+    "why": "题干补上题号 9 并统一功函数公式排版;评分细则公式改用 LaTeX、删去多余的 BLANK PAGE,并将原页算式中根号范围与分母括号的错误写法 √(2×3.07×10⁻¹⁹)/9.11×10⁻³¹ 改为整个分式开方(重算得 8.20×10⁵ m/s),同时给分母 200×10⁻⁹ 加括号。"
+   }
+  },
+  "WPH_sb2_ch01_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 9082,
+    "output": 2095,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch01_q06",
+    "question": null,
+    "scheme": "6(a)  Sum of momenta before (collision) = sum of momenta after (collision)\nOr the total momentum before (a collision) = the total momentum after (a collision)\nOr total momentum remains constant\nOr the momentum of a system remains constant  |  (1)\nProviding no external/unbalanced/resultant force acts\nOr in a closed system  |  (1)\n6(b)(i)  Use of equation(s) of motion sufficient to get answer  |  (1)\nInitial speed = 1.1 $(\\text{m s}^{-1})$  |  (1)\nExample of calculation\n$s = (u + v)t/2$\n$0.69\\ \\text{m} = (u + 0) \\times 1.3\\ \\text{s}/2$\n$u = 1.06\\ \\text{m s}^{-1}$\n6(b)(ii)  Constant acceleration/deceleration  |  (1)\n(accept constant force)\n6(b)(iii)  Use of momentum = $mv$  ecf $v$ from (b)(i)  |  (1)\nCalculates momentum after collision using correct mass  |  (1)\nSpeed of pellet = 117 or 124 or 129 $(\\text{m s}^{-1})$  |  (1)\nExample of calculation\nMomentum after $= (97.31 + 0.84)\\ \\text{g} \\times 1.06\\ \\text{m s}^{-1} = 104\\ \\text{g m s}^{-1}$\nMomentum before = momentum after\nSpeed of pellet $= 104\\ \\text{g m s}^{-1} / 0.84\\ \\text{g} = 124\\ \\text{m s}^{-1}$\n6(c)(i)  (QWC – Work must be clear and organised in a logical manner using technical wording where appropriate)\nMention of momentum  |  (1)\nPellet (bounces back so) has negative momentum/velocity\nOr momentum after = momentum of car − momentum of pellet  |  (1)\nPellet undergoes a bigger momentum/velocity change\nOr mass of car is less  |  (1)\n6(c)(ii)  reference to greater horizontal momentum/force  |  (1)\n6(d)  [The question says that the calculations are correct, the question is about the assumptions made. Do not credit a statement that the GPE is correct. MP1 is for the assumption that the KE after firing is the same as the max GPE. Do not credit energy loss due to air resistance or sound]\n$E_\\text{k} \\rightarrow E_\\text{grav}$ of pendulum correct Or KE after collision is correct  |  (1)\n$E_\\text{k}$ in collision not conserved Or not an elastic collision Or inelastic collision (do not credit just 'KE is lost')  |  (1)\nSome energy becomes heat  |  (1)\n$E_\\text{k}$ (of pellet before collision) is greater than 0.16 J  |  (1)",
+    "why": "题干与原图一致未改;评分细则删去混入的封底出版信息,把 (d) 的分值对应到各评分点,并用 LaTeX 整理公式与单位。"
+   }
+  },
+  "WPH_sb2_ch03_q10": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4078,
+    "output": 2191,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch03_q10",
+    "question": null,
+    "scheme": "10(a)  At least three vertical lines spread symmetrically over more than half of the plate length and touching both plates.  |  (1)\n(ignore edge ones that might curve)\nAll equispaced and parallel [don't allow gapping to avoid oil drop]  |  (1)\nArrow pointing downwards  |  (1)\n10(b)  Negative / - / -ve  |  (1)\n(negative and/or positive does not get the mark)\n10(c)  Upward force labelled: Electric (force) Or Electrostatic (force) Or force due to electric field Or electromagnetic (force)  |  (1)\n[do not accept repulsive/attractive force. If EQ used, the symbols must be defined]\nDownward force labelled: mg, weight, W, gravitational force  |  (1)\n(for both marks the lines must touch the drop and be pointing away from it. Ignore upthrust if drawn but one mark lost for each extra force added)\n10(d)(i)  $E = 5100\\ \\text{V} / 2\\ \\text{cm}$  |  (1)\nConversion of cm to m  |  (1)\nUse of $QE = mg$ ($1.18 \\times 10^{-13}\\ \\text{N}$)  |  (1)\n$Q = 4.6 \\times 10^{-19}\\ \\text{C}$  |  (1)\n($E = 255\\,000$ ($\\text{V m}^{-1}$) scores MP1 & 2.\nunit conversion missed → $Q = 4.62 \\times 10^{-17}\\ \\text{C}$ scores MP1 & 3\nif $V$ is halved → $Q = 9.23 \\times 10^{-19}\\ \\text{C}$ scores MP1, 2 & 3)\nExample of calculation\n$E = V/d$\n$F = EQ = mg$\n$Q = mg/E = mgd/V$\n$Q = (1.20 \\times 10^{-14}\\ \\text{kg} \\times 9.81\\ \\text{m s}^{-2} \\times 0.02\\ \\text{m}) / (5100\\ \\text{V})$\n$Q = 4.62 \\times 10^{-19}\\ \\text{C}$\n10(d)(ii)  Answer to (d)(i) divided by $e$  |  (1)\n3 electrons Or sensible integer number less than 500  |  (1)\n(answers with very large numbers of electrons can get MP1 only)\nExample of calculation\nNumber of electrons $= 4.62 \\times 10^{-19}\\ \\text{C} / 1.6 \\times 10^{-19}\\ \\text{C}$\nNumber = 2.9 i.e. 3 electrons.",
+    "why": "评分细则：(a) 第三个 (1) 移到箭头方向一行；原页 mg 值单位误印为 kg，按 1.20×10⁻¹⁴×9.81 改为 N；「spread over symmetrically over」删去多余的 over，「gaping」改为「gapping」；公式改用 LaTeX；题干无改动。"
+   }
+  },
+  "WPH_sb2_ch12_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 696,
+    "output": 829,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch12_q06",
+    "question": "6\n(a) Derive an expression for the gravitational field strength $g$ at a distance $r$ from the centre of mass $M$. [2]\n\n(b) Use your expression to calculate $g$ at the surface of the Earth.\n\nmass of Earth $M_\\text{E} = 5.97 \\times 10^{24}\\,\\text{kg}$\n\nradius of Earth $r_\\text{E} = 6.38 \\times 10^{6}\\,\\text{m}$ [1]\n\n(Total for Question 6 = 3 marks)",
+    "scheme": null,
+    "why": "补上题号 6，删去 (b) 末尾多出的一个 [1]，整理公式排版；原图总分行印作「Question 5」，与题号 6 矛盾，改为「Question 6」（分值 2+1=3 无误）。"
+   }
+  },
+  "WPH_sb2_ch01_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 564,
+    "output": 238,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch01_q01",
+    "question": "1 An inelastic collision:\nA conserves momentum but not kinetic energy\nB conserves momentum and kinetic energy\nC need not conserve energy\nD need not conserve momentum. [1]\n\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "题干开头补上题图中印有的题号 1。"
+   }
+  },
+  "WPH_sb1_ch06_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6471,
+    "output": 1359,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch06_q08",
+    "question": null,
+    "scheme": "8(a)  State two equations to show the relationship between the forces\nUpthrust = (−)Weight  |  (1)\nThrust = (−)Viscous drag  |  (1)\n8(b)  Show that the submarine has a weight of about $7 \\times 10^{7}$ N.\nUse of density = $m/V$  |  (1)\nCorrect answer [$7.2 \\times 10^{7}$ N to at least 2 s.f.] [no ue]  |  (1)\nExample of calculation\ncalculate weight of water as $U = W$\n$m$ = density × volume\n$= 1030\\ \\text{kg m}^{-3} \\times 7100\\ \\text{m}^{3}$\n$= 7.3 \\times 10^{6}\\ \\text{kg}$\n$W = mg$\n$W = 7.3 \\times 10^{6}\\ \\text{kg} \\times 9.81\\ \\text{N kg}^{-1}$\n$= 7.2 \\times 10^{7}\\ \\text{N}$\n8(c)(i)  Explain what is meant by compressive strain.\ndecrease in length / original length  |  (1)\n8(c)(ii)  Explain the action that should be taken\npump out water / replace water in tanks with air  |  (1)\nto decrease weight (accept mass) / to compensate for decreased upthrust / to make density the same as water  |  (1)\n8(c)(iii)  Suggest why a material like fibreglass would be unsuitable\nQWC – Work must be clear and organised in a logical manner using technical wording where appropriate\nA much greater (compressive) strain will be produced / compresses more easily  |  (1)\nproducing a larger decrease in volume/upthrust/deformation  |  (1)",
+    "why": "题干与题图一致未改;评分细则按题面把小问标号改为 8(a)、8(b)、8(c)(i)–(iii),删去教材未收入的受力箭头小问和残留的总分行,并按格式标注分值、整理公式。"
+   }
+  },
+  "WPH_sb2_ch07_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 833,
+    "output": 442,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch07_q01",
+    "question": "1 An electron moving at $2.05 \\times 10^4\\,\\text{km}\\,\\text{s}^{-1}$ is made to move in a circular path by a $0.98\\,\\text{T}$ magnetic field applied perpendicular to its velocity. The radius of the circle that the electron travels in is:\n\nA $1.19 \\times 10^{-7}\\,\\text{m}$\n\nB $0.119\\,\\text{mm}$\n\nC $8400\\,\\text{m}$\n\nD $1.31 \\times 10^{26}\\,\\text{m}$. [1]\n\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "按题图在开头补上题号「1」，并统一数值与单位的排版。"
+   }
+  },
+  "WPH_sb2_ch03_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 546,
+    "output": 352,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch03_q01",
+    "question": "1 A correct unit for electric field strength is:\nA $\\text{C}\\,\\text{m}^{-1}$\nB $\\text{kV}\\,\\text{m}^{-1}$\nC $\\text{N}\\,\\text{C}$\nD $\\text{V}\\,\\text{m}$ [1]\n\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "补上题图中印有而原文本缺失的题号 1，并规范单位的公式排版。"
+   }
+  },
+  "WPH_sb2_ch03_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 666,
+    "output": 401,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch03_q03",
+    "question": "3 The electric field strength from a negative point charge:\n\nA decreases in magnitude with the square of the charge\n\nB decreases in magnitude with the square of the distance from the charge\n\nC increases in magnitude with distance from the charge\n\nD increases in magnitude with the square of the distance from the charge. [1]\n\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "按题图在题干开头补上题号 3。"
+   }
+  },
+  "WPH_sb2_ch04_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 573,
+    "output": 412,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch04_q01",
+    "question": "1 A correct unit for the time constant in a capacitor discharge circuit is:\nA $\\Omega\\,\\text{m}$\nB $\\text{s}^{-1}$\nC $\\text{s}$\nD $\\text{F}$\n[1]\n\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "补上题图印有而当前题干缺少的题号 1,并将分值单独成行、单位改为正体。"
+   }
+  },
+  "WPH_sb2_ch13_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2003,
+    "output": 1016,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch13_q09",
+    "question": "9 A student carries out an experiment on the Stefan–Boltzmann law.\n\n$$L = \\sigma T^{4}A$$\n\nShe uses the filament of a light bulb as a model for a black body radiator.\n\n(a) She obtains the following results.\n\n$$L = 23.5\\,\\text{W} \\pm 2\\% \\qquad T = 2400\\,\\text{K} \\pm 4\\%$$\n\nThe student estimates the surface area of the filament $A$ to be $2.0 \\times 10^{-5}\\,\\text{m}^2 \\pm 5\\%$.\n\n(i) Use her results to calculate an experimental value for the Stefan–Boltzmann constant $\\sigma$. [1]\n\n(ii) Calculate the percentage uncertainty in the experimental value of $\\sigma$. [2]\n\n(iii) Calculate the percentage difference between the experimental value of $\\sigma$ and the accepted value, $\\sigma = 5.67 \\times 10^{-8}\\,\\text{W}\\,\\text{m}^{-2}\\,\\text{K}^{-4}$. [1]\n\n(iv) Use these percentages to comment on the reliability of the experimental value for $\\sigma$. [1]\n\n(b) The Stefan–Boltzmann law can be written as\n\n$$\\ln L = 4\\ln T + \\ln \\sigma A$$\n\nThe student obtains a range of values for $L$ and $T$ and plots a graph of $\\ln L$ against $\\ln T$.\n\n(i) Explain clearly how she could use this graph to obtain a value for $\\sigma$. [2]\n\n(ii) She realises that she cannot control the temperature of the room.\nExplain why this will have almost no effect on the result of the experiment. [1]\n\n(Total for Question 9 = 8 marks)",
+    "scheme": null,
+    "why": "补上题号 9,删去 (a)(i) 末尾多出的一个 [1],并整理公式排版;没有评分细则原页,评分细则为 null。"
+   }
+  },
+  "WPH_sb1_ch02_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6601,
+    "output": 1743,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch02_q09",
+    "question": null,
+    "scheme": "9(a)  (i) Explain how vertical distance travelled between 0.5 and 1.0 s can be found\nArea under graph between 0.5 and 1.0 s / X and Y / these points /\nUse average velocity between these points × time  |  (1)\n[Accept correct working with or without units, i.e. 0.5 × 4.8 × 0.5, and accept 4.4 instead of 4.8]\n(ii) Explain how acceleration at Y can be found\nGradient of line at Y / of XY / of XZ / of YZ / at 1.0 s  |  (1)\n[Accept correct working with or without units, i.e. (−)4.8/0.5 or 9.6/1 and accept 4.4 instead of 4.8 or 8.8 instead of 9.6]\n[If candidates give (i) ‘area under graph’ or ‘average velocity’ and (ii) ‘gradient of graph’ without specifying where on graph, allow one mark in total]\n\n9(b)  Explain errors\n(QWC – Work must be clear and organised in a logical manner using technical wording where appropriate to be eligible for the $4^{\\text{th}}$ Physics mark)\nMax 2 per error for max 2 errors\nLines not parallel  |  (1)\nAcceleration should be the same/both should have same gradient  |  (1)\nMax +ve and −ve speeds (from 0.5 s) all the same  |  (1)\nThere will be some energy losses (bounce, air resistance) so max should have smaller magnitude each time  |  (1)\nVelocity at X/Z greater than that at the start  |  (1)\nBall cannot gain energy  |  (1)\nStarts with a positive velocity  |  (1)\nbut initial movement is down  |  (1)\nStarts with non-zero velocity / graph starts in wrong place  |  (1)\nFrom photo, it is dropped from rest  |  (1)\nThere is a vertical line  |  (1)\nBounce must take some time / acceleration can’t be infinite etc  |  (1)\nThe graph shows a change in direction of velocity between 0 and 0.5 s / release and striking the ground  |  (1)\nIt is travelling in one direction / down this whole time  |  (1)\nGraph shows an initial deceleration  |  (1)\nIt is actually accelerating downwards  |  (1)\n[Allow independent mark for second point in a pair if the context is not ambiguous, e.g. can’t just say ‘it is travelling downwards’ without saying when]",
+    "why": "评分细则按 WPH 格式重排分值标记,删去夹在中间的“(max 4)”和“Total for question”;原页“Bounce must take some time…”一行漏印 (1),按其余各组“每点 1 分、每个错误最多 2 分”补上;题干无需改动。"
+   }
+  },
+  "WPH_sb2_ch08_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 494,
+    "output": 277,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch08_q05",
+    "question": "5 Which of these is a baryon?\n\nA electron\n\nB kaon\n\nC meson\n\nD proton [1]\n\n(Total for Question 5 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题图中的题号 5 和 D 选项行末的分值 [1]。"
+   }
+  },
+  "WPH_sb2_ch13_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1255,
+    "output": 628,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch13_q07",
+    "question": "7 The current position of our Sun, S, is shown on the Hertzsprung–Russell (H–R) diagram below.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch13_q07_01.jpg\" alt=\"Image\" width=\"33%\" /></div>\n\n(a) (i) Identify the three main regions of the H–R diagram. [3]\n\n(ii) Add lines to a copy of the diagram to show the evolutionary path of our Sun from the time when it comes to the end of its hydrogen-burning phase. [2]\n\n(b) Most stars are so far away from the Earth that astronomers can only observe them as a point source of radiation.\n\nExplain how astronomers calculate the sizes of these stars, using information from the H–R diagram. [3]\n\n(Total for Question 7 = 8 marks)",
+    "scheme": null,
+    "why": "补上题号 7；原卷印错的「so far way」改为「so far away」（依英语语法）；「H-R」连字符按原图改为「H–R」；本题无评分细则原页。"
+   }
+  },
+  "WPH_sb2_ch08_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 567,
+    "output": 207,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch08_q02",
+    "question": "2 Which of the following is NOT a possible value for the charge on a meson?\nA −1\nB 0\nC $\\frac{1}{3}$\nD 1 [1]\n\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "按题图在题干开头补上题号 2,并将选项 A 的连字符改为负号。"
+   }
+  },
+  "WPH_sb2_ch07_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2475,
+    "output": 1190,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch07_q04",
+    "question": "4 A strong magnetic field of flux density $B$ can be used to trap a positive ion by making it follow a circular orbit, as shown.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch07_q04_01.jpg\" alt=\"Image\" width=\"10%\" /></div>\n\n(a) Explain how the magnetic field maintains the ion in a circular orbit. You may add to a copy of the diagram above if you wish. [2]\n\n(b) Show that the mass $m$ of the ion will be given by\n\n$m=\\frac{Bq}{2\\pi f}$\n\nwhere $q$ is the charge on the ion and $f$ is the number of revolutions per second. [3]\n\n(c) The above arrangement will not prevent a positive ion from moving vertically. To do this, a weak electric field is applied using the arrangement shown below.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch07_q04_02.jpg\" alt=\"Image\" width=\"12%\" /></div>\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch07_q04_03.jpg\" alt=\"Image\" width=\"14%\" /></div>\n\n(i) Explain how the electric field prevents the ion moving vertically. [2]\n\n(ii) This device is known as a Penning Trap. It can be used to determine the mass of an ion to an accuracy of 3 parts in 10 million.\nShow that the mass of a sulfur ion can be measured to the nearest 0.00001 u.\nmass of sulfur ion = 32.0645 u\n'u' is an abbreviation for the atomic mass unit. 1 u is equivalent to 931.5 MeV. [2]\n\n(iii) Under certain conditions, nuclei of sulfur emit a gamma ray with a known energy of 2.2 MeV. Calculate the resulting loss in mass of a sulfur ion in u and show that this value could be determined by the Penning Trap technique. [2]\n\n(Total for Question 4 = 11 marks)",
+    "scheme": null,
+    "why": "补上题号 4,将物理量 B、q、f 排为公式,并按原图把 (b) 的公式单独成行;本题无评分细则原页。"
+   }
+  },
+  "WPH_sb2_ch10_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1125,
+    "output": 393,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch10_q04",
+    "question": "4 The diagram shows typical sources of background radiation.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch10_q04_01.jpg\" alt=\"Image\" width=\"32%\" /></div>\n\nWhich human-made source of radiation is less significant than ‘medical’ sources?\n\nA ground and buildings\n\nB cosmic rays\n\nC radon gas\n\nD nuclear power and nuclear weapons [1]\n\n(Total for Question 4 = 1 mark)",
+    "scheme": null,
+    "why": "题干开头补上题图印有的题号 4,插图标签及其余文字保持原样。"
+   }
+  },
+  "WPH_sb2_ch05_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1334,
+    "output": 625,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch05_q08",
+    "question": "8 Particle detectors often use magnetic fields to deflect particles so that properties of the particles can be measured.\n\n(a) State what is meant by a magnetic field. [2]\n\n(b) A moving charged particle of mass $m$, charge $q$ and velocity $v$ enters a uniform magnetic field of flux density $B$.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch05_q08_01.jpg\" alt=\"Image\" width=\"33%\" /></div>\n\n(i) State the charge on the particle. [1]\n\n(ii) Describe and explain the shape of the particle's path in the magnetic field. [2]\n\n(iii) The radius of the path in the magnetic field is $r$. By considering the magnetic force acting on the particle show that the following equation is correct:\n\n$r = \\dfrac{mv}{Bq}$ [2]\n\n(Total for Question 8 = 7 marks)",
+    "scheme": null,
+    "why": "补上题号 8，物理量符号改用公式格式，并在 (ii) 句末补上原卷漏印的句号；无评分细则原页，scheme 为 null。"
+   }
+  },
+  "WPH_sb1_ch08_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3775,
+    "output": 1259,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch08_q09",
+    "question": null,
+    "scheme": "9(a)  Diffraction is the spreading out of a wave (not bending, not\nbending round, not just change in direction)  |  (1)\nas it passes (through) a gap/slit/aperture Or passes (around) an\nobstacle  |  (1)\n(No marks for diagram as it says ‘state’.)\n9(b)  Indication that two or more (waves) meet/overlap/coincide  |  (1)\nThe (total) $\\underline{\\text{displacement}}$ at a point is the sum of the individual\n$\\underline{\\text{displacement}}$s  |  (1)\n9(c)  (QWC – Work must be clear and organised in a logical manner\nusing technical wording where appropriate)\nIdentifies that the rock(s) or gap(s) in the rocks cause diffraction\nOr cause wave(front)s to become curved / waves to spread out  |  (1)\nWaves/wavefronts (from each gap) overlap/meet  |  (1)\n(At some places) waves are in phase (accept path difference equal\nto whole number of wavelengths)\nOr (at some places) waves are in antiphase (accept path difference\nequal to whole number of wavelengths plus half a wavelength)  |  (1)\nConstructive superposition/interference occurs\nOr destructive superposition/interference occurs (must correspond\nto phase differences if referred to elsewhere)  |  (1)\nMaximum/large $\\underline{\\text{amplitude}}$ erodes beach / disturbs sand the most\nOr minimum/zero $\\underline{\\text{amplitude}}$ doesn’t disturb sand (as much)\nOr reduced $\\underline{\\text{amplitude}}$ disturbs sand less  |  (1)",
+    "why": "评分细则补上原页对 displacement、amplitude 的下划线强调;题干与题图一致未改,但题图止于照片,(c) 未见设问句和分值(疑似裁图不全,按评分细则应为 5 分),请核对原书。"
+   }
+  },
+  "WPH_sb2_ch06_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2329,
+    "output": 595,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch06_q04",
+    "question": null,
+    "scheme": "4  QWC i and iii – Spelling of technical terms must be correct and the answer must be organised in a logical sequence\nObservations:\nMost alpha went straight through  |  (1)\nSome deflected  |  (1)\n(Very) few came straight back/large angle  |  (1)\nConclusions:\nAtom mainly (empty) space  |  (1)\nNucleus contains most of the mass  |  (1)\n(Nucleus) very small/tiny  |  (1)\n(Nucleus) charged /positive  |  (1)\n5 max",
+    "why": "题干无误;评分细则按原页改为每个评分点行末标 (1),保留「5 max」上限说明,删去「QWC」栏标记和「Total for question」行。"
+   }
+  },
+  "WPH_sb2_ch13_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4539,
+    "output": 689,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch13_q06",
+    "question": null,
+    "scheme": null,
+    "why": "题干与题图一致,无改动;评分细则与题目不符且未改(scheme 为 null 不代表当前文本正确):当前内容和所附原页 p10–p11 是第 14 题的卫星轨道题,与本题的视差和标准烛光无关;p10 页首显示第 13 题共 6 分,正确细则很可能是该题,应在 WPH_s13_ms_05 的前一页(约 p09),需补充该页后重做。"
+   }
+  },
+  "WPH_sb1_ch05_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4215,
+    "output": 1012,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch05_q06",
+    "question": null,
+    "scheme": "6(a)(i)  Laminar: at least 2 roughly parallel lines before object  |  (1)\nTurbulent: lines crossing or showing change in direction of greater than $90^{\\circ}$.  |  (1)\n(Max 1 mark if the laminar flow not shown leading into the turbulent flow.)\nTurbulent flow not to start before the object, i.e. to the left of a vertical line at the start of the obstruction.\nExample for 2 marks: arrowed, roughly parallel lines before the obstruction lead over it and become crossing, swirling lines after it.\nExample for 1 mark only: arrowed, roughly parallel lines stop before the obstruction, with separate wavy lines and swirls after it (laminar flow not shown leading into the turbulent flow).\n6(a)(ii)  Laminar flow:\nNo abrupt change in velocity of flow\nOR no abrupt change in speed or direction of flow\n(must mention both speed and direction)\nOR velocity at a point is constant OR flows in layers/flowlines/streamlines\nOR layers do not mix/cross OR layers are parallel  |  (1)\nTurbulent flow:\nMixing of layers/flowlines/streamlines OR crossing of layers etc. OR contains eddies OR contains vortices/whirlpools OR abrupt/random changes in speed or direction  |  (1)\n6(b)(i)  Greater velocity with lower viscosity  |  (1)\n6(b)(ii)  Lower viscosity  |  (1)\nSo faster flow OR greater velocity  |  (1)",
+    "why": "题干无误;评分细则修正了 90° 的写法,并把原页示例图及其分界线说明改写为文字(原页图注“oject”改为“object”)。"
+   }
+  },
+  "WPH_sb1_ch03_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4381,
+    "output": 792,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch03_q08",
+    "question": null,
+    "scheme": null,
+    "why": "无改动;但需人工核对:题图在 (b) 的第二张照片处结束,没有印出 (b) 的设问和分值(评分细则中 (b) 为 2 分),疑似裁图缺了后续部分,未自行补写。"
+   }
+  },
+  "WPH_o24_15_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1982,
+    "output": 986,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_o24_15_q09",
+    "question": "9\n\n**Questions 9 and 10 refer to the following information.**\n\nThe graph shows how the force $F$ varies with time $t$ for an object performing simple harmonic motion.\n\n<img src=\"imgWPH/fig/WPH_o24_15_q09_01.jpg\" alt=\"Image\" width=\"31%\" />\n\nFour graphs of different quantities plotted against time, for the same period of time, are shown below.\n\nThe scale on the $x$-axis is the same for each graph.\n\n<img src=\"imgWPH/fig/WPH_o24_15_q09_02.jpg\" alt=\"Image\" width=\"21%\" />\n\n**A**\n\n<img src=\"imgWPH/fig/WPH_o24_15_q09_03.jpg\" alt=\"Image\" width=\"21%\" />\n\n**B**\n\n<img src=\"imgWPH/fig/WPH_o24_15_q09_04.jpg\" alt=\"Image\" width=\"21%\" />\n\n**C**\n\n<img src=\"imgWPH/fig/WPH_o24_15_q09_05.jpg\" alt=\"Image\" width=\"21%\" />\n\n**D**\n\n9 Which graph shows how the displacement of the object varies with $t$?\n\nA A\n\nB B\n\nC C\n\nD D\n\n(Total for Question 9 = 1 mark)",
+    "scheme": null,
+    "why": "补上题末总分行，选项按“字母加内容”各占一行，变量改用公式格式；选择题评分细则按要求写 null。"
+   }
+  },
+  "WPH_sb1_ch09_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5294,
+    "output": 921,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch09_q08",
+    "question": null,
+    "scheme": null,
+    "why": "无改动;但题图只印到 (b) 和窗帘照片,没有 (c) 的题干,而总分 6 分及评分细则原页表明应有 2 分的 (c),疑似裁图缺失:题干未凭空补写,评分细则保留 8(c),需对照教材原页核对补录。"
+   }
+  },
+  "WPH_sb2_ch02_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3235,
+    "output": 1213,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch02_q06",
+    "question": "6 Astronauts can be weakened by the long-term effects of microgravity. To keep fit, it has been suggested that they can do some exercise using a Space Cycle: a horizontal beam from which an exercise bike and a cage are suspended. One astronaut sits on the exercise bike and pedals, which causes the whole Space Cycle to rotate around a pole. Another astronaut standing in the cage experiences artificial gravity. When rotated at 20 revolutions per minute, this is of similar strength to the gravitational field on Earth.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch02_q06_01.jpg\" alt=\"Image\" width=\"36%\" /></div>\n\n(a) Calculate the angular velocity, in $\\text{rad s}^{-1}$, corresponding to 20 revolutions per minute. [2]\n\n(b) Use the diagram to estimate the radius of the path followed by the cage's platform and use this estimate to calculate the platform's acceleration. [3]\n\n(Total for Question 6 = 5 marks)",
+    "scheme": "6(a)  Conversion from per minute to per second  |  (1)\nConversion from revolutions to radians  |  (1)\nExample of calculation\n$20 \\text{ revolutions} = 20 \\times 2\\pi \\text{ rad}$\n$\\omega = 20 \\times 2\\pi / 60 \\;(= 2.1\\ \\text{rad s}^{-1})$\n6(b)  Use of $r\\omega^2$  |  (1)\nAnswer in range 6 – 13  |  (1)\n$\\text{m s}^{-2}$  |  (1)",
+    "why": "题干补上题号 6 并合并被拆开的段落;评分细则按原页补齐各评分点分值、删去页脚编号,并将原页印错的单位 rads s⁻¹ 改为 rad s⁻¹,把不成立的算式「20 revolutions = 20×2π/60」拆为转数换弧度与求 ω 两步。"
+   }
+  },
+  "WPH_sb2_ch12_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 605,
+    "output": 319,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch12_q02",
+    "question": "2 Which is a reasonable estimate of the gravitational force of attraction between you and your chair?\nA $4 \\times 10^{-7}$ N\nB 80 kg\nC 785 N\nD 6400 N [1]\n\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "按题图在题干开头补上题号 2。"
+   }
+  },
+  "WPH_sb2_ch03_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 916,
+    "output": 575,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch03_q09",
+    "question": "9 A charged sphere with a radius of 10 cm is positively charged to an electric potential of +1200 V.\n\n(a) Calculate the charge on the sphere. [2]\n\n(b) (i) Calculate the electric potential 35 cm from the surface of this sphere. [1]\n\n(ii) Calculate the electric potential 45 cm from the surface of this sphere. [1]\n\n(c) An electron accelerates from rest at a position 45 cm from the surface of the sphere. Calculate the speed of the electron when it reaches a point 35 cm from the surface of the sphere. [3]\n\n(Total for Question 9 = 7 marks)",
+    "scheme": null,
+    "why": "补上题图中印有而原文本缺少的题号 9；本题无评分细则原页，scheme 为 null。"
+   }
+  },
+  "WPH_sb1_ch03_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3397,
+    "output": 1143,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb1_ch03_q06",
+    "question": null,
+    "scheme": "6(a)  Show that the work done by the horse in turning the wheel once was about 20 000 J.\nUse of distance $= 2\\pi r$  |  (1)\nUse of work = force × distance  |  (1)\nCorrect answer (19 000 (J) to at least 2 sf) [no ue]  |  (1)\n(If force × 3.7 m used, allow second mark only)\n(If force × distance for 144 turns used, allow 1st and 2nd marks)\nExample of calculation\n$x = 2 \\times \\pi \\times 3.7\\ \\text{m} = 23.2\\ \\text{m}$\n$W = F\\Delta x$\n$= 800\\ \\text{N} \\times 23.2\\ \\text{m}$\n$= 18\\,600\\ \\text{J}$\n(‘Reverse show that’ starting from 20 000 J – max 2)\n6(b)  Calculate the average power of the horse\nRecall power is rate at which work is done (accept formula or substituted values)  |  (1)\nSubstitute for 144 turns  |  (1)\nCorrect answer (740 W)  |  (1)\nIf using $P = Fv$:\nRecall $P = Fv$  |  (1)\nUse of $v = s/t$ for 144 turns  |  (1)\nCorrect answer  |  (1)\nExample of calculation\nPower = work done / time\n$= 144 \\times 18\\,600\\ \\text{J} / (60 \\times 60\\ \\text{s})$\n$= 744\\ \\text{W}$ (accept any dimensionally correct unit – ignore later units if W used as well)\n(use of 20 000 J gives 800 W)",
+    "why": "题干与题图一致未改;评分细则按 WPH 格式重排,把分值 (1) 移到行末,修正上标写法,删去多余的总分行,并给算式中的分母 60 × 60 s 加括号以免歧义。"
+   }
+  },
+  "WPH_o20_11_q10": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2315,
+    "output": 985,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_o20_11_q10",
+    "question": "Questions 9 and 10 refer to the information below.\n\nThe velocity-time graph for the motion of a ball is shown.\n\n<img src=\"imgWPH/fig/WPH_o20_11_q10_01.jpg\" alt=\"Image\" width=\"30%\" />\n\n10 Which of the following graphs of displacement against time could represent the motion of the ball?\n\nA \n\n<img src=\"imgWPH/fig/WPH_o20_11_q10_02.jpg\" alt=\"Image\" width=\"25%\" />\n\nB \n\n<img src=\"imgWPH/fig/WPH_o20_11_q10_04.jpg\" alt=\"Image\" width=\"25%\" />\n\nC \n\n<img src=\"imgWPH/fig/WPH_o20_11_q10_03.jpg\" alt=\"Image\" width=\"25%\" />\n\nD \n\n<img src=\"imgWPH/fig/WPH_o20_11_q10_05.jpg\" alt=\"Image\" width=\"25%\" />\n\n(Total for Question 10 = 1 mark)",
+    "scheme": null,
+    "why": "按 A–D 顺序重排选项插图并删去多余的重复字母,补上题末总分;字母与插图按识别次序对应(02=A、03=C、04=B、05=D),选项插图待核对;选择题评分细则按规定写 null(当前文本末尾的“energy time”疑为串入的杂字)。"
+   }
+  },
+  "WPH_sb2_ch09_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 668,
+    "output": 223,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch09_q01",
+    "question": "1 If a fixed mass of gas in a weather balloon moves to a new situation where the temperature is halved, and the pressure is also halved, what would happen to the volume of the balloon?\nA It would stay the same.\nB It would become a quarter of its original value.\nC It would halve.\nD It would double. [1]\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "按题图补上题号 1 和选项 D 行末的分值 [1];选择题无评分细则。"
+   }
+  },
+  "WPH_sb2_ch07_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1012,
+    "output": 556,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch07_q02",
+    "question": "2 The diagram shows the track of a charged particle travelling in a bubble chamber detector, in which the magnetic field goes into the page.\n\n<div style=\"text-align: center;\"><img src=\"imgWPH/fig/WPH_sb2_ch07_q02_01.jpg\" alt=\"Image\" width=\"22%\" /></div>\n\nThe particle:\n\nA is negative and moves from A to B\n\nB is positive and moves from A to B\n\nC is negative and moves from B to A\n\nD is positive and moves from B to A. [1]\n\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "题干开头补上题图中印有的题号 2,其余与原图一致。"
+   }
+  },
+  "WPH_sb2_ch01_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 597,
+    "output": 340,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch01_q03",
+    "question": "3 In order to calculate the kinetic energy of a non-relativistic particle, we would need to know its:\nA mass only\nB mass and momentum\nC acceleration and momentum\nD velocity and acceleration. [1]\n\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "补上题图中印有而当前题干缺少的题号「3」。"
+   }
+  },
+  "WPH_sb2_ch09_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3065,
+    "output": 1580,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch09_q04",
+    "question": null,
+    "scheme": "4(a)  Use of $pV = NkT$  |  (1)\n$T = 870$ (K) OR $p = 12.4$ (atmospheres)  |  (1)\nIf final pressure is given as $1.24 \\times 10^{6}$ Pa, then just “use of” mark\nExample of calculation:\n$T = \\dfrac{pV}{Nk} = \\dfrac{12 \\times 1.0 \\times 10^{5}\\ \\text{N m}^{-2} \\times 3.00 \\times 10^{-4}\\ \\text{m}^{3}}{3 \\times 10^{22} \\times 1.38 \\times 10^{-23}\\ \\text{J K}^{-1}} = 869.6\\ \\text{K}$\nOR\n$p = \\dfrac{NkT}{V} = \\dfrac{3 \\times 10^{22} \\times 1.38 \\times 10^{-23}\\ \\text{J K}^{-1} \\times 900\\ \\text{K}}{3 \\times 10^{-4}\\ \\text{m}^{3}}$\n$\\therefore p = 1.24 \\times 10^{6}\\ \\text{Pa} = \\dfrac{1.24 \\times 10^{6}\\ \\text{Pa}}{1.0 \\times 10^{5}\\ \\text{Pa}} = 12.4$ atmospheres\n4(b)  (QWC – Work must be clear and organised in a logical manner using technical wording where appropriate)\nMax 3 from the following marking points:\nAtoms/molecules would gain energy  |  (1)\nAtoms/molecules would escape from the liquid OR liquid propellant would vaporise / turn into gas OR the amount of gas in can would increase  |  (1)\nPressure would increase due to both temperature/energy increase and increase in amount of gas\nOR pressure would increase more for the same temperature increase\nOR pressure would be greater than 12 atmospheres before 900 K  |  (1)\nCan would explode before 900 K reached  |  (1)",
+    "why": "评分细则按原页修复了算式乱码(0.1 应为 1.0 等),补回 p=NkT/V 代入式和 (b) 的 Max 3,删去页脚;原页把 Pa 换算为大气压时分母误印为 3×10⁻⁴ Pa,按 1 atmosphere = 1.0×10⁵ Pa 改为 1.0×10⁵ Pa(结果 12.4)。"
+   }
+  },
+  "WPH_j26_15a_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1621,
+    "output": 302,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_j26_15a_q09",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "WPH_o21_15_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1957,
+    "output": 513,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_o21_15_q08",
+    "question": "Questions 8 and 9 relate to the Hertzsprung–Russell diagram shown below.\n\nThe letters W, X, Y and Z represent stars at these positions on the diagram.\n\n<img src=\"imgWPH/fig/WPH_o21_15_q08_01.jpg\" alt=\"Image\" width=\"70%\" />\n\n8 Which of the following is part of a possible evolutionary path of a star?\n\nA W → Y\n\nB X → Y\n\nC Y → W\n\nD Y → Z\n\n(Total for Question 8 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题末遗漏的「(Total for Question 8 = 1 mark)」；本题为选择题，评分细则按要求写 null。"
+   }
+  },
+  "WPH_sb2_ch05_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3565,
+    "output": 824,
+    "write": 0,
+    "read": 3732
+   },
+   "answer": {
+    "id": "WPH_sb2_ch05_q06",
+    "question": null,
+    "scheme": "6(a)  Reference to magnetic flux (linkage)  |  (1)\nMagnet vibrates/moves  |  (1)\nFlux/field through the coil changes  |  (1)\n$\\underline{\\text{Induces}}$ emf / pd  |  (1)\n6(b)(i)  Use of $T = 2\\pi/\\omega$ for a revolution  |  (1)\n$\\omega = 3.5\\ \\text{rad s}^{-1}$  |  (1)\nExample of Calculation\n$\\omega = 33 \\times 2\\pi\\ \\text{rad} / 60\\ \\text{s}$\n$\\omega = 3.5\\ \\text{rad s}^{-1}$\n6(b)(ii)  $\\omega$ / $T$ / $f$ remains constant  |  (1)\n$v = r\\omega$ Or $C = 2\\pi r$  |  (1)\nSo as the stylus moves towards the centre\n(tangential/linear) speed/velocity Or path length (per rotation)\ngets less  |  (1)",
+    "why": "题干与原图一致未改；评分细则补上原页“Induces”的下划线，并将公式改为 LaTeX。"
+   }
+  }
+ },
  "failed": {},
- "problems": {}
+ "problems": {
+  "WPH_sb2_ch12_q03": [
+   "WPH_sb2_ch12_q03 题干:当前题干中 3 个词不在新题干里(mark, question, total)"
+  ],
+  "WPH_sb1_ch03_q05": [
+   "WPH_sb1_ch03_q05 评分细则:小问标签 ['5(a)', '5(b)(i)', '5(b)(ii)', '5(b)(iii)', '5(b)(iv)', '5(c)', '5(d)'],原卷分值 [13]"
+  ],
+  "WPH_sb1_ch07_q06": [
+   "WPH_sb1_ch07_q06 评分细则:小问标签 ['6(a)', '6(b)', '6(c)', '6(d)'],原卷分值 [8]"
+  ],
+  "WPH_sb1_ch12_q08": [
+   "WPH_sb1_ch12_q08 评分细则:小问标签 ['8(a)', '8(b)'],原卷分值 [5]"
+  ]
+ },
+ "spent": 1.1087558000000002
 }
