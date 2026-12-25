@@ -43,6 +43,8 @@ BARE = re.compile(r"(?:(?<=^)|(?<=[\s>|$]))\(?([a-i]|i{1,3}|iv|vi{0,3}|ix|x)\)(?
 
 
 def bare_labels(t):
+    # Edexcel stars a part marked on its structure, "*(b)", and repeats the letter, "(b)(ii)"
+    t = re.sub(r"(?m)^(\s*(?:\d{1,2}\s*)?(?:\*|\([a-h]\)))(?=\((?:[a-h]|[ivx]+)\)\s)", r"\1 ", t)
     t = re.sub(r"\$\s*\\mathbf\{\s*([a-i]|[ivx]+)\s*\)?\s*\}\s*\)?\s*\$", r"\1)", t)
     return BARE.sub(r"(\1)", t)
 
@@ -134,7 +136,10 @@ def split(row):
             "intro": "", "text": t, "ms": row["ms_latex"] or row["ms_text"] or "",
             "task": task_of(t, row["syllabus"])}]}
     ok = len(L) == len(marks)
-    labels = [l[0] for l in L] if ok else [p for p in tp] or [str(k + 1) for k in range(len(marks))]
+    known = [p[len(str(row["q"])):] for p in json.loads(row["parts"] or "[]")]      # "3(b)(ii)" -> "b(ii)"
+    known = [re.sub(r"^\(([a-h])\)", r"\1", p) for p in known] if len(known) == len(marks) else []
+    labels = ([l[0] for l in L] if ok else [p for p in tp] or known
+              or [str(k + 1) for k in range(len(marks))])
     parts = []
     for k, lab in enumerate(labels):
         letter = lab.split("(")[0]
@@ -164,7 +169,7 @@ def main():
     a = ap.parse_args()
     con = db.connect()
     db.add_column(con, "questions", "part_data")
-    rows = con.execute("SELECT id, syllabus, q, marks, marks_parts, topic, topic_parts, question_latex, "
+    rows = con.execute("SELECT id, syllabus, q, parts, marks, marks_parts, topic, topic_parts, question_latex, "
                        "question_text, ms_latex, ms_text FROM questions "
                        f"WHERE syllabus IN ({','.join('?' * len(a.syllabus))})", a.syllabus).fetchall()
     upd, split_ok, ms_ok, nparts = [], 0, 0, 0

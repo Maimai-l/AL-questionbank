@@ -9,7 +9,7 @@
 | [sources/wph-papers.md](sources/wph-papers.md) | Edexcel IAL 物理真题（WPH）与每周分批入库的步骤 |
 | [sources/textbooks.md](sources/textbooks.md) | 教材正文，按页可取的原始材料 |
 | [sources/practice-sets.md](sources/practice-sets.md) | 练习题（标签「精选」） |
-| [review.md](review.md) | 子 agent 审校、标注与详解：批次、提示、验收、用量 |
+| [review.md](review.md) | 审校、标注与详解：批次、提示、验收、用量 |
 
 数据现状与待办在 [status.md](status.md)，外部站点在 [network.md](network.md)。
 
@@ -100,11 +100,12 @@ python3 sync.py push -m "<说明>"
 | | `split_parts.py` | 题干与评分细则按小问切开，写 `part_data` |
 | 7 主题 `tags/` | `syllabus.py`、`syllabus_wph.py` | 考纲 PDF 写入 `syllabus.json` |
 | | `retag.py`、`topic_model.py` | 9709、9231、9618：关键词与考纲打分 |
-| | `physics_topics.py`、`wph_topics.py` | 9702；WPH |
-| | `tag_batches.py` | tagger 子 agent 按小问标注 |
+| | `physics_topics.py`、`wph_topics.py` | 9702、WPH 的打分标注，用于练习题与新补收的卷 |
+| | `tag_batches.py` | 9709、9231、9618：tagger 子 agent 按小问标注 |
+| | `../api_tasks.py` | 9702 与 WPH 真题：用 Claude API 按小问标注，见 [review.md](review.md) |
 | | `chapter_labels.py` | 按练习册章节打标签（子 agent） |
 | | `prereq.py` | 主题先修关系，写 `prereq.json` |
-| 8 详解 `explain/` | `explain_batches.py` | 9618 分小问详解 |
+| 8 详解 `explain/` | `explain_batches.py` | 9618 分小问详解；9702 与 WPH 用 `../api_tasks.py` |
 | | `term_tree.py`、`concepts.py`、`concept_pages.py`、`glossary.py` | 9618 术语、每章概念、复习页、卷 2 词汇 |
 | 9 页面 `export/` | `build_site.py` | 生成 `data.js`、`textbooks.js` 与页面，最后运行 |
 
@@ -131,7 +132,7 @@ python3 sync.py push -m "<说明>"
 ## 4. 顺序约束
 
 - `combine.py` 重建 `questions` 表，之后必须依次重跑 `flag_quality.py`、`mark_partial.py`、`tag_batches.py write`、
-  `apply_ms_fixes.py`、`fix_batches.py apply --write` 与 `split_parts.py --write`。
+  `apply_ms_fixes.py`、`fix_batches.py apply --write`、`api_tasks.py apply tag-1 --write`、`split_parts.py --write` 与 `api_tasks.py apply explain-1 --write`。
 - `mark_partial.py` 在 `flag_quality.py` 之后，后者会覆盖 `q_quality`。
 - `rebuild_text.py` 在 `rebuild_ms.py` 之前：后者按题面分值判定 `totals_agree`。
 - `drop_partial_ms_ocr.py` 在 `merge_ms_ocr.py` 之后、`split_parts.py` 之前。

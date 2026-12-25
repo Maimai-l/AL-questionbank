@@ -1,4 +1,4 @@
-# 子 agent 审校、标注与详解
+# 审校、标注与详解
 
 大批量任务占用 Claude 额度。没有用户的明确要求时不启动；待定的任务见 [status.md](status.md) 第 2 节。
 
@@ -11,12 +11,14 @@
 | 扫描练习册题干校对（只处理筛出的题） | `text/book_screen.py batches` | 同上 | 同上 |
 | 公式更正 | `ocr/latex_fix_batches.py plan` | 同上 | `pipeline/ocr/ms_fixes.jsonl` |
 | 教材页校对 | `books/proof_batches.py` | 同上 | `pipeline/books/book_fixes.jsonl` |
-| 主题标注，按小问 | `tags/tag_batches.py plan` | tagger | `pipeline/tags/retag_model.json` |
+| 主题标注（9709、9231、9618），按小问 | `tags/tag_batches.py plan` | tagger | `pipeline/tags/retag_model.json` |
+| 主题标注（9702、WPH 真题），按小问 | `api_tasks.py`，`--task tag` | Claude API | `pipeline/text/api_runs/tag-1.json`、`pipeline/tags/physics_tag_fixes.json` |
 | 练习册章节标签 | `tags/chapter_labels.py plan` | general-purpose，Haiku | `pipeline/tags/labels_mech_result.json` |
 | 9618 详解 | `explain/explain_batches.py plan` | explainer | `questions.explanation` |
+| 9702、WPH 真题结构题详解 | `api_tasks.py`，`--task explain` | Claude API | `pipeline/text/api_runs/explain-1.json` |
 | 9618 术语与概念页 | `explain/term_tree.py`、`concepts.py`、`concept_pages.py` | termwriter；general-purpose | `exports/`、`data/concepts/9618/` |
 
-结果文件随代码提交，可以重放，数据库重建后不需要重做。详解只在数据库中。
+结果文件随代码提交，可以重放，数据库重建后不需要重做。9618 的详解只在数据库中。
 
 ## 2. 步骤
 
@@ -63,6 +65,29 @@ python3 pipeline/text/fix_batches.py apply --write
 - 选项是插图的选择题，写入前运行 `check_option_figures.py --run raw/text_fix/<批次名>`：模型看得到题图与插图文件名，
   看不到插图本身，会按文件序号标选项字母。
 - 在自己的电脑上也可以直接运行 `submit` 与 `fetch`，用 `--ask-key` 输入 key。
+- 所有批次合计的费用上限写在 `.github/api_review.py` 的 `TOTAL_USD`，超过时不提交。
+
+### 用 Claude API 标注与写详解
+
+`pipeline/api_tasks.py` 处理 9702 与 WPH 真题，同样经 `.github/api-review.json` 在 GitHub Actions 上运行：
+`task` 写 `tag` 或 `explain`，`plan` 写选题参数（`--syllabus`、`--component`、`--ids`、`--sample N`、`--skip-done`）。
+配置可以是一个列表，一次提交多个批次。结果推送回来后在本地合并，核对并写库：
+
+```bash
+python3 pipeline/api_tasks.py fetch explain-1
+```
+
+```bash
+python3 pipeline/api_tasks.py apply explain-1 --write
+```
+
+- **标注**每次请求 16 题，只给文字；**详解**每次请求 1 题，附题图。都用 `claude-sonnet-5-6`、effort medium。
+- 实测费用：标注 4446 题 6.02 美元，每题 0.0014 美元；详解 1850 题 36.4 美元，每题 0.020 美元（含重做的 147 题）。
+- 标注试跑时 Haiku 每题 0.0002 美元，但 126 个 WPH 小问中只有 79 个与 Sonnet 一致，不一致处多数是 Sonnet 正确，因此用 Sonnet。
+- `fetch` 与 `apply` 核对小问标签、主题码与公式，未通过的题不写库；`"retry": true` 重做这些题。
+- 详解的输出格式给每个小问一个必填键。最初用小问数组时，18% 的回答只写了第一个小问就结束。
+- 标注写库后运行 `split_parts.py --write`。新补收的卷用 `--skip-done` 只选还没有标注或详解的题。
+- 详解中对评分细则提出的疑问逐条对照原页：多数是识别错误，更正评分细则后同时改掉详解里的说明。
 
 ## 3. 更正的规则
 
@@ -77,6 +102,7 @@ python3 pipeline/text/fix_batches.py apply --write
 ## 4. 主题标注的规则
 
 - 按小问标注，主标签取各主题小问分值之和最大者；相同时取单个小问分值最高者，再相同取先出现者。
+- 9702 卷 5 的主标签在有其他主题时不取第 1 节；考纲表外的内容在 `physics_tag_fixes.json` 中人工定码。
 - `tag_batches.py apply` 校验题号集合与主题码，`write` 写库：`topic_source='model'`，小问结果存入 `topic_parts`。写完重跑 `split_parts.py`。
 - 固定开销主要是系统提示与工具定义。tagger 只带 Read 工具，同样 12 题的用量比 general-purpose 少约 75%。`tag_batches.py` 默认每批 12 题，一个 tagger 依次处理 5–6 批。
 

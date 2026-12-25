@@ -99,8 +99,9 @@ python3 pipeline/db/add_papers.py finish --write
 | 科目 | 方法 |
 |---|---|
 | 9709、9231、9618 | `retag.py` 先按关键词与考纲打分，再由 tagger 子 agent 按小问标注（见 [review.md](../review.md)） |
-| 9702 | `physics_topics.py`：教材各章正文加考纲原文做 TF-IDF，再加 `terms_9702.py` 的术语 |
+| 9702 | 补收时先由 `physics_topics.py` 打分（教材各章正文加考纲原文做 TF-IDF，再加 `terms_9702.py` 的术语），再由 `api_tasks.py` 按小问标注到考纲小节 |
 
 - `topic_source` 为 `model` 的是模型逐题读过的；`topic_margin` 是关键词打分中第一与第二的分差，0 表示平局、标签不可靠。
-- 9702 按节标注（卷 1、2 用第 1–11 节，卷 4 用第 12–25 节）。卷 5 的候选不含第 1 节，因为实验设计题总会谈到不确定度。
-- 人工抽查 100 道 9702 题，86 题节号正确。
+- 9702 卷 1、2 用第 1–11 节，卷 4、5 用全部各节。卷 5 几乎每题都有不确定度小问，因此主标签在有其他主题时不取第 1 节，小问标签照实保留。
+- 2021 年卷 1、2 属旧考纲，AS 部分含电场；这些小问标到现行考纲第 18 节，写在 `pipeline/tags/physics_tag_fixes.json`。
+- `physics_topics.py` 单独使用时，人工抽查 100 题，86 题节号正确。
