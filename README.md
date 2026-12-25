@@ -10,7 +10,7 @@
 | 9702 Physics（卷 1、2、4、5） | 2482 | 168 | 2021–2026 | 637 |
 | WPH Edexcel IAL Physics（单元 1–6） | 1978 | 140 | 2019–2026 | 546 |
 
-每题有整题题图、可检索的题干、按小问切开的数据和主题标签；真题附评分细则，9618 另有分小问详解。
+每题有整题题图、可检索的题干、按小问切开的数据和主题标签；真题附评分细则，9618、9702 与 WPH 的结构题另有分小问详解。
 练习题来自教材与练习册，带「精选」与来源标签，多数没有评分细则。各科的审校程度、缺口与待办见 [docs/status.md](docs/status.md)。
 
 另有 136 章教材正文、官方考纲的解析结果、原卷 PDF，以及可按页取用的笔记与教材扫描。
@@ -76,7 +76,7 @@ data/                 data 分支的 worktree（不属于 main）
 | 维护者 | [docs/status.md](docs/status.md) | 数据现状、待办、已知不足；接手时先读 |
 | | [docs/pipeline.md](docs/pipeline.md) | 流水线：运行要求、标准步骤、执行顺序、脚本索引 |
 | | [docs/sources/](docs/sources/) | 各来源的做法：[CAIE 真题](docs/sources/caie-papers.md)、[WPH 真题](docs/sources/wph-papers.md)、[教材与原始材料](docs/sources/textbooks.md)、[练习题](docs/sources/practice-sets.md) |
-| | [docs/review.md](docs/review.md) | 子 agent 审校、标注与详解的步骤、规则和用量 |
+| | [docs/review.md](docs/review.md) | 审校、标注与详解的步骤、规则和用量 |
 | | [docs/data-sync.md](docs/data-sync.md) | `data` 分支的内容与同步方式 |
 | | [docs/network.md](docs/network.md) | 需要访问的站点与环境变量 |
 | 开发者 | [docs/INTEGRATION.md](docs/INTEGRATION.md) | 数据库结构、用户数据、接口与题组 JSON |

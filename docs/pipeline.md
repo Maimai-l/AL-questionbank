@@ -9,7 +9,7 @@
 | [sources/wph-papers.md](sources/wph-papers.md) | Edexcel IAL 物理真题（WPH）与每周分批入库的步骤 |
 | [sources/textbooks.md](sources/textbooks.md) | 教材正文，按页可取的原始材料 |
 | [sources/practice-sets.md](sources/practice-sets.md) | 练习题（标签「精选」） |
-| [review.md](review.md) | 子 agent 审校、标注与详解：批次、提示、验收、用量 |
+| [review.md](review.md) | 审校、标注与详解：批次、提示、验收、用量 |
 
 数据现状与待办在 [status.md](status.md)，外部站点在 [network.md](network.md)。
 

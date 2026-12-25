@@ -82,6 +82,8 @@ python3 pipeline/api_tasks.py apply explain-1 --write
 ```
 
 - **标注**每次请求 16 题，只给文字；**详解**每次请求 1 题，附题图。都用 `claude-sonnet-5-6`、effort medium。
+- 实测费用：标注 4446 题 6.02 美元，每题 0.0014 美元；详解 1850 题 36.4 美元，每题 0.020 美元（含重做的 147 题）。
+- 标注试跑时 Haiku 每题 0.0002 美元，但 126 个 WPH 小问中只有 79 个与 Sonnet 一致，不一致处多数是 Sonnet 正确，因此用 Sonnet。
 - `fetch` 与 `apply` 核对小问标签、主题码与公式，未通过的题不写库；`"retry": true` 重做这些题。
 - 详解的输出格式给每个小问一个必填键。最初用小问数组时，18% 的回答只写了第一个小问就结束。
 - 标注写库后运行 `split_parts.py --write`。新补收的卷用 `--skip-done` 只选还没有标注或详解的题。

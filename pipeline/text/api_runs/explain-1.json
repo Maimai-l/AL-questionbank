@@ -27692,7 +27692,7 @@
 },
 {
 "label": "b(ii)",
-"approach": "考 Stefan–Boltzmann law $L = 4\\pi\\sigma r^2 T^4$。题目要求使用 (b)(i) 的 luminosity，代入半径后解出 $T$，注意开四次方。评分细则中写作 $t^2$ 的量是印刷错误，应为半径 $r^2$。",
+"approach": "考 Stefan–Boltzmann law $L = 4\\pi\\sigma r^2 T^4$。题目要求使用 (b)(i) 的 luminosity，代入半径后解出 $T$，注意开四次方。",
 "points": [
 {
 "mark": "C1",
@@ -53981,7 +53981,7 @@
 },
 {
 "label": "f",
-"approach": "由直线关系 $T^2=\\text{gradient}\\times\\dfrac1w$ 得 $w=\\text{gradient}/T^2$，这是最简便的方法。不确定度为 gradient 的百分不确定度加上 2 倍的 $T$ 百分不确定度。注：细则备注中的 $d=9.7\\times10^{-3}\\ \\text{m}$ 有误，应为 $9.7\\times10^{-4}\\ \\text{m}$。",
+"approach": "由直线关系 $T^2=\\text{gradient}\\times\\dfrac1w$ 得 $w=\\text{gradient}/T^2$，这是最简便的方法。不确定度为 gradient 的百分不确定度加上 2 倍的 $T$ 百分不确定度。",
 "points": [
 {
 "mark": "C1",
@@ -68765,7 +68765,7 @@
 },
 {
 "label": "e",
-"approach": "把 $f=987.8\\,\\mathrm{Hz}$ 代入直线方程或原公式反解 $v$。细则中的式子印作 $v=\\dfrac{1-\\text{y-intercept}}{\\text{gradient}}$，正确应为 $v=\\dfrac{1/f-\\text{y-intercept}}{\\text{gradient}}$。",
+"approach": "把 $f=987.8\\,\\mathrm{Hz}$ 代入直线方程或原公式反解 $v$。",
 "points": [
 {
 "mark": "A1",
@@ -92584,7 +92584,7 @@
 },
 {
 "label": "e",
-"approach": "先由 $h=60.0\\,\\text{mm}$ 算出 $V$，再用直线方程反解 $\\theta$，注意单位和 10 的幂次。细则中印出的部分替代公式有误（漏了 $p$ 或除以 gradient），应以 $\\theta=(V-\\text{y-intercept})/\\text{gradient}$ 为准。",
+"approach": "先由 $h=60.0\\,\\text{mm}$ 算出 $V$，再用直线方程反解 $\\theta$，注意单位和 10 的幂次。也可以用 $\\theta=V/\\text{gradient}-Z$。",
 "points": [
 {
 "mark": "B1",
@@ -105297,7 +105297,7 @@
 },
 {
 "label": "e",
-"approach": "把 $f=987.8\\,\\mathrm{Hz}$ 代回直线方程，反解 $v$，也可以用 $v=k-kf_s/f$。评分细则中印的 $v=(1-c)/m$ 有误，正确式子是 $v=(1/f-c)/m$。",
+"approach": "把 $f=987.8\\,\\mathrm{Hz}$ 代回直线方程，反解 $v$，也可以用 $v=k-kf_s/f$。",
 "points": [
 {
 "mark": "A1",
@@ -108058,7 +108058,7 @@
 },
 {
 "label": "b(iii)",
-"approach": "题目问的是 total distance，不是 displacement。X 在 $t = 0.11\\,\\text{s}$ 时速度为零并反向，所以要把时间轴上、下两个三角形的面积大小相加。细则举的错误例子是求成了位移，其中印的 $0.12\\,\\text{m}$ 有误，位移应为 $0.012\\,\\text{m}$。",
+"approach": "题目问的是 total distance，不是 displacement。X 在 $t = 0.11\\,\\text{s}$ 时速度为零并反向，所以要把时间轴上、下两个三角形的面积大小相加。求成位移 $0.012\\,\\text{m}$ 不得分。",
 "points": [
 {
 "mark": "C1",
@@ -112236,7 +112236,7 @@
 },
 {
 "label": "b(ii)",
-"approach": "由 $I=I_0e^{-\\mu x}$ 得 $\\ln(I/I_0)=-\\mu x$，所以斜率的大小是 attenuation coefficient，斜率改变处是材料边界，竖直下跳是边界反射造成的强度损失。结论必须是关于结构或材料的，最好从厚度、$\\mu$、边界系数三类中各取一个。细则中 “thickness of X = 12.0 cm (total)” 有误：12.0 cm 是整个结构沿 PQ 的厚度，X 沿 PQ 的总厚度是 10.0 cm。",
+"approach": "由 $I=I_0e^{-\\mu x}$ 得 $\\ln(I/I_0)=-\\mu x$，所以斜率的大小是 attenuation coefficient，斜率改变处是材料边界，竖直下跳是边界反射造成的强度损失。结论必须是关于结构或材料的，最好从厚度、$\\mu$、边界系数三类中各取一个。细则对 X 的厚度接受两种说法：外框总厚度 12.0 cm，或沿 PQ 实际穿过的 10.0 cm，作答时要写明是哪一种。",
 "points": [
 {
 "mark": "1（任选 3 点）",
@@ -124060,7 +124060,7 @@
 {
 "term": "radius of path in a magnetic field",
 "wording": "$r = \\dfrac{p}{BQ}$",
-"topic": "4.4.115"
+"topic": "4.5.115"
 }
 ]
 },
@@ -175010,7 +175010,7 @@
 {
 "term": "role of fields in a cyclotron",
 "wording": "The electric field between the dees accelerates the particles; the magnetic field provides the centripetal force that keeps them moving in a circular path in the dees.",
-"topic": "4.4.114"
+"topic": "4.5.114"
 }
 ]
 },
@@ -224764,14 +224764,7 @@
 }
 },
 "failed": {},
-"problems": {
-"WPH_o21_14_q18": [
-"主题码不在表中:['4.4.115']"
-],
-"WPH_j24_14_q22": [
-"主题码不在表中:['4.4.114']"
-]
-},
+"problems": {},
 "spent": 36.44014490000007,
 "usage": {
 "input": 9234977,

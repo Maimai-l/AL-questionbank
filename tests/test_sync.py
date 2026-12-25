@@ -48,7 +48,7 @@ class SyncTest(unittest.TestCase):
             f.write(text)
 
     def sync(self, *args, env=None, check=True):
-        return run(sys.executable, "sync.py", *args, "--no-auto" if args[0] == "pull" else "",
+        return run(sys.executable, "sync.py", *args, *(["--no-auto"] if args[0] == "pull" else []),
                    cwd=self.down, env=env or self.env, check=check)
 
     def new_data(self, text, files=("caie.db",)):
@@ -112,6 +112,30 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(self.git("log", "-1", "--format=%s", "data", cwd=self.up), "data v1")
         self.sync("pull", "--force")                                # and pull repairs it
         self.assertEqual(self.data_file(), "v1")
+
+    def test_push_stops_at_a_file_over_the_limit(self):
+        self.sync("pull")
+        data = os.path.join(self.down, "data")
+        with open(os.path.join(data, "caie.db"), "wb") as f:
+            f.truncate(100 * 2**20 + 1)
+        before = self.git("rev-parse", "HEAD", cwd=data)
+        r = self.sync("push", "-m", "too big", check=False)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("100 MiB", r.stdout)
+        self.assertEqual(self.git("rev-parse", "HEAD", cwd=data), before)
+
+    def test_a_refused_push_can_be_repeated(self):
+        self.sync("pull")
+        data = os.path.join(self.down, "data")
+        self.write(data, "caie.db", "v2")
+        hook = os.path.join(self.up, ".git", "hooks", "pre-receive")
+        with open(hook, "w") as f:
+            f.write("#!/bin/sh\nexit 1\n")
+        os.chmod(hook, 0o755)
+        self.assertIn("可以重试", self.sync("push", "-m", "v2", check=False).stdout)
+        os.remove(hook)
+        self.sync("push", "-m", "v2")
+        self.assertEqual(self.git("show", "data:caie.db", cwd=self.up), "v2")
 
     def test_push_replaces_the_single_commit(self):
         self.sync("pull")

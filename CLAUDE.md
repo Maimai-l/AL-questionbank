@@ -24,7 +24,7 @@ skill 都在 claude.ai 的 study 插件里(调用名 `study:exam-paper-review` �
 - `docs/status.md`:数据现状、待办与已知不足,接手时先读。数据有变化时直接改写相应的行,不追加记录
 - `docs/pipeline.md`:运行要求、标准步骤、执行顺序、脚本索引
 - `docs/sources/`:各来源的做法(CAIE 真题、WPH 真题、教材与原始材料、练习题)
-- `docs/review.md`:子 agent 审校、标注与详解的步骤、规则和用量
+- `docs/review.md`:审校、标注与详解的步骤、规则和用量
 - `docs/INTEGRATION.md`:数据库结构、用户数据与题组 JSON
 - `docs/data-sync.md`:data 分支
 - `docs/network.md`:需要访问的站点。新增外部来源时必须更新此表和 `docs/allowed-domains.txt`(白名单,一行一个域名)

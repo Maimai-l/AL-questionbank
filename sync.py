@@ -20,6 +20,7 @@ DATA = os.path.join(ROOT, "data")
 BRANCH = "data"
 REMOTE = "origin"
 MARK = "caie.db"          # every data commit has it at the root (lib/paths.py DB)
+MAX_FILE = 100 * 2**20    # GitHub refuses a push with a larger file
 
 
 def git(*args, cwd=ROOT, capture=False, check=True):
@@ -59,6 +60,15 @@ def is_worktree():
 
 def dirty():
     return git("status", "--porcelain", cwd=DATA, capture=True)
+
+
+def changed():
+    """Files of data/ that a push would send: changed or new, not deleted."""
+    out = subprocess.run(["git", "ls-files", "-z", "--modified", "--others", "--exclude-standard"],
+                         cwd=DATA, text=True, stdout=subprocess.PIPE, check=True).stdout.split("\0")
+    staged = subprocess.run(["git", "diff", "--cached", "--name-only", "-z"],
+                            cwd=DATA, text=True, stdout=subprocess.PIPE, check=True).stdout.split("\0")
+    return sorted({f for f in out + staged if f and os.path.isfile(os.path.join(DATA, f))})
 
 
 def tag(name):
@@ -144,13 +154,19 @@ def push(message):
     if base != head:
         sys.exit("远程 data 分支在你上次 pull 之后被别处更新过。\n"
                  "先把 data/ 的改动另存,pull 之后再合并,避免覆盖对方的结果。")
+    big = [f for f in changed() if os.path.getsize(os.path.join(DATA, f)) > MAX_FILE]
+    if big:
+        sys.exit(f"超过 GitHub 单文件 100 MiB 的上限,没有推送:{' '.join(big)}\n"
+                 "caie.db 的处理办法见 docs/data-sync.md「文件大小上限」。")
     git("add", "-A", cwd=DATA)
     if not dirty():
         print("data/ 没有改动,不需要 push")
         return
     # 单提交分支:改写唯一的提交,再用 lease 强推,确保覆盖的正是 pull 下来的那一版
     git("commit", "--amend", "-q", "-m", message, cwd=DATA)
-    git("push", f"--force-with-lease={BRANCH}:{base}", REMOTE, f"HEAD:{BRANCH}", cwd=DATA)
+    if git("push", f"--force-with-lease={BRANCH}:{base}", REMOTE, f"HEAD:{BRANCH}", cwd=DATA, check=False):
+        git("reset", "-q", "--soft", base, cwd=DATA)     # the next push starts from the remote's version again
+        sys.exit("推送失败,data/ 的改动保留在本地,可以重试。")
     status()
 
 
