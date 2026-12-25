@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The review step of workflows/api-review.yml: plan, submit, wait, and commit the state."""
+"""The step of workflows/api-review.yml: submit the runs of api-review.json, wait, and commit their states."""
 import json
 import os
 import shutil
@@ -7,10 +7,9 @@ import subprocess
 import sys
 
 CONFIG = json.load(open(".github/api-review.json", encoding="utf-8"))
-NAME = CONFIG["run"]
-RUN = f"raw/text_fix/{NAME}"
-KEPT = f"pipeline/text/api_runs/{NAME}.json"
-TOTAL_USD = 75                   # the user's limit for all runs together (2026-12-24)
+CONFIG = CONFIG if isinstance(CONFIG, list) else [CONFIG]
+TASKS = "pipeline/api_tasks.py"
+TOTAL_USD = 97                   # all runs together: the monthly credit is 100 dollars (2026-12-25)
 
 
 def notice(title, text):
@@ -28,15 +27,22 @@ def run(title, *cmd):
         sys.exit(r.returncode)
 
 
-def keep(message):
+def kept(c):
+    return f"pipeline/text/api_runs/{c['run']}.json"
+
+
+def keep(c, message):
     """Commit the state (batch ids, answers, cost) to the branch that started the run."""
-    if not os.path.exists(f"{RUN}/api.json"):
+    if c["task"] == "review":        # fix_api.py keeps its state beside the batch files
+        if not os.path.exists(f"raw/text_fix/{c['run']}/api.json"):
+            return
+        os.makedirs(os.path.dirname(kept(c)), exist_ok=True)
+        shutil.copy(f"raw/text_fix/{c['run']}/api.json", kept(c))
+    if not os.path.exists(kept(c)):
         return
-    os.makedirs(os.path.dirname(KEPT), exist_ok=True)
-    shutil.copy(f"{RUN}/api.json", KEPT)
     git = ["git", "-c", "user.name=github-actions[bot]",
            "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com"]
-    subprocess.run([*git, "add", KEPT], check=True)
+    subprocess.run([*git, "add", kept(c)], check=True)
     if subprocess.run([*git, "diff", "--cached", "--quiet"]).returncode == 0:
         return
     subprocess.run([*git, "commit", "-qm", message], check=True)
@@ -63,11 +69,30 @@ def left():
     return TOTAL_USD - used
 
 
-run("", "pipeline/text/fix_batches.py", "plan", "--out", NAME, *map(str, CONFIG["plan"]))
-if os.path.exists(KEPT):
-    shutil.copy(KEPT, f"{RUN}/api.json")
-run("submit", "pipeline/text/fix_api.py", "submit", RUN, "--model", CONFIG["model"], "--effort", CONFIG["effort"],
-    "--max-usd", str(min(CONFIG["max_usd"], left())), *(["--retry"] if CONFIG.get("retry") else []))
-keep(f"API 审校 {NAME}：已提交")
-run("fetch", "pipeline/text/fix_api.py", "fetch", RUN, "--wait", "300")
-keep(f"API 审校 {NAME}：结果")
+def submit(c):
+    options = ["--model", c["model"], "--effort", c["effort"], "--max-usd", str(min(c["max_usd"], left())),
+               *(["--retry"] if c.get("retry") else [])]
+    if c["task"] == "review":
+        folder = f"raw/text_fix/{c['run']}"
+        run("", "pipeline/text/fix_batches.py", "plan", "--out", c["run"], *map(str, c["plan"]))
+        if os.path.exists(kept(c)):
+            shutil.copy(kept(c), f"{folder}/api.json")
+        run("submit", "pipeline/text/fix_api.py", "submit", folder, *options)
+    else:
+        run("submit", TASKS, "submit", c["run"], "--task", c["task"], *map(str, c["plan"]), *options)
+    keep(c, f"API {c['run']}：已提交")
+
+
+def fetch(c):
+    if c["task"] == "review":
+        run("fetch", "pipeline/text/fix_api.py", "fetch", f"raw/text_fix/{c['run']}", "--wait", "300")
+    else:
+        run("fetch", TASKS, "fetch", c["run"], "--wait", "300")
+    keep(c, f"API {c['run']}：结果")
+
+
+for one in CONFIG:
+    one.setdefault("task", "review")
+    submit(one)
+for one in CONFIG:
+    fetch(one)

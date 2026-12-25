@@ -1,9 +1,10 @@
-# Reviews questions through the Claude Message Batches API (pipeline/text/fix_api.py) with the
-# key saved as the repository secret CLAUDE_API_KEY. A push that changes .github/api-review.json
-# starts the run described there:
+# Reviews, tags or explains questions through the Claude Message Batches API with the key saved as
+# the repository secret CLAUDE_API_KEY. A push that changes .github/api-review.json starts the run,
+# or the list of runs, described there:
 #   run      name; the state and answers are kept in pipeline/text/api_runs/<run>.json
-#   plan     arguments of fix_batches.py plan (question ids or options)
-#   model, effort, max_usd, retry   as in fix_api.py submit; api_review.py also holds a limit for all runs
+#   task     review (default, pipeline/text/fix_api.py), tag or explain (pipeline/api_tasks.py)
+#   plan     review: arguments of fix_batches.py plan; tag, explain: which questions, as in api_tasks.py submit
+#   model, effort, max_usd, retry   as in the submit command; api_review.py also holds a limit for all runs
 # Pushing the same file again with another change resumes the run: answered questions are not resent.
 name: api-review
 
