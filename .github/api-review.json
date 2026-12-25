@@ -3,10 +3,11 @@
  "task": "explain",
  "plan": [
   "--syllabus",
-  "9702"
+  "9702",
+  "WPH"
  ],
  "model": "claude-sonnet-5-6",
  "effort": "medium",
- "max_usd": 4,
+ "max_usd": 22,
  "retry": true
 }
