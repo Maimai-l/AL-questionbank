@@ -34,6 +34,7 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lib import db, paths  # noqa: E402
 from pipeline.explain import explain_batches  # noqa: E402
+from pipeline.tags.physics_topics import OLD_NOTE  # noqa: E402
 from pipeline.tags.wph_topics import UNIT_TOPICS  # noqa: E402
 from pipeline.text import check_latex, fix_api  # noqa: E402
 
@@ -137,7 +138,7 @@ def exam_name(r):
 def load(ids=None):
     rows = db.connect().execute(
         "SELECT id, syllabus, component, component_name, series, paper, q AS qno, qtype, marks, part_data, image, "
-        "answer, topic, topic_all, subtopic, topic_source, explanation, "
+        "answer, topic, topic_all, subtopic, topic_source, topic_note, explanation, "
         "COALESCE(question_latex, question_text) AS q, COALESCE(ms_latex, ms_text) AS ms FROM questions "
         "WHERE syllabus IN ('9702', 'WPH') ORDER BY syllabus, component, series, paper, qno").fetchall()
     return [dict(r) for r in rows if PAST.match(r["id"]) and (ids is None or r["id"] in ids)]
@@ -147,6 +148,8 @@ def select(a):
     rows = load()
     if a.task == "explain":
         rows = [r for r in rows if r["qtype"] != "mcq"]
+    else:                                   # 2021 paper 4 on the old syllabus: no section to choose
+        rows = [r for r in rows if r["topic"] or OLD_NOTE != r["topic_note"]]
     if a.syllabus:
         rows = [r for r in rows if r["syllabus"] in a.syllabus]
     if a.component:
