@@ -103,7 +103,11 @@ python3 -I pipeline/tags/wph_topics.py chapters --write
 python3 -I pipeline/tags/wph_topics.py questions --write
 ```
 
-考纲有 171 条考点与 16 个 core practical。主题由单元限定；考点按 TF-IDF 取最接近的一条，只是近似。
+考纲有 171 条考点与 16 个 core practical。
+
+- **真题**由模型按小问标注考点（`api_tasks.py`，见 [review.md](../review.md)），`topic_source` 为 `model`，`wph_topics.py` 不改动这些题。
+  单元 4–6 的实验题常考单元 1–2 的内容（测密度、弹性形变、电阻率），表内没有对应考点的 18 题在 `pipeline/tags/physics_tag_fixes.json` 中人工定码。
+- **练习题**与新补收的卷先由 `wph_topics.py` 标注：主题由单元或章节限定，考点按 TF-IDF 取最接近的一条，只是近似。
 
 ## 6. 来源
 

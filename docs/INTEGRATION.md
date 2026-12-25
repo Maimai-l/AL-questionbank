@@ -33,7 +33,7 @@
 | `topic_source`, `topic_margin`, `topic_note` | TEXT / INTEGER | 标签来源（`model`、`keyword`、`syllabus`、`syllabus+keyword`、`workbook`、`book`）、关键词打分的分差、说明 |
 | `qtype`, `options`, `option_texts`, `answer` | TEXT | 选择题的 `qtype` 为 `mcq`，其余为空；选项字母、选项文字、答案。部分练习题没有答案 |
 | `tags` | TEXT | 标签数组；没有标签时为 NULL |
-| `explanation` | TEXT | 分小问详解，只有 9618 有：`{"parts": [{"label", "approach", "points", "pitfalls", "answer", "terms"}]}` |
+| `explanation` | TEXT | 分小问详解，9618、9702 与 WPH 的真题结构题有：`{"parts": [{"label", "approach", "points", "pitfalls", "answer", "terms"}]}` |
 | `image` | TEXT | 主题图相对 `data/` 的路径；可能为空 |
 | `question_text`, `question_latex` | TEXT | PDF 文字层 / OCR 或审校后的文本，含 `$…$` 公式与 `<img>` 插图；显示时优先用 `question_latex` |
 | `ms_text`, `ms_latex` | TEXT | 评分细则，来源同上；显示时优先用 `ms_latex` |
