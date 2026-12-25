@@ -13,6 +13,10 @@ codes    Part of 9231 paper 2 was written before the block rules, with the marks
          move to the end of the answer line and the rest becomes a Guidance line, as
          everywhere else. Codes in round brackets are left alone: the original pages
          print them so for alternative methods.
+bare     OCR leaves some LaTeX outside a formula ("340 m s^{-1}", "= 2.8 \\Omega"), which
+         the pages show as typed. Each command, superscript and subscript is wrapped in
+         $...$ on its own; the words, numbers and row bars around it do not change. A line
+         whose $ signs do not pair up is reported and left for a correction by hand.
 """
 import json
 import os
@@ -78,11 +82,62 @@ def fix_codes(text):
     return "\n".join(out)
 
 
+# text that is not to be touched: formulas, code, image tags
+KEEP = re.compile(r"\$\$.*?\$\$|\$(?:\\.|[^$\\])*\$|\\\(.*?\\\)|```.*?```|`[^`\n]*`|<img[^>]*>", re.S)
+GROUP = r"\{(?:[^{}\n]|\{(?:[^{}\n]|\{[^{}\n]*\})*\})*\}"        # {...}, braces nested up to three deep
+SCRIPT = rf"(?:[\^_]{GROUP}|(?<=[A-Za-z0-9)])\^[A-Za-z0-9](?![A-Za-z0-9_]))"
+ONE = r"(?:_[A-Za-z0-9](?![A-Za-z0-9_]))"          # E_K; not "waves_9.jpg", so only after a letter on its own
+COMMAND = rf"\\(?!n[A-Z])(?:[a-zA-Z]{{2,}})(?:{GROUP})*{SCRIPT}*"
+# x_{1}, 10^{3}, s^{-1}: a letter standing alone goes into the formula with its script, a unit's
+# last letter ("ms^{-1}") or a digit stays outside
+BARE = re.compile(rf"{COMMAND}|(?<![A-Za-z\\])[A-Za-z](?:{SCRIPT}|{ONE})+|{SCRIPT}+")
+POWER = re.compile(r"(?<=\d)\^([-–−]?)(\d+)(?![\d}])")               # 10^-5, 10^–7, 10^12
+UNCLOSED = re.compile(r"\^\{(-?\d)\)(\??)\}?")                    # "ms^{-1)?": the OCR read } as )
+
+
+def fix_bare(text):
+    """Wrap LaTeX that stands outside a formula. (new text, lines whose $ do not pair up)"""
+    text = UNCLOSED.sub(r"^{\1}\2", text)
+    out, pos, odd = [], 0, []
+
+    def plain(t):
+        t = POWER.sub(lambda m: "^{" + ("-" if m[1] else "") + m[2] + "}", t)
+        for line in t.split("\n"):
+            if re.search(r"(?<!\\)\$", line):
+                odd.append(line)
+        return t if "$" in t else BARE.sub(lambda m: f"${m.group()}$", t).replace("$$", "")
+    for m in KEEP.finditer(text):
+        out += [plain(text[pos:m.start()]), m.group()]
+        pos = m.end()
+    out.append(plain(text[pos:]))
+    if odd:                     # one unpaired $ turns every later formula on its line inside out
+        return text, odd
+    new = ""
+    for piece in out:           # "$c$" + "$^{2}$" would read as a $$ delimiter: one formula, "$c^{2}$"
+        if new.endswith("$") and piece.startswith("$"):
+            display = new.endswith("$$") and not new.endswith("\\$$") or piece.startswith("$$")
+            new = f"{new} {piece}" if display else new[:-1] + piece[1:]
+        else:
+            new += piece
+    return new, []
+
+
 def main():
     con = db.connect()
-    items = []
-    for r in con.execute("SELECT * FROM questions WHERE syllabus IN ('9618', '9709', '9231') ORDER BY id"):
+    items, by_hand = [], []
+    for r in con.execute("SELECT * FROM questions ORDER BY id"):
         q, s = r[qcol(r)] or "", r[mcol(r)] or ""
+        if r["syllabus"] != "9618":             # its underscores and carets are code
+            if not r["ms_latex"]:               # the PDF's text layer (WPH), written by wph_papers.py
+                s = ""
+            (nq, odd), (ns, odd_s) = fix_bare(q), fix_bare(s)
+            by_hand += [(r["id"], x) for x in odd + odd_s]
+            if (nq, ns) != (q, s):
+                items.append({"id": r["id"], "question": nq if nq != q else None,
+                              "scheme": ns if ns != s else None, "mechanical": True,
+                              "why": "公式外的 LaTeX 命令与上下标放进 $...$,文字不变"})
+        if r["syllabus"] not in ("9618", "9709", "9231"):
+            continue
         nq = fix_dollars(q)
         ns = fix_codes(fix_dollars(s)) if r["syllabus"] == "9231" else fix_dollars(s)
         why = []
@@ -99,6 +154,8 @@ def main():
     with open(path, "w", encoding="utf-8") as f:
         json.dump(items, f, ensure_ascii=False, indent=1)
     print(f"{len(items)} 题 -> {os.path.relpath(path)}")
+    for i, line in by_hand:
+        print(f"$ 不配对,未改:{i}  {line[:150]}")
 
 
 if __name__ == "__main__":

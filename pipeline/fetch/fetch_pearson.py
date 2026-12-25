@@ -87,10 +87,16 @@ def entry(h):
         e["unit"] = int(unit[5:])
     if f:
         e["unit"], e["variant"] = int(f.group(1)), f.group(2).lower()
+    # 2013 specification: up to three different papers in one series - the UK's 6PH0n ("g" from 2014,
+    # when the WPH0n began), its replacement paper 1R ("r") and the international WPH0n (no letter)
+    if PREFIX == "0" and re.search(r"6PH0\d[)_-]", name + h["title"]):
+        e["variant"] = "r" if re.search(r"01R_|Paper-1R|Paper 1R", name + h["title"]) else "g" if (e["series"] or "")[1:] >= "14" else ""
     if h["title"].startswith("Unused"):            # January 2022 units 3, 5, 6: a spare paper, never sat
         e["variant"] = "u"
     if h["title"].startswith("Provisional"):       # June 2021: superseded by the final mark scheme
         e["superseded"] = True
+    elif "Erratum" in h["title"]:
+        pass
     elif doc in ("qp", "ms", "er") and e["series"] and e["unit"] and name.endswith(".pdf"):
         e["name"] = f"WPH_{e['series']}_{doc}_{PREFIX}{e['unit']}{e['variant']}.pdf"
     return e
@@ -98,7 +104,7 @@ def entry(h):
 
 def do_list():
     os.makedirs(OUT, exist_ok=True)
-    rows = sorted((entry(h) for h in search()), key=lambda e: (e["unit"] or 0, e["series"] or "", e["doc"] or ""))
+    rows = sorted(map(entry, search()), key=lambda e: (e["unit"] or 0, e["series"] or "", e["doc"] or ""))
     names = [e["name"] for e in rows if e.get("name")]
     dup = {n for n in names if names.count(n) > 1}
     if dup:

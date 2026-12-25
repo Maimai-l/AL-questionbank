@@ -76,6 +76,16 @@ def _pdf(name, sub):
 HEADER = re.compile(r"^[Q4]uestion$")   # 9709_s26_ms_13 has no Q in its font: "4uestion"
 
 
+def upright(doc):
+    """Turn pages whose text runs up or down the sheet although the file says they are upright
+    (9709_s17_ms_43, 9709_m19_ms_42), so that they are read and rendered the right way up."""
+    for page in doc:
+        if page.rotation == 0:
+            turns = [round(line["dir"][1]) for b in page.get_text("dict")["blocks"] for line in b.get("lines", [])]
+            if turns and abs(sum(turns)) > len(turns) / 2:
+                page.set_rotation(90 if sum(turns) < 0 else 270)
+
+
 def scheme_pages(doc, q, col=0.13):
     """Pages of a mark scheme holding question q: from the first page whose question
     column carries its label to the page where question q+1 starts; the last question
@@ -84,6 +94,7 @@ def scheme_pages(doc, q, col=0.13):
     A label counts only when it sits under the "Question" header: numbers in the
     answer column also start near the left edge (9709_w24_ms_12 p8 has an "8" there,
     which once put question 8 on pages 8-15 instead of 17-20)."""
+    upright(doc)
     first = last = nxt = None
     lab = re.compile(rf"^{q}(?:\(|$)")
     nlab = re.compile(rf"^{q + 1}(?:\(|$)")

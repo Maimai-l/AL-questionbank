@@ -96,8 +96,13 @@ def clips(q, doc, rows=False):
         clip = fitz.Rect(lim.x0, max(sp["y0"], lim.y0), lim.x1, min(y1, lim.y1))
         # split_qp stops spans at fixed y limits; a line or diagram that straddles
         # the edge belongs to the question, so widen the clip to take all of it,
-        # never past the furniture band
+        # never past the furniture band, and never past this question's heading or the
+        # next one's: a heading's loose box starts a little above its line and a curve's
+        # box takes in its control points, so they reach over the line between two
+        # questions and would pull in the neighbour line by line
         mat = [r for _, r in material(page, items)]
+        lo = lim.y0 if sp.get("head") is None else max(lim.y0, sp["y0"])
+        hi = lim.y1 if sp.get("next_head") is None else min(lim.y1, sp["next_head"])
         grown = True
         while grown:
             grown = False
@@ -105,11 +110,11 @@ def clips(q, doc, rows=False):
                 if r.x1 <= clip.x0 or r.x0 >= clip.x1:
                     continue
                 if r.y0 < clip.y1 < r.y1 and r.y1 <= lim.y1 + TOL:
-                    y1 = min(r.y1 + 1, lim.y1)
+                    y1 = min(r.y1 + 1, hi)
                     if y1 > clip.y1:
                         clip.y1, grown = y1, True
                 if r.y0 < clip.y0 < r.y1 and r.y0 >= lim.y0 - TOL:
-                    y0 = max(r.y0 - 1, lim.y0)
+                    y0 = max(r.y0 - 1, lo)
                     if y0 < clip.y0:
                         clip.y0, grown = y0, True
         if clip.height >= MIN_HEIGHT:

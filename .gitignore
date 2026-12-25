@@ -9,10 +9,6 @@
 /pdf/
 /bank/
 /bank_ocr/
-/pipeline/admissions_rebuild/bank
-/pipeline/admissions_rebuild/bank_ocr
-/pipeline/admissions_rebuild/review/
-/pipeline/admissions_rebuild/options_patch.json
 
 # Images in the older layout, in case a copy is unpacked here.
 /assets/img*/

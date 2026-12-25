@@ -1,3 +1,5 @@
+> 归档文档，内容停留在当时的状态，只供查证。现行说明见 docs/sources/wph-papers.md。
+
 # Edexcel IAL 物理(WPH)题库构建计划
 
 2026-12-08 制定。目标：把 Pearson Edexcel International AS/A Level Physics(规格 XPH11 / YPH11,2018 版，Issue 3)

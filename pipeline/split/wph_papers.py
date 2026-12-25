@@ -7,6 +7,7 @@
         --pack 10 --figures data/imgWPH/fig
     python3 pipeline/split/wph_papers.py add [--units 1] [--write]
     python3 pipeline/text/split_parts.py --syllabus WPH --write
+    python3 pipeline/split/wph_papers.py schemes [--units 1] [--write]    # after a change to split_ms
 
 Papers come from raw/wph/qp/WPH_j23_qp_11.pdf, schemes from raw/wph/ms/ (fetch_pearson.py).
 
@@ -16,6 +17,11 @@ extract  splits each question paper and its mark scheme, checks them against eac
          raw/wph/work/ocr_input.json (the images ocr.py has not read yet).
 add      writes the rows (replacing those of the same papers) and copies the PDFs to
          data/papers/ (with the examiner report, raw/wph/er/WPH_j23_er_14.pdf, where there is one). Dry run unless --write.
+schemes  rewrites ms_text of the rows already in the bank from the papers extract has just
+         split, where the scheme parser now reads them differently; nothing else of the row
+         changes, so the corrections and topics written since stay. Papers with problems and
+         rows whose marks or answer would change are listed and left alone. Run
+         split_parts.py --syllabus WPH afterwards. Dry run unless --write.
 
 Question paper. Section A of units 1, 2, 4 and 5 is ten multiple-choice questions; the
 rest are structured. A question starts at its number in the left margin ("11<tab>A stone
@@ -230,6 +236,9 @@ def render(doc, pieces, path):
 
 # ------------------------------------------------------------------ question paper
 
+SHARED = re.compile(r"^Questions (\d+) and (\d+) (?:both )?(?:refer|relate)\b")
+
+
 def split_qp(path, unit):
     """[{n, total, pieces[(page, y0, y1)], lines[...], tokens[...]}] of one question paper."""
     import pymupdf
@@ -258,6 +267,43 @@ def split_qp(path, unit):
                 expect += 1
             for e in QTOTAL.finditer(t):
                 marks.append(("end", i, y1, int(e.group(1)), int(e.group(2))))
+
+    def cut(p0, top, p1, bottom):
+        """[(page, y0, y1)] of what is printed from top of page p0 to bottom of page p1."""
+        pieces = []
+        for p in range(p0, p1 + 1):
+            if p in blank:
+                continue
+            y0 = top if p == p0 else frame(doc[p])[2]
+            y1 = bottom if p == p1 else frame(doc[p])[3]
+            ink = ink_rows(doc[p], y0, y1)
+            # text lines count as well as ink: some marks are printed in light grey ("(2)" at
+            # grey 169 on October 2019 unit 2 p. 25), lighter than the ink threshold
+            txt = [r for r in pages[p] if r[1] >= y0 - 1 and r[3] <= y1 + 1
+                   and (not ink or r[1] + r[3] > 2 * ink[1] or r[1] + r[3] < 2 * ink[0])   # only lines the ink missed,
+                   and re.sub(r"[.\s…]", "", r[4])]                      # not the dotted answer lines
+            if txt:
+                lo, hi = min(r[1] for r in txt), max(r[3] for r in txt)
+                ink = (min(ink[0], lo), max(ink[1], hi)) if ink else (lo, hi)
+            if ink:
+                pieces.append((p, max(y0, ink[0] - 4), min(y1, ink[1] + 4)))
+        return pieces
+
+    def plain(pieces):
+        return "\n".join(re.sub(r"\.{6,}", "", r[4]).rstrip() for p, y0, y1 in pieces for r in pages[p]
+                         if r[3] > y0 and r[1] < y1 and re.sub(r"[.\s…]", "", r[4]))      # answer lines left out
+
+    # "Questions 9 and 10 refer to the following information. ...": what is printed from there to
+    # the start of the first of them belongs to each
+    shared = {}
+    for i, ls in enumerate(pages):
+        for x0, y0, x1, y1, t in ls:
+            if h := SHARED.match(t):
+                a, b = int(h.group(1)), int(h.group(2))
+                at = next((m for m in marks if m[0] == "start" and m[3] == a), None)
+                if not at or (at[1], at[2]) < (i, y0):
+                    raise ValueError(f"{os.path.basename(path)}: 第 {a}、{b} 题的共用题干不在第 {a} 题之前")
+                shared.update(dict.fromkeys(range(a, b + 1), cut(i, y0 - 3, at[1], at[2] - 3)))
     qs = []
     for k, m in enumerate(marks):
         if m[0] != "start":
@@ -268,27 +314,10 @@ def split_qp(path, unit):
         nxt = next((e for e in marks[k + 1:] if e[0] == "start"), None)
         if nxt and (end[1], end[2]) > (nxt[1], nxt[2]):
             raise ValueError(f"{os.path.basename(path)}: 第 {m[3]} 题的 Total 在第 {nxt[3]} 题开始之后")
-        pieces = []
-        for p in range(m[1], end[1] + 1):
-            if p in blank:
-                continue
-            y0 = m[2] - 3 if p == m[1] else frame(doc[p])[2]
-            y1 = end[2] + 3 if p == end[1] else frame(doc[p])[3]
-            ink = ink_rows(doc[p], y0, y1)
-            # text lines count as well as ink: some marks are printed in light grey ("(2)" at
-            # grey 169 on October 2019 unit 2 p. 25), lighter than the ink threshold
-            txt = [r for r in pages[p] if r[1] >= y0 - 1 and r[3] <= y1 + 1
-                   and (not ink or r[1] > ink[1] or r[3] < ink[0])       # only lines the ink missed,
-                   and re.sub(r"[.\s…]", "", r[4])]                      # not the dotted answer lines
-            if txt:
-                lo, hi = min(r[1] for r in txt), max(r[3] for r in txt)
-                ink = (min(ink[0], lo), max(ink[1], hi)) if ink else (lo, hi)
-            if ink:
-                pieces.append((p, max(y0, ink[0] - 4), min(y1, ink[1] + 4)))
+        pieces = cut(m[1], m[2] - 3, end[1], end[2] + 3)
         lines = [(p, r) for p, y0, y1 in pieces for r in pages[p] if r[3] > y0 and r[1] < y1]
-        qs.append({"n": m[3], "total": end[4], "pieces": pieces,
-                   "text": "\n".join(re.sub(r"\.{6,}", "", r[4]).rstrip() for _, r in lines
-                                     if re.sub(r"[.\s…]", "", r[4])),          # answer lines left out
+        qs.append({"n": m[3], "total": end[4], "pieces": shared.get(m[3], []) + pieces,
+                   "text": "\n".join(plain(c) for c in (shared.get(m[3], []), pieces) if c),
                    "tokens": tokens([r for _, r in lines], m[3])})
     return doc, qs
 
@@ -368,7 +397,7 @@ def sub_label(t):
 QN_SUB = re.compile(r"^\(([ivx]+)\)$")        # "(ii)" on its own under "15(b)": 15(b)(ii)
 
 
-MCQ_ANSWER = re.compile(r"(?:The\s+)?(?:only\s+)?correct\s+answer\s+is\s+([A-D])\b"
+MCQ_ANSWER = re.compile(r"(?:The\s+)?(?:only\s+)?correct\s+answer\s+(?:is\s+)?([A-D])\b"
                         r"|([A-D])\s+is\s+the\s+(?:only\s+)?correct\s+answer", re.I)
 QNX = 112   # question-number column until a header row gives it; a number at the start of an answer line (x ≈ 128) is not one
 
@@ -412,7 +441,34 @@ def stem_line(l):
     return bool(sp) and all(x["color"] == 0x512EAB and x["font"].startswith("PlusJakartaSans") for x in sp)
 
 
-def split_ms(path):
+MCQ_CELL = re.compile(r"(?m)^\s*(\d{1,2})[ \t]*\n+\s*((?:The\s+)?(?:only\s+)?correct\s+answer\s+(?:is\s+)?([A-D])\b|([A-D])[ \t]*$)", re.I)
+
+
+def mcq_cells(doc):
+    """{n: (letter, [line, ...])} of questions 1-10 in the order the file stores the text. Where the
+    number is centred in a cell of several lines (WPH14 October 2021, January and June 2022), the
+    rows by height give each question the reasons, and so the answer, of the next one."""
+    text = "\n".join(p.get_text() for p in doc)
+    found, n, end = {}, 1, 0
+    marks = list(MCQ_CELL.finditer(text))
+    for k, m in enumerate(marks):
+        if int(m.group(1)) != n or n > 10:
+            continue
+        stop = marks[k + 1].start() if k + 1 < len(marks) else len(text)
+        lines = [m.group(2)] if m.group(3) else []
+        lines += [x.strip() for x in text[m.end():stop].split("\n")] if m.group(3) else []
+        keep = []
+        for x in lines:
+            if re.fullmatch(r"\(?1\)?|Question.*|Number|Answer|Mark", x):
+                break
+            if x:
+                keep.append(x)
+        found[n] = ((m.group(3) or m.group(4)).upper(), keep)
+        n += 1
+    return found if n == 11 else {}
+
+
+def split_ms(path, mcq=False):
     """{n: {"parts": {label: total}, "rows": [...], "total": int|None, "answer": letter|None}}."""
     import pymupdf
     doc = pymupdf.open(path)
@@ -431,17 +487,20 @@ def split_ms(path):
                 t = fold_math(line_text(l), doubled).strip()
                 if t and stem_line(l) and not re.match(r"(Questio|Number|Answer|Additional|Marks?$|Total for|\(?\d{1,2}\)?$)", t):
                     continue
+                if t == str(i + 1) and l["bbox"][1] > page.rect.height - 45:
+                    continue                   # the page number, under "Mark" (unit 5, October 2020)
                 if t:
                     t = re.sub(r"^(\*?\s*\d{1,2})\(([a-h])\(", r"\1(\2)(", t)    # "12(b(i)" (June 2022)
                     t = re.sub(r"^(\*?\s*\d{1,2}\([a-h]\))\(\s+([ivx]+)\)", r"\1(\2)", t)   # "17(b)( i)" (June 2026)
                     t = re.sub(r"^(\*?\s*\d{1,2})([a-h])\)", r"\1(\2)", t)    # "19d)" (January 2026 1A)
+                    t = re.sub(r"^(\d{1,2})I\(i\)(\(ii\))?$", lambda m: m[1] + "(c)" + (m[2] or "(i)"), t)   # "18I(i)(ii)" (ditto, unit 5)
                     if t.replace(" ", "") in ("Question", "QuestionNumber"):   # "Questio n" (October 2021)
                         t = t.replace(" ", "").replace("nN", "n N")
                     ls.append((l["bbox"][0], l["bbox"][1], l["bbox"][2], l["bbox"][3], t))
         ls.sort(key=lambda r: (round(r[1]), r[0]))
         if not started:
-            started = any(t.startswith("Question") for x0, *_, t in ls if x0 < 140) and \
-                any(t == "Answer" for *_, t in ls)
+            started = any(t.startswith("Questio") for x0, *_, t in ls if x0 < 140) and \
+                any(t in ("Answer", "Acceptable Answer") for *_, t in ls)
             if not started:
                 continue
         # the columns, from the header row where the page has one: the question number starts
@@ -455,7 +514,9 @@ def split_ms(path):
         if hq is not None and hm is not None:
             qnx, mkx, hm_prev = hq + 25, hm - 6, hm
         elif hm_prev and any(abs(x - hm_prev) < 25 for x in xs):
-            pass        # a total under the last page's "Mark": same columns (the numbers of a table
+            if xs[-1] < mkx and abs(xs[-1] - hm_prev) < 25:
+                mkx = xs[-1] - 3      # the same columns a few points to the left (unit 6, January 2021)
+            # a total under the last page's "Mark": same columns (the numbers of a table
             #             inside the answer, the 6-mark question's marking grid, June 2026, are not totals)
         else:
             # no header on this page (October 2019 p. 12 moves its columns left): split the
@@ -579,13 +640,28 @@ def split_ms(path):
         rest = q["total"] - sum(q["parts"].values()) if q["total"] else 0
         for lab in missing:
             q["parts"][lab] = rest if len(missing) == 1 and 0 < rest < got[lab] else got[lab]
+    # the 6-mark question whose "6" is not printed under "Mark" (unit 5, June 2022 and January 2026
+    # 1A), or whose marking grid was read as its total
+    for q in out.values():
+        if len(q["parts"]) == 1 and any("fully-sustained reasoning" in r[1] for r in q["rows"]):
+            lab, v = next(iter(q["parts"].items()))
+            if v < 6 and (q["total"] or 6) == 6:
+                q["parts"][lab] = 6
+    if mcq and any(not out.get(n, {}).get("answer") for n in range(1, 11)):
+        for n, (letter, lines) in mcq_cells(doc).items():
+            rows = [[str(n), " ".join(lines[:1]), []]] + [[None, x, []] for x in lines[1:]]
+            out[n] = {"parts": {str(n): 1}, "rows": rows, "total": None, "answer": letter}
     return out
 
 
 def scheme_text(q):
     """lib/scheme.py rows: "13(a)(i)  Zero resultant force  |  (1)"; other lines continue."""
-    lines = []
+    lines, held = [], None
     for label, text, pm in q["rows"]:
+        if label and not text and not pm and not q["answer"]:
+            held = label                 # nothing beside the number: the label goes with the next line
+            continue
+        label, held = label or held, None
         head = f"{label}  " if label else "  "
         if q["answer"] and label:
             lines.append(f"{label}  {q['answer']}  |  1")
@@ -619,13 +695,14 @@ def pid(series, unit, var):
 # are kept.
 SOURCE_DIFFERS = {
     "WPH_o25_14a_q14": "评分方案写明 14(c) 满分为 2、合计 6;试卷印 14(c) (3)、合计 7",
+    "WPH_j26_15a_q12": "评分方案的小问分值与试卷都是 3,题末合计印作 2",
 }
 
 
 def extract_one(f, series, unit, var):
     msf = os.path.join(RAW, "ms", os.path.basename(f).replace("_qp_", "_ms_"))
     doc, qs = split_qp(f, unit)
-    ms = split_ms(msf) if os.path.exists(msf) else {}
+    ms = split_ms(msf, unit in MCQ_UNITS) if os.path.exists(msf) else {}
     problems, notes = [], []
     nums = [q["n"] for q in qs]
     if nums != list(range(1, len(nums) + 1)):
@@ -752,6 +829,18 @@ def tidy(latex, n):
     return re.sub(r"\n{3,}", "\n\n", t).strip()
 
 
+WORD = re.compile(r"[a-z]{3,}|\d+")
+
+
+def reads_whole(latex, text):
+    """Whether the OCR has every word and number of the paper's own text layer. The quality
+    check counts single characters, and a short question whose options are symbols ("A n → p +
+    β⁻ + ν") is mostly those; it is a good reading when no word is missing."""
+    want = WORD.findall(re.sub(r"\(Total for.*?\)", "", text or "", flags=re.S).lower())
+    got = set(WORD.findall(latex.lower()))
+    return bool(want) and all(w in got for w in want)
+
+
 def rows_for(paper, cache, topics):
     from pipeline.ocr.apply_reocr import normalise
     from pipeline.text.audit_text import classify_q
@@ -769,6 +858,8 @@ def rows_for(paper, cache, topics):
             if not ok:
                 print(f"  {q['id']}: 小问标号在 OCR 文字里对不上，分值没放回")
         grade = classify_q(latex) if latex else None
+        if grade == "degraded" and reads_whole(latex, q["text"]):
+            grade = "ok"
         t = topics.get(q["id"], {})
         mcq = q["mcq"]
         out.append({
@@ -781,7 +872,7 @@ def rows_for(paper, cache, topics):
             "topic_all": json.dumps(t.get("topic_all") or []) if t else None,
             "topic_source": t.get("source"), "topic_note": None,
             "subtopic": t.get("subtopic"), "subtopic_name": t.get("subtopic_name"),
-            "question_text": STAR.sub("(", q["text"]), "question_latex": latex if grade in ("ok", "partial") else None,
+            "question_text": STAR.sub("(", q["text"]), "question_latex": latex,   # kept when poor too: it carries the figures, and the review rewrites it
             "q_quality": (grade if grade in ("ok", "partial") else "partial"),
             "ms_text": q.get("ms_text"), "ms_latex": None,
             "ms_quality": "ok" if q.get("ms_text") and (q.get("ms_total") == q["total"] or q["mcq"])
@@ -841,9 +932,46 @@ def add(units, series, write):
     print(f"写入 {len(rows)} 题，原卷与评分方案 PDF 复制到 {paths.PAPERS}(考官报告 {ers} 份)")
 
 
+def schemes(units, series, write):
+    con = db.connect()
+    upd, kept, absent = [], [], 0
+    for f in sorted(glob.glob(os.path.join(WORK, "WPH_*.json"))):
+        p = json.load(open(f))
+        if p["unit"] not in units or series and p["series"] not in series:
+            continue
+        if p["problems"]:
+            kept.append(p["paper"])
+            continue
+        for q in p["questions"]:
+            r = con.execute("SELECT ms_text, ms_total, answer, topic_name, question_latex, question_text "
+                            "FROM questions WHERE id = ?", (q["id"],)).fetchone()
+            if r is None:
+                absent += 1
+                continue
+            if r["ms_text"] == q.get("ms_text"):
+                continue
+            answer = q.get("answer") if q["mcq"] else None
+            if not q.get("ms_text") or (r["ms_total"], r["answer"]) != (q.get("ms_total"), answer):
+                kept.append(q["id"])
+                continue
+            upd.append((q["ms_text"], q["id"], r["question_latex"] or r["question_text"], r["topic_name"]))
+    print(f"评分方案改写 {len(upd)} 题;不在库中 {absent} 题")
+    if kept:
+        print(f"未改(卷有问题，或分值、答案会变){len(kept)}:{' '.join(kept)}")
+    if not write:
+        print("未写入;加 --write 写入")
+        return
+    con.executemany("UPDATE questions SET ms_text = ? WHERE id = ?", [u[:2] for u in upd])
+    con.executemany("DELETE FROM q_fts WHERE id = ?", [(u[1],) for u in upd])
+    con.executemany("INSERT INTO q_fts (id, question_text, ms_text, topic_name) VALUES (?, ?, ?, ?)",
+                    [(i, qt, ms, topic) for ms, i, qt, topic in upd])
+    con.commit()
+    print("已写入;接着运行 split_parts.py --syllabus WPH --write")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["extract", "add"])
+    ap.add_argument("cmd", choices=["extract", "add", "schemes"])
     ap.add_argument("--units", nargs="+", default=["1"])
     ap.add_argument("--series", nargs="*")
     ap.add_argument("--write", action="store_true")
@@ -851,7 +979,7 @@ def main():
     if a.cmd == "extract":
         extract(set(a.units), set(a.series or []))
     else:
-        add(set(a.units), set(a.series or []), a.write)
+        {"add": add, "schemes": schemes}[a.cmd](set(a.units), set(a.series or []), a.write)
 
 
 if __name__ == "__main__":

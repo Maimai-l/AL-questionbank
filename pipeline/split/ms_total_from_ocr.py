@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ms_total and totals_agree for the rows whose scheme exists only as OCR.
+"""ms_total and totals_agree from the scheme the pages show, where the text layer gave none or a wrong one.
 
     python3 pipeline/split/ms_total_from_ocr.py [--write]
 
@@ -15,7 +15,15 @@ row ("... | 4 | guidance"). The total of a part is the first such line after
 its label (alternative methods repeat the same total).
 Where the sum disagrees with the paper, the award codes of the part (B1, M1,
 A1, DM1, B2 ...) are counted as for rebuild_ms.py; ms_totals_checked.json
-overrides both. Only rows with ms_text NULL are touched. Dry run by default.
+overrides both.
+
+The text layer of many 2026 schemes was read in part (a scheme's last pages missing), so
+ms_total fell short of the paper although the scheme since rewritten against the pages
+(fix_batches.py) is whole. For the rows with ms_text NULL or totals_agree not 1, that scheme
+is read first: each part closes with "  |  4" (check_scheme's format), and where these are the
+paper's part marks one for one, the total is the paper's. A row without ms_pdf gets the name of
+its scheme when data/papers/ has the file. The workbook rows (精选), whose scheme is the whole
+question's while the book prints some parts of it, are left alone. Dry run by default.
 """
 import argparse, json, os, re, sys
 
@@ -52,6 +60,14 @@ def part_totals(ms, qno, cells=False):
     return [(l, t, c) for l, t, c, _ in parts]
 
 
+CLOSE = re.compile(r"(?:^|\s)\|\s+(\d{1,2})\s*$")      # "= 1800  A1)  |  3"; a table row ends in "|"
+
+
+def closing_totals(ms):
+    """The part totals of a scheme in fix_batches.py's block format, in order."""
+    return [int(m.group(1)) for m in map(CLOSE.search, ms.splitlines()) if m]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -59,14 +75,17 @@ def main():
     a = ap.parse_args()
     checked = {k: v for k, v in json.load(open(CHECKED)).items() if not k.startswith("_")}
     con = db.connect()
-    rows = con.execute("SELECT id, marks, ms_latex FROM questions WHERE ms_text IS NULL "
-                       "AND ms_latex IS NOT NULL AND syllabus IN ('9709','9231','9618')"
-                       ).fetchall()
+    rows = con.execute("SELECT id, marks, COALESCE(ms_latex, ms_text), marks_parts FROM questions "
+                       "WHERE (ms_text IS NULL OR totals_agree IS NOT 1) "
+                       "AND COALESCE(ms_latex, ms_text) IS NOT NULL AND syllabus IN ('9709','9231','9618') "
+                       "AND COALESCE(tags, '') NOT LIKE '%精选%'").fetchall()
     upd, bad = [], []
-    for qid, marks, ms in rows:
+    for qid, marks, ms, tariffs in rows:
         parts = part_totals(ms, int(qid.rsplit("_q", 1)[1]), qid.startswith("9618"))
         total = sum(t or 0 for _, t, _ in parts)
         how = "小计"
+        if marks and closing_totals(ms) == json.loads(tariffs or "[]") and sum(closing_totals(ms)) == marks:
+            total, how = marks, "各小问末行分值"
         if total != marks and sum(c for *_, c in parts) == marks:
             total, how = marks, "给分代码"
         if qid in checked:
@@ -77,11 +96,18 @@ def main():
                 + " + ".join(f"{l} {t}" for l, t, _ in parts) + ")")
         if not agree:
             bad.append(line)
-    print(f"{len(rows)} 题只有 OCR 评分细则;与题面分值一致 {len(rows) - len(bad)},不一致 {len(bad)}")
+    files = set(os.listdir(paths.PAPERS)) if os.path.isdir(paths.PAPERS) else set()
+    named = [(f, i) for i, qp in con.execute("SELECT id, qp_pdf FROM questions WHERE ms_pdf IS NULL "
+                                             "AND qp_pdf LIKE '%\\_qp\\_%' ESCAPE '\\' "
+                                             "AND COALESCE(tags, '') NOT LIKE '%精选%'")
+             if (f := qp.replace("_qp_", "_ms_")) in files]
+    print(f"补 ms_pdf {len(named)} 题")
+    print(f"{len(rows)} 题的分值合计取自评分细则正文;与题面分值一致 {len(rows) - len(bad)},不一致 {len(bad)}")
     for line in bad:
         print("  " + line)
     if a.write:
         con.executemany("UPDATE questions SET ms_total=?, totals_agree=? WHERE id=?", upd)
+        con.executemany("UPDATE questions SET ms_pdf=? WHERE id=?", named)
         con.commit()
         print("已写入")
     else:

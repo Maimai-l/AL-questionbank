@@ -1,0 +1,36 @@
+# Reviews questions through the Claude Message Batches API (pipeline/text/fix_api.py) with the
+# key saved as the repository secret CLAUDE_API_KEY. A push that changes .github/api-review.json
+# starts the run described there:
+#   run      name; the state and answers are kept in pipeline/text/api_runs/<run>.json
+#   plan     arguments of fix_batches.py plan (question ids or options)
+#   model, effort, max_usd, retry   as in fix_api.py submit; api_review.py also holds a limit for all runs
+# Pushing the same file again with another change resumes the run: answered questions are not resent.
+name: api-review
+
+on:
+  push:
+    branches: [claude/compassionate-noether-jj9qs5]
+    paths: [.github/api-review.json]
+
+permissions:
+  contents: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: data
+          path: data
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet anthropic pymupdf pillow
+      - name: review
+        env:
+          QB_CLAUDE_KEY: ${{ secrets.CLAUDE_API_KEY }}
+        run: python3 .github/api_review.py

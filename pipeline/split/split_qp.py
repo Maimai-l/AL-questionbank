@@ -303,7 +303,11 @@ def split_paper(path):
                     bottom = max(bottom, r.y1)
             below = max([bottom] + [r.y1 for r in rows if lo - 2 <= r.y0 < hi])
             spans.append({"page": p, "y0": max(lo - 6, 0), "y1": min(bottom + 8, hi),
-                          "y1_rows": min(below + 8, hi)})
+                          "y1_rows": min(below + 8, hi),
+                          # where this question's own heading and the next one's are on
+                          # this page: crop.clips does not widen past them
+                          "head": y0 if p == pno else None,
+                          "next_head": end_y if p == end_page and i + 1 < len(starts) else None})
 
         text = " ".join(t for t, _ in parts)
         # A mark tariff is right-aligned at the end of the part, so it ends a

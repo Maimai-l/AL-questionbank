@@ -74,8 +74,13 @@ def strip_data_rows(text):
     return "\n".join(" " if _is_data_row(l) else l for l in text.split("\n"))
 
 
+# the options of a multiple-choice question are often one letter or number each ("B  u u d", "A  2")
+OPTION = re.compile(r"(?m)^\s*[A-D]\s+.{1,24}$")
+
+
 def orphan_ratio(text):
     t = strip_data_rows(text)
+    t = OPTION.sub(" ", t)
     t = LATEX_CMD.sub(" ", t)
     toks = [x for x in t.split() if x not in MATH_PUNCT]
     toks = [x for x in toks if not all(ch in MATH_PUNCT for ch in x)]

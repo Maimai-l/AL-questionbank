@@ -1,0 +1,1333 @@
+{
+ "batches": [
+  {
+   "id": "msgbatch_016HJWeQhf8vc4uVN2bPckT7",
+   "model": "claude-sonnet-5-6",
+   "effort": "medium",
+   "ids": [
+    "WPH_j20_12_q18",
+    "WPH_j20_13_q04",
+    "WPH_j21_11_q17",
+    "WPH_j22_11_q14",
+    "WPH_j23_11_q18",
+    "WPH_j23_12_q17",
+    "WPH_j24_14_q22",
+    "WPH_j25_13_q04",
+    "WPH_j25_14_q13",
+    "WPH_j25_14_q16",
+    "WPH_j26_11_q11",
+    "WPH_j26_11_q15",
+    "WPH_j26_11_q18",
+    "WPH_j26_11_q19",
+    "WPH_j26_11a_q15",
+    "WPH_j26_13a_q03",
+    "WPH_j26_14a_q19",
+    "WPH_o19_11_q14",
+    "WPH_o19_13_q02",
+    "WPH_o19_13_q04",
+    "WPH_o20_12_q17",
+    "WPH_o21_11_q16",
+    "WPH_o22_12_q16",
+    "WPH_o22_14_q15",
+    "WPH_o23_11_q13",
+    "WPH_o24_11_q11",
+    "WPH_o24_11_q17",
+    "WPH_o24_11_q18",
+    "WPH_o24_11_q19",
+    "WPH_o24_12_q12",
+    "WPH_o24_13_q01",
+    "WPH_o24_14_q16",
+    "WPH_o25_11a_q11",
+    "WPH_o25_11a_q18",
+    "WPH_o25_12a_q16",
+    "WPH_o25_13a_q03",
+    "WPH_o25_14_q17",
+    "WPH_s19_11_q12",
+    "WPH_s19_11_q13",
+    "WPH_s19_12_q14",
+    "WPH_s19_13_q02",
+    "WPH_s21_11_q12",
+    "WPH_s22_11_q17",
+    "WPH_s22_12_q17",
+    "WPH_s22_13_q02",
+    "WPH_s22_13_q04",
+    "WPH_s23_11_q17",
+    "WPH_s23_11_q18",
+    "WPH_s23_12_q12",
+    "WPH_s23_12_q13",
+    "WPH_s23_14_q11",
+    "WPH_s23_14_q12",
+    "WPH_s23_14_q17",
+    "WPH_s24_12_q14",
+    "WPH_s24_14_q18",
+    "WPH_s25_13_q04",
+    "WPH_s26_11_q13",
+    "WPH_s26_11a_q16",
+    "WPH_s26_11a_q17",
+    "WPH_s26_14_q14",
+    "WPH_j26_11a_q01",
+    "WPH_o19_11_q08",
+    "WPH_o21_12_q05",
+    "WPH_o23_11_q01",
+    "WPH_o23_11_q07",
+    "WPH_o23_14_q03",
+    "WPH_o24_12_q10",
+    "WPH_s21_12_q08",
+    "WPH_s22_11_q03",
+    "WPH_s23_11_q02",
+    "WPH_s23_11_q09",
+    "WPH_s23_14_q07",
+    "WPH_s23_14_q10",
+    "WPH_s24_12_q01",
+    "WPH_s25_14_q01",
+    "WPH_s25_14_q06",
+    "WPH_s26_11_q02",
+    "WPH_s26_12_q03",
+    "WPH_s26_14a_q01",
+    "WPH_s26_14a_q02"
+   ],
+   "done": true,
+   "estimate": 1.1771,
+   "created": "2026-12-24T16:48:08"
+  }
+ ],
+ "results": {
+  "WPH_j26_11_q18": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 10197,
+    "output": 2953,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j26_11_q18",
+    "question": "18 In 2009, a satellite orbiting the Moon fired a projectile towards the surface of the Moon.\n\n(a) The initial velocity of the projectile was $2460\\,\\text{m s}^{-1}$ at an angle $\\theta$ to the horizontal. The horizontal distance travelled by the projectile was $2930\\,\\text{m}$, as shown.\n\n<img src=\"imgWPH/fig/WPH_j26_11_q18_01.jpg\" alt=\"Image\" width=\"54%\" />\n\nThe time taken for the projectile to reach the surface of the Moon was $7.50\\,\\text{s}$.\n\n(i) Show that $\\theta$ was about $81^{\\circ}$. [3]\n\n(ii) Calculate the speed of the projectile as it reached the surface of the Moon.\n\nAssume the acceleration due to gravity is constant and has a value of $1.63\\,\\text{m s}^{-2}$. [4]\n\nSpeed = ………\n\n(b) A satellite orbiting the Earth could fire a projectile towards the surface of the Earth with the same initial height and velocity as the projectile fired towards the Moon.\n\n(i) A student used the equations of motion to predict the motion of this projectile.\n\nExplain how the predicted horizontal distance travelled by this projectile would be different from the horizontal distance travelled by the projectile fired towards the Moon.\n\nAssume the acceleration due to gravity is constant and has a value of $9.81\\,\\text{m s}^{-2}$.\n\nYou do not need to do any calculations. [3]\n\n(ii) The student used the equations of motion to calculate the speed of the projectile at the surface of the Earth. The student used a value of $9.81\\,\\text{m s}^{-2}$ for the acceleration of the projectile.\n\nGive two reasons why the student’s value for the speed would **not** be accurate. [2]\n\n(Total for Question 18 = 12 marks)",
+    "scheme": "18(a)(i)  Use of $s = ut + \\frac{1}{2}at^2$ with $a = 0$  |  (1)\nUse of appropriate trigonometry to determine $\\theta$\nOr Use of appropriate trigonometry to determine horizontal component of initial velocity  |  (1)\n$\\theta = 80.9$ (°) (to at least 3 significant figures)  |  (1)\nExample of calculation\n$u_{\\text{horizontal}} = \\dfrac{2930\\,\\text{m}}{7.50\\,\\text{s}} = 391\\,\\text{m s}^{-1}$\n$\\theta = \\cos^{-1}\\left(\\dfrac{391\\,\\text{m s}^{-1}}{2460\\,\\text{m s}^{-1}}\\right) = 80.9^{\\circ}$\n18(a)(ii)  Use of appropriate trigonometry to determine vertical component of velocity  |  (1)\nUse of $v = u + at$ with $a = 1.63\\,\\text{m s}^{-2}$ with u and a having the same sign convention  |  (1)\nUse of Pythagoras equation  |  (1)\n$v = 2470\\,\\text{m s}^{-1}$ (ecf from (a)(i))  |  (1)\nExample of calculation\n$u_{\\text{vertical}} = 2460\\,\\text{m s}^{-1} \\times \\sin(80.9^{\\circ}) = 2429\\,\\text{m s}^{-1}$\n$v_{\\text{vertical}} = 2429\\,\\text{m s}^{-1} + 1.63\\,\\text{m s}^{-2} \\times 7.50\\,\\text{s} = 2441\\,\\text{m s}^{-1}$\n$v_{\\text{final}} = \\sqrt{(391\\,\\text{m s}^{-1})^2 + (2441\\,\\text{m s}^{-1})^2} = 2472\\,\\text{m s}^{-1}$\nOR\nUse of appropriate trigonometry to determine vertical component of velocity  |  (1)\nUse of $s = ut + \\frac{1}{2}at^2$ with $a = 1.63\\,\\text{m s}^{-2}$ with u and a having the same sign convention  |  (1)\nUses principle of conservation of energy  |  (1)\n$v = 2470\\,\\text{m s}^{-1}$ (ecf from (a)(i))  |  (1)\nExample of calculation\n$u_{\\text{vertical}} = 2460\\,\\text{m s}^{-1} \\times \\sin(80.9^{\\circ}) = 2429\\,\\text{m s}^{-1}$\n$s = 2429\\,\\text{m s}^{-1} \\times 7.50\\,\\text{s} + 0.5 \\times 1.63\\,\\text{m s}^{-2} \\times (7.50\\,\\text{s})^2 = 18300\\,\\text{m}$\n$m \\times 1.63\\,\\text{m s}^{-2} \\times 18300\\,\\text{m} + \\dfrac{1}{2} \\times m \\times (2460\\,\\text{m s}^{-1})^2 = \\dfrac{1}{2} \\times m \\times v^2$\n$v = \\sqrt{2 \\times \\left(1.63\\,\\text{m s}^{-2} \\times 18300\\,\\text{m} + \\dfrac{1}{2} \\times (2460\\,\\text{m s}^{-1})^2\\right)}$\n$= 2472\\,\\text{m s}^{-1}$\n18(b)(i)  The horizontal (component of) velocity is the same  |  (1)\nAnd the time taken to reach the surface of Earth is less (than time taken to reach the surface of the Moon)  |  (1)\nSo the (horizontal) distance travelled is less (dependent on MP2)  |  (1)\nIf no other mark scored allow 1 mark for air resistance decreases the horizontal component of velocity.\n18(b)(ii)  Max TWO from:\nAir resistance acts (on the projectile)\nOr Drag acts (on the projectile)  |  (1)\nThe projectile would decelerate horizontally  |  (1)\nThe (vertical) acceleration would not be constant\nOr The (vertical) acceleration would not be $9.81\\,\\text{m s}^{-2}$  |  (1)",
+    "why": "题干补回题号、答题行“Speed = ………”、“not”的加粗和题末总分;评分细则补回漏掉的“Use of s = ut + ½at² (a = 0)”评分点,并整理打散、乱码的公式和算式(如 v = u + at、s = ut + ½at²)。"
+   }
+  },
+  "WPH_s22_12_q17": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6839,
+    "output": 2886,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s22_12_q17",
+    "question": "17 Ultraviolet light is incident on a zinc plate. If the photon energy is greater than the work function of the zinc, electrons are released.\n\n(a) State what is meant by work function. [1]\n\n(b) The ultraviolet (UV) section of the electromagnetic spectrum can be split into three parts, known as UVA, UVB and UVC. The range of wavelengths of these parts is given in the table.\n\n|  | UVC | UVB | UVA |\n|---|---|---|---|\n| Range of wavelength / nm | 200–280 | 280–320 | 320–400 |\n\nThe minimum de Broglie wavelength of the released electrons is $1.50 \\times 10^{-9}$ m.\n\nDeduce whether the ultraviolet light incident upon the zinc plate is UVA, UVB or UVC.\n\nwork function of zinc = 4.30 eV [6]\n\n(c) A student used a zinc plate and UV light of different frequencies in an experiment. The student's graph of maximum kinetic energy of the released electrons against the frequency of the incident UV light is shown.\n\n<img src=\"imgWPH/fig/WPH_s22_12_q17_01.jpg\" alt=\"Image\" width=\"73%\" />\n\nEinstein's photoelectric equation applies to this situation.\n\n$$hf = \\phi + \\frac{1}{2}mv^{2}_{\\text{max}}$$\n\nDescribe two ways that the graph is **not** consistent with the values known for a zinc plate. Your answer should include calculations.\n\nwork function of zinc = 4.30 eV [4]\n\n(Total for Question 17 = 11 marks)",
+    "scheme": "17(a)  Minimum energy (required to release electrons from the surface of a metal)  |  (1)\n17(b)  Use of $\\lambda = h/p$ with $\\lambda = 1.50 \\times 10^{-9}$ m  |  (1)\nUse of $p = mv$ with $m = 9.11 \\times 10^{-31}$ kg  |  (1)\nConverts work function from eV into J  |  (1)\nUse of $hf = \\Phi + \\frac{1}{2}mv^{2}_{\\text{max}}$ to find $hf$  |  (1)\nUse of $E = hf$ and $v = f\\lambda$ to find $\\lambda$  |  (1)\n$\\lambda = 250$ nm, so UVC  |  (1)\nExample of calculation\n$\\lambda = h/p$ so $p = h/\\lambda = \\dfrac{6.63 \\times 10^{-34}\\ \\text{J s}}{1.50 \\times 10^{-9}\\ \\text{m}} = 4.42 \\times 10^{-25}\\ \\text{kg m s}^{-1}$\nso $v = \\dfrac{p}{m} = \\dfrac{4.42 \\times 10^{-25}\\ \\text{kg m s}^{-1}}{9.11 \\times 10^{-31}\\ \\text{kg}} = 4.85 \\times 10^{5}\\ \\text{m s}^{-1}$\n$\\text{KE} = \\frac{1}{2}mv^{2} = \\frac{1}{2}(9.11 \\times 10^{-31}\\ \\text{kg})(4.85 \\times 10^{5}\\ \\text{m s}^{-1})^{2} = 1.07 \\times 10^{-19}\\ \\text{J}$\n$\\Phi = (4.30\\ \\text{eV})(1.60 \\times 10^{-19}\\ \\text{J eV}^{-1}) = 6.88 \\times 10^{-19}\\ \\text{J}$\n$E = hf = \\Phi + \\frac{1}{2}mv^{2}_{\\text{max}} = 6.88 \\times 10^{-19}\\ \\text{J} + 1.07 \\times 10^{-19}\\ \\text{J} = 7.95 \\times 10^{-19}\\ \\text{J}$\n$f = \\dfrac{E}{h} = \\dfrac{7.95 \\times 10^{-19}\\ \\text{J}}{6.63 \\times 10^{-34}\\ \\text{J s}} = 1.20 \\times 10^{15}\\ \\text{Hz}$\n$\\lambda = \\dfrac{v}{f} = \\dfrac{3.00 \\times 10^{8}\\ \\text{m s}^{-1}}{1.20 \\times 10^{15}\\ \\text{Hz}} = 2.50 \\times 10^{-7}\\ \\text{m}$ (250 nm) UVC\n17(c)  MAX 2 for work function\ny-intercept of graph should be (negative) work function  |  (1)\ny-intercept is approximately (−) 10.0 eV (so cannot be zinc)  |  (1)\nOr MAX 2 for threshold frequency\nThreshold frequency is the x-intercept / $7.5 \\times 10^{14}$ Hz  |  (1)\nthreshold frequency should be $1.0 \\times 10^{15}$ Hz, (so cannot be zinc)  |  (1)\nOr MAX 2 for Planck constant\nGradient of graph should be the Planck constant (allow “gradient = h”)  |  (1)\nCalculates that gradient of the graph is approx. $2.1 \\times 10^{-33}$ (J s) (so not correct)  |  (1)\n(Alternative for work function pair of marks:\n$hf_0$ should be the work function Or calculate work function from $hf_0$  |  (1)\n$hf_0$ from graph = 3.1 eV (so cannot be zinc))  |  (1)",
+    "why": "题干补上题号 17、题末总分并将 not 加粗;评分细则将乱码的计算示例按原页重写为完整公式,并整理上下标与换行。"
+   }
+  },
+  "WPH_j20_13_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7513,
+    "output": 2824,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j20_13_q04",
+    "question": "4 A group of students investigated the efficiency of an electric motor when lifting a mass.\n\n<img src=\"imgWPH/fig/WPH_j20_13_q04_01.jpg\" alt=\"Image\" width=\"57%\" />\n\nThe students used a joulemeter to measure the energy supplied to the motor to lift a mass a distance of 75 cm. They repeated the experiment twice before increasing the mass.\n\nThey calculated the change in gravitational potential energy of the mass and the mean energy supplied. Their results are shown in the table below.\n\n| Mass / kg | Change in gravitational potential energy / J | Energy supplied / J | | | |\n|---|---|---|---|---|---|\n| | | Trial 1 | Trial 2 | Trial 3 | Mean |\n| 0.02 | 0.147 | 0.57 | 0.55 | 0.60 | 0.573 |\n| 0.04 | 0.29 | 1.12 | 1.10 | 1.15 | 1.12 |\n| 0.06 | 0.441 | 1.67 | 1.71 | 1.65 | 1.7 |\n| 0.08 | 0.59 | 2.21 | 2.25 | 2.23 | 2.23 |\n| 0.10 | 0.74 | 2.78 | 2.82 | 2.91 | 2.84 |\n| 0.12 | | 3.32 | 3.36 | 3.33 | |\n\n(a) Criticise these results. [2]\n\n(b) Complete the last row of the table. [3]\n\n(c) Plot a graph of change in gravitational potential energy on the y-axis against mean energy supplied on the x-axis. [5]\n\n(d) Determine the efficiency of the motor. [2]\n\nEfficiency = ………\n\n(e) The students repeated the experiment with a much larger mass and determined that the efficiency of the motor was decreased.\n\nDescribe how they should collect and use data to determine the mass at which the efficiency starts to decrease. [3]\n\n(Total for Question 4 = 15 marks)",
+    "scheme": "4(a)  Max 2 from\n• Mass is not measured to the nearest gram\nOr mass is not measured (in kg) to 3 d.p.  |  (1)\n• Inconsistent/incorrect number of significant figures for GPE  |  (1)\n• Mean energy supplied values should be 3 s.f. (to match measured values) (Accept 2 d.p.)  |  (1)\n\n4(b)  • Use of $E_\\text{g} = mgh$  |  (1)\n• Change in gravitational potential energy = 0.88 (J)  |  (1)\n• Mean energy supplied = 3.34 (J)  |  (1)\nExamples of calculation\n$E_\\text{g} = 0.12\\ \\text{kg} \\times 0.75\\ \\text{m} \\times 9.81\\ \\text{N kg}^{-1} = 0.883\\ \\text{J}$\n$\\text{Mean} = (3.32\\ \\text{J} + 3.36\\ \\text{J} + 3.33\\ \\text{J}) \\div 3 = 3.34\\ \\text{J}$\n\n4(c)  • Labels axes with quantities and units  |  (1)\n• Sensible scales  |  (1)\n• Plotting  |  (2)\n• Line of best fit  |  (1)\nExample graph: y-axis Gravitational Potential Energy / J (0.00 to 1.00); x-axis Mean Energy Supplied / J (0.00 to 4.00); the points in the table below plotted, with a straight line of best fit $y = 0.2639x - 0.004$\n\n| Change GPE / J | Mean E Supplied / J |\n|---|---|\n| 0.147 | 0.573 |\n| 0.29 | 1.12 |\n| 0.441 | 1.7 |\n| 0.59 | 2.23 |\n| 0.74 | 2.84 |\n| *0.88* | *3.34* |\n\n4(d)  • Calculates gradient using large triangle  |  (1)\n• Efficiency = 0.25 to 0.27 (accept value converted to %)  |  (1)\nExample of calculation\n$\\text{Gradient} = (0.79\\ \\text{J} - 0.26\\ \\text{J}) \\div (3.00\\ \\text{J} - 1.00\\ \\text{J}) = 0.265$\n\n4(e)  • Continue increasing the mass and extend the graph  |  (1)\n• Identify the mass/point at which the line starts to curve  |  (1)\n• Take smaller increments in mass around this point  |  (1)\nOR\n• Using larger masses, calculate the efficiency (using efficiency = mgh ÷ mean energy supplied) **and** plot a graph of efficiency against mass  |  (1)\n• Identify the mass/point where the graph peaks\n**Or** identify the mass where efficiency starts to decrease  |  (1)\n• Take smaller increments in mass around this point  |  (1)",
+    "why": "题干补题号和总分行，修正表头重复行，将 (d) 的分值移回设问行末并保留 Efficiency 答题行；评分细则整理公式、分值位置和乱码的示例图与数据表，并把原图纵轴标签的笔误 Gravitation 改为 Gravitational。"
+   }
+  },
+  "WPH_o25_13a_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6813,
+    "output": 2062,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o25_13a_q03",
+    "question": "3 A student investigated the efficiency of an electric motor, using the apparatus shown.\n\n<img src=\"imgWPH/fig/WPH_o25_13a_q03_01.jpg\" alt=\"Image\" width=\"78%\" />\n\n(a) The motor was connected in a circuit including a battery and a switch.\n\nThe student connected additional components to determine the power of the motor.\n\nComplete the circuit diagram in the answer book for the circuit the student should use.\n\n<img src=\"imgWPH/fig/WPH_o25_13a_q03_02.jpg\" alt=\"Image\" width=\"36%\" />\n\n[2]\n\n(b) The student closed the switch in the circuit, and the motor lifted the mass from the floor.\n\nShe used a metre rule to measure the height gained by the mass in 10 s.\n\n(i) Describe how she should measure a single value of the height gained as accurately as possible.\n\nYou should include the use of any additional apparatus needed. [4]\n\n(ii) Explain why repeat measurements are appropriate for this measurement. [2]\n\n(c) Explain how the measurements made by the student should be used to determine the efficiency of the motor as it lifts the mass. [3]\n\n(Total for Question 3 = 11 marks)",
+    "scheme": "3(a)  • Series circuit including battery/cell and switch  |  (1)\n• Ammeter in series with motor and voltmeter in parallel with motor only  |  (1)\nExample of circuit\nDiagram: a series loop containing the motor M, an ammeter A, a battery and a switch; a voltmeter V is connected in parallel across the motor only.\n\n3(b)(i)  • Clamp/fix the metre rule in position  |  (1)\n• Ensure the metre rule is vertical using a set square\nOr Ensure the metre rule is perpendicular to the floor using a set square  |  (1)\nAccept spirit level or plumb line. Accept parallel to mass/string. Do not accept “straight” for vertical.\n• Place the metre rule close to the mass\nOr Read the height from bottom of the mass\nOr Attach a marker to the mass/string  |  (1)\nAccept close to string/object not height. Do not allow “next to”.\n• Take measurements perpendicular to the scale\nOr Use a set square to read off the scale  |  (1)\nDo not accept “horizontally” or “parallel” for perpendicular.\n\n3(b)(ii)  • There will be variation in the measurements  |  (1)\n• So repeat measurements (and calculating a mean) reduces (the effect of) $\\underline{\\text{random errors}}$.  |  (1)\nDo not accept eliminate/avoid. Do not accept “reduces systematic error and random error”\n\n3(c)  EITHER\n• Power of motor $= VI$  |  (1)\nAccept definitions related to power\n• Power of lifting mass $= mgh/t$\nOr power of lifting mass $= Fv$ with $F = mg$ and $v = h/t$  |  (1)\nAllow 10 as substitute for $t$\n• So efficiency = power of lifting mass / power of motor\nOr efficiency $= (mgh/t)/VI$  |  (1)\nAccept quantities as defined. Must be ratio of 2 powers\nOR\n• Energy transferred to motor $= VIt$  |  (1)\nAllow definitions related to energy, e.g. work. Allow $t = 10$\n• Energy transferred to lifting mass $= mgh$  |  (1)\nAllow gravitational potential energy.\n• So efficiency = energy transferred to lifting mass / energy transferred to motor\nOr efficiency $= (mgh)/(VIt)$  |  (1)\nAccept quantities as defined. Must be ratio of 2 energies",
+    "why": "题干补上题号和题末总分;评分细则补齐 3(b)(i)、3(b)(ii) 标签,理顺与附注混排的评分点,用文字写出示例电路,删去末尾串题乱码,并将原页 3(c) 的笔误“power of lifting motor”改为“power of motor”(依据同一答法第一个评分点“Power of motor = VI”)。"
+   }
+  },
+  "WPH_s26_11a_q17": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4436,
+    "output": 1809,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s26_11a_q17",
+    "question": "17 A cupboard is attached to a wall using a screw, as shown.\n\n<img src=\"imgWPH/fig/WPH_s26_11a_q17_01.jpg\" alt=\"Image\" width=\"72%\" />\n\n(a) (i) State the **two** conditions necessary for the cupboard to be in equilibrium. [2]\n\n(a)(ii) State what is meant by the centre of gravity of an object. [1]\n\n(b) The maximum force the screw can withstand is 200 N.\n\nIt is suggested that a box with a mass of 50 kg can be safely placed anywhere on the base of the cupboard.\n\nThe weight of the cupboard is 80 N and the cupboard can be assumed to be uniform.\n\nDeduce whether this suggestion is correct. [5]\n\n(Total for Question 17 = 8 marks)",
+    "scheme": "17(a)(i)  Resultant force = 0  |  (1)\nResultant moment = 0  |  (1)\n17(a)(ii)  The point at / through which the weight of the object / cupboard appears to act  |  (1)\n17(b)  Use of $W = mg$  |  (1)\nUse of moment of force = $Fx$  |  (1)\nUse of principle of moments  |  (1)\nAllow a calculation of total clockwise moment caused by weight of cupboard and weight of box **and** a calculation of anticlockwise moment caused by force of screw\nForce on screw = 430 N\n**Or** (if moments taken about centre of back of cupboard)\nForce on screw = 850 N  |  (1)\n430 N > 200 N so suggestion is incorrect\n**Or** comparison of calculated value with 200 N and consistent conclusion  |  (1)\nExample of calculation\n$W = 50\\ \\text{kg} \\times 9.81\\ \\text{N kg}^{-1} = 491\\ \\text{N}$\n$F \\times 0.75\\ \\text{m} = 80\\ \\text{N} \\times 0.30\\ \\text{m} + 491\\ \\text{N} \\times 0.60\\ \\text{m} = 319\\ \\text{Nm}$\n$F = \\dfrac{319\\ \\text{Nm}}{0.75\\ \\text{m}} = 425\\ \\text{N}$\n425 (N) > 200 (N) so not correct",
+    "why": "题干补上题号、two 的加粗和题末总分;评分细则修正乱码「W= mm」为 W = mg,理顺小问标签、评分说明与示例算式(分式);另注:原页允许的「对背面中点取矩得 850 N」忽略了墙在底部的作用力矩,物理上存疑,但属评分宽容条款,照原页保留。"
+   }
+  },
+  "WPH_s23_11_q09": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1300,
+    "output": 952,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s23_11_q09",
+    "question": "9 A ball bearing falls at terminal velocity through a liquid.\n\nThe temperature of the liquid increases and the ball bearing falls with a greater terminal velocity.\n\nWhich row of the table is correct as the temperature of the liquid increases?\n\n|  | Viscous drag on ball bearing | Viscosity of liquid |\n|---|---|---|\n| A | constant | increases |\n| B | constant | decreases |\n| C | decreases | increases |\n| D | decreases | decreases |\n\n(Total for Question 9 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题号 9 和题末的总分行,去掉选项前的复选框符号;选择题评分细则按规定写 null。"
+   }
+  },
+  "WPH_o23_11_q13": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5056,
+    "output": 1482,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o23_11_q13",
+    "question": "13 Tennis players can practise using a tennis ball machine. The machine projects tennis balls horizontally from a height of 2.54 m, as shown.\n\n<img src=\"imgWPH/fig/WPH_o23_11_q13_01.jpg\" alt=\"Image\" width=\"59%\" />\n\n(a) (i) Show that the time taken for a ball to reach the ground is about 0.7 s. [2]\n\n(ii) The ball lands on the ground at a horizontal distance of 17.89 m from the machine.\n\nCalculate the velocity of the ball as it is projected from the machine. [2]\n\nVelocity = ………\n\n(b) The initial velocity of the ball, as it is projected from the machine, can be increased.\n\nExplain how increasing the initial velocity would affect the angle at which the ball hits the ground. [3]\n\n(Total for Question 13 = 7 marks)",
+    "scheme": "13(a)(i)  Use of $s = ut + \\frac{1}{2}at^2$  |  (1)\n$t = 0.72$ (s)  |  (1)\nExample calculation\n$2.54\\ \\text{m} = (0 \\times t) + \\frac{1}{2} \\times 9.81\\ \\text{m s}^{-2} \\times t^2$\n$t = 0.72\\ \\text{s}$\n13(a)(ii)  Use of $s = ut + \\frac{1}{2}at^2$ with $a = 0$  |  (1)\n$u = 25\\ \\text{m s}^{-1}$ [ecf from (a)(i)]\n[Show that value gives $25.6\\ \\text{m s}^{-1}$]  |  (1)\nExample calculation\n$u_\\text{H} = \\dfrac{17.89\\ \\text{m}}{0.72\\ \\text{s}} = 24.8\\ \\text{m s}^{-1}$\n13(b)  (If the initial velocity is increased) the horizontal (component of) velocity is larger  |  (1)\nThe vertical (component of) velocity as the ball hits the ground is not affected  |  (1)\n(When $\\theta$ is the angle to the horizontal), $\\tan(\\theta) = \\dfrac{v_\\text{V}}{v_\\text{H}}$ so $\\theta$ decreases\nOr\n(When $\\theta$ is the angle to the vertical), $\\tan(\\theta) = \\dfrac{v_\\text{H}}{v_\\text{V}}$ so $\\theta$ increases\nOr\nLabelled vector diagram showing how the angle changes if initial velocity of ball is increased.  |  (1)",
+    "why": "题干补上题号、“Velocity = ………”答题行和题末总分;评分细则用 LaTeX 修复被打散的分式、上下标和负指数。"
+   }
+  },
+  "WPH_s25_14_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1210,
+    "output": 490,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s25_14_q01",
+    "question": "1  An isotope of astatine has the symbol $^{213}_{85}\\text{At}$.\n\nWhich row of the table shows the number of protons and the number of neutrons in a nucleus of this isotope?\n\n|  | Protons | Neutrons |\n|---|---|---|\n| A | 213 | 85 |\n| B | 85 | 128 |\n| C | 213 | 128 |\n| D | 85 | 213 |\n\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号和题末总分行,并去掉选项前的勾选框符号;选择题评分细则按规定写 null。"
+   }
+  },
+  "WPH_o24_11_q18": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 9124,
+    "output": 2589,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o24_11_q18",
+    "question": "18 Some spiders form silk in long, thin threads to catch flying insects.\n\nThe Darwin's bark spider can produce very long threads. A scientist investigated the properties of these threads.\n\nThe scientist applied forces to stretch threads of spider silk.\n\n(a) The stress in one thread was 4.3 MPa. The radius of the thread was $1.9 \\times 10^{-6}$ m.\n\nCalculate the force applied to the thread.\n\nForce = ……… [3]\n\n(b) The scientist investigated a thread of length 25.0 m.\n\nDetermine the length of this thread when stretched to its limit of proportionality.\n\nYoung modulus of spider silk = 8.70 GPa\n\nstress at limit of proportionality = 300 MPa\n\nLength at limit of proportionality = ……… [4]\n\n(c) The table shows some properties of spider silk and a type of steel.\n\n| Material | Young modulus / GPa | Stress at limit of proportionality / MPa |\n|---|---|---|\n| Spider silk | 8.70 | 300 |\n| Steel | 200 | 350 |\n\n(i) The sketch graph shows the stress-strain relationship for the spider silk up to its limit of proportionality.\n\n<img src=\"imgWPH/fig/WPH_o24_11_q18_01.jpg\" alt=\"Image\" width=\"45%\" />\n\nAdd a line to the sketch graph to show the stress-strain relationship for the steel up to its limit of proportionality. [2]\n\n(ii) A sample of the steel has the same shape, length and cross-sectional area as a sample of the spider silk.\n\nEach sample is stretched to its limit of proportionality.\n\nExplain which sample has the greater elastic strain energy. [3]\n\n(Total for Question 18 = 12 marks)",
+    "scheme": "18(a)  Use of $A = \\pi r^2$  |  (1)\nUse of $\\sigma = \\dfrac{F}{A}$  |  (1)\n$F = 4.9 \\times 10^{-5}$ N  |  (1)\nExample calculation\n$A = \\pi \\times (1.9 \\times 10^{-6}\\ \\text{m})^2 = 1.13 \\times 10^{-11}\\ \\text{m}^2$\n$F = 4.3 \\times 10^{6}\\ \\text{Pa} \\times 1.13 \\times 10^{-11}\\ \\text{m}^2 = 4.88 \\times 10^{-5}\\ \\text{N}$\n18(b)  Use of $E = \\dfrac{\\sigma}{\\varepsilon}$  |  (1)\nUse of $\\varepsilon = \\dfrac{\\Delta x}{x}$  |  (1)\nUse of stretched length $= x + \\Delta x$  |  (1)\nLength at limit of proportionality = 25.9 m  |  (1)\nExample calculation\n$\\varepsilon = \\dfrac{300 \\times 10^{6}\\ \\text{Pa}}{8.70 \\times 10^{9}\\ \\text{Pa}} = 3.448 \\times 10^{-2}$\n$\\Delta x = 3.448 \\times 10^{-2} \\times 25.0\\ \\text{m} = 0.862\\ \\text{m}$\n$L = 25\\ \\text{m} + 0.862\\ \\text{m} = 25.86\\ \\text{m}$\n18(c)(i)  Straight line steeper than spider silk line, starting from the origin  |  (1)\nLine extending to a slightly greater stress than the spider silk line (dependent on MP1)  |  (1)\nDiagram: graph of Stress (vertical axis) against Strain (horizontal axis). In addition to the spider silk straight line from the origin, the steel line is a much steeper straight line from the origin, ending at a slightly greater stress than the end of the spider silk line.\n18(c)(ii)  The force applied to the steel is (slightly) greater than that applied to the spider silk  |  (1)\nThe extension / strain of the spider silk is much greater than the extension / strain of the steel  |  (1)\n(So) elastic strain energy of the spider silk is greater than the elastic strain energy of the steel (dependent on MP2)  |  (1)\nOR\nElastic strain energy is proportional to area under graph  |  (1)\nThe area under the spider silk graph is greater than the area under the steel graph  |  (1)\n(So) elastic strain energy of the spider silk is greater than the elastic strain energy of the steel (dependent on MP2)  |  (1)",
+    "why": "题干补上题号、“Force = ………”答题行和题末总分,调整分值位置与换行;评分细则修复打散的分式、指数(原文本中的 10₉)和空缺的分值行,并用文字描述示例图。"
+   }
+  },
+  "WPH_s24_12_q14": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 9814,
+    "output": 2901,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s24_12_q14",
+    "question": "14 An electrical heating system consists of heating panels.\n\nEach panel is made from a thin sheet of conducting material attached to two copper electrodes. The electrodes are connected to a power supply, as shown.\n\n<img src=\"imgWPH/fig/WPH_s24_12_q14_01.jpg\" alt=\"Image\" width=\"53%\" />\n\n(a) A student uses a sample of the conducting material to determine its resistivity.\n\n(i) State what is meant by resistivity of a material. [1]\n\n(ii) Describe how the student could determine a value for the resistivity of the conducting material.\n\nYou do not need to draw a circuit diagram. [4]\n\n(b) Copper has a low resistivity compared with the resistivity of the conducting material.\n\nExplain how the low resistivity of copper affects the drift velocity of electrons in the copper electrodes. [2]\n\n(c) The power output of the heating system can be changed by connecting more panels in parallel with the power supply, as shown.\n\n<img src=\"imgWPH/fig/WPH_s24_12_q14_02.jpg\" alt=\"Image\" width=\"50%\" />\n\nExplain how adding panels in parallel changes the power output of the system. [2]\n\n(d) A student designs a heating system using five heating panels, as shown.\n\n<img src=\"imgWPH/fig/WPH_s24_12_q14_03.jpg\" alt=\"Image\" width=\"85%\" />\n\nTo be safe, the maximum power of the student's heating system should be less than 350 W.\n\nDeduce whether the student's heating system is safe.\n\nresistivity of conducting material = $6.4 \\times 10^{-3}\\,\\Omega\\,\\text{m}$\n\nthickness of conducting material = 0.48 mm [5]\n\n(Total for Question 14 = 14 marks)",
+    "scheme": "14(a)(i)  The resistance of a sample of the material of unit $\\underline{\\text{cross sectional area}}$ and unit length\nOr $\\rho = \\frac{RA}{l}$ with terms defined  |  (1)\n14(a)(ii)  Measure the length $L$ using a metre rule  |  (1)\nMeasure the thickness of the material using a micrometer\nOr Measure the thickness of the material using vernier callipers  |  (1)\nUse an ammeter and voltmeter to determine the resistance using $R = \\frac{V}{I}$\nOr Use an ohmmeter to measure the resistance of the sample  |  (1)\nUse $\\rho = \\frac{RA}{l}$ to determine the resistivity  |  (1)\nOr valid description of a graph and gradient calculation to determine the resistivity\n14(b)  Copper has a high concentration of charge carriers  |  (1)\n$I = nAvq$ so (for a given current) drift velocity is small  |  (1)\n14(c)  The same potential difference is applied across each additional panel  |  (1)\nSo each panel dissipates the same power, and power output of the system increases  |  (1)\nOR\nAs more panels are connected, the resistance (of the system) decreases (and potential difference remains the same)  |  (1)\nAnd $P = \\frac{V^2}{R}$ so power output of the system increases  |  (1)\nOR\nAs more panels are connected, the current in the power supply increases (and potential difference across each panel is the same)  |  (1)\nAnd $P = VI$ so power output of the system increases  |  (1)\nOR\nAs more panels are connected, the current in the power supply increases and the resistance of the system decreases by the same factor  |  (1)\nAnd $P = I^2R$ so power output of the system increases  |  (1)\n14(d)  Use of $A$ = length × thickness  |  (1)\nUse of $\\rho = \\frac{RA}{l}$  |  (1)\nUse of $R_{\\text{total}} = \\frac{R_{\\text{1 panel}}}{5}$  |  (1)\nUse of $P = \\frac{V^2}{R}$  |  (1)\n680 W is greater than 350 W so the system is not safe  |  (1)\nOR\nUse of $A$ = length × thickness  |  (1)\nUse of $\\rho = \\frac{RA}{l}$  |  (1)\nUse of $P = \\frac{V^2}{R}$  |  (1)\nUse of $P_{\\text{total}} = 5 \\times P_{\\text{1 panel}}$  |  (1)\n680 W is greater than 350 W so the system is not safe  |  (1)\nExample of calculation\n$A = 1.60\\,\\text{m} \\times 0.48 \\times 10^{-3}\\,\\text{m} = 7.68 \\times 10^{-4}\\,\\text{m}^2$\n$R = \\dfrac{6.4 \\times 10^{-3}\\,\\Omega\\,\\text{m} \\times 0.51\\,\\text{m}}{7.68 \\times 10^{-4}\\,\\text{m}^2} = 4.25\\,\\Omega$\n$R_{\\text{total}} = \\dfrac{4.25\\,\\Omega}{5} = 0.85\\,\\Omega$\n$P = \\dfrac{(24\\,\\text{V})^2}{0.85\\,\\Omega} = 678\\,\\text{W}$",
+    "why": "题干补上题号、(a) 引导句、各小问分值和总分行；评分细则修复打散的分式、下标与分值位置，并将原页漏词的“Measure the L”按语意改为“Measure the length L”。"
+   }
+  },
+  "WPH_s19_11_q13": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 8425,
+    "output": 2161,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s19_11_q13",
+    "question": "13 A swimmer swims a 100 m race. A simplified displacement-time graph for the swimmer is shown.\n\n<img src=\"imgWPH/fig/WPH_s19_11_q13_01.jpg\" alt=\"Image\" width=\"63%\" />\n\n(a) Draw a corresponding velocity-time graph for the motion of the swimmer on the axes below. Show all working in the space below. [4]\n\n<img src=\"imgWPH/fig/WPH_s19_11_q13_02.jpg\" alt=\"Image\" width=\"68%\" />\n\n(b) To increase her initial speed, the swimmer began the race by gliding underwater for 15 m and then began to use her arms and legs. This was not represented on the simplified displacement-time graph.\n\n(i) Sketch onto the axes below to show the actual variation of displacement with time for the first 15 m of the race. [2]\n\n<img src=\"imgWPH/fig/WPH_s19_11_q13_03.jpg\" alt=\"Image\" width=\"39%\" />\n\n(ii) Explain one other way in which the motion of the swimmer has been simplified when drawing the displacement-time graph. [2]\n\n(Total for Question 13 = 8 marks)",
+    "scheme": "13(a)  • Use of $v = s/t$ Or use of gradient  |  (1)\n• $v = (\\pm)$ 1.1 to 1.2 $(\\mathrm{m\\,s^{-1}})$  |  (1)\n• Scaling of the velocity axis so that the graph covers at least 50% of the paper above and below the axes.  |  (1)\n(A minimum of 1 number on each axis required e.g. 1 and −1)\n• A positive constant velocity from 0 to 42 s and the same negative constant velocity from 48 s to 90 s with connecting line/curve  |  (1)\n(tolerance of ± 1 s)\nExample of calculation\nInitial velocity $= \\dfrac{46\\ \\mathrm{m}}{40\\ \\mathrm{s}} = 1.15\\ \\mathrm{m\\,s^{-1}}$\nExample graph (Velocity / $\\mathrm{m\\,s^{-1}}$ from −1.5 to 1.5 against Time / s from 0 to 100): horizontal line at about $+1.1$ from 0 to 42 s; straight line from $(42, +1.1)$ to $(48, -1.1)$, crossing zero at 45 s; horizontal line at about $-1.1$ from 48 s to 90 s.\n\n13(b)(i)  The graph should be a curve initially  |  (1)\nwith a decreasing gradient up to 15 m (by eye)  |  (1)\n(ignore any part of the graph above 15 m)\n\n13(b)(ii)  1 mark for a simplification  |  (1)\n1 mark for a corresponding explanation  |  (1)\n\n| Simplification | Explanation |\n| --- | --- |\n| Velocity constant **Or** velocity doesn’t change **Or** velocity is an average **Or** no regions of acceleration/deceleration | • Variation in velocity during each stroke • The force applied to the swimmer/water varies (within the stroke) • As the swimmer moves above/below water to breathe, the velocity changes • The speed would change as they went from gliding to swimming |\n| The velocity of the swimmer has the same magnitude in both parts of the race | The swimmer may have tired and this could be less for the second half of the race |\n| The initial velocity after the turn would be greater | The swimmer would probably glide (underwater) after the turn |\n| Gradient should initially increase from zero | Swimmer initially pushes off from starting block/turn |\n\nTreat references to drag as neutral.",
+    "why": "题干补上题号和总分行,将分值移回原位置,删去混入的坐标轴文字“Time / s”;评分细则修复算式和表格,并把示例图的乱码刻度改为文字描述。"
+   }
+  },
+  "WPH_s26_11_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1134,
+    "output": 710,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s26_11_q02",
+    "question": "2 A car moves in a circular path at a constant speed.\n\nWhich row of the table describes the momentum and kinetic energy of the car?\n\n<img src=\"imgWPH/fig/WPH_s26_11_q02_01.jpg\" alt=\"Image\" width=\"7%\" />\n\n| | Momentum | Kinetic energy |\n|---|---|---|\n| A | constant | constant |\n| B | constant | changing |\n| C | changing | constant |\n| D | changing | changing |\n\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号、表格中的选项字母 A–D 和题末总分行,原插图标签保留;选择题评分细则按要求写 null。"
+   }
+  },
+  "WPH_o24_11_q19": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 9650,
+    "output": 1974,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o24_11_q19",
+    "question": "19 A deep-sea diver is a person who swims at great depths below the surface of the sea.\n\n(a) To help a deep-sea diver move downwards quickly, spherical masses are attached to the diver.\n\nDuring a dive, one mass became unattached and fell to the bottom of the sea.\n\n(i) State the conditions for Stokes’ law to apply. [2]\n\n(ii) The mass accelerated to terminal velocity as it fell to the bottom of the sea.\n\nAt terminal velocity, the mass fell 25 m in a time of 0.36 s.\n\nThere was a difference of 4.6 N between the weight of the mass and the upthrust on the mass.\n\nThe spherical mass has a volume of $45\\,\\text{cm}^3$.\n\nDeduce whether Stokes’ law applied as the mass fell through the water.\n\n$\\eta_{\\text{water}} = 1.2 \\times 10^{-3}\\,\\text{Pa s}$ [5]\n\n(b) The graph shows how the vertical velocity $v$ of the diver varied during a dive.\n\n<img src=\"imgWPH/fig/WPH_o24_11_q19_01.jpg\" alt=\"Image\" width=\"68%\" />\n\n(i) The diver was at the surface of the sea at 0 s.\n\nExplain how the graph could be used to show that the diver reached the surface of the sea again at 82 s. [2]\n\n(ii) Determine the vertical acceleration of the diver at 70 seconds. [3]\n\nAcceleration = ………\n\n(Total for Question 19 = 12 marks)",
+    "scheme": "19(a)(i)  Small, spherical object\nOr\nSpherical object with low speed  |  (1)\nlaminar flow\nOr\nflow is not turbulent  |  (1)\n19(a)(ii)  Use of $v = \\frac{s}{t}$  |  (1)\nUse of $V = \\frac{4}{3}\\pi r^3$  |  (1)\nUse of $F = 6\\pi\\eta rv$  |  (1)\n$F = 0.035\\,\\text{N}$  |  (1)\ncomparison of their calculated force with 4.6 (N) and consistent conclusion  |  (1)\nExample calculation\n$v = \\frac{25\\,\\text{m}}{0.36\\,\\text{s}} = 69.4\\,\\text{m s}^{-1}$\n$r = \\sqrt[3]{\\frac{3 \\times 45 \\times 10^{-6}\\,\\text{m}^3}{4 \\times \\pi}} = 0.0221\\,\\text{m}$\n$F = 6 \\times \\pi \\times 1.2 \\times 10^{-3}\\,\\text{Pa s} \\times 0.0221\\,\\text{m} \\times 69.4\\,\\text{m s}^{-1} = 0.0347\\,\\text{N}$\n0.0347 N < 4.6 N so Stokes’ law does not apply.\n19(b)(i)  The areas between the line and the $x$-axis should be determined\nOr\nThe area between the line and the $x$-axis represents displacement  |  (1)\nThe diver will be at the surface if the area below the $x$-axis (before 25 s) is equal to the area above the $x$-axis (after 25 s).\nOr\nThe diver will be at the surface if the total (positive and negative values of) area is equal to zero  |  (1)\n19(b)(ii)  Draws tangent at 70 s  |  (1)\nDetermines values for $\\Delta v$ and $\\Delta t$  |  (1)\nAcceleration = $(-)0.008\\,\\text{m s}^{-2}$\n(allow an answer in the range $(-)0.007\\,\\text{m s}^{-2}$ to $(-)0.01\\,\\text{m s}^{-2}$)  |  (1)\nExample calculation\nAcceleration = $\\frac{-0.50\\,\\text{m s}^{-1}}{65\\,\\text{s}} = -0.0077\\,\\text{m s}^{-2}$",
+    "why": "题干补上题号、“Acceleration = ………”答题行和题末总分;评分细则修复被拆散的公式与分值位置,并删去混入的出版社版权文字。"
+   }
+  },
+  "WPH_o24_12_q12": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3360,
+    "output": 562,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o24_12_q12",
+    "question": "12 Copper wires are used to connect a length of nichrome wire to a cell, as shown.\n\n<img src=\"imgWPH/fig/WPH_o24_12_q12_01.jpg\" alt=\"Image\" width=\"48%\" />\n\nThe copper wires and the nichrome wire have the same diameter.\nCopper has a greater number of conduction electrons per metre cubed than nichrome.\n\nExplain how the average velocity of electrons in the copper wires compares with the average velocity of electrons in the nichrome wire. [3]\n\n(Total for Question 12 = 3 marks)",
+    "scheme": null,
+    "why": "题干补上题号 12 和题末的总分行,插图标签与分值保持不变;评分细则与原页一致,未改。"
+   }
+  },
+  "WPH_s21_11_q12": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4804,
+    "output": 1880,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s21_11_q12",
+    "question": "12 A trolley accelerates from rest at point A, down a straight track to point B. The trolley then continues along a horizontal track to point C, as shown.\n\n<img src=\"imgWPH/fig/WPH_s21_11_q12_01.jpg\" alt=\"Image\" width=\"74%\" />\n\nThe effects of air resistance and friction are negligible.\n\n(a) Show that the trolley reaches point B with a speed of about $3\\,\\text{m s}^{-1}$. [3]\n\n(b) Determine the time taken by the object to move from point A to point C. [4]\n\nTime taken = ………\n\n(Total for Question 12 = 7 marks)",
+    "scheme": "12(a)  Either\nDecrease of GPE = gain of KE.  |  (1)\nUse of $E_k = \\frac{1}{2}mv^2$ and $\\Delta E_{grav} = mg\\Delta h$  |  (1)\n$v = 3.1\\ (\\text{m s}^{-1})$  |  (1)\nOr\nUse of trigonometry to find parallel component of $g$ and distance along ramp  |  (1)\nUse of $v^2 = u^2 + 2as$ (or other valid suvat method)  |  (1)\n$v = 3.1\\ (\\text{m s}^{-1})$  |  (1)\n(reverse calculations can score maximum 2 marks)\nExample of calculation\n$\\frac{1}{2}mv^2 = mg\\Delta h$\n$\\frac{1}{2}v^2 = 9.81\\,\\text{m s}^{-2} \\times 0.5\\,\\text{m}$\n$v = \\sqrt{2 \\times 9.81\\,\\text{m s}^{-2} \\times 0.5\\,\\text{m}} = 3.13\\,\\text{m s}^{-1}$\n\n12(b)  Use of Pythagoras’ Theorem to calculate distance along the ramp\nOr\nUse of trigonometry to find parallel component of $g$  |  (1)\nUse of $s = \\frac{1}{2}(u + v)t$ (or other valid suvat method for $t_{AB}$)  |  (1)\nUse of $s = ut$  |  (1)\nTotal time = 1.64 s (show that value gives 1.65 s)  |  (1)\n(may see some MPs for (b) in (a))\nExample of calculation\nDistance along ramp $= \\left(\\sqrt{2^2 + 0.5^2}\\right)\\,\\text{m} = 2.06\\,\\text{m}$\n$2.06\\,\\text{m} = \\frac{1}{2}(0 + 3.13)\\,\\text{m s}^{-1} \\times t_{AB}$\n$t_{AB} = 2 \\times 2.06\\,\\text{m} / 3.13\\,\\text{m s}^{-1} = 1.32\\,\\text{s}$\n$t_{BC} = 1\\,\\text{m} / 3.13\\,\\text{m s}^{-1} = 0.32\\,\\text{s}$\nTotal time = 1.32 s + 0.32 s = 1.64 s",
+    "why": "题干补上题号、“Time taken = ………”答题行和题末总分；评分细则补上小问标签 12(a)、12(b)，公式改用 LaTeX。"
+   }
+  },
+  "WPH_o22_12_q16": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6913,
+    "output": 3069,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o22_12_q16",
+    "question": "16 An optical fibre consists of a core material surrounded by a material of lower refractive index called cladding.\n\nA ray of light approaches the boundary between the core and the cladding, as shown.\n\nDiagram:\nA straight optical fibre drawn horizontally, with three parallel layers from top to bottom:\n- top layer: cladding, $n = 1.43$\n- middle layer: core, $n = 1.48$\n- bottom layer: cladding, $n = 1.43$\n\nA straight ray in the core travels upwards and to the right (arrow pointing along this direction) and ends where it meets the upper core–cladding boundary.\nScale drawing measurements (in the same arbitrary length units): from the start of the ray to the point where it meets the upper boundary, the ray goes 407 units horizontally to the right and 73 units vertically upwards. The width of the core (between its two boundaries) is 149 units.\n\n(a) (i) Show that the critical angle for light incident on the boundary between the core and cladding is about $75^{\\circ}$. [3]\n\n(ii) Explain what will happen to the ray of light after it meets the boundary between the core and cladding.\n\nThe diagram is drawn to scale and you should use a measurement taken from the diagram. [3]\n\n(b) The path of another ray of light through the core of the optical fibre is shown.\n\nDiagram:\nThe same straight horizontal optical fibre: cladding ($n = 1.43$) at the top, core ($n = 1.48$) in the middle, cladding ($n = 1.43$) at the bottom.\nA straight ray travels horizontally to the right along the middle of the core, parallel to the core–cladding boundaries.\n\n(i) Calculate the time taken for light to travel in a straight line along 70.0 km of this optical fibre. [3]\n\nTime taken = ………\n\n(ii) Light may escape from the core into the cladding when the optical fibre is curved.\n\nA student suggests that using cladding with a lower refractive index would lead to less light escaping from the core.\n\nExplain why the student’s suggestion is correct. [2]\n\n(Total for Question 16 = 11 marks)",
+    "scheme": "16(a)(i)  Use of $n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2$  |  (1)\n  with $\\sin\\theta_2$ as 1  |  (1)\n  critical angle = 75.1(°)  |  (1)\n  Or\n  calculates ratio $n_2 : n_1$  |  (1)\n  Use of $\\sin C = 1/n$  |  (1)\n  critical angle = 75.1(°)  |  (1)\n  Example of calculation\n  $n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2$\n  $1.48 \\times \\sin C = 1.43 \\times \\sin 90^{\\circ}$\n  $C = 75.1^{\\circ}$\n16(a)(ii)  Angle of incidence measured/stated in range 79-81°  |  (1)\n  This is greater than the critical angle  |  (1)\n  $\\underline{\\text{Total internal reflect}}$ion takes place  |  (1)\n  (MP1 can be awarded for seeing angle correctly marked on diagram)\n  (If no angle of incidence measured, score 0)\n  (MP3 dependent upon awarding MP2)\n  (MP2 and MP3 can be awarded if angle of incidence is measured to be between 76° and 85°)\n  (e.c.f. from (i))\n16(b)(i)  Use of $n = c/v$ with $n = 1.48$  |  (1)\n  Use of speed = distance / time  |  (1)\n  Time = $3.45 \\times 10^{-4}\\ \\text{s}$  |  (1)\n  (Allow MP2 if using speed of light in a vacuum)\n  Example of calculation\n  $v = c/n = 3.00 \\times 10^{8}\\ \\text{m s}^{-1} / 1.48 = 2.03 \\times 10^{8}\\ \\text{m s}^{-1}$\n  time = distance / speed = $70\\,000\\ \\text{m} / 2.03 \\times 10^{8}\\ \\text{m s}^{-1} = 3.45 \\times 10^{-4}\\ \\text{s}$\n16(b)(ii)  (Lower RI leads to) lower critical angle  |  (1)\n  More light (totally internally) reflected\n  Or less light refracted\n  Or more of the incident light will hit the boundary at an angle greater than the critical angle  |  (1)\n  (MP2 dependent on awarding MP1)",
+    "why": "题干补上题号和总分行,把两幅光纤图由丢失光线信息的表格改为文字描述(含按原图比例量得的尺寸),答题行写成 Time taken = ………;评分细则公式改用 LaTeX 并保留下划线,16(b)(i) 答案原写 3.4 × 10⁻⁴ s,按 70000×1.48/(3.00×10⁸)=3.45×10⁻⁴ s(与原页示例算式一致)改正。"
+   }
+  },
+  "WPH_o20_12_q17": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6462,
+    "output": 1877,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o20_12_q17",
+    "question": "17 A student investigated how the frequency of vibration of a string varies with the tension in the string. The student connected masses to one end of the string and attached the other end to a vibrator as shown.\n\n<img src=\"imgWPH/fig/WPH_o20_12_q17_01.jpg\" alt=\"Image\" width=\"78%\" />\n\n(Source: http://www.schoolphysics.co.uk/age16-19/Sound/text/Vibrating_strings/index.html)\n\nA signal generator was connected to the vibrator. The signal generator was adjusted until a stationary wave was produced on the string. The stationary wave had nodes at both ends of the vibrating length of the string, $L$, and an antinode in the middle.\n\n(a) Explain how nodes and antinodes are created on a string. [3]\n\n(b) The student changed the weight $W$ applied to the string and adjusted the frequency $f$ of the signal generator until the same stationary wave was set up on the string.\n\nThe student plotted a graph of $f^{2}$ against $W$.\n\nExplain why the graph was a straight line through the origin. [5]\n\n(c) Describe a method that can be used to confirm that the frequency value stated on the signal generator is correct. [2]\n\n(d) When $W$ is $80.0\\,\\mathrm{N}$, $f$ is $659\\,\\mathrm{Hz}$.\n\nCalculate the mass per unit length of the string.\n\nlength $L = 0.328\\,\\mathrm{m}$ [3]\n\nMass per unit length = ………\n\n(Total for Question 17 = 13 marks)",
+    "scheme": "17(a)  (Two) waves travelling in opposite directions\nOr wave meeting its reflection  |  (1)\nNodes are points of zero/minimum amplitude\nand antinodes are points of maximum amplitude  |  (1)\nNodes linked to destructive interference\nand antinodes linked to constructive interference  |  (1)\n17(b)  Equates $v = f\\lambda$ and $v = \\sqrt{T/\\mu}$  |  (1)\nRearranges to give $f^{2} = \\dfrac{T}{\\mu\\lambda^{2}}$ Or $f^{2} = \\dfrac{T}{\\mu(2L)^{2}}$  |  (1)\nReplaces $T$ with $W$ in equation  |  (1)\nWhere $\\mu$ and $\\lambda$ are constants Or where $\\mu$ and $L$ are constants  |  (1)\n$f^{2} \\propto W$ Or no “$c$” in “$y = mx + c$” Or $y$-intercept is 0 Or in the format $y = mx$  |  (1)\n(MP5 is dependent on some correct working leading to an equation)\n(Award MP4 if stated that $\\dfrac{1}{\\mu\\lambda^{2}}$ = constant or equivalent in terms of $L$)\n17(c)  (Connect signal generator to) cathode ray oscilloscope\nOr record movement of the string with a video camera  |  (1)\n(Measure time period $T$ and) calculate $f = 1/T$  |  (1)\n17(d)  Use of $v = \\sqrt{T/\\mu}$  |  (1)\nIdentifies that $\\lambda = 2L$  |  (1)\n$\\mu = 4.3 \\times 10^{-4}\\,\\mathrm{kg\\,m^{-1}}$  |  (1)\nExample of calculation\n$f\\lambda = \\sqrt{T/\\mu}$,\n$659\\,\\mathrm{Hz} \\times (2 \\times 0.328\\,\\mathrm{m}) = \\sqrt{80.0\\,\\mathrm{N}/\\mu}$,\n$\\mu = 4.3 \\times 10^{-4}\\,\\mathrm{kg\\,m^{-1}}$",
+    "why": "题干补上题号、答题行“Mass per unit length = ………”和题末总分,变量改用公式;评分细则修复被打散的分式与各评分点分值位置,并将原页 MP4 说明中的小写 l 依题干的弦长记号改为 L。"
+   }
+  },
+  "WPH_o25_14_q17": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7261,
+    "output": 2578,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o25_14_q17",
+    "question": "17 In some countries there is ice and snow in winter. The photograph shows a child sitting inside a ‘snow tube’, sliding on ice.\n\nThe friction between the snow tube and the ice is negligible.\n\n<img src=\"imgWPH/fig/WPH_o25_14_q17_01.jpg\" alt=\"Image\" width=\"52%\" />\n\n(Source: © Cavan Images/Alamy Stock Photo)\n\nTwo children were in snow tubes. Child A was travelling at $2.38\\,\\text{m s}^{-1}$. Child B was stationary. The two snow tubes collided.\n\nAfter the collision, child A travelled at $1.36\\,\\text{m s}^{-1}$ at an angle of $33^{\\circ}$ to the original direction.\n\nChild B travelled with a velocity $v$ at an angle $\\theta$ to the original direction, as shown.\n\nNot to scale\n\n<img src=\"imgWPH/fig/WPH_o25_14_q17_02.jpg\" alt=\"Image\" width=\"61%\" />\n\nmass of child A = 45 kg\n\nmass of child B = 30 kg\n\n(a) Show that the angle $\\theta$ was about $31^{\\circ}$. [4]\n\n(b) Deduce whether the collision was elastic. [4]\n\n(Total for Question 17 = 8 marks)",
+    "scheme": "17(a)  Use of $p = mv$  |  (1)\nApplies conservation of momentum  |  (1)\nApplies trigonometry to calculate final angle for B  |  (1)\n$\\theta = 30.9^{\\circ}$  |  (1)\nExample of calculation\nInitial momentum in original direction = final momentum in original direction\n$2.38\\,\\text{m s}^{-1} \\times 45\\,\\text{kg} = 1.36\\,\\text{m s}^{-1} \\times 45\\,\\text{kg}\\cos(33) + 30\\,\\text{kg}\\,v\\cos\\theta$\n$(107.1 - 51.3)\\,\\text{kg m s}^{-1} = 30\\,\\text{kg}\\,v\\cos\\theta$\nFinal momentum perpendicular to original direction\n$1.36\\,\\text{m s}^{-1} \\times 45\\,\\text{kg}\\sin(33) = 30\\,\\text{kg}\\,v\\sin\\theta$\n$33.3\\,\\text{kg m s}^{-1} = 30\\,\\text{kg}\\,v\\sin\\theta$\n$\\tan\\theta = \\dfrac{33.3\\,\\text{kg m s}^{-1}}{(107.1\\,\\text{kg m s}^{-1} - 51.3\\,\\text{kg m s}^{-1})} = 0.597$\n$\\theta = 30.86^{\\circ}$\n17(b)  Applies conservation of momentum in one direction to calculate $v$\nOr Applies conservation of momentum in one direction to calculate momentum of child B  |  (1)\nUse of $E_k = \\frac{1}{2}mv^2$ Or $E_k = \\dfrac{p^2}{2m}$  |  (1)\nInitial $E_k$ = 130 J and Final $E_k$ = 110 J (allow ecf from (a))  |  (1)\nInitial $E_k$ is not equal to final $E_k$, so collision not elastic\nOr Comparison of initial $E_k$ and final $E_k$ with correct conclusion for their calculated values  |  (1)\nExample of calculation\n$v = \\dfrac{1.36\\,\\text{m s}^{-1} \\times 45\\,\\text{kg}\\sin(33)}{30\\,\\text{kg}\\sin(30.9)} = 2.16\\,\\text{m s}^{-1}$\n$E_k = \\dfrac{45\\,\\text{kg} \\times (2.38\\,\\text{m s}^{-1})^2}{2} = 127\\,\\text{J}$ (A before)\n$E_k = \\dfrac{45\\,\\text{kg} \\times (1.36\\,\\text{m s}^{-1})^2}{2} = 41.6\\,\\text{J}$ (A after)\n$E_k = \\dfrac{30\\,\\text{kg} \\times (2.16\\,\\text{m s}^{-1})^2}{2} = 70.0\\,\\text{J}$ (B after)\n41.6 J + 70.0 J = 112 J\n127 J > 112 J, so it is inelastic",
+    "why": "题干补上题号和题末总分并统一分值与公式写法;评分细则重排被打散的算式和评分点,(b) 原页的 (1) 与评分点行错位,按四个评分点各 1 分对应标注。"
+   }
+  },
+  "WPH_o25_11a_q18": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7053,
+    "output": 3026,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o25_11a_q18",
+    "question": "18 A game is played where each player must use a ‘mallet’ to hit a disc across a table into the opponent’s goal.\n\nOne player accidentally lets go of a mallet. The mallet travels at a speed of $1.6\\,\\text{m}\\,\\text{s}^{-1}$ and collides with a stationary disc.\n\nAfter the collision, the mallet continues in the same direction at a lower speed of $0.3\\,\\text{m}\\,\\text{s}^{-1}$. The disc moves in the same direction as the mallet with a velocity $v$, as shown.\n\n<img src=\"imgWPH/fig/WPH_o25_11a_q18_01.jpg\" alt=\"Image\" width=\"36%\" />\n\n<img src=\"imgWPH/fig/WPH_o25_11a_q18_02.jpg\" alt=\"Image\" width=\"36%\" />\n\nafter collision\n\n(a) Calculate a value for $v$.\n\nAssume that frictional forces are negligible.\n\nmass of disc = $0.035\\,\\text{kg}$\n\nmass of mallet = $0.17\\,\\text{kg}$. [3]\n\n(b) To reach the goal, the disc must move up a ramp which is at an angle of $30^{\\circ}$ to the horizontal.\n\n<img src=\"imgWPH/fig/WPH_o25_11a_q18_03.jpg\" alt=\"Image\" width=\"55%\" />\n\nThe velocity of the disc at the bottom of the ramp is $5.0\\,\\text{m}\\,\\text{s}^{-1}$. The disc moves up the ramp and work is done by the disc against the frictional force. The disc moves a distance of $6.5\\,\\text{cm}$ up the ramp before moving back down.\n\nDetermine the frictional force acting on the disc.\n\nmass of disc = $0.035\\,\\text{kg}$ [6]\n\n(Total for Question 18 = 9 marks)",
+    "scheme": "18(a)  Use of $p = mv$  |  (1)\nUse of principle of conservation of momentum  |  (1)\n$v = 6.3\\,\\text{m s}^{-1}$  |  (1)\nExample of calculation\n$0.17\\,\\text{kg} \\times 1.6\\,\\text{m s}^{-1} = 0.17\\,\\text{kg} \\times 0.30\\,\\text{m s}^{-1} + 0.035\\,\\text{kg} \\times v$\n$v = \\dfrac{0.272\\,\\text{kg m s}^{-1} - 0.051\\,\\text{kg m s}^{-1}}{0.035\\,\\text{kg}}$\n$v = 6.31\\,\\text{m s}^{-1}$\n\n18(b)  Use of $E_\\text{k} = \\frac{1}{2}mv^2$  |  (1)\nUse of appropriate trigonometry to determine vertical height moved by disc\nOr use of appropriate trigonometry to determine component of weight acting along slope  |  (1)\nSee $0.035\\,\\text{kg} \\times 9.81\\,\\text{N kg}^{-1} \\times \\sin(30^\\circ)$\nOr see $\\sin(30^\\circ) \\times 0.065\\,\\text{m}$\nUse of $\\Delta E_\\text{grav} = mg\\Delta h$\nOr use of $W = Fs$ to determine work done against gravity  |  (1)\nUse of principle of conservation of energy  |  (1)\nUse of $W = Fs$  |  (1)\n$F = 6.6\\,\\text{N}$  |  (1)\nOR\nUse of $W = mg$  |  (1)\nUse of appropriate trigonometry to determine component of weight acting along slope  |  (1)\nSee $0.035\\,\\text{kg} \\times 9.81\\,\\text{N kg}^{-1} \\times \\sin(30^\\circ)$\nOr see $0.34 \\times \\sin(30^\\circ)$\nUse of $v^2 = u^2 + 2as$ to determine acceleration of disc  |  (1)\nAllow use of any appropriate suvat method to determine acceleration of disc\nUse of $\\Sigma F = ma$  |  (1)\nUse of friction = $\\Sigma F -$ (component of weight acting along slope)  |  (1)\n$F = 6.6\\,\\text{N}$  |  (1)\nExample calculation\n$E_\\text{k} = \\frac{1}{2} \\times 0.035\\,\\text{kg} \\times (5.0\\,\\text{m s}^{-1})^2 = 0.438\\,\\text{J}$\n$\\Delta E_\\text{grav} = 0.035\\,\\text{kg} \\times 9.81\\,\\text{N kg}^{-1} \\times \\sin(30^\\circ) \\times 0.065\\,\\text{m} = 0.0112\\,\\text{J}$\n$W = 0.438\\,\\text{J} - 0.0112\\,\\text{J} = 0.427\\,\\text{J}$\n$F = \\dfrac{0.427\\,\\text{J}}{0.065\\,\\text{m}} = 6.57\\,\\text{N}$",
+    "why": "题干补上题号与题末总分；评分细则补上 18(a) 标签，修正被打散的算式与乱码（mg、Fs、suvat 公式等）及错位的行序，18(a) 页未附图，内容依当前文本整理并经计算核对。"
+   }
+  },
+  "WPH_j26_11_q11": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3923,
+    "output": 992,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j26_11_q11",
+    "question": "11 A car accelerates from rest on a horizontal road.\n\nThe engine causes a forward force $F$ on the car of 7500 N.\n\nThe weight $W$ of the car is 15 000 N.\n\nThe road exerts a normal contact force $N$ on the car.\n\nComplete the free-body force diagram for the car at the instant the acceleration begins. [2]\n\nDiagram: a square grid of graph paper (small squares) with a single dot at its centre, representing the car. No forces are drawn.\n\n(Total for Question 11 = 2 marks)",
+    "scheme": "11  Straight arrows representing forward force ($F$), weight ($W$ or $mg$) and normal contact force ($N$), in correct directions with labels, all starting from dot  |  (1)\nDo not allow more than three arrows for MP1\nLength of weight arrow and length of normal contact force arrows equal, and twice length of forward force arrow  |  (1)\nAllow a tolerance of one small square.\nExample of diagram\nThree arrows starting from the dot:\n- vertically upwards, labelled \"Normal contact force 15 000 N\"\n- horizontally to the right, labelled \"Forward force 7500 N\" (half the length of each vertical arrow)\n- vertically downwards, labelled \"Weight 15 000 N\" (same length as the upward arrow)",
+    "why": "题干补上题号、公式斜体、方格图的文字描述和题末总分;评分细则补回 MP1、MP2 的指导说明与示例受力图内容,删去串入的无关行「Use of ∆W= F∆s」。"
+   }
+  },
+  "WPH_s23_12_q13": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7071,
+    "output": 1755,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s23_12_q13",
+    "question": "13 The diagram shows a ray of light travelling from a fish to an observer. The ray of light refracts at the water-air boundary.\n\n<img src=\"imgWPH/fig/WPH_s23_12_q13_01.jpg\" alt=\"Image\" width=\"88%\" />\n\n(a) Determine the refractive index of the water.\n\nYou should take measurements from the diagram. [3]\n\nRefractive index = ………\n\n(b) The diagram shows light from the Sun reflecting from the water surface into the eye of the observer.\n\n<img src=\"imgWPH/fig/WPH_s23_12_q13_02.jpg\" alt=\"Image\" width=\"90%\" />\n\nThe reflected light is partially plane polarised.\n\n(i) Explain the difference between unpolarised and plane polarised light. [3]\n\n(ii) Reducing the intensity of the reflected light would help the observer see the fish.\n\nExplain how the observer can use a polarising filter to reduce the intensity of the reflected light. [2]\n\n(Total for Question 13 = 8 marks)",
+    "scheme": "13(a)  Angles as 43° and 65° (+/− 1°)  |  (1)\nUse of $n_1\\sin\\theta_1 = n_2\\sin\\theta_2$ (allow use of $n = \\dfrac{\\sin i}{\\sin r}$)  |  (1)\nRefractive index in range 1.29 to 1.37  |  (1)\n(MP3 dependent on MP1)\nExample of calculation\n$n_1\\sin\\theta_1 = n_2\\sin\\theta_2$\n$n_1 \\times \\sin(43^\\circ) = 1.00 \\times \\sin(65^\\circ)$\n$n_1 = 1.33$\n13(b)(i)  Unpolarised light has vibrations/oscillations in many/all planes  |  (1)\nPlane polarised light has vibrations/oscillations in one plane only  |  (1)\nIncluding the direction of wave travel  |  (1)\nOR\nUnpolarised light has vibrations/oscillations in many/all directions  |  (1)\nPlane polarised light has vibrations/oscillations in one direction only  |  (1)\nPerpendicular to the direction of wave travel  |  (1)\n(MP3 dependent on either MP1 or MP2)\n(MP3 – for “direction of wave travel” allow “direction of energy transfer” or “direction of propagation”)\n13(b)(ii)  (Polarising) filter is rotated  |  (1)\nFilter not aligned with plane of reflected light, so less light transmitted  |  (1)\nOR\n(Polarising) filter positioned at 90°  |  (1)\nto the plane of the reflected light, so no light transmitted  |  (1)\nOR\nPlace (polarising) filter so that its plane of polarisation is vertical  |  (1)\nHorizontally polarised (reflected light) is not transmitted  |  (1)\n(Maximum 1 mark if using two filters)",
+    "why": "题干补上题号、“Refractive index = ………”答题行和题末总分;评分细则修复乱码的公式 n = sin i / sin r,并将原页笔误“so that it its plane”改为“so that its plane”(多出的 it 不合语法)。"
+   }
+  },
+  "WPH_o21_11_q16": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7563,
+    "output": 2374,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o21_11_q16",
+    "question": "16 An explosion projects a rock into the air with a speed of $50\\,\\text{m s}^{-1}$ at an angle to the horizontal of $40^{\\circ}$.\n\n<img src=\"imgWPH/fig/WPH_o21_11_q16_01.jpg\" alt=\"Image\" width=\"62%\" />\n\n(a) Show that the rock would reach its maximum height about 3 s after the explosion. [3]\n\n(b) The rock moves in the direction of a hill. The side of the hill is at $20^{\\circ}$ to the horizontal, as shown.\n\n<img src=\"imgWPH/fig/WPH_o21_11_q16_02.jpg\" alt=\"Image\" width=\"62%\" />\n\nAfter a certain distance, the rock lands on the side of the hill.\n\nDeduce whether the rock hits the ground before it reaches its maximum possible height. [6]\n\n(Total for Question 16 = 9 marks)",
+    "scheme": "16(a)  Resolves velocity to find vertical component  |  (1)\nUse of $v = u + at$  |  (1)\nTime to max height = 3.3 (s)  |  (1)\nExample of calculation\n$u_{\\text{v}} = 50\\,\\text{m s}^{-1} \\sin(40^{\\circ}) = 32.1\\,\\text{m s}^{-1}$\n$v = u + at$ with $v = 0$\n$t = 32.1\\,\\text{m s}^{-1} \\div 9.81\\,\\text{m s}^{-2} = 3.28\\,\\text{s}$\n\n16(b)  Use of $v_H = v \\cos\\theta$  |  (1)\nUse of $s = ut$ to calculate horizontal distance  |  (1)\nUse of $s = ut + \\frac{1}{2}at^2$ to calculate maximum height or other suvat equation  |  (1)\nMaximum height = 53 m (allow ecf from (a))  |  (1)\nUse of $\\tan\\theta$ to calculate vertical height of hill  |  (1)\nCompares height of hill with maximum height (accept conclusion based on candidate’s values).  |  (1)\nOr\nUse of $v_H = v \\cos\\theta$  |  (1)\nUse of $s = ut$ to calculate horizontal distance  |  (1)\nUse of $s = ut + \\frac{1}{2}at^2$ to calculate maximum height or other suvat equation  |  (1)\nMaximum height = 53 m (allow ecf from (a))  |  (1)\nUse of $\\tan\\theta$ to calculate minimum angle of hill for a hit  |  (1)\nCompares angle of hill with minimum angle (accept conclusion based on candidate’s values).  |  (1)\nOr\nUse of $v_H = v \\cos\\theta$  |  (1)\nUse of $s = ut$ to calculate horizontal distance  |  (1)\nUse of $s = ut + \\frac{1}{2}at^2$ to calculate maximum height or other suvat equation  |  (1)\nMaximum height = 53 m (allow ecf from (a))  |  (1)\nUse of $\\tan\\theta$ to calculate horizontal distance to 52.6 m height along hill  |  (1)\nCompares horizontal distances (accept conclusion based on candidate’s values).  |  (1)\nExample of calculation\n$v_H = 50\\,\\text{m s}^{-1} \\times \\cos(40^{\\circ}) = 38.3\\,\\text{m s}^{-1}$\n$s_H = v_H \\times t$\n$s_H = 38.3\\,\\text{m s}^{-1} \\times 3.28\\,\\text{s} = 125\\,\\text{m}$\nmaximum height of rock $= s_{\\text{V}} = u_{\\text{V}}t + \\frac{1}{2}at^2$ with $a = -g$\n$s_{\\text{V}} = 32.1\\,\\text{m s}^{-1} \\times 3.28\\,\\text{s} - \\frac{1}{2} \\times 9.81\\,\\text{m s}^{-2} \\times (3.28\\,\\text{s})^2 = 52.6\\,\\text{m}$\nvertical height of hill at horizontal distance of 125 m $= 125\\,\\text{m} \\times \\tan(20^{\\circ}) = 45.7\\,\\text{m}$\n45.7 m < 52.6 m, so no",
+    "why": "题干补上题号 16 和题末总分;评分细则理顺 (b) 三种方法错位的评分点与 (1),删去混入的表头文字,公式改为 LaTeX。"
+   }
+  },
+  "WPH_j25_14_q16": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4961,
+    "output": 1989,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j25_14_q16",
+    "question": "16 In the early 20th century, Millikan carried out an experiment to determine the magnitude of $e$, the electronic charge. Charged oil droplets were introduced into a region of electric field produced between two parallel plates.\n\nA potential difference was connected across the two plates.\n\nDiagram: two horizontal parallel plates, drawn as two straight lines of equal length, one directly above the other. The top plate is labelled $+\\text{V}$ and the bottom plate is labelled $0\\,\\text{V}$. The space between the plates is blank.\n\n(a) Add to the diagram to show the field lines between the plates. [2]\n\n(b) A charged oil drop entered the region of electric field between the plates. The plates were 1.5 cm apart. A potential difference of 85 V was applied between the plates and the charged oil drop was brought to rest.\n\nDeduce whether the charge on the oil drop was a whole number multiple of the electronic charge.\n\nvolume of oil drop $= 5.0 \\times 10^{-19}\\,\\text{m}^3$\n\ndensity of oil $= 920\\,\\text{kg}\\,\\text{m}^{-3}$ [5]\n\n(Total for Question 16 = 7 marks)",
+    "scheme": "16(a)  At least three equi-spaced vertical parallel lines touching the wires  |  (1)\nArrows towards bottom plate [Ignore curved lines at edges of plates]  |  (1)\nExample of diagram\nDiagram: two horizontal plates (bottom plate labelled 0 V) joined by three equally spaced vertical parallel lines, each with an arrow pointing downwards towards the bottom plate.\n\n16(b)  Use of $\\rho = \\dfrac{m}{V}$  |  (1)\nUse of $w = mg$  |  (1)\nUse of $E = \\dfrac{V}{d}$  |  (1)\nUse of $E = \\dfrac{F}{Q}$  |  (1)\n$Q = 5e$, so the charge on the oil drop was a whole number multiple of the electronic charge.  |  (1)\nExample of calculation\n$m = \\rho V = 920\\,\\text{kg}\\,\\text{m}^{-3} \\times 5.00 \\times 10^{-19}\\,\\text{m}^3 = 4.60 \\times 10^{-16}\\,\\text{kg}$\n$w = mg = 4.60 \\times 10^{-16}\\,\\text{kg} \\times 9.81\\,\\text{N}\\,\\text{kg}^{-1} = 4.51 \\times 10^{-15}\\,\\text{N}$\n$E = \\dfrac{V}{d} = \\dfrac{85\\,\\text{V}}{1.5 \\times 10^{-2}\\,\\text{m}} = 5.67 \\times 10^{3}\\,\\text{V}\\,\\text{m}^{-1}$\n$Q = \\dfrac{F}{E} = \\dfrac{4.51 \\times 10^{-15}\\,\\text{N}}{5.67 \\times 10^{3}\\,\\text{N}\\,\\text{C}^{-1}} = 7.96 \\times 10^{-19}\\,\\text{C}$\n$N = \\dfrac{7.96 \\times 10^{-19}\\,\\text{C}}{1.6 \\times 10^{-19}\\,\\text{C}} = 4.98$",
+    "why": "题干补上题号、极板图的文字描述和总分行;评分细则修复被打散的公式与乱码(w = mg、指数等),补出示例图描述,并将原页的 N = 4.97 改为 4.98(不舍入中间值计算得 4.977)。"
+   }
+  },
+  "WPH_s23_14_q12": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4318,
+    "output": 1555,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s23_14_q12",
+    "question": "12 A particle with charge $Q$ and momentum $p$ follows a circular path of radius $r$. The path is at right angles to a magnetic field of magnetic flux density $B$.\n\n(a) Derive the following equation for the particle.\n\n$$r = \\frac{p}{BQ}$$\n\n[2]\n\n(b) The particle is an alpha particle of energy 5.4 MeV.\n\nCalculate $B$.\n\nmass of alpha particle $= 6.64 \\times 10^{-27}$ kg\n\n$r = 0.096$ m\n\n[4]\n\n$B$ = ………\n\n(Total for Question 12 = 6 marks)",
+    "scheme": "12(a)  Equates $F = \\frac{mv^2}{r}$ and $F = BQv$  |  (1)\nSubstitutes $p = mv$ with suitable algebra to arrive at $r = \\frac{p}{BQ}$  |  (1)\nExample of derivation\n$\\frac{mv^2}{r} = BQv$\n$\\frac{mv}{r} = BQ$\n$\\frac{p}{r} = BQ$\n$r = \\frac{p}{BQ}$\n12(b)  Use of conversion factor from eV to J  |  (1)\nUse of $E_k = \\frac{p^2}{2m}$\nOr\nUse of $E_k = \\frac{1}{2}mv^2$ and $p = mv$  |  (1)\nUse of $r = \\frac{p}{BQ}$  |  (1)\n$B = 3.5$ T  |  (1)\nExample of calculation\n$E = 5.4 \\times 10^{6} \\times 1.6 \\times 10^{-19}\\ \\text{J}$\n$= 8.64 \\times 10^{-13}\\ \\text{J}$\n$8.64 \\times 10^{-13}\\ \\text{J} = \\frac{p^2}{2 \\times 6.64 \\times 10^{-27}\\ \\text{kg}}$\n$p = 1.07 \\times 10^{-19}\\ \\text{N s}$\n$0.096\\ \\text{m} = \\frac{1.07 \\times 10^{-19}\\ \\text{N s}}{B \\times 2 \\times 1.6 \\times 10^{-19}\\ \\text{C}}$\n$B = 3.48$ T",
+    "why": "题干补上题号、答题行“B = ………”和题末总分；评分细则修复被打散的分式与分值位置，并将原页算式“5.4 MeV × 10⁶ × 1.6×10⁻¹⁹ C”的错误单位改为“5.4 × 10⁶ × 1.6×10⁻¹⁹ J”（MeV 已含 10⁶，结果单位应为 J）。"
+   }
+  },
+  "WPH_o23_11_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1294,
+    "output": 336,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o23_11_q07",
+    "question": null,
+    "scheme": null,
+    "why": "题干与原图一致，未改动；按选择题规定 scheme 写 null，但当前评分细则中 B、C、D 说明里的“2.4 + 2.1”按题干数据应为“3.4 + 2.1”，建议另行核对更正。"
+   }
+  },
+  "WPH_o24_14_q16": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 9028,
+    "output": 3007,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o24_14_q16",
+    "question": "16 The diagram shows some equipment used by a teacher to demonstrate the action of electric fields.\n\nA long white plastic track has strips of conducting material attached to it. The strips on one side of the track are connected to a potential of 1800 V. The strips on the other side are connected to a potential of 0 V.\n\nA ball with a conducting surface can be accelerated along the track.\n\n<img src=\"imgWPH/fig/WPH_o24_14_q16_01.jpg\" alt=\"Image\" width=\"93%\" />\n\n(a) The teacher places the ball on the first strip. The teacher switches on the power supply and the ball accelerates.\n\nThe size of the gap between the strips is 2.0 cm.\n\n(i) The ball accelerates uniformly across the gap between the first strip and the second strip in 0.22 s.\n\nShow that the acceleration of the ball is about $0.8\\,\\text{m s}^{-2}$. [2]\n\n(ii) When placed on the first strip, the ball is charged to a potential of 1800 V.\n\nShow that the charge on the ball is about $2 \\times 10^{-9}\\,\\text{C}$.\n\nradius of ball = 0.95 cm [2]\n\n(iii) There is a force on the ball due to the uniform electric field between the strips.\n\nDeduce whether this is the only force acting to accelerate the ball at about $0.8\\,\\text{m s}^{-2}$.\n\nmass of ball = 0.18 g [4]\n\n(b) The equipment can be used as a model to demonstrate the acceleration of charged particles in a linac.\n\nWhen placed on the first strip, the ball is charged to a potential of 1800 V. The ball then accelerates towards the next strip at 0 V, where it discharges.\n\nThe ball then moves at constant speed to the next 1800 V strip. The ball is charged again and accelerates to the next 0 V strip.\n\nThis pattern of movement continues until the ball reaches the end of the track.\n\nThe diagram shows part of the model.\n\n<img src=\"imgWPH/fig/WPH_o24_14_q16_02.jpg\" alt=\"Image\" width=\"36%\" />\n\n(i) The shaded section of the diagram between X and Y corresponds to the drift tube in a linac.\n\nGive **one** similarity and **two** differences in the way this section of the model works and the way a drift tube in a linac works. [3]\n\n(ii) In the model, the lengths corresponding to drift tubes are constant.\n\nExplain why the lengths of the drift tubes in a linac are not constant. [3]\n\n(Total for Question 16 = 14 marks)",
+    "scheme": "16(a)(i)  Use of $s = ut + \\frac{1}{2}at^2$  |  (1)\n$a = 0.83$ $(\\text{m s}^{-2})$ (at least 2 sf)  |  (1)\nExample of calculation\n$0.02\\,\\text{m} = \\frac{1}{2}a \\times (0.22\\,\\text{s})^2$\n$a = 0.83\\,\\text{m s}^{-2}$\n16(a)(ii)  Use of $V = \\dfrac{Q}{4\\pi\\varepsilon_0 r}$  |  (1)\n$Q = 1.9 \\times 10^{-9}$ (C) (at least 2 sf)  |  (1)\nExample of calculation\n$1800\\,\\text{V} = 8.99 \\times 10^{9}\\,\\text{N m}^2\\,\\text{C}^{-2} \\times \\dfrac{Q}{0.0095\\,\\text{m}}$\n$Q = 1.9 \\times 10^{-9}\\,\\text{C}$\n16(a)(iii)  Use of $E = V/d$  |  (1)\nUse of $F = EQ$ (ecf from (ii))  |  (1)\nUse of $F = ma$  |  (1)\n$a = 0.95\\,\\text{m s}^{-2}$ with comparison and conclusion that other forces must be acting\nOr (resultant) force producing the acceleration in part (i) $= 1.4 \\times 10^{-4}\\,\\text{N}$ with comparison and conclusion that other forces must be acting  |  (1)\nExample of calculation\n$E = 1800\\,\\text{V} \\div 0.02\\,\\text{m} = 90\\,000\\,\\text{V m}^{-1}$\n$F = 90\\,000\\,\\text{V m}^{-1} \\times 1.9 \\times 10^{-9}\\,\\text{C}$\n$F = 1.7 \\times 10^{-4}\\,\\text{N}$\n$a = 1.7 \\times 10^{-4}\\,\\text{N} / 0.00018\\,\\text{kg}$\n$a = 0.95\\,\\text{m s}^{-2}$\n$a = 0.95\\,\\text{m s}^{-2} > a = 0.8\\,\\text{m s}^{-2}$, so other forces must be acting\n16(b)(i)  Similarity\nIn both there is no acceleration\nOr They are at constant speed in both\nOr In both there is no accelerating force  |  (1)\nDifferences (max 2)\nIn the model there is a field, but there is no field (in the drift tube)  |  (1)\nIn the linac the particle has charge, but no charge on the ball  |  (1)\nIn the model the lengths of the sections are constant, but in a linac the lengths of the drift tubes increase  |  (1)\nIn a linac the time spent in each tube is constant, but in the model the time spent in successive sections decreases  |  (1)\n16(b)(ii)  The particles must spend the same time in the drift tubes  |  (1)\nThe speed increases (between tubes), so they travel further in that time\nOr they accelerate (between tubes), so they travel further in that time  |  (1)\nThe length of the drift tubes must increase  |  (1)",
+    "why": "题干补上题号、题末总分行和 one、two 的加粗强调;评分细则修复了打散的运动学与电势公式,并把分值移到对应评分点的行末。"
+   }
+  },
+  "WPH_s23_11_q18": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4593,
+    "output": 1474,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s23_11_q18",
+    "question": "*18 A student inflates a balloon. She uses a peg to keep the balloon closed. She then attaches a straw to the balloon using sticky tape.\n\nShe passes a string through the straw and pulls the string tight, as shown.\n\n<img src=\"imgWPH/fig/WPH_s23_11_q18_01.jpg\" alt=\"Image\" width=\"63%\" />\n\nThe student removes the peg and air leaves the balloon.\n\nThe velocity of the balloon increases from zero to a maximum.\n\nExplain how Newton’s three laws of motion apply to the motion of the balloon during this time. [6]\n\n(Total for Question 18 = 6 marks)",
+    "scheme": "18  This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning.\nMarks are awarded for indicative content and for how the answer is structured and shows lines of reasoning.\nThe following table shows how the marks should be awarded for indicative content and lines of reasoning.\n\n| IC points | IC mark | Max linkage mark available | Max final mark |\n|---|---|---|---|\n| 6 | 4 | 2 | 6 |\n| 5 | 3 | 2 | 5 |\n| 4 | 3 | 1 | 4 |\n| 3 | 2 | 1 | 3 |\n| 2 | 2 | 0 | 2 |\n| 1 | 1 | 0 | 1 |\n| 0 | 0 | 0 | 0 |\n\n| | Marks |\n|---|---|\n| Answer shows a coherent and logical structure with linkages and fully sustained lines of reasoning demonstrated throughout | 2 |\n| Answer is partially structured with some linkages and lines of reasoning | 1 |\n| Answer has no linkages between points and is unstructured | 0 |\n\nIndicative content:\n• IC1 Balloon exerts a (backwards) force on the air\n• IC2 By N3 the air exerts an opposite (forwards) force on balloon\n• IC3 The forward force on the balloon is greater than resistive forces\n• IC4 By N2 the resultant force causes acceleration\n• IC5 As speed increases forces change until resistive force equals forward force\n• IC6 By N1 resultant force equals zero so acceleration equals zero (at maximum speed)",
+    "why": "题干补上题末的总分行并整理题号写法;评分细则加题号标签,两个评分表改为 Markdown 表格,指示内容逐条以项目符号列出并合并断行。"
+   }
+  },
+  "WPH_j24_14_q22": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 9123,
+    "output": 2343,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j24_14_q22",
+    "question": "22 Many sub-atomic particles are unstable and have only been detected in high energy particle collision experiments.\n\n(a) Kaons are short-lived sub-atomic particles. They are also known as K-mesons and were the first strange particles to be discovered.\n\n(i) The following table lists some quarks and their charge.\n\n| Quark | Charge / e |\n|---|---|\n| Up (u) | $+\\frac{2}{3}$ |\n| Down (d) | $-\\frac{1}{3}$ |\n| Strange (s) | $-\\frac{1}{3}$ |\n\nExplain the quark structure of a $\\text{K}^{-}$ meson. [2]\n\n(ii) The mass of a $\\text{K}^{-}$ meson is $494\\,\\text{MeV}/\\text{c}^2$.\n\nCalculate the mass of a $\\text{K}^{-}$ meson in kg. [3]\n\n$\\text{K}^{-}$ meson mass = ……… kg\n\n(b) The structure of a cyclotron is shown.\n\n<img src=\"imgWPH/fig/WPH_j24_14_q22_01.jpg\" alt=\"Image\" width=\"48%\" />\n\n(i) Explain how the cyclotron produces a beam of high energy particles.\n\nYou should refer to the alternating potential difference and the magnetic field. [4]\n\n(ii) The first cyclotron was made by Lawrence in 1929. This cyclotron was able to produce a beam of protons with a maximum kinetic energy of 80 keV.\n\nCalculate the magnetic flux density of the magnetic field used with this cyclotron.\n\ndiameter of cyclotron = 0.11 m [4]\n\nMagnetic flux density = ………\n\n(Total for Question 22 = 13 marks)",
+    "scheme": "22(a)(i)  $\\text{s}\\,\\bar{\\text{u}}$  |  (1)\nThe meson must be a quark-antiquark pair and include a strange quark\nOr The meson must be a quark-antiquark pair and have a charge of −1  |  (1)\n22(a)(ii)  Use of $1\\,\\text{eV} = 1.6 \\times 10^{-19}\\,\\text{J}$  |  (1)\nUse of $\\Delta E = c^2 \\Delta m$  |  (1)\n$\\Delta m = 8.8 \\times 10^{-28}$ (kg)  |  (1)\nExample of calculation\n$\\Delta E = 494 \\times 10^{6}\\,\\text{eV} \\times 1.6 \\times 10^{-19}\\,\\text{J eV}^{-1}$\n$\\Delta E = 7.90 \\times 10^{-11}\\,\\text{J}$\n$\\Delta m = \\dfrac{7.90 \\times 10^{-11}\\,\\text{J}}{(3.0 \\times 10^{8}\\,\\text{m s}^{-1})^2} = 8.78 \\times 10^{-28}\\,\\text{kg}$\n22(b)(i)  MAX 4\nElectric field / p.d. accelerates particles\nOr Electric field / p.d. gives particles energy  |  (1)\nMagnetic field / force at right angles to particle's path  |  (1)\nMagnetic field/force maintains circular motion (whilst in dees)\nOr Particle experiences centripetal force / acceleration (whilst in dees)  |  (1)\np.d. switches every half cycle\nOr Polarity of dees switches every half cycle\nOr p.d. switches when particle is in dees  |  (1)\np.d. has a constant time period\nOr p.d. has a constant frequency\nOr period is independent of speed of particle  |  (1)\n22(b)(ii)  Use of $1\\,\\text{eV} = 1.60 \\times 10^{-19}\\,\\text{J}$  |  (1)\nUse of $E_\\text{k} = \\dfrac{p^2}{2m}$\nOr Use of $E_\\text{k} = \\dfrac{1}{2}mv^2$ and $p = mv$  |  (1)\nUse of $r = \\dfrac{p}{Bq}$  |  (1)\n$B = 0.74$ T  |  (1)\nExample of calculation\n$E_\\text{k} = 80 \\times 10^{3}\\,\\text{eV} \\times 1.6 \\times 10^{-19}\\,\\text{J eV}^{-1}$\n$E_\\text{k} = 1.28 \\times 10^{-14}\\,\\text{J}$\n$p = \\sqrt{2 \\times 1.67 \\times 10^{-27}\\,\\text{kg} \\times 1.28 \\times 10^{-14}\\,\\text{J}} = 6.54 \\times 10^{-21}\\,\\text{N s}$\n$B = \\dfrac{6.54 \\times 10^{-21}\\,\\text{N s}}{1.6 \\times 10^{-19}\\,\\text{C} \\times 0.055\\,\\text{m}} = 0.743\\,\\text{T}$",
+    "why": "题干补上题号、两处答题行和题末总分，上夸克电荷由 ± 改为 +；评分细则修复分式、指数、根号等乱码，删去混入的出版社页脚，并将原页笔误 particles path 改为 particle's path。"
+   }
+  },
+  "WPH_j23_12_q17": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 8710,
+    "output": 2142,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j23_12_q17",
+    "question": "17 A student set up the circuit shown to determine the e.m.f. $\\varepsilon$ and internal resistance $r$ of a cell.\n\n$I$ is the current in the circuit and $R$ is the resistance of the variable resistor.\n\n<img src=\"imgWPH/fig/WPH_j23_12_q17_01.jpg\" alt=\"Image\" width=\"58%\" />\n\n(a) Show that, for this circuit, $R = \\frac{\\varepsilon}{I} - r$ [2]\n\n(b) The student varied $R$ and measured corresponding values of $I$.\n\nThe student then plotted a graph of $R$ against $\\frac{1}{I}$, as shown.\n\n<img src=\"imgWPH/fig/WPH_j23_12_q17_02.jpg\" alt=\"Image\" width=\"60%\" />\n\nDetermine values of $\\varepsilon$ and $r$ for the cell.\n\n$\\varepsilon$ = ………\n\n$r$ = ……… [3]\n\n(c) The student suggested that the power dissipated by the internal resistance $r$ decreases as $R$ increases.\n\nComment on the student's suggestion.\n\nNo further calculations are required. [3]\n\n(d) The student added a second, identical cell in series with the first cell and repeated the experiment.\n\nAdd a line to the graph to show the result of this experiment. [3]\n\n(Total for Question 17 = 11 marks)",
+    "scheme": "17(a)  Use of sum of e.m.f. = sum of p.d.  |  (1)\nCorrect rearrangement leading to given equation  |  (1)\nOr\nTotal resistance of circuit = $R + r$  |  (1)\nCorrect rearrangement with total resistance replaced by $\\frac{\\varepsilon}{I}$  |  (1)\nExample of rearrangement\n$\\varepsilon = I(R + r)$, so $\\frac{\\varepsilon}{I} = R + r$, so $R = \\frac{\\varepsilon}{I} - r$\n17(b)  Gradient calculation (to calculate $\\varepsilon$)  |  (1)\n$\\varepsilon = 1.5\\ \\text{V}$  |  (1)\n$r = 2\\ \\Omega$  |  (1)\nOR\n$r = 2\\ \\Omega$ (read from y-intercept)  |  (1)\nUse of co-ordinates from the graph with the formula  |  (1)\n$\\varepsilon = 1.5\\ \\text{V}$  |  (1)\n17(c)  Current (in r/R/circuit) decreases  |  (1)\nReference to $P = I^2 r$ (Do not allow if $R$ used instead of $r$)  |  (1)\n$P$ decreases, so student is correct  |  (1)\n(MP3 dependent on MP2)\nOR\n$V$ across $r$ decreases  |  (1)\nReference to $P = V^2/r$ (Do not allow if $R$ used instead of $r$)  |  (1)\n$P$ decreases, so student is correct  |  (1)\n(MP3 dependent on MP2)\nOR\n$V$ across $r$ decreases  |  (1)\n$P = VI$ and current (in r/R/circuit) decreases  |  (1)\n$P$ decreases, so student is correct  |  (1)\n(MP3 dependent on MP2)\nOR\nCurrent (in r/R/circuit) decreases  |  (1)\n$P = VI$ and p.d. across $r$ decreases  |  (1)\n$P$ decreases, so student is correct  |  (1)\n(MP3 dependent on MP2)\n17(d)  Graph is steeper than initial graph and is a straight line  |  (1)\nExactly 2 × original gradient  |  (1)\ny-intercept at $-4\\ \\Omega$  |  (1)\nDiagram: graph of $R / \\Omega$ against $\\frac{1}{I} / \\text{A}^{-1}$ showing the original line and an added straight line starting at $(0, -4)$, crossing the horizontal axis at the same point as the original line (about $1.3\\ \\text{A}^{-1}$) and reaching $R = 10\\ \\Omega$ at about $4.7\\ \\text{A}^{-1}$.",
+    "why": "补上题号、题末总分和 (b) 的 ε、r 答题行;修复评分细则 (a) 中乱码的分式与算式,公式改用 LaTeX,并为 (d) 的答案图补充文字描述。"
+   }
+  },
+  "WPH_o23_14_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1044,
+    "output": 395,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o23_14_q03",
+    "question": "3  The tubes of a linear accelerator (linac) get progressively longer along the length of the linac.\n\nWhich of the following is the reason for this?\n\nA The frequency of the applied potential difference decreases.\n\nB The frequency of the applied potential difference increases.\n\nC The particles gain mass as they accelerate.\n\nD The particles must spend the same time in each tube.\n\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题号 3 和题末的总分行；选择题评分细则按要求写 null。"
+   }
+  },
+  "WPH_o21_12_q05": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1036,
+    "output": 528,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o21_12_q05",
+    "question": "5 The unit of resistance is the ohm.\n\nWhich of the following is equivalent to the ohm?\n\nA $\\text{J}\\,\\text{C}^{-2}\\,\\text{s}$\n\nB $\\text{J}\\,\\text{C}^{2}\\,\\text{s}^{-1}$\n\nC $\\text{J}\\,\\text{C}^{-1}\\,\\text{s}^{-1}$\n\nD $\\text{J}\\,\\text{C}\\,\\text{s}$\n\n(Total for Question 5 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题号 5 和题末总分行,并整理单位公式;选择题评分细则按要求写 null。"
+   }
+  },
+  "WPH_s25_13_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 14537,
+    "output": 4267,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s25_13_q04",
+    "question": "4 A student determined the speed of sound in air using the apparatus shown.\n\n<img src=\"imgWPH/fig/WPH_s25_13_q04_01.jpg\" alt=\"Image\" width=\"82%\" />\n\n(a) The student used the metre rule to determine the distance $L$ between the level of the water and the top of the transparent cylinder.\n\nExplain how to reduce a source of uncertainty in the measurement of $L$. [2]\n\n(b) The student connected the loudspeaker to a signal generator. She set the frequency $f$ of the signal generator to its lowest value.\n\nThe student gradually increased $f$ until a standing wave was produced in the transparent cylinder. The sound from the cylinder was loudest at this value of $f$.\n\nExplain a technique the student could use to determine, as accurately as possible, when a standing wave is produced in the cylinder. [2]\n\n(c) The student recorded the value of $f$ for the first loud sound. She continued to increase $f$ and recorded the next five values of $f$ that also produced a loud sound.\n\nShe gave each of these recorded values a number $n$. For the lowest frequency $n = 1$ and for the highest frequency $n = 6$.\n\nThe student suggested that the relationship between $f$ and $n$ is given by the formula\n\n$$f=\\left(\\frac{v}{2L}\\right)n+k$$\n\nwhere\n\n$v$ is the speed of sound in air\n\n$k$ is a constant.\n\n(i) Explain how a graph of $f$ against $n$ can be used to determine the value of $v$. [2]\n\n(ii) The student recorded the following data.\n\n| $n$ | $f$ / Hz |\n|---|---|\n| 1 | 128 |\n| 2 | 445 |\n| 3 | 741 |\n| 4 | 1020 |\n| 5 | 1312 |\n| 6 | 1608 |\n\nPlot a graph of $f$ on the $y$-axis against $n$ on the $x$-axis on the grid opposite. [5]\n\n(iii) Determine the value of $v$ from the graph.\n\n$L = 0.595\\,\\text{m}$ [4]\n\n$v$ = ………\n\n(iv) The student suggested that the magnitude of $k$ is half the magnitude of the gradient.\n\nDetermine whether the student's suggestion could be correct. [2]\n\n(Total for Question 4 = 17 marks)",
+    "scheme": "4(a)  EITHER\nUse a set square between the cylinder and metre rule to read off the scale\nOr take readings perpendicular to the metre rule\nOr move the metre rule close to the cylinder  |  (1)\n(To reduce) $\\underline{\\text{parallax}}$ error in reading $L$  |  (1)\nMP2 dependent on MP1\nAccept “take readings horizontally” or “take readings at eye-level”\nReducing “random error” is insufficient\nOR\nUse a set square to ensure metre rule is perpendicular to the table  |  (1)\n(To reduce) $\\underline{\\text{systematic}}$ error in $L$  |  (1)\nMP2 dependent on MP1\nAccept other valid methods to ensure metre rule is vertical (e.g. spirit level, plumb line)\nDo not accept “parallax error” in this version\n\n4(b)  EITHER\nSlowly increase and decrease the frequency, and record the frequency (of the loudest sound heard) in both directions  |  (1)\nCalculate the mean of these frequencies  |  (1)\n“Increase frequency slowly” is not sufficient, as this is given in the question.\nMP2 must be linked to a relevant technique for measuring frequency\nOR\nUse a microphone and a CRO  |  (1)\n(The standing wave will be produced) at maximum amplitude on the CRO  |  (1)\nMP2 must be linked to a relevant technique for viewing amplitude\nOR\nUse a sound level meter  |  (1)\n(The standing wave will be produced) at maximum value on the screen  |  (1)\nMP2 must be linked to a relevant technique for measuring sound level. Ignore “loudest” “strongest” sound, as this is given in the question. We are looking for some description of a measurement.\n\n4(c)(i)  $f=\\left(\\frac{v}{2L}\\right)n+k$ compares to $y = mx + c$  |  (1)\nSo $v = 2L \\times \\text{gradient}$  |  (1)\nThere must be some link between $m$ and the gradient\nAccept $\\frac{v}{2L}$ is the gradient\n\n4(c)(ii)  $y$-axis labelled as $f$ / Hz and $x$-axis labelled as $n$ with no unit  |  (1)\nSensible scales  |  (1)\nPlotting  |  (2)\nLine of best fit  |  (1)\nMP1 – labels in standard format “quantity / unit”\nIf axes are reversed, MP2 to 4 can still be awarded\nMP2 – Scale increments in powers of 10 of “1, 2, 5” on the 2 cm (and 2 mm) lines and plots cover at least half of the paper.\nMP3 – Plots accurate to ½ square (1 mm) on a sensible scale – all correct = 2 marks, only 1 error = 1 mark, 2+ errors = 0 marks\nMP4 – a single straight line that follows the trend and is balanced\nExample graph: $f$ / Hz (vertical axis, 0 to 1800, labelled every 200) against $n$ (horizontal axis, 0 to 7, labelled every 1); points plotted at (1, 128), (2, 445), (3, 741), (4, 1020), (5, 1312), (6, 1608), with a single straight line of best fit from $n = 1$ (about 140 Hz) to $n = 6$ (about 1608 Hz).\n\n4(c)(iii)  Calculates gradient using large triangle  |  (1)\nUses gradient = $\\frac{v}{2L}$  |  (1)\n$v$ between 338 and 354  |  (1)\n$v$ given to 2 or 3 s.f, with unit  |  (1)\nOver half the range of plots used in gradient calculation\nData used should come from the line of best fit\nIf table data used, check those points are on the line of best fit\nExample of calculation\n$\\text{Gradient} = \\frac{1360-140}{5.2-1.0} = \\frac{1220}{4.2} = 290.5$\n$v = \\text{gradient} \\times 2L = 291 \\times 2 \\times 0.595 = 346\\,\\text{m s}^{-1}$\n\n4(c)(iv)  EITHER\nCorrect $y$-intercept read from graph\nOr Calculation of $k$ using gradient/velocity and a data point  |  (1)\nConclusion consistent with comparing the magnitude of $2k$ with gradient\nOr Conclusion consistent with comparing the magnitude of $k$ with ½ gradient  |  (1)\nMP2 must include a comparison between the values\nThey must be comparing the magnitude of $k$ (so not a negative value)\nOR\nCalculation of $v$ using $k$ = ½ × gradient and a data point  |  (1)\nConclusion consistent with comparing the calculated $v$ for both positive and negative $k$ with answer from 4(c)(iii)  |  (1)\nExample of calculation\n$y\\text{-intercept} = 1360 - 291 \\times 5.2 = -153$\n$2k = 2 \\times 153 = 306$\n$2k$ is approximately equal to the gradient (291), so the suggestion could be correct",
+    "why": "题干补上题号、v = ……… 答题行和总分，修正“funtil”并统一公式写法；评分细则修复乱码与串行、分开评分点与指导语、补示例图说明、删去页脚；另将 4(c)(iv) 示例结论原文“2k is much greater than the gradient, so the suggestion is incorrect”改为 2k 与斜率近似相等、建议可能正确，因为 306 与 291 仅差约 5%，且一端封闭管理论给出 k = −v/4L，大小恰为斜率的一半。"
+   }
+  },
+  "WPH_o25_12a_q16": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 8763,
+    "output": 2172,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o25_12a_q16",
+    "question": "16 A student set up the circuit shown to determine the e.m.f. $\\varepsilon$ and internal resistance $r$ of a cell.\n\n$I$ is the current in the circuit and $R$ is the resistance of the variable resistor.\n\n<img src=\"imgWPH/fig/WPH_o25_12a_q16_01.jpg\" alt=\"Image\" width=\"66%\" />\n\n(a) Show that for this circuit, $R = \\frac{\\varepsilon}{I} - r$. [2]\n\n(b) The student varied $R$ and measured corresponding values of $I$.\n\nThe student then plotted a graph of $R$ against $\\frac{1}{I}$, as shown.\n\n<img src=\"imgWPH/fig/WPH_o25_12a_q16_02.jpg\" alt=\"Image\" width=\"60%\" />\n\nDetermine $\\varepsilon$ and $r$ for the cell. [3]\n\n(c) The student adjusts the variable resistor so that R increases.\n\nExplain how this will affect the power dissipated by the internal resistor. [3]\n\n(d) They added a second, identical cell in series with the first cell and repeated the experiment.\n\nAdd a line to the graph to show the results of this experiment. [3]\n\n(Total for Question 16 = 11 marks)",
+    "scheme": "16(a)  Use of sum of e.m.f. = sum of p.d.\nOr Total resistance of circuit = $R + r$  |  (1)\nCorrect rearrangement/substitution leading to given equation  |  (1)\nExample of rearrangement\n$\\varepsilon = I(R + r)$, so $\\frac{\\varepsilon}{I} = R + r$, so $R = \\frac{\\varepsilon}{I} - r$\n\n16(b)  EITHER\nGradient calculation (to calculate $\\varepsilon$)  |  (1)\n$\\varepsilon = 1.5\\ \\text{V}$  |  (1)\n$r = 2\\ \\Omega$  |  (1)\nDo not award MP3 if $r$ is negative.\nOR\n$r = 2\\ \\Omega$ (read from y-intercept)  |  (1)\nDo not award MP1 if $r$ is negative.\nUse of co-ordinates from the graph with the formula\nOr gradient calculation (to calculate $\\varepsilon$)  |  (1)\n$\\varepsilon = 1.5\\ \\text{V}$  |  (1)\nAllow variations in the values of $\\varepsilon$ and $r$ based on correct gradient calculations.\n\n16(c)  (As $R$ increases,) circuit resistance increases  |  (1)\nSo current decreases  |  (1)\nAs $P = I^2 r$, the power decreases  |  (1)\n(MP3 dependent on MP2)\nOR\nGreater share of resistance / p.d. for variable resistor  |  (1)\nMP1 requires idea of share/proportion/ratio\nSo p.d. across $r$ decreases  |  (1)\nAs $P = \\frac{V^2}{r}$, the power decreases  |  (1)\n(MP3 dependent on MP2)\nOR\nCurrent decreases  |  (1)\np.d. across $r$ decreases  |  (1)\nAs $P = VI$, the power decreases  |  (1)\n(MP3 dependent on MP2)\n\n16(d)  Graph is clearly steeper than initial graph and is a straight line  |  (1)\nExactly 2 × original gradient  |  (1)\ny-intercept at $-4\\ \\Omega$  |  (1)\nExample graph: a straight line added to the original axes, from $(0, -4)$, crossing the original line on the horizontal axis at $\\frac{1}{I} \\approx 1.33\\ \\text{A}^{-1}$, and reaching $R = 10\\ \\Omega$ at $\\frac{1}{I} \\approx 4.7\\ \\text{A}^{-1}$",
+    "why": "题干把 (d) 的分值 [3] 移回小问末尾并补题号；评分细则按原页重排、修复乱码公式，补上 (d) 示例图线的文字说明，删去多余表头，并将原页示例推导中错误的“R = ε/I = R + r”改为“ε/I = R + r”（由 ε = I(R + r) 两边除以 I 得出），拼写 rearrangment 改为 rearrangement。"
+   }
+  },
+  "WPH_j25_14_q13": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3563,
+    "output": 877,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j25_14_q13",
+    "question": "13 A power cable is supported by two pylons, as shown.\n\nThe length of the cable is 90 m. The current in the cable is 700 A.\n\nNear the pylons, the Earth’s magnetic field has a magnetic flux density of $48\\,\\mu\\mathrm{T}$ at an angle of $20^\\circ$ to the vertical.\n\n<img src=\"imgWPH/fig/WPH_j25_14_q13_01.jpg\" alt=\"Image\" width=\"82%\" />\n\nDetermine the force on the cable due to the Earth’s magnetic field. [3]\n\nForce = ………\n\n(Total for Question 13 = 3 marks)",
+    "scheme": "13  Use of $F = BIl\\sin\\theta$  |  (1)\nComponent of magnetic flux density calculated using $\\cos(20^\\circ)$ or $\\sin(70^\\circ)$  |  (1)\n$F = 2.8$ N  |  (1)\nExample of calculation\n$B = 48 \\times 10^{-6} \\sin(70^\\circ) = 45.1 \\times 10^{-6}\\ \\mathrm{T}$\n$F = 45.1 \\times 10^{-6}\\ \\mathrm{T} \\times 700\\ \\mathrm{A} \\times 90\\ \\mathrm{m} = 2.84\\ \\mathrm{N}$",
+    "why": "题干补上题号、“Force = ………”答题行和题末总分；评分细则将“Example of calculation”标题移回算式之前，并把公式改为 LaTeX。"
+   }
+  },
+  "WPH_o24_11_q17": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7237,
+    "output": 2664,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o24_11_q17",
+    "question": "17 A student is about to do a bungee jump from a high bridge. The student is attached to the bridge by an elastic rope.\n\nThe student jumps from the bridge and initially accelerates. The diagrams show the student at three different positions during the bungee jump.\n\nAt Position A the distance fallen by the student is equal to the original length of the rope.\n\nAt Position B the student is in equilibrium.\n\nAt Position C the rope has maximum extension.\n\n<img src=\"imgWPH/fig/WPH_o24_11_q17_01.jpg\" alt=\"Image\" width=\"79%\" />\n\n(a) Explain how the acceleration of the student changes as she moves from Position A to Position C.\n\nAssume that air resistance is negligible. [6]\n\n(b) The bridge is above a river. The student will reach the river if the rope stretches to a total length of 35 m during the bungee jump.\n\nThe student has a mass of 65 kg.\n\nThe original length of the rope is 17 m.\n\nThe rope behaves like a spring with stiffness constant $250\\,\\text{N m}^{-1}$.\n\nDeduce whether the student will reach the river during the bungee jump. [4]\n\n(Total for Question 17 = 10 marks)",
+    "scheme": "17(a)  This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content.\n\n| IC points | IC mark | Max linkage mark | Max final mark |\n|---|---|---|---|\n| 6 | 4 | 2 | 6 |\n| 5 | 3 | 2 | 5 |\n| 4 | 3 | 1 | 4 |\n| 3 | 2 | 1 | 3 |\n| 2 | 2 | 0 | 2 |\n| 1 | 1 | 0 | 1 |\n| 0 | 0 | 0 | 0 |\n\nThe following table shows how the marks should be awarded for structure and lines of reasoning.\n\n| | Number of marks awarded for structure of answer and sustained line of reasoning |\n|---|---|\n| Answer shows a coherent and logical structure with linkages and fully sustained lines of reasoning demonstrated throughout | 2 |\n| Answer is partially structured with some linkages and lines of reasoning | 1 |\n| Answer has no linkages between points and is unstructured | 0 |\n\nIndicative content\n• IC1 Initially, weight is greater than tension (so resultant force is downwards)\n• IC2 So acceleration is downwards\n• IC3 Tension increases (as length of rope increases)\n• IC4 (Between A and B) resultant force decreases, so acceleration decreases\n• IC5 At B, resultant force is zero so acceleration is zero.\nOr\nAt B, tension is equal to weight so acceleration is zero\nOr\nAt B, forces are balanced so acceleration is zero\n• IC6 Below B resultant force is upwards and the student decelerates\n\n17(b)  Use of $\\Delta E_{\\text{grav}} = mg\\Delta h$  |  (1)\nUse of $\\Delta E_{\\text{el}} = \\frac{1}{2}F\\Delta x$\nOr\n$F = k\\Delta x$  |  (1)\n(At 35 m below bridge) $\\Delta E_{\\text{grav}} = 22\\,\\text{kJ}$ and $\\Delta E_{\\text{el}} = 41\\,\\text{kJ}$  |  (1)\nComparison of calculated values for $\\Delta E_{\\text{grav}}$ and $\\Delta E_{\\text{el}}$ and consistent conclusion  |  (1)\nExample of calculation\n$\\Delta E_{\\text{grav}} = 65\\,\\text{kg} \\times 9.81\\,\\text{N kg}^{-1} \\times 35\\,\\text{m} = 22\\,300\\,\\text{J}$\n$F = 250\\,\\text{N m}^{-1} \\times (35\\,\\text{m} - 17\\,\\text{m}) = 4500\\,\\text{N}$\n$\\Delta E_{\\text{el}} = \\frac{1}{2} \\times 4500\\,\\text{N} \\times (35\\,\\text{m} - 17\\,\\text{m}) = 40\\,500\\,\\text{J}$\n$40\\,500\\,\\text{J} > 22\\,300\\,\\text{J}$ so the student will not reach the river",
+    "why": "题干补上题号 17 和题末总分;评分细则把打散的两张评分表恢复为表格,修正分式 ½ 等公式排版,并把各 (1) 放到对应评分点行。"
+   }
+  },
+  "WPH_j21_11_q17": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5417,
+    "output": 1459,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j21_11_q17",
+    "question": "17 A mass $m$ is held in equilibrium by strings attached to two clamp stands. The force meter records the force $F$ in the upper string. The force in the horizontal string is $P$. The angle made by the upper string to the horizontal is $\\theta$, as shown.\n\n<img src=\"imgWPH/fig/WPH_j21_11_q17_01.jpg\" alt=\"Image\" width=\"72%\" />\n\n(a) The force meter allows force to be measured by means of Hooke's law.\n\nThe extension of the spring inside the force meter allows the stretching force to be read from a scale.\n\nWhen the force applied to stretch the spring is $15\\,\\text{N}$ the extension of the spring is $8.0\\,\\text{cm}$.\n\nShow that the stiffness of the spring is about $2\\,\\text{N cm}^{-1}$. [2]\n\n(b) When $m$ is equal to $0.55\\,\\text{kg}$, the value of $P$ is $8.5\\,\\text{N}$.\n\nCalculate the value of $\\theta$, and the extension of the spring in the force meter. [6]\n\n$\\theta$ = ………\n\nExtension of the spring = ………\n\n(Total for Question 17 = 8 marks)",
+    "scheme": "17(a)  \n• Use of $\\Delta F = k\\Delta x$  |  (1)\n• $k = 1.9$ (N cm$^{-1}$)  |  (1)\nExample of calculation:\n$k = 15\\,\\text{N} \\div 8\\,\\text{cm} = 1.875\\,\\text{N cm}^{-1}$\n\n17(b)  \n• Use of $w = mg$  |  (1)\n• Use of force triangle and Pythagoras to find $F$\nOr $F$ resolved into components  |  (1)\n• Use of trigonometry to find $\\theta$.  |  (1)\n• Use of $\\Delta x = \\dfrac{\\Delta F}{k}$  |  (1)\n• $\\Delta x = 5.4$ cm (ecf from (a), \"show that\" value gives 5.0 cm)  |  (1)\n• $\\theta = 32°$ (ecf from (a))  |  (1)\nExample of calculation:\n$\\theta = \\tan^{-1}(0.55\\,\\text{kg} \\times 9.81\\,\\text{N kg}^{-1} \\div 8.5\\,\\text{N}) = 32.4°$\n$\\Delta x = \\sqrt{(0.55 \\times 9.81)^2 + 8.5^2} \\div 1.875 = 5.37\\,\\text{cm}$",
+    "why": "题干补上题号、两条带名称的答题行和题末总分；评分细则修复打散的公式与分值对应；原细则算例中“÷ 1.88 = 5.37”不自洽（÷1.88 得 5.36），按 (a) 的 k = 1.875 改为“÷ 1.875 = 5.37”。"
+   }
+  },
+  "WPH_o22_14_q15": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6175,
+    "output": 2041,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o22_14_q15",
+    "question": "15 Alpha particles were chosen by Rutherford for large-angle scattering experiments.\n\n(a) Explain why alpha particles are more suitable for these experiments compared to beta particles or gamma rays. [3]\n\n(b) The scaled diagram shows two equipotential lines in the electric field around a gold nucleus.\n\n<img src=\"imgWPH/fig/WPH_o22_14_q15_01.jpg\" alt=\"Image\" width=\"48%\" />\n\n(i) Sketch lines to show the electric field between these two lines of equipotential. [3]\n\n(ii) The 40 V line is drawn to scale correctly.\n\nDeduce whether the 10 V equipotential line is in the correct scaled position. [3]\n\n(iii) An alpha particle moves from the +10 V potential to the +40 V potential.\n\nCalculate the increase in the potential energy of the alpha particle in eV. [3]\n\nIncrease in potential energy = ……… eV\n\n(Total for Question 15 = 12 marks)",
+    "scheme": "15(a)  MAX 2 for beta and 2 for gamma\nBeta\n• Beta particles are much less massive than alpha particles  |  (1)\n• So beta might be deflected by the electrons (surrounding the nucleus of gold)  |  (1)\nOr\n• Beta more penetrating  |  (1)\n• So beta less likely to interact / scatter / deflect  |  (1)\nOr\n• Alpha has double the charge (of beta)  |  (1)\n• So for alpha deflecting force will be more (for same separation)  |  (1)\nGamma\n• Gamma isn’t charged  |  (1)\n• So gamma will not deflect at all (electrostatically)\nOr gamma will not experience any electrostatic force  |  (1)\nOr\n• Gamma more penetrating  |  (1)\n• So gamma less likely to interact  |  (1)\n15(b)(i)  • At least four straight radial lines between the two potential lines  |  (1)\n• Equidistributed / equispaced  |  (1)\n• At least one arrow pointing away from nucleus  |  (1)\nExample of diagram\nDiagram: the gold nucleus is at the centre of the +40 V and +10 V equipotential circles; four equally spaced straight radial lines (up, down, left and right) run from the +40 V circle to the +10 V circle; the right-hand line has an arrow pointing away from the nucleus.\n15(b)(ii)  • Measures the distance to both potential lines from centre of gold nucleus  |  (1)\n• Use of $V = Q/4\\pi\\varepsilon_0 r$  |  (1)\n• This line is in the correct place as $V \\times r$ is the same for each case  |  (1)\nExample of calculation\nMeasures distance to 40 V = 1 cm and distance to 10 V = 4 cm\nSo $k = 40 \\times 1 = 40$ and $k = 10 \\times 4 = 40$\n15(b)(iii)  • Charge on alpha particle is $2e$  |  (1)\n• Use of potential difference $= W/Q$  |  (1)\n• $W = 60$ (eV)  |  (1)\nExample of calculation\nChange in potential $= 40\\ \\text{V} - 10\\ \\text{V} = 30\\ \\text{V}$\nChange in potential energy $= 30\\ \\text{V} \\times 2e = 60\\ \\text{eV}$",
+    "why": "题干补上题号、答题行“Increase in potential energy = ……… eV”和题末总分;评分细则修正分值错位与缺漏、公式中的 ε₀,并补写示例图的文字说明。"
+   }
+  },
+  "WPH_o19_13_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7021,
+    "output": 1387,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o19_13_q04",
+    "question": "4 As polarised light passes through a sucrose solution the plane of polarisation is rotated.\n\nThe angle of rotation can be measured using the polarimeter shown.\n\n<img src=\"imgWPH/fig/WPH_o19_13_q04_01.jpg\" alt=\"Image\" width=\"76%\" />\n\nThe angle of rotation depends on the concentration of the sucrose solution\n\nangle of rotation $= k \\times$ concentration of solution $\\times$ depth of solution\n\nwhere $k$ is a constant.\n\nA student used the polarimeter to investigate this relationship. She recorded her results in the table below.\n\n| Concentration of sucrose solution / $\\text{kg}\\,\\text{m}^{-3}$ | Angle of rotation / ° |\n|---|---|\n| 125 | 8 |\n| 170 | 11 |\n| 215 | 14 |\n| 250 | 16 |\n| 290 | 19 |\n\nThe depth of the sucrose solution in the glass tube was 10 cm each time.\n\n(a) Determine whether these results support the statement that $k$ is a constant. [3]\n\n(b) Explain why the polarimeter light source should have a low power. [3]\n\n(c) Describe a graphical method the student could have used to determine $k$. [3]\n\n(Total for Question 4 = 9 marks)",
+    "scheme": "4(a)  • Calculates $\\dfrac{\\text{angle of rotation}}{\\text{concentration of solution}}$ for two pairs of values  |  (1)\n• Calculates $\\dfrac{\\text{angle of rotation}}{\\text{concentration of solution}}$ for at least one other pair of values  |  (1)\n• Comparative statement consistent with their values  |  (1)\nAccept equivalent calculations of $\\dfrac{\\text{concentration of solution}}{\\text{angle of rotation}}$\nor $k = \\dfrac{\\text{angle of rotation}}{(\\text{concentration of solution} \\times \\text{depth of solution})}$\n\n4(b)  • Higher power lamp would have a heating effect on the solution  |  (1)\nOr Higher power lamp would increase the temperature of the solution\n• Heating would cause expansion of the sucrose solution  |  (1)\nOr heating would cause evaporation of the sucrose solution\n• Which would change the concentration/density (of sucrose solution)  |  (1)\n\n4(c)  • Comparison between\nangle of rotation $= k \\times$ concentration of solution $\\times$ depth of solution\nand $y = mx\\ (+c)$  |  (1)\n• Plot a graph of angle of rotation and concentration of solution\nOr plot a graph of angle of rotation and concentration of solution $\\times$ depth of solution  |  (1)\n• Correct method for calculating $k$ for their graph described  |  (1)",
+    "why": "题干补上题号和题末总分,删去原图没有的句号;评分细则按原页修复了乱码的分式与公式,并理顺评分点顺序和分值位置。"
+   }
+  },
+  "WPH_s25_14_q06": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 897,
+    "output": 149,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s25_14_q06",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "WPH_j25_13_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 12553,
+    "output": 3448,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j25_13_q04",
+    "question": "4 A student used a source of ultrasound to create a standing wave in a narrow container of liquid.\n\nThe standing wave created layers of increased density in the liquid.\n\nThis caused the liquid to act like a diffraction grating.\n\nThe student directed a beam of light from a laser through the container. This produced a diffraction pattern on a screen, as shown.\n\nNot to scale\n\n<img src=\"imgWPH/fig/WPH_j25_13_q04_01.jpg\" alt=\"Image\" width=\"76%\" />\n\nThe student varied the frequency $f$ of the ultrasound.\n\nFor each frequency, he measured the distance of the first-order image from the central maximum.\n\nHe then calculated the diffraction angle $\\theta$ of the first-order image.\n\nHis results are shown in the table.\n\n| $f$ / MHz | $\\theta$ / ° | |\n|---|---|---|\n| 2.1 | 0.052 | |\n| 3.5 | 0.090 | |\n| 4.3 | 0.106 | |\n| 5.4 | 0.138 | |\n| 6.8 | 0.170 | |\n| 8.3 | 0.212 | |\n\n(a) (i) Complete the table with corresponding values of $\\sin\\theta$.\n\nUse the additional column to record your processed data. [2]\n\n(ii) Plot a graph of $f$ on the $y$-axis against $\\sin\\theta$ on the $x$-axis on the grid opposite. [5]\n\n(b) The student derived the following formula\n\n$$\\lambda = \\frac{v}{f}\\sin\\theta$$\n\nwhere $\\lambda$ is the wavelength of the laser light and $v$ is the speed of sound in the liquid.\n\nExplain how a graph of $f$ against $\\sin\\theta$ can be used to determine $v$. [2]\n\n(c) (i) Determine the value of $v$ using your graph.\n\n$\\lambda = 650\\,\\text{nm}$ [3]\n\n$v$ = ………\n\n(ii) The student is told that the liquid is either petroleum, castor oil or glycerol.\n\nThe table shows the speed of sound $v$ in these liquids.\n\n| Liquid | $v$ / $\\text{m s}^{-1}$ |\n|---|---|\n| petroleum | 1330 |\n| castor oil | 1474 |\n| glycerol | 1904 |\n\nThe student estimated the percentage uncertainty in the value of $v$, determined from the graph, to be 5%.\n\nDeduce which liquid was in the container. [2]\n\n(Total for Question 4 = 14 marks)",
+    "scheme": "4(a)(i)  Correct values of $\\sin\\theta$  |  (1)\n...rounded to 3 s.f.  |  (1)\n\n| $f$ / MHz | $\\theta$ / ° | $\\sin\\theta$ | $\\sin\\theta$ / $\\times 10^{-3}$ |\n|---|---|---|---|\n| 2.1 | 0.052 | 0.000908 | 0.908 |\n| 3.5 | 0.090 | 0.00157 | 1.57 |\n| 4.3 | 0.106 | 0.00185 | 1.85 |\n| 5.4 | 0.138 | 0.00241 | 2.41 |\n| 6.8 | 0.170 | 0.00297 | 2.97 |\n| 8.3 | 0.212 | 0.00370 | 3.70 |\n\n4(a)(ii)  Labels axes with quantities and units  |  (1)\nSensible scales  |  (1)\nPlotting  |  (2)\nLine of best fit  |  (1)\nExample graph: $f$ / MHz on the y-axis (0.0 to 9.0) against $\\sin\\theta$ / $\\times 10^{-3}$ on the x-axis (0.00 to 4.00); the six points from the table are plotted with a straight line of best fit, $y = 2.2389x + 0.0649$\n\n4(b)  Re-arranges equation to $f = \\frac{v}{\\lambda}\\sin\\theta$ and compares to $y = mx\\ (+\\,c)$  |  (1)\nStates that $\\text{gradient} = \\frac{v}{\\lambda}$\nOr states that $v = \\text{gradient} \\times \\lambda$  |  (1)\n\n4(c)(i)  EITHER\nCalculates gradient using large triangle  |  (1)\nUse of $\\text{gradient} = \\frac{v}{\\lambda}$  |  (1)\n$v$ between 1400 and 1500 $\\text{m s}^{-1}$  |  (1)\nOR\nReads coordinate for $\\sin\\theta$ and $f$ from their line  |  (1)\nUse of $\\lambda = \\frac{v}{f}\\sin\\theta$ with $\\lambda = 650$ nm  |  (1)\n$v$ between 1400 and 1500 $\\text{m s}^{-1}$  |  (1)\nExample calculation\n$\\text{Gradient} = ((7.9 - 1.2) \\times 10^{6}\\ \\text{Hz}) / ((3.5 - 0.5) \\times 10^{-3}) = 2.2 \\times 10^{9}\\ \\text{Hz}$\n$v = 2.2 \\times 10^{9}\\ \\text{Hz} \\times 650 \\times 10^{-9}\\ \\text{m} = 1430\\ \\text{m s}^{-1}$\n\n4(c)(ii)  EITHER\nCalculates 5% uncertainty range in calculated $v$ from (c)(i)  |  (1)\nCompares this range to table values and concludes that (only) castor oil has a $v$ within the range  |  (1)\nOR\nCalculates the percentage difference between $v$ from (c)(i) and the table value for all three liquids  |  (1)\nOnly castor oil has a percentage difference < 5%  |  (1)\nMP2 is dependent on MP1 for this approach\nAllow ecf for the use of their value of $v$ from (c)(i) to deduce their choice of liquid\nExample calculation\n$1430\\ \\text{m s}^{-1} \\times 1.05 = 1502\\ \\text{m s}^{-1}$\n$1430\\ \\text{m s}^{-1} \\times 0.95 = 1359\\ \\text{m s}^{-1}$\n$1474\\ \\text{m s}^{-1}$ is within range, so liquid is castor oil",
+    "why": "题干补上题号、答题行“v = ………”和题末总分;评分细则修复打散的分式与表格,分值移到对应评分点行,将示例图像改为文字描述,并删去混入的出版社页脚。"
+   }
+  },
+  "WPH_s22_11_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 734,
+    "output": 390,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s22_11_q03",
+    "question": "3 Which of the following is a scalar quantity?\n\nA force\n\nB momentum\n\nC velocity\n\nD work\n\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "补上原图中的题号 3 和题末的总分行;选择题评分细则按要求写 null。"
+   }
+  },
+  "WPH_s26_14_q14": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 8049,
+    "output": 2955,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s26_14_q14",
+    "question": "14 A mass spectrometer is used to identify ions of unknown substances.\nA beam of positively charged ions is directed into a region of uniform magnetic field.\nThe ions are deflected into a circular path, as shown.\n\n<img src=\"imgWPH/fig/WPH_s26_14_q14_01.jpg\" alt=\"Image\" width=\"69%\" />\n\nregion of uniform magnetic field\n\n(a) State the direction of the magnetic field. [1]\n\n(b) An ion with momentum $p$ and charge $Q$ enters the region of uniform magnetic field.\n\n(i) Show that the radius $r$ of the circular path of this ion is given by\n\n$$r = \\frac{p}{BQ}$$\n\nwhere $B$ is the magnetic flux density of the uniform magnetic field. [2]\n\n(ii) Ions with mass $m$ are deflected into a circular path of radius $1.52\\,\\mathrm{m}$.\n\nShow that the value of $\\frac{m}{Q}$ is about $2.4 \\times 10^{-7}\\,\\mathrm{kg\\,C^{-1}}$.\n\n$B = 40.0\\,\\mathrm{mT}$\n\nspeed of ions $= 2.50 \\times 10^{5}\\,\\mathrm{m\\,s^{-1}}$ [3]\n\n(iii) These ions form when an atom loses an electron.\n\nA physicist suggests that these ions have 23 nucleons in the nucleus.\n\nDeduce whether this suggestion is correct.\n\nmass of nucleon $= 1.67 \\times 10^{-27}\\,\\mathrm{kg}$ [3]\n\n(Total for Question 14 = 9 marks)",
+    "scheme": "14(a)  out of the page  |  (1)\n\n14(b)(i)  Equates centripetal and magnetic forces: $\\frac{mv^2}{r} = BQv\\sin\\theta$ with $\\sin\\theta = 1$  |  (1)\nAccept $\\frac{mv^2}{r} = BQv$\nIdentify the momentum as $p = mv$ and suitable algebra to obtain required equation  |  (1)\n\n14(b)(ii)  Use of $p = mv$  |  (1)\nUse of $r = \\frac{p}{BQ}$  |  (1)\n$\\frac{m}{Q} = 2.43 \\times 10^{-7}$ ($\\mathrm{kg\\,C^{-1}}$)  |  (1)\nExample calculation\n$\\frac{m}{Q} = \\frac{rB}{v}$\n$= \\frac{1.52\\,\\mathrm{m} \\times 40 \\times 10^{-3}\\,\\mathrm{T}}{2.5 \\times 10^{5}\\,\\mathrm{m\\,s^{-1}}}$\n$= 2.43 \\times 10^{-7}\\,\\mathrm{kg\\,C^{-1}}$\n\n14(b)(iii)  Uses $1.67 \\times 10^{-27}\\,\\mathrm{kg}$  |  (1)\nUses $\\frac{m}{Q}$ (ecf from ii)  |  (1)\nMass of ion $= 3.89 \\times 10^{-26}\\,\\mathrm{kg} \\approx 3.84 \\times 10^{-26}\\,\\mathrm{kg}$, so suggestion correct\nOr No of nucleons $= 23.3 \\approx 23$ so suggestion correct\nOr mass to charge ratio $= \\frac{m}{Q} = 2.40 \\times 10^{-7}$ ($\\mathrm{kg\\,C^{-1}}$) $\\approx 2.43 \\times 10^{-7}$ ($\\mathrm{kg\\,C^{-1}}$) so suggestion is correct\nOr charge $= 1.58 \\times 10^{-19}\\,\\mathrm{C} \\approx 1.60 \\times 10^{-19}\\,\\mathrm{C}$ so suggestion correct\nOr radius $= 1.50\\,\\mathrm{m} \\approx 1.52\\,\\mathrm{m}$ so suggestion correct  |  (1)\nExample calculation\n$m_{\\mathrm{Na}} = 23 \\times 1.67 \\times 10^{-27}\\,\\mathrm{kg}$\n$= 3.84 \\times 10^{-26}\\,\\mathrm{kg}$\n$\\left(\\frac{m}{Q}\\right) \\times e = 2.43 \\times 10^{-7}\\,\\mathrm{kg\\,C^{-1}} \\times 1.6 \\times 10^{-19}\\,\\mathrm{C}$\n$= 3.89 \\times 10^{-26}\\,\\mathrm{kg}$ [show that gives $3.84 \\times 10^{-26}\\,\\mathrm{kg}$]\n$m_{\\mathrm{Na}} \\approx \\left(\\frac{m}{Q}\\right) \\times e$\nThey are correct $3.89 \\times 10^{-26}\\,\\mathrm{kg} \\approx 3.84 \\times 10^{-26}\\,\\mathrm{kg}$",
+    "why": "题干补上题号和题末总分,并整理公式与单位排版;评分细则对照原页重写,修复被打散和乱码的公式(如 BBB、mm、rr)、错位的评分点与分值,删去混入的表头文字。"
+   }
+  },
+  "WPH_s23_12_q12": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5612,
+    "output": 1058,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s23_12_q12",
+    "question": "12 A student investigated the internal resistance of a cell, using the circuit shown.\n\n<img src=\"imgWPH/fig/WPH_s23_12_q12_01.jpg\" alt=\"Image\" width=\"42%\" />\n\nThe student used the variable resistor to vary the reading on the ammeter. He recorded corresponding readings from the voltmeter.\n\nThe student plotted the results on a graph, as shown.\n\nVoltmeter reading/V\n\n<img src=\"imgWPH/fig/WPH_s23_12_q12_02.jpg\" alt=\"Image\" width=\"92%\" />\n\n(a) Determine the e.m.f. $\\varepsilon$ of the cell, and the internal resistance $r$ of the cell. [3]\n\n$\\varepsilon$ = ………\n\n$r$ = ………\n\n(b) The student placed an identical cell in series with the original cell in the circuit. He connected the voltmeter across both cells and repeated the investigation.\n\nThe student plotted a new graph of these voltmeter and ammeter readings.\n\nDescribe how the new graph is different from the graph for one cell. [2]\n\n(Total for Question 12 = 5 marks)",
+    "scheme": null,
+    "why": "题干补上题号 12、(a) 的答题行“ε = ………”“r = ………”和题末总分；评分细则与原页一致，未改。"
+   }
+  },
+  "WPH_s24_12_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1218,
+    "output": 450,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s24_12_q01",
+    "question": "1 The temperature of a thermistor and the temperature of a metal wire are increased.\n\nWhich row of the table gives the changes in resistance of the thermistor and the metal wire as the temperature is increased?\n\n|  | Resistance of thermistor | Resistance of metal wire |\n|---|---|---|\n| A | decreases | decreases |\n| B | decreases | increases |\n| C | increases | decreases |\n| D | increases | increases |\n\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题号 1 和题末总分行，并去掉选项前的方框符号；选择题评分细则写 null。"
+   }
+  },
+  "WPH_j23_11_q18": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 8906,
+    "output": 1871,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j23_11_q18",
+    "question": "18 An object of mass 35 kg fell from a boat to the seabed.\n\n(a) The object reached terminal velocity as it fell.\n\n(i) Show that the drag force acting on the object at terminal velocity was about 200 N.\n\nvolume of object = $1.60 \\times 10^{-2}\\,\\text{m}^3$\n\ndensity of seawater = $1.03 \\times 10^{3}\\,\\text{kg}\\,\\text{m}^{-3}$ [5]\n\n(ii) The drag force $D$ on the object obeyed the formula\n\n$$D = kv^2$$\n\nwhere $v$ is the speed of the object.\n\nDetermine the terminal velocity of the object.\n\n$k = 2.2\\,\\text{N}\\,\\text{s}^2\\,\\text{m}^{-2}$\n\nTerminal velocity = ……… [2]\n\n(iii) Give **two** reasons why Stokes’ law could **not** be used to calculate the terminal velocity of the object. [2]\n\n(b) To lift the heavy object from the seabed, a diver used a ‘lift bag’.\n\nThe diver used compressed air from a cylinder to fill the lift bag, as shown.\n\n<img src=\"imgWPH/fig/WPH_j23_11_q18_01.jpg\" alt=\"Image\" width=\"41%\" />\n\nWhen released, the lift bag and object accelerated upwards until they reached a maximum velocity.\n\nExplain why the lift bag and object reached a maximum velocity. [3]\n\n(Total for Question 18 = 12 marks)",
+    "scheme": "18(a)(i)  Use of $\\rho = m/V$  |  (1)\nIdentifies upthrust is equal to weight of fluid displaced  |  (1)\nUse of $W = mg$  |  (1)\nUse of $D = W - U$  |  (1)\n$1.8 \\times 10^{2}$ (N)  |  (1)\nExample of calculation\n$m = 1030\\,\\text{kg m}^{-3} \\times 1.60 \\times 10^{-2}\\,\\text{m}^{3} = 16.5\\,\\text{kg}$\n$U = 16.5\\,\\text{kg} \\times 9.81\\,\\text{N kg}^{-1} = 162\\,\\text{N}$\n$W = 35\\,\\text{kg} \\times 9.81\\,\\text{N kg}^{-1} = 343\\,\\text{N}$\n$D = W - U = 343\\,\\text{N} - 162\\,\\text{N} = 181\\,\\text{N}$\n18(a)(ii)  Use of $D = kv^{2}$  |  (1)\n$v = 9.1\\,\\text{m s}^{-1}$ (allow ecf from (a)(i))  |  (1)\nExample of calculation\n$D = 181\\,\\text{N} = 2.2\\,\\text{N s}^{2}\\,\\text{m}^{-2} \\times v^{2}$\n$v = \\sqrt{181\\,\\text{N} \\div 2.2\\,\\text{N s}^{2}\\,\\text{m}^{-2}} = 9.1\\,\\text{m s}^{-1}$\n18(a)(iii)  Object might not be spherical  |  (1)\nFlow might not be laminar  |  (1)\n18(b)  Drag force increases as velocity increases  |  (1)\nUntil drag force plus weight equals upthrust  |  (1)\n(Resultant force is then zero) so the object stops accelerating  |  (1)",
+    "why": "题干补上题号、题末总分和 two、not 的强调,答题行改为「Terminal velocity = ……… [2]」;评分细则删去混入的出版社版权页文字,并将公式改为 LaTeX。"
+   }
+  },
+  "WPH_s19_12_q14": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4488,
+    "output": 1330,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s19_12_q14",
+    "question": "*14 In 1921, Albert Einstein was awarded the Nobel Prize for Physics “for his discovery of the law of the photoelectric effect”.\n\nTo explain this effect, Einstein proposed that electromagnetic radiation should be modelled as a particle rather than as a wave.\n\nExplain why, when considering the photoelectric effect, treating electromagnetic radiation as a particle is a more successful model than treating electromagnetic radiation as a wave. [6]\n\n(Total for Question 14 = 6 marks)",
+    "scheme": "14  This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning.\nMarks are awarded for indicative content and for how the answer is structured and shows lines of reasoning.\nThe following table shows how the marks should be awarded for indicative content.\n\n| Number of indicative marking points seen in answer | Number of marks awarded for indicative marking points |\n|---|---|\n| 6 | 4 |\n| 5–4 | 3 |\n| 3–2 | 2 |\n| 1 | 1 |\n| 0 | 0 |\n\nThe following table shows how the marks should be awarded for structure and lines of reasoning.\n\n| | Number of marks awarded for structure of answer and sustained line of reasoning |\n|---|---|\n| Answer shows a coherent and logical structure with linkages and fully sustained lines of reasoning demonstrated throughout | 2 |\n| Answer is partially structured with some linkages and lines of reasoning | 1 |\n| Answer has no linkages between points and is unstructured | 0 |\n\nIndicative content\n• Minimum / threshold frequency required to release electrons.\n• For waves, any frequency would be able to release electrons.\n• Release of electrons is instantaneous.\n• If the wave model were correct, (energy) would take time to build up before electrons were released.\n• (Kinetic) energy of released electrons dependent on frequency.\n• If the wave model were correct, the (kinetic) energy of the released electrons would be dependent on the intensity.",
+    "why": "题干补上题末总分行并整理题号星号;评分细则把打散的两张评分表恢复为 Markdown 表格。"
+   }
+  },
+  "WPH_s21_12_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 2255,
+    "output": 690,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s21_12_q08",
+    "question": "8 The diagram shows some of the energy levels of a hydrogen atom.\n\nDiagram: energy level diagram, five horizontal levels, listed from top to bottom (vertical spacing increases downwards)\n\n| Energy level |\n|---|\n| $-0.54\\,\\text{eV}$ |\n| $-0.85\\,\\text{eV}$ |\n| $-1.51\\,\\text{eV}$ |\n| $-3.40\\,\\text{eV}$ |\n| $-13.60\\,\\text{eV}$ |\n\nAn excited electron in the level $-0.54\\,\\text{eV}$ drops to the level $-13.60\\,\\text{eV}$, resulting in the release of at least one photon.\n\nWhich of the following photon energy values could **not** be produced from this electron transition?\n\nA $0.31\\,\\text{eV}$\n\nB $0.54\\,\\text{eV}$\n\nC $12.09\\,\\text{eV}$\n\nD $13.06\\,\\text{eV}$\n\n(Total for Question 8 = 1 mark)",
+    "scheme": null,
+    "why": "补全题号与开头“The diagram shows”,补上遗漏的 −13.60 eV 能级并将能级图写成文字,恢复“not”的加粗和题末总分;选择题评分细则按规定写 null。"
+   }
+  },
+  "WPH_s26_12_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1161,
+    "output": 545,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s26_12_q03",
+    "question": "3 A sound wave is travelling through air. The displacement of air molecules creates compressions and rarefactions.\n\nWhich row of the table is correct for a compression when compared with a rarefaction?\n\n|  | Pressure | Density of air |\n|---|---|---|\n| A | higher | lower |\n| B | lower | higher |\n| C | higher | higher |\n| D | lower | lower |\n\n(Total for Question 3 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题号和题末的总分行，并去掉选项前的复选框符号。"
+   }
+  },
+  "WPH_j20_12_q18": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 12069,
+    "output": 2967,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j20_12_q18",
+    "question": "18 The photograph shows a typical lightning strike which occurs as a result of an electrical discharge through the atmosphere in a narrow channel between a cloud and the ground.\n\n<img src=\"imgWPH/fig/WPH_j20_12_q18_01.jpg\" alt=\"Image\" width=\"53%\" />\n\n(Source: © Joshua Lewis/EyeEm/Getty Images)\n\nThe high current in a lightning strike heats the air sufficiently to cause rapid expansion; the resulting shock wave is heard as thunder.\n\n(a) A teacher says that a lightning strike taking place 1 km away from the observer will result in a time of 3 s between seeing the lightning and hearing the thunder.\n\nDetermine whether the teacher is correct.\n\nspeed of sound in air = $340\\,\\text{m s}^{-1}$ [3]\n\n(b) The following data was collected for one particular lightning strike:\n\ndistance between cloud and ground = 400 m\n\ncurrent = 25 000 A\n\nduration of lightning strike = $30\\,\\mu\\text{s}$\n\npotential difference between cloud and ground = $1.2 \\times 10^{9}\\,\\text{V}$\n\ndiameter of lightning channel = 5.0 cm\n\n(i) Calculate the total charge transferred during the lightning strike.\n\nTotal charge transferred = ……… [2]\n\n(ii) Calculate the power dissipated by the lightning strike.\n\nPower dissipated = ……… [2]\n\n(iii) Show that the resistivity of the air in the lightning channel is about $0.2\\,\\Omega\\,\\text{m}$. [3]\n\n(iv) The accepted value for the resistivity of air is $10^{16}\\,\\Omega\\,\\text{m}$.\n\nSuggest why the value calculated from the data is so much less than the accepted value. [1]\n\n(c) Air consists mainly of nitrogen and oxygen molecules. Analysis of the light produced during a lightning strike shows a weak line spectrum.\n\n(i) Explain the process by which nitrogen atoms produce a line spectrum. [4]\n\n(ii) State why the line spectrum produced by oxygen atoms in the air would be different from the line spectrum produced by nitrogen atoms. [1]\n\n(Total for Question 18 = 16 marks)",
+    "scheme": "18(a)  Use of speed = distance / time  |  (1)\nCalculates distance travelled by sound in 3s = 1020 (m)\nOr calculates time taken for sound to travel 1 km = 2.94 (s)\nOr calculates speed to travel 1000m in 3 seconds = 333 ($\\text{ms}^{-1}$)  |  (1)\nTime taken by light to reach 1 km is almost instantaneous / $3.3 \\times 10^{-6}$ s\nso teacher is (approximately) correct.  |  (1)\nExample of calculation\nFor light, $t = d/v = 1000\\,\\text{m} / 3.00 \\times 10^{8}\\,\\text{ms}^{-1} = 3.33 \\times 10^{-6}\\,\\text{s}$\nFor sound, $t = d/v = 1000\\,\\text{m} / 340\\,\\text{ms}^{-1} = 2.94\\,\\text{s}$\nDifference in arrival time = $2.94\\,\\text{s} \\approx 3\\,\\text{s}$\n18(b)(i)  Use of $Q = It$  |  (1)\n$Q = 0.75\\,\\text{C}$  |  (1)\nExample of calculation\n$Q = It = 25\\,000\\,\\text{A} \\times (30 \\times 10^{-6}\\,\\text{s}) = 0.75\\,\\text{C}$\n18(b)(ii)  Use of $P = VI$  |  (1)\n$P = 3.0 \\times 10^{13}\\,\\text{W}$  |  (1)\nExample of calculation\n$P = VI = (1.2 \\times 10^{9}\\,\\text{V}) \\times 25\\,000\\,\\text{A} = 3.0 \\times 10^{13}\\,\\text{W}$\n18(b)(iii)  Use of $A = \\pi r^2$  |  (1)\nUse of $R = \\rho l/A$  |  (1)\n$\\rho = 0.24$ ($\\Omega$ m)  |  (1)\nExample of calculation\nCross sectional area of lightning channel $= \\pi r^2 = \\pi (2.5 \\times 10^{-2})^2 = 1.96 \\times 10^{-3}\\,\\text{m}^2$\n$R = V/I = (1.2 \\times 10^{9}\\,\\text{V}) / 25\\,000\\,\\text{A} = 48\\,000\\,\\Omega$\n$\\rho = RA/l = (48\\,000\\,\\Omega)(1.96 \\times 10^{-3}\\,\\text{m}^2) / 400\\,\\text{m} = 0.235\\,\\Omega\\,\\text{m}$\n18(b)(iv)  Air in the lightning channel has been ionised\nOr Lightning channel unlikely to have a uniform diameter / CSA  |  (1)\n18(c)(i)  Energy levels (in atoms) are discrete/specific  |  (1)\n(Energy makes) $\\underline{\\text{electron}}$s move up energy levels\nOr $\\underline{\\text{Electron}}$s are excited  |  (1)\n(Electrons) move back down energy levels, releasing $\\underline{\\text{photon}}$s\nOr (Electrons) are de-excited, releasing $\\underline{\\text{photon}}$s  |  (1)\nEnergy difference (between levels) is proportional to frequency of\nphoton (resulting in line spectrum being produced)\nOr Photon energy is proportional to frequency (resulting in line\nspectrum being produced)  |  (1)\n18(c)(ii)  Different atoms/elements have different (differences in) energy levels  |  (1)",
+    "why": "题干补上题号、题末总分和两处答题行的空位,整理分值位置与单位;评分细则删去混入的出版社页脚,修正 18(c)(i) 错位的分值并补下划线,将 18(b)(iii) 示例中误写的 “area of wire” 改为 “area of lightning channel”(题干研究的是闪电通道)。"
+   }
+  },
+  "WPH_s26_11a_q16": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5197,
+    "output": 2161,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s26_11a_q16",
+    "question": "16 A white ball, mass $2m$, on a snooker table is moving with a velocity of $2.1\\,\\mathrm{m\\,s^{-1}}$.\nThis white ball collides with a stationary green ball of mass $m$.\n\nAfter the collision, both balls move in the same direction as the white ball was originally moving.\nAfter the collision, the white ball moves with a velocity of $0.6\\,\\mathrm{m\\,s^{-1}}$.\n\n(a) Calculate the velocity of the green ball after the collision. [3]\n\n(b) Discuss how momentum is conserved in this collision.\n\nYou should refer to Newton’s laws of motion in your answer. [6]\n\n(Total for Question 16 = 9 marks)",
+    "scheme": "16(a)  Use of $p = mv$  |  (1)\nUse of conservation of momentum  |  (1)\nVelocity of green ball $= 3.0\\,\\mathrm{m\\,s^{-1}}$  |  (1)\nExample of calculation\n$p_{white\\ initial} = 2m \\times 2.1\\,\\mathrm{m\\,s^{-1}}$\n$(2m \\times 2.1\\,\\mathrm{m\\,s^{-1}}) = (2m \\times 0.6\\,\\mathrm{m\\,s^{-1}}) + mv$\n$v = 2 \\times (2.1\\,\\mathrm{m\\,s^{-1}} - 0.6\\,\\mathrm{m\\,s^{-1}})$\n$= 3.0\\,\\mathrm{m\\,s^{-1}}$\n\n16(b)  This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content.\n\n| IC points | IC mark | Max linkage mark | Max final mark |\n|---|---|---|---|\n| 6 | 4 | 2 | 6 |\n| 5 | 3 | 2 | 5 |\n| 4 | 3 | 1 | 4 |\n| 3 | 2 | 1 | 3 |\n| 2 | 2 | 0 | 2 |\n| 1 | 1 | 0 | 1 |\n| 0 | 0 | 0 | 0 |\n\nThe following table shows how the marks should be awarded for structure and lines of reasoning.\n\n| | Number of marks awarded for structure of answer and sustained line of reasoning |\n|---|---|\n| Answer shows a coherent and logical structure with linkages and fully sustained lines of reasoning demonstrated throughout | 2 |\n| Answer is partially structured with some linkages and lines of reasoning | 1 |\n| Answer has no linkages between points and is unstructured | 0 |\n\nIndicative content\n• IC1 Initially the white ball has momentum\n• IC2 The white ball applies a force to the green ball and the green ball exerts a force on the white ball.\n• IC3 By Newton’s third law, these forces are equal (in magnitude) and opposite (in direction)\n• IC4 So there is a resultant force on each ball (for the same time)\n• IC5 By Newton’s first / second law the white ball decelerates and the green ball accelerates\n• IC6 So the momentum of the white ball decreases and the momentum of the green ball increases (by the same amount)\nFor IC6 ignore total momentum before = total momentum after collision\nFor IC6 ignore momentum is conserved",
+    "why": "题干去掉错乱的表格排版和重复分值，按原图恢复小问与分值；评分细则补回漏掉的“Use of p = mv”，修正乱码算式，并将两张评分表和指示内容按原页整理。"
+   }
+  },
+  "WPH_o24_12_q10": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1944,
+    "output": 772,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o24_12_q10",
+    "question": "10 The circuit shows a cell connected to two resistors. The cell has negligible internal resistance.\n\n<img src=\"imgWPH/fig/WPH_o24_12_q10_01.jpg\" alt=\"Image\" width=\"33%\" />\n\nWhich of the following expressions gives the power, in watts, transferred by the $20\\,\\Omega$ resistor?\n\nA $\\dfrac{1.5}{(20+30)}$\n\nB $\\dfrac{1.5 \\times 20}{(20+30)}$\n\nC $\\dfrac{1.5}{(20+30)} \\times \\dfrac{1.5 \\times 20}{(20+30)}$\n\nD $\\dfrac{(20+30)}{1.5} \\times \\dfrac{(20+30)}{1.5 \\times 20}$\n\n(Total for Question 10 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上原图的题号 10 和题末的总分行,插图标签原样保留;选择题评分细则按要求写 null。"
+   }
+  },
+  "WPH_s22_13_q04": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 9911,
+    "output": 3046,
+    "write": 3598,
+    "read": 0
+   },
+   "answer": {
+    "id": "WPH_s22_13_q04",
+    "question": "4 A student investigated the motion of a small metal sphere moving horizontally from the lower end of a rigid curved track.\n\nThe track was supported by a clamp stand. The student adjusted the position of the track so that the end of the track was a height $H$ above the ground as shown.\n\nShe determined the horizontal distance $D$ travelled by the sphere before it reached the ground, for different values of $H$.\n\n<img src=\"imgWPH/fig/WPH_s22_13_q04_01.jpg\" alt=\"Image\" width=\"71%\" />\n\n(a) For each value of $H$, the student released the sphere from the same position on the track.\n\nExplain why this ensured the sphere always reached the end of the track with the same horizontal speed. [3]\n\n(b) The student derived the following equation for the relationship between $D$ and $H$\n\n$$D^{2}=\\frac{2v^{2}}{g}H$$\n\nwhere $v$ is the horizontal velocity of the sphere at the end of the track.\n\nShe recorded her results in a table.\n\n| $H$ / m | $D$ / m | |\n|---|---|---|\n| 0.2 | 0.38 | |\n| 0.35 | 0.53 | |\n| 0.5 | 0.63 | |\n| 0.75 | 0.76 | |\n| 1 | 0.89 | |\n| 1.2 | 0.96 | |\n\nCriticise the recording of these results. [2]\n\n(c) (i) Plot a graph of $D^{2}$ on the $y$-axis against $H$ on the $x$-axis. Use the additional column of the table for your processed data. [6]\n\n(ii) The gradient of the graph is equal to $\\dfrac{2v^{2}}{g}$\n\nDetermine the value of $v$ using your graph. [3]\n\n$v$ = ……… $\\mathrm{m\\,s^{-1}}$\n\n(iii) The student used a light gate and data logger to measure $v$. The measured value was $1.98\\,\\mathrm{m\\,s^{-1}}$.\n\nComment on the value of $v$ determined using your graph. [2]\n\n(Total for Question 4 = 16 marks)",
+    "scheme": "4(a)  • (Energy is conserved, so) $mg\\Delta h = \\frac{1}{2}mv^{2}$  |  (1)\n• $v = \\sqrt{2g\\Delta h}$\nOr $v^{2} \\propto \\Delta h$\nOr states that $m$ and $g$ are constants  |  (1)\n• $\\Delta h$ is constant so $v$ is always the same\nOr $\\Delta h$ is constant so $v^{2}$ is always the same  |  (1)\nIf no other marks awarded, accept GPE (decrease) and KE (increase) are the same for 1 mark\nIf suvat equations are used to show $v = \\sqrt{2as}$ or $v^{2} \\propto s$, do not award MP1 or MP2, but MP3 is still available\n\n4(b)  • Inconsistent d.p. in $H$  |  (1)\n• H/D should be measured to nearest mm\nOr H/D should be recorded to 3 d.p.  |  (1)\nAllow “No repeats shown” for either marking point\n\n4(c)(i)  • Correct $D^{2}$ values rounded to 2 s.f.  |  (1)\n• Labels axes with quantities and units  |  (1)\n• Sensible scales  |  (1)\n• Plotting  |  (2)\n• Line of best fit  |  (1)\n\n| $H$ / m | $D^{2}$ / m² |\n|---|---|\n| 0.20 | 0.14 |\n| 0.35 | 0.28 |\n| 0.50 | 0.40 |\n| 0.75 | 0.58 |\n| 1.00 | 0.79 |\n| 1.20 | 0.92 |\n\nExample graph: $D^{2}$ / m² on the $y$-axis (0.0 to 1.0) against $H$ / m on the $x$-axis (0.0 to 1.2); the six points in the table are plotted with a straight line of best fit from the origin to about (1.2, 0.93), labelled y = 0.7799x + 0.0007\n\n4(c)(ii)  • Calculates gradient using large triangle  |  (1)\n• Use of $\\text{gradient} = \\frac{2v^{2}}{g}$  |  (1)\n• $v$ between 1.92 and 1.98 (m s⁻¹)  |  (1)\nExample Calculation\n$\\text{gradient} = \\dfrac{0.78 - 0.16}{1.0 - 0.2} = 0.775\\,\\mathrm{m}$\n$v = \\sqrt{\\dfrac{g \\times \\text{gradient}}{2}} = \\sqrt{\\dfrac{9.81\\,\\mathrm{m\\,s^{-2}} \\times 0.775\\,\\mathrm{m}}{2}} = 1.95\\,\\mathrm{m\\,s^{-1}}$\n\n4(c)(iii)  • States actual/percentage difference between the two values\nOr identifies that their value is slower/faster  |  (1)\n• Comment identifying a potential cause for the difference\nOr comment on the accuracy of the values  |  (1)\nExamples\n• The speed given by the graph is slower\n• Air resistance reduced the size of $D$\n\n• The speed given by the graph is only 0.03 m s⁻¹ slower than the value she calculated\n• The difference is only 2%, so the experiment is accurate\nOr the difference is small, so the experiment is accurate\n\n• Calculates the percentage difference between 1.98 m s⁻¹ and the value from 4(c)(ii)\n• The percentage difference is small, so the experiment is accurate\nOr the percentage difference is large, so the experiment is not accurate",
+    "why": "题干补上题号、答题行 v = ……… m s⁻¹ 和题末总分,变量改用公式格式;评分细则按原页重排 4(a)、4(c) 的评分点与分值,修复乱码公式(suvat 式应为 v=√(2as))、数据表、图像说明和示例计算。"
+   }
+  },
+  "WPH_s23_14_q11": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4278,
+    "output": 819,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s23_14_q11",
+    "question": "11 In 2022, CERN announced the discovery of a new particle known as a pentaquark which is made of five quarks.\n\nThe table shows the charges on some quarks.\n\n| Quark | Charge / e |\n|---|---|\n| u | +2/3 |\n| d | −1/3 |\n| s | −1/3 |\n| c | +2/3 |\n\nThe five quarks in the pentaquark are c, $\\overline{\\text{c}}$, d, s and u.\n\nSome scientists said the pentaquark is made of a meson and a baryon, held together by the attraction of their equal and opposite charges.\n\nDetermine the quark combination and charge of a meson and of a baryon that could make up the pentaquark.\n\nMeson\n\nQuark combination = ………\n\nCharge = ………\n\nBaryon\n\nQuark combination = ………\n\nCharge = ………\n\n(Total for Question 11 = 5 marks)",
+    "scheme": null,
+    "why": "题干补上题号和重子部分遗漏的“Charge =”，答题行补“………”，删去原图没有的末尾“[5]”；评分细则与原页一致，未改。"
+   }
+  },
+  "WPH_s23_14_q17": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 9177,
+    "output": 2490,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s23_14_q17",
+    "question": "17 A potential difference of 5000 V is applied across two vertical metal plates.\n\nA sphere with a conducting surface is suspended by an insulating thread and touches the positively charged plate as shown.\n\n<img src=\"imgWPH/fig/WPH_s23_14_q17_01.jpg\" alt=\"Image\" width=\"49%\" />\n\nThe sphere becomes positively charged.\n\n(a) Complete the diagram to show the electric field around a positively charged sphere.\n\n<img src=\"imgWPH/fig/WPH_s23_14_q17_02.jpg\" alt=\"Image\" width=\"6%\" /> [3]\n\n(b) (i) Show that the charge on the sphere is about 10 nC.\n\npotential at surface of sphere = 5000 V\n\nradius of sphere = 20 mm [2]\n\n(ii) The sphere moves away from the positive plate and comes to rest at an angle $\\theta$ to the vertical.\n\n<img src=\"imgWPH/fig/WPH_s23_14_q17_03.jpg\" alt=\"Image\" width=\"29%\" />\n\nShow that the horizontal force on the sphere is about $5 \\times 10^{-4}$ N.\n\ndistance between plates = 10.5 cm [3]\n\n(iii) Show that $\\theta$ is about $1^{\\circ}$.\n\nmass of sphere = 2.7 g [3]\n\n(c) A second identical charged sphere is held in a fixed position.\n\nThe first sphere, attached to the insulating thread, is placed near to the fixed sphere.\n\nThe spheres exert a repulsive force on each other.\n\n<img src=\"imgWPH/fig/WPH_s23_14_q17_04.jpg\" alt=\"Image\" width=\"16%\" />\n\nThe force between the spheres is $5.0 \\times 10^{-4}$ N.\n\nCalculate the distance between the centres of the spheres.\n\ncharge on each sphere = 12 nC [3]\n\nDistance between centres of spheres = ………\n\n(Total for Question 17 = 14 marks)",
+    "scheme": "17(a)  At least 4 radial straight lines, from surface of sphere  |  (1)\nEqual spacing  |  (1)\nArrows outward  |  (1)\n17(b)(i)  Use of $V = \\dfrac{Q}{4\\pi\\varepsilon_0 r}$  |  (1)\n$Q = 1.1 \\times 10^{-8}$ (C)  |  (1)\nExample of calculation\n$5000\\ \\text{V} = 8.99 \\times 10^{9}\\ \\text{N m}^2\\,\\text{C}^{-2} \\times \\dfrac{Q}{0.02\\ \\text{m}}$\n$Q = 1.1 \\times 10^{-8}\\ \\text{C}$\n17(b)(ii)  Use of $E = V/d$  |  (1)\nUse of $F = EQ$  |  (1)\n$F = 5.2 \\times 10^{-4}$ N (e.c.f from (b)(i))  |  (1)\nExample of calculation\n$E = 5000\\ \\text{V} \\div 0.105\\ \\text{m} = 47\\,600\\ \\text{V m}^{-1}$\n$F = 47\\,600\\ \\text{V m}^{-1} \\times 1.1 \\times 10^{-8}\\ \\text{C}$\n$F = 5.24 \\times 10^{-4}\\ \\text{N}$\n17(b)(iii)  Use of $W = mg$  |  (1)\nUse of suitable trigonometry, such as $\\tan\\theta = F/W$  |  (1)\n$\\theta = 1.1$(°) (e.c.f from (b)(i) and (b)(ii))  |  (1)\nExample of calculation\n$W = 0.0027\\ \\text{kg} \\times 9.81\\ \\text{N kg}^{-1} = 0.0265\\ \\text{N}$\n$\\tan\\theta = 5.24 \\times 10^{-4}\\ \\text{N} / 0.0265\\ \\text{N} = 0.0198$\n$\\theta = 1.13^{\\circ}$\n17(c)  Use of $F = \\dfrac{Q_1 Q_2}{4\\pi\\varepsilon_0 r^2}$  |  (1)\nwith $Q_1 = Q_2 = 1.2 \\times 10^{-8}\\ \\text{C}$  |  (1)\n$r = 0.051$ m  |  (1)\nExample of calculation\n$5.0 \\times 10^{-4}\\ \\text{N} = \\dfrac{8.99 \\times 10^{9}\\ \\text{N m}^2\\,\\text{C}^{-2} \\times 1.2 \\times 10^{-8}\\ \\text{C} \\times 1.2 \\times 10^{-8}\\ \\text{C}}{r^2}$\n$r = 0.051\\ \\text{m}$",
+    "why": "题干补上题号、末尾答题行和总分,并按原图分行;评分细则修复了被打散的公式和分式,并把各评分点的 (1) 对回所在行。"
+   }
+  },
+  "WPH_o19_13_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4140,
+    "output": 1172,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o19_13_q02",
+    "question": "2 A student launched a small solid plastic sphere from one end of a long table to the other end using the apparatus shown.\n\n<img src=\"imgWPH/fig/WPH_o19_13_q02_01.jpg\" alt=\"Image\" width=\"68%\" />\n\nThe student measured the horizontal distance $d$ travelled by the sphere for different launch angles $\\theta$.\n\n$d$ is given by the equation\n\n$$d = \\frac{v^2}{g}\\sin 2\\theta$$\n\nwhere $v$ is the launch velocity, which is constant.\n\n(a) Describe an experimental method to determine the value of $\\theta$ at which $d$ is a maximum. [4]\n\n(b) The equation predicts that when $\\theta$ is $45^\\circ$, $d$ is a maximum.\n\nFrom the student’s measurements, $d$ was a maximum when $\\theta$ was less than $45^\\circ$.\n\nSuggest two reasons why. [2]\n\n(Total for Question 2 = 6 marks)",
+    "scheme": "2(a)  • Measure the distance at which the plastic sphere lands with a ruler\nOr measure the launch angle with a protractor  |  (1)\n• Repeat measurements (for each angle) and calculate the mean $d$  |  (1)\n• Plot a graph of $d$ and $\\theta$, and use to find $\\theta$ for maximum $d$ value\nOr continue changing $\\theta$ until $d$ decreases to find maximum  |  (1)\n• Around the maximum $d$ take measurements for smaller changes in angle  |  (1)\n2(b)  Max 2 from\n• Parallax error when reading angle/distance  |  (1)\n• Angle not zero when launcher is horizontal  |  (1)\n• Air resistance on the plastic sphere so velocity reduces  |  (1)\n• $v$ not constant due to friction in the launcher tube (which depends upon angle)  |  (1)",
+    "why": "题干补上题号 2 和题末总分行;评分细则把 (a) 错位的分值标记移回对应评分点,并整理换行与公式符号。"
+   }
+  },
+  "WPH_s24_14_q18": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 9593,
+    "output": 2920,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s24_14_q18",
+    "question": "18 In some car engines the power is provided by burning a mixture of fuel and air.\n\nThe photograph shows a spark plug. The spark plug creates a spark that ignites the mixture. A very high potential difference (p.d.) across the gap in the spark plug is needed to produce the spark.\n\n<img src=\"imgWPH/fig/WPH_s24_14_q18_01.jpg\" alt=\"Image\" width=\"41%\" />\n\n(Source: © Miro Novak / Alamy Stock Photo)\n\nThe very high p.d. is produced using the arrangement shown in the diagram below.\n\n<img src=\"imgWPH/fig/WPH_s24_14_q18_02.jpg\" alt=\"Image\" width=\"44%\" />\n\nThe switch is closed and the current in the primary coil increases to a maximum value. The switch is then opened and the current falls to zero almost immediately. The secondary coil produces a large p.d., creating an electric field strong enough to cause a spark across the gap.\n\n(a) Explain how a p.d. is produced across the secondary coil when the switch is opened. [3]\n\n(b) The distance across the gap in the spark plug is 0.75 mm.\n\nCalculate the electric field strength in the gap when the switch is opened.\n\nAssume the electric field in the gap is uniform.\n\nmaximum magnetic flux density = 0.34 T\n\nnumber of turns on secondary coil = 30 000\n\ndiameter of secondary coil = 16 mm\n\ntime for primary current to fall to zero = $2.0 \\times 10^{-5}$ s\n\n<img src=\"imgWPH/fig/WPH_s24_14_q18_03.jpg\" alt=\"Image\" width=\"95%\" />\n\nElectric field strength = ……… [5]\n\n(c) When the switch in the circuit is closed, the current increases to a maximum value, as shown.\n\n<img src=\"imgWPH/fig/WPH_s24_14_q18_04.jpg\" alt=\"Image\" width=\"30%\" />\n\nExplain why the current does not increase to its maximum value instantaneously.\n\nYou should refer to Lenz's law. [3]\n\n(Total for Question 18 = 11 marks)",
+    "scheme": "18(a)  $\\underline{\\text{Current}}$ (in primary) produces magnetic field (around secondary coil)\nOr $\\underline{\\text{Current}}$ (in primary) produces magnetic field (in the core)  |  (1)\n(When switch opened) the $\\underline{\\text{current}}$ changes so there is a change in (magnetic) flux $\\underline{\\text{linkage}}$ in the secondary coil\nOr (When switch opened) the current changes so lines of flux cut the secondary coil  |  (1)\nAn $\\underline{\\text{e.m.f.}}$ is $\\underline{\\text{induced}}$ (across the secondary coil)  |  (1)\n18(b)  Use of $A = \\pi r^2$  |  (1)\nApplies knowledge of flux = flux density × area  |  (1)\nUse of $\\varepsilon = \\mathrm{d}N\\varphi / \\mathrm{d}t$  |  (1)\nUse of $E = V/d$  |  (1)\n$E = 1.4 \\times 10^{8}\\ \\mathrm{V\\,m^{-1}}$  |  (1)\nExample of calculation\n$A = \\pi \\times (0.016\\ \\mathrm{m} / 2)^2 = 2.0 \\times 10^{-4}\\ \\mathrm{m^2}$\n$\\varphi = 0.34\\ \\mathrm{T} \\times 2.0 \\times 10^{-4}\\ \\mathrm{m^2} = 6.84 \\times 10^{-5}\\ \\mathrm{Wb}$\n$\\varepsilon = 30\\,000 \\times 6.84 \\times 10^{-5}\\ \\mathrm{Wb} / 2.0 \\times 10^{-5}\\ \\mathrm{s} = 1.0 \\times 10^{5}\\ \\mathrm{V}$\n$E = 1.0 \\times 10^{5}\\ \\mathrm{V} / 0.00075\\ \\mathrm{m}$\n$E = 1.37 \\times 10^{8}\\ \\mathrm{V\\,m^{-1}}$\n18(c)  (By Lenz’s law) the (direction of the) induced e.m.f. /current/field is such as to oppose the change causing it  |  (1)\nE.m.f. / p.d. produced opposite to battery p.d.  |  (1)\nOr E.m.f. / p.d. produced reduces effective battery e.m.f. / p.d.\nIt opposes current (until rate of change of field is zero)\nOr Reducing rate of increase of current  |  (1)",
+    "why": "题干补上题号 18、题末总分和 (b) 答题行的「………」;评分细则删去页脚公司信息,补回下划线,删去 18(a) 原页多余的错词 “need”(句子不需要该词),删去 18(c) 原页 “is zero?” 中误留的问号。"
+   }
+  },
+  "WPH_j26_11_q15": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6391,
+    "output": 2526,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j26_11_q15",
+    "question": "15 A can of spray-paint contains a paint and a solvent, which are both liquids. The can also contains a ball bearing.\n\nWhen the can is moved, the ball bearing moves through the paint.\n\n(a) Stokes' law applies as the ball bearing moves through the paint.\n\nState the conditions for Stokes' law to apply. [2]\n\n(b) Stokes' law applies as the ball bearing moves through the paint at a constant velocity. The ball bearing moves a distance of 5.6 cm in a time of 1.3 s.\n\nCalculate the viscous drag due to the paint acting on the ball bearing.\n\nradius of ball bearing = 0.90 mm\n\nviscosity of paint = 0.15 Pa s\n\nViscous drag due to paint = ……… [3]\n\n(c) When the can is shaken, the ball bearing moves. This causes the paint and the solvent to form a mixture.\n\nThe viscosity of the mixture is different from the viscosity of the paint.\n\nThe ball bearing falls through the mixture at terminal velocity.\n\nCalculate the viscous drag due to the mixture on the ball bearing.\n\nmass of ball bearing = $2.4 \\times 10^{-5}$ kg\n\ndensity of mixture = $1.5 \\times 10^{3}\\,\\mathrm{kg\\,m^{-3}}$\n\nradius of ball bearing = 0.90 mm\n\nViscous drag due to mixture = ……… [5]\n\n(Total for Question 15 = 10 marks)",
+    "scheme": "15(a)  Small, spherical object\nOr Spherical object with low speed  |  (1)\nLaminar flow  |  (1)\nAllow an absence of turbulent flow\n\n15(b)  Use of $s = ut + \\frac{1}{2}at^2$ with $a = 0$  |  (1)\nUse of $F = 6\\pi\\eta rv$  |  (1)\n$F = 1.1 \\times 10^{-4}$ N  |  (1)\nExample of calculation\n$u = \\dfrac{0.056\\ \\mathrm{m}}{1.3\\ \\mathrm{s}} = 0.043\\ \\mathrm{m\\,s^{-1}}$\n$F = 6 \\times \\pi \\times 0.15\\ \\mathrm{Pa\\,s} \\times 0.90 \\times 10^{-3}\\ \\mathrm{m} \\times 0.043\\ \\mathrm{m\\,s^{-1}}$\n$F = 1.09 \\times 10^{-4}\\ \\mathrm{N}$\n\n15(c)  Calculates volume of ball bearing  |  (1)\nUse of $\\rho = \\frac{m}{V}$ to determine mass of displaced mixture  |  (1)\nUse of $W = mg$  |  (1)\nUse of $\\Sigma F = 0$ (so viscous drag = weight – upthrust)  |  (1)\nViscous drag = $1.9 \\times 10^{-4}$ N  |  (1)\nExample of calculation\n$V = \\dfrac{4}{3} \\times \\pi \\times (0.90 \\times 10^{-3}\\ \\mathrm{m})^3 = 3.05 \\times 10^{-9}\\ \\mathrm{m^3}$\n$m = 1.5 \\times 10^{3}\\ \\mathrm{kg\\,m^{-3}} \\times 3.05 \\times 10^{-9}\\ \\mathrm{m^3} = 4.58 \\times 10^{-6}\\ \\mathrm{kg}$\nUpthrust = weight of displaced mixture\n$= 4.58 \\times 10^{-6}\\ \\mathrm{kg} \\times 9.81\\ \\mathrm{N\\,kg^{-1}} = 4.49 \\times 10^{-5}\\ \\mathrm{N}$\nWeight of ball bearing $= 2.4 \\times 10^{-5}\\ \\mathrm{kg} \\times 9.81\\ \\mathrm{N\\,kg^{-1}}$\n$= 2.35 \\times 10^{-4}\\ \\mathrm{N}$\nViscous drag $= 2.35 \\times 10^{-4}\\ \\mathrm{N} - 4.49 \\times 10^{-5}\\ \\mathrm{N} = 1.91 \\times 10^{-4}\\ \\mathrm{N}$",
+    "why": "题干补上题号、(c) 的答题行名称和题末总分;评分细则修复乱码与错位的公式,并将原页球重算式中的“2.4×10⁻⁵ N”改为“2.4×10⁻⁵ kg”(题干给的是质量,乘 9.81 N kg⁻¹ 才得力),将 (c) 中“displaced paint”改为“displaced mixture”(题干中球在混合液中下落,所用密度也是混合液的)。"
+   }
+  },
+  "WPH_s22_13_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 10557,
+    "output": 2572,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s22_13_q02",
+    "question": "2  A student directed a ray of light from air into a semi-circular block of transparent material as shown.\n\n<img src=\"imgWPH/fig/WPH_s22_13_q02_01.jpg\" alt=\"Image\" width=\"59%\" />\n\nHe varied the angle of incidence $\\theta_1$ and measured the corresponding angles of refraction $\\theta_2$. He used the protractor shown below.\n\n<img src=\"imgWPH/fig/WPH_s22_13_q02_02.jpg\" alt=\"Image\" width=\"53%\" />\n\n(Source: PAL)\n\n(a) When the measured value of $\\theta_1$ is $35^{\\circ}$, the measured value of $\\theta_2$ is $62^{\\circ}$.\n\nCalculate the percentage uncertainty in each of these values. [3]\n\nPercentage uncertainty in $\\theta_1$ = ………\n\nPercentage uncertainty in $\\theta_2$ = ………\n\n(b) The student plotted a graph of $\\sin\\theta_2$ against $\\sin\\theta_1$ as shown.\n\n<img src=\"imgWPH/fig/WPH_s22_13_q02_03.jpg\" alt=\"Image\" width=\"52%\" />\n\n(i) Explain why the gradient of this graph can be used to determine the refractive index of the transparent material. [3]\n\n(ii) Determine the refractive index of the transparent material. [2]\n\nRefractive index = ………\n\n(c) The line of best fit on the graph does not pass through the origin.\n\nDescribe a possible cause for this error, and how the student could reduce the effect of this error. [2]\n\n(Total for Question 2 = 10 marks)",
+    "scheme": "2(a)  • Uncertainty is half resolution ($0.5^{\\circ}$)  |  (1)\n• Use of percentage uncertainty = (uncertainty / angle value) × 100% for either angle  |  (1)\n• % uncertainty in $\\theta_1$ = 1.4% (accept 1%) and % uncertainty in $\\theta_2$ = 0.8%  |  (1)\nIf the full resolution of protractor is used ($1^{\\circ}$) – award MP2 for use of equation and MP3 for correct values 2.9% (3%) and 1.6% (2%)\nExample Calculation\n% uncertainty in $\\theta_1 = (0.5^{\\circ} / 35^{\\circ}) \\times 100\\% = 1.4\\%$\n% uncertainty in $\\theta_2 = (0.5^{\\circ} / 62^{\\circ}) \\times 100\\% = 0.81\\%$\n2(b)(i)  • See $n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2$ with refractive index of air $n_2 = 1$  |  (1)\n• Rearranges and compares with $y = mx\\ (+\\,c)$\nOr rearranges and compares $n_1 = \\dfrac{\\sin\\theta_2}{\\sin\\theta_1}$ with gradient $= \\dfrac{\\Delta\\sin\\theta_2}{\\Delta\\sin\\theta_1}$  |  (1)\n• Identifies $n_1$ = gradient  |  (1)\nFor MP1 accept $n \\sin\\theta_1 = \\sin\\theta_2$\nFor MP2 accept comparing $\\dfrac{n_1}{n_2} = \\dfrac{\\sin\\theta_2}{\\sin\\theta_1}$ with gradient $= \\dfrac{\\Delta\\sin\\theta_2}{\\Delta\\sin\\theta_1}$\n2(b)(ii)  • Uses two points on the line to determine the gradient  |  (1)\n• $n_1$ between 1.46 and 1.54  |  (1)\nMP2 dependent on MP1\nMP2 allow correct use of gradient = $1/n$ from 2(b)(i)\nExample Calculation\n$n_1 = (0.77 - 0.17) / (0.50 - 0.10)$\n$n_1 = 1.5$\n2(c)  • Realistic cause of a systematic error in measured data suggested  |  (1)\n• Suitable method to reduce effect of the cause suggested  |  (1)\nMP2 dependent on MP1\nExamples\n• Normal line not correctly drawn at $90^{\\circ}$ to the flat surface\n• Use a protractor/set square to check the normal line\n\n• Zero error because protractor not aligned correctly\n• Ensure the protractor is aligned to the normal\n\n• Ray of light not directed to centre of the flat surface\nOr incident ray not perpendicular to curved surface\n• Mark the position of the centre of the flat surface on paper\n\n• Block moved\n• Mark the position of the block on paper\nOr tape the block in position\n\n• Did not repeat measurements with angles of incidence either side of the normal\n• Repeat measurements (for angles of incidence on both sides of the normal) and calculate mean value",
+    "why": "题干补回题号、$62^{\\circ}$、答题行名称和总分,删去混入的图中标注并调整分值位置;评分细则修复 2(b)(i) 打散的分式与行序,并将原页笔误 \"correctly values\" 改为 \"correct values\"。"
+   }
+  },
+  "WPH_j26_11a_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 795,
+    "output": 120,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j26_11a_q01",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "WPH_s26_14a_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 755,
+    "output": 487,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s26_14a_q02",
+    "question": "2  Which of the following is not a fundamental particle?\n\nA electron\n\nB neutrino\n\nC pion\n\nD quark\n\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "题干补回原图中的题号 2 和题末的总分行;选择题评分细则按要求不改。"
+   }
+  },
+  "WPH_s26_11_q13": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6601,
+    "output": 1691,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s26_11_q13",
+    "question": "13 In a game of tennis, a ball collides with a tennis racket.\n\n(a) During the collision, there is a change in velocity of the ball and the racket. The mass of the ball is less than the mass of the racket.\n\nExplain how the magnitude of the change in velocity of the ball compares with the magnitude of the change in velocity of the racket. [3]\n\n(b) A tennis ball should have a mass between 56.0 g and 59.4 g.\n\nThe initial speed of the ball is $22\\,\\mathrm{m\\,s^{-1}}$ towards the racket. Immediately after the collision, the speed of the ball is $14\\,\\mathrm{m\\,s^{-1}}$ away from the racket.\n\nWhen the ball hits the racket, the time taken for the collision is 0.034 s. The mean force of the racket on the ball is 61 N.\n\nDeduce whether the mass of the ball is between 56.0 g and 59.4 g. [4]\n\n(Total for Question 13 = 7 marks)",
+    "scheme": "13(a)  Momentum is conserved during the collision\nOr total momentum before the collision = total momentum after the collision  |  (1)\nSo the change in momentum of the racket is equal (in magnitude) to the change in momentum of the ball.  |  (1)\nSo (because the mass of the racket is greater than the mass of the ball) the change of velocity of the racket is less than the change in velocity of the ball (dependent on MP1 or MP2)  |  (1)\nIgnore the racket has a lower acceleration than the ball\nIgnore the change in speed of the racket is lower than the ball\nOR\nthe racket exerts a force on the ball and the ball exerts a force on the racket  |  (1)\nBy Newton’s third law, the forces are equal (magnitude, and opposite direction)  |  (1)\n(because the mass of the racket is greater than the mass of the ball) the change of velocity of the racket is less than the change in velocity of the ball (dependent on MP1 or MP2)  |  (1)\nIgnore the racket has a lower acceleration than the ball\nIgnore the change in speed of the racket is lower than the ball\n13(b)  Use of $v = u + at$  |  (1)\nAllow use of any valid suvat method to determine $a$\nUse of $F = ma$  |  (1)\n$m = 58$ g  |  (1)\nComparison of calculated value with 56 g and 59.4 g, and consistent conclusion  |  (1)\nExample calculation\n$a = \\dfrac{14\\,\\mathrm{m\\,s^{-1}} + 22\\,\\mathrm{m\\,s^{-1}}}{0.034\\,\\mathrm{s}} = 1060\\,\\mathrm{m\\,s^{-2}}$\n$m = \\dfrac{61\\,\\mathrm{N}}{1060\\,\\mathrm{m\\,s^{-2}}} = 0.0575\\,\\mathrm{kg} = 57.5\\,\\mathrm{g}$\n$56 < 57.5 < 59.4$ so yes",
+    "why": "题干补回题末总分;评分细则按原页重排,修正乱码公式(v = u + at、F = ma)和算式,删去串入的下一题内容,并将原页漏字的“change speed”改为“change in speed”。"
+   }
+  },
+  "WPH_o19_11_q14": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6476,
+    "output": 1664,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o19_11_q14",
+    "question": "14 For a boat to maintain a constant upright position in the water, the weight $W$ and upthrust $U$ should have the same line of action.\n\n$W$ acts through G, the centre of gravity of the boat.\n\n$U$ acts through X, the centre of gravity of the volume of water displaced by the boat.\n\nG and X are shown on the diagram.\n\n<img src=\"imgWPH/fig/WPH_o19_11_q14_01.jpg\" alt=\"Image\" width=\"46%\" />\n\n(a) A sudden gust of wind applies a force to the side of the boat, causing it to tilt.\n\nThe lines of action of $W$ and $U$ move apart a distance $d$, as shown below.\n\n<img src=\"imgWPH/fig/WPH_o19_11_q14_02.jpg\" alt=\"Image\" width=\"38%\" />\n\n(i) Explain the effect of the moment $Ud$. [2]\n\n(ii) Explain what would happen to the boat in windy weather if the centre of gravity G were higher. [3]\n\n(b) Some boats use a ballast tank, which is a refillable tank of water in the base of the boat, to improve stability.\n\n<img src=\"imgWPH/fig/WPH_o19_11_q14_03.jpg\" alt=\"Image\" width=\"25%\" />\n\nBallast tank empty\n\n<img src=\"imgWPH/fig/WPH_o19_11_q14_04.jpg\" alt=\"Image\" width=\"25%\" />\n\nBallast tank full\n\n(i) Explain why the position of X for the ship when it has a full ballast tank is lower than when the ship has an empty ballast tank. [4]\n\n(ii) Explain a disadvantage of using a full ballast tank when the boat is moving through the water. [2]\n\n(Total for Question 14 = 11 marks)",
+    "scheme": "14(a)(i)  (This moment) causes an anti-clockwise rotation/motion (about G)\nOr This moment is anti-clockwise (about G)  |  (1)\nReturning/maintaining the boat to/in an upright/initial position\nOr Reducing the tilt of the boat\nOr opposing/balancing the moment caused by the wind  |  (1)\n14(a)(ii)  The distance $d$ is reduced\nOr $W$/G moves to the right of $U$/X  |  (1)\nThe (anti-clockwise) moment is reduced\nOr The moment becomes/is clockwise  |  (1)\nThe boat would be less stable\nOr The boat will tilt further\nOr The boat could turn over  |  (1)\n14(b)(i)  When filled with water/ballast, the weight/mass (of the boat) increases  |  (1)\nUpthrust equals the weight (of the boat) (because the boat is floating)\nOr Upthrust increases (because the boat is floating)  |  (1)\nBoat moves downwards in the water\nOr The volume/amount of displaced water increases  |  (1)\nCentre of gravity of displaced water is lower  |  (1)\n14(b)(ii)  Greater (surface) area of boat in contact with water\nOr greater cross-sectional area in water (in direction of travel)  |  (1)\nThere is a greater resistance/drag/friction (on the boat).  |  (1)\n(ignore references to greater risk of flooding)",
+    "why": "题干补上题号 14 和题末总分行,物理量改用公式排版;评分细则 14(b)(ii) 原页印作“There a greater resistance”,漏了 is,按语法改为“There is a greater resistance”。"
+   }
+  },
+  "WPH_s23_14_q07": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1466,
+    "output": 701,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s23_14_q07",
+    "question": "7  A particle has mass $6.5\\,\\text{MeV}/\\text{c}^2$.\n\nWhich of the following gives the mass, in kg, of the particle?\n\nA $\\dfrac{6.5 \\times 1.6 \\times 10^{-19}}{(3 \\times 10^{8})^{2}}$\n\nB $\\dfrac{6.5 \\times 1.6 \\times 10^{-13}}{(3 \\times 10^{8})^{2}}$\n\nC $\\dfrac{6.5 \\times (3 \\times 10^{8})^{2}}{1.6 \\times 10^{-19}}$\n\nD $\\dfrac{6.5 \\times (3 \\times 10^{8})^{2}}{1.6 \\times 10^{-13}}$\n\n(Total for Question 7 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题号 7 和题末的总分行,其余内容与原图一致;选择题评分细则按规定写 null。"
+   }
+  },
+  "WPH_s19_11_q12": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4228,
+    "output": 1376,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s19_11_q12",
+    "question": "12 Machines make work easier by changing the size or direction of a force. A student designed a simple machine to lift a box of mass 50 kg. The student claimed the efficiency of the machine was greater than 90%.\n\nThe machine used a slope of height 2.0 m and length 15 m to move the box. The box was connected to an 8.0 kg mass by a rope over a pulley as shown. As the 8.0 kg mass fell, the box moved up the slope at a steady speed.\n\n<img src=\"imgWPH/fig/WPH_s19_11_q12_01.jpg\" alt=\"Image\" width=\"74%\" />\n\nDetermine whether the maximum efficiency of the machine was greater than 90%.\n\n[4]\n\n(Total for Question 12 = 4 marks)",
+    "scheme": "12  Either\n• Use of $\\sin\\theta = \\frac{2.0}{15}$ Or use of $\\theta = 7.7°$  |  (1)\n• Use of Work done $= F\\Delta s$ Or use of $E_{\\text{grav}} = mg\\Delta h$  |  (1)\n• Use of efficiency $= \\frac{\\text{useful energy output}}{\\text{total energy input}}$ $(\\times 100\\%)$  |  (1)\n• Efficiency = 83 or 84 % so less than 90 %  |  (1)\n(MP4 dependent on scoring all points MP1 & 2 & 3)\nExample of calculation\n$\\sin^{-1}\\left(\\frac{2.0}{15}\\right) = 7.7°$\n$W_{50} = 50\\ \\text{kg} \\times 9.81\\ \\text{N kg}^{-1} \\times 2.0\\ \\text{m} \\times \\frac{2.0}{15} = 130.8\\ \\text{J}$\n$W_{8} = 8.0\\ \\text{kg} \\times 9.81\\ \\text{N kg}^{-1} \\times 2.0\\ \\text{m} = 157.0\\ \\text{J}$\n$\\text{Efficiency} = \\frac{130.8\\ \\text{J}}{157.0\\ \\text{J}} \\times 100\\% = 83\\%$",
+    "why": "题干补上题号和题末总分;评分细则修复被拆散的分式与下标,每个评分点各记 (1),删去因版面错位多出的 (1)。"
+   }
+  },
+  "WPH_s19_13_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4814,
+    "output": 901,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s19_13_q02",
+    "question": "2 A student investigated the extension of a spring to determine its stiffness.\n\nThe student suspended the spring from a fixed support and added masses to the lower end of the spring as shown.\n\n<img src=\"imgWPH/fig/WPH_s19_13_q02_01.jpg\" alt=\"Image\" width=\"40%\" />\n\nThe student used a metre rule to make measurements of the spring as the mass was increased.\n\nThe student plotted a graph of applied force $F$ against the extension of the spring $x$.\n\n<img src=\"imgWPH/fig/WPH_s19_13_q02_02.jpg\" alt=\"Image\" width=\"33%\" />\n\n(a) Describe what the student should do to obtain the data to plot the force-extension graph. [4]\n\n(b) Explain how you would use the graph to determine the stiffness of the spring. [2]\n\n(Total for Question 2 = 6 marks)",
+    "scheme": "2(a)  • Reference to Force = $mg$\nOr reference to use of a Newtonmeter to measure weight  |  (1)\n• Measure initial length of spring and length with load, and subtract to give extension\nOr align zero on ruler to bottom end of spring and read opposite bottom when loaded to measure extension\nOr read scale opposite bottom of spring initially and again with load, and subtract to get extension  |  (1)\n• Use of a set square to ensure the ruler is vertical\nOr use of a set square to reduce parallax error when measuring length/extension\nOr use of a pointer attached to the lower end of spring to reduce parallax error when measuring length/extension\nOr ensure ruler and spring are at eye-level to reduce parallax  |  (1)\n• Uses a range of masses/forces to obtain multiple pairs of values  |  (1)\n2(b)  • $k$ = gradient\nOr $k = \\Delta F/\\Delta x$  |  (1)\n• Gradient should be calculated using values from linear section of the graph  |  (1)",
+    "why": "题干补上题号 2 和题末总分行,F、x 写成公式;评分细则修正 (a) 第四点与 (b) 第二点错位的分值行。"
+   }
+  },
+  "WPH_s23_14_q10": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1632,
+    "output": 1039,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s23_14_q10",
+    "question": "10 The diagram shows a current-carrying wire between two magnetic poles.\n\n<img src=\"imgWPH/fig/WPH_s23_14_q10_01.jpg\" alt=\"Image\" width=\"50%\" />\n\nThe magnetic flux density between the poles is 0.85 T.\n\nWhich of the following gives the force on the wire in newtons?\n\nA $0.85 \\times 0.17 \\times 0.052$ into the page\n\nB $0.85 \\times 0.17 \\times 0.052 \\times \\sin 35^{\\circ}$ into the page\n\nC $0.85 \\times 0.17 \\times 0.052$ out of the page\n\nD $0.85 \\times 0.17 \\times 0.052 \\times \\sin 35^{\\circ}$ out of the page\n\n(Total for Question 10 = 1 mark)",
+    "scheme": null,
+    "why": "原卷四个选项印作 0.085,与题干给出的磁通密度 0.85 T 矛盾,按 F = BIl 改为 0.85(答案仍为 A);另补上题号和题末总分行。"
+   }
+  },
+  "WPH_j26_11_q19": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7759,
+    "output": 2728,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j26_11_q19",
+    "question": "19 A toaster is a device used to heat a slice of bread.\n\nA platform in the toaster is supported by four springs. A slice of bread is placed in the toaster and a person pushes the platform downwards, stretching the springs. A hook then holds the platform in place, as shown.\n\nEmpty toaster\n\nSlice of bread in toaster\n\nPlatform held by hook\n\n<img src=\"imgWPH/fig/WPH_j26_11_q19_01.jpg\" alt=\"Image\" width=\"89%\" />\n\n(a) Explain how the elastic strain energy stored by the springs compares with the work done by the person to push the platform downwards. [3]\n\n(b) The platform is supported by one spring at each corner. The 4 springs are identical.\n\nA person places a slice of bread of weight 0.52 N in the toaster. The weight of the bread causes the platform to move 2.1 cm downwards.\n\n(i) Show that the stiffness of each spring is about $6\\,\\mathrm{N\\,m^{-1}}$. [3]\n\n(ii) The hook exerts a downwards force of 1.2 N on the platform.\n\nThe toaster heats the slice of bread and then releases the hook. The springs return to their unstretched length and the bread is launched upwards.\n\nThe mass of the platform is negligible.\n\nDetermine the speed of the bread at the instant the springs return to their unstretched length. [6]\n\nSpeed = ………\n\n(Total for Question 19 = 12 marks)",
+    "scheme": "19(a)  There is some energy stored in the spring when the bread is in the toaster\nOr Some work is done by gravity  |  (1)\nTotal work done (to stretch the spring) is work done by gravity plus work done by force of the person  |  (1)\nSo the (total elastic strain) energy stored is greater than the work done (by the person)  |  (1)\n(dependent on MP1 or MP2)\n19(b)(i)  Determines the force on each spring  |  (1)\nUse of $\\Delta F = k\\Delta x$  |  (1)\n$k = 6.2\\ (\\mathrm{N\\,m^{-1}})$ (to at least 2 significant figures)  |  (1)\nExample of calculation\nForce on each spring $= \\dfrac{0.52\\,\\mathrm{N}}{4} = 0.13\\,\\mathrm{N}$\n$k = \\dfrac{0.13\\,\\mathrm{N}}{0.021\\,\\mathrm{m}} = 6.19\\,\\mathrm{N\\,m^{-1}}$\n19(b)(ii)  Use of $\\Delta F = k\\Delta x$  |  (1)\nUse of $\\Delta E_{\\mathrm{el}} = \\frac{1}{2}F\\Delta x$  |  (1)\nUse of $\\Delta E_{\\mathrm{grav}} = mg\\Delta h$ with $mg = 0.52\\,\\mathrm{N}$  |  (1)\nApplies conservation of energy  |  (1)\nUse of $E_{\\mathrm{k}} = \\frac{1}{2}mv^2$ and use of $W = mg$  |  (1)\n$v = 0.95\\,\\mathrm{m\\,s^{-1}}$ (ecf from (b)(i)) (show that value gives $v = 0.96\\,\\mathrm{m\\,s^{-1}}$)  |  (1)\nExample of calculation\n$x = \\dfrac{\\left(\\dfrac{1.2\\,\\mathrm{N} + 0.52\\,\\mathrm{N}}{4}\\right)}{6.19\\,\\mathrm{N\\,m^{-1}}} = 0.0695\\,\\mathrm{m}$\n$E_{\\mathrm{elastic}} = 0.5 \\times (1.2\\,\\mathrm{N} + 0.52\\,\\mathrm{N}) \\times 0.0695\\,\\mathrm{m} = 0.0598\\,\\mathrm{J}$\n$\\Delta E_{\\mathrm{grav}} = 0.52\\,\\mathrm{N} \\times 0.0695\\,\\mathrm{m} = 0.0361\\,\\mathrm{J}$\n$\\Delta E_{\\mathrm{k}} = 0.0598\\,\\mathrm{J} - 0.0361\\,\\mathrm{J} = 0.0237\\,\\mathrm{J}$\n$m = \\dfrac{0.52\\,\\mathrm{N}}{9.81\\,\\mathrm{N\\,kg^{-1}}} = 0.0530\\,\\mathrm{kg}$\n$v = \\sqrt{\\dfrac{2 \\times 0.0237\\,\\mathrm{J}}{0.0530\\,\\mathrm{kg}}} = 0.946\\,\\mathrm{m\\,s^{-1}}$",
+    "why": "题干补上题号、答题行“Speed = ………”和题末总分;评分细则按原页重排,修复打散的分式、根号和下标,并把各评分点与示例计算分开。"
+   }
+  },
+  "WPH_o19_11_q08": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1933,
+    "output": 804,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o19_11_q08",
+    "question": "8  An electric pump lifts water from a well through a height of $10\\,\\text{m}$ at a rate of $4\\,\\text{kg}\\,\\text{s}^{-1}$. The water leaves the pump with a velocity of $5\\,\\text{m}\\,\\text{s}^{-1}$ as shown.\n\n<img src=\"imgWPH/fig/WPH_o19_11_q08_01.jpg\" alt=\"Image\" width=\"36%\" />\n\nWhich of the following expressions could be used to determine the minimum power output of the pump in watts?\n\nA $\\frac{1}{2}(4 \\times 5^{2})$\n\nB $(4 \\times 9.81 \\times 10)$\n\nC $(4 \\times 9.81 \\times 10) + \\frac{1}{2}(4 \\times 5^{2})$\n\nD $(4 \\times 9.81 \\times 10) - \\frac{1}{2}(4 \\times 5^{2})$\n\n(Total for Question 8 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上题号 8 和题末的总分行；选择题评分细则按规定写 null。"
+   }
+  },
+  "WPH_j26_11a_q15": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5548,
+    "output": 1812,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j26_11a_q15",
+    "question": "*15 A Galilean thermometer consists of a closed glass cylinder containing a liquid. In the liquid there are several identical sealed glass bulbs, as shown. Attached to each bulb is a metal disc labelled with a temperature. Each disc has a different mass.\n\n<img src=\"imgWPH/fig/WPH_j26_11a_q15_01.jpg\" alt=\"Image\" width=\"44%\" />\n\nAs the temperature increases, the density of the liquid decreases. This can cause the bulbs to move within the liquid.\n\nExplain why a particular bulb will float until the temperature of the liquid exceeds a certain value. [6]\n\n(Total for Question 15 = 6 marks)",
+    "scheme": "15  This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning. Marks are awarded for indicative content and for how the answer is structured and shows lines of reasoning. The following table shows how the marks should be awarded for indicative content.\n\n| IC points | IC mark | Max linkage mark | Max final mark |\n|---|---|---|---|\n| 6 | 4 | 2 | 6 |\n| 5 | 3 | 2 | 5 |\n| 4 | 3 | 1 | 4 |\n| 3 | 2 | 1 | 3 |\n| 2 | 2 | 0 | 2 |\n| 1 | 1 | 0 | 1 |\n| 0 | 0 | 0 | 0 |\n\nThe following table shows how the marks should be awarded for structure and lines of reasoning.\n\n| | Number of marks awarded for structure of answer and sustained line of reasoning |\n|---|---|\n| Answer shows a coherent and logical structure with linkages and fully sustained lines of reasoning demonstrated throughout | 2 |\n| Answer is partially structured with some linkages and lines of reasoning | 1 |\n| Answer has no linkages between points and is unstructured | 0 |\n\nIndicative content\n• IC1 Upthrust equals weight of liquid displaced.\n• IC2 When upthrust $\\geq$ weight of bulb / disc, bulb floats\n• IC3 As temperature increases, upthrust decreases (because density of liquid decreases)\nOr\nAs temperature increases, weight of liquid displaced decreases (because density of liquid decreases)\n• IC4 Until weight of a bulb / disc > upthrust\n• IC5 So there is a resultant force downwards on the bulb\n• IC6 So the bulb accelerates downwards",
+    "why": "题干补回题末总分行;评分细则按原页重排评分表与指示内容(IC1、IC2 顺序复位),删去串入的无关内容“Use of v= u+ aa”。"
+   }
+  },
+  "WPH_j26_13a_q03": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 8748,
+    "output": 2872,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j26_13a_q03",
+    "question": "3 A student used light gates connected to a data logger to investigate the collision between two gliders on a level air track, as shown.\n\n<img src=\"imgWPH/fig/WPH_j26_13a_q03_01.jpg\" alt=\"Image\" width=\"79%\" />\n\nGlider B was initially stationary.\n\nGlider A moved through the first light gate and then collided with glider B.\n\nThe two gliders joined together, then moved through the second light gate.\n\n(a) The diagram below shows the actual size of the card that was fixed to glider A.\n\n<img src=\"imgWPH/fig/WPH_j26_13a_q03_02.jpg\" alt=\"Image\" width=\"34%\" />\n\n(i) Determine an accurate value for the length of the card. [2]\n\n(ii) Calculate the percentage uncertainty in your value. [2]\n\n(b) The student repeated the collision using a card of length 10.5 cm.\n\nThe results are shown in the table.\n\n| | Mass / kg | Time / ms | Velocity / $\\text{m s}^{-1}$ | Momentum / $\\text{kg m s}^{-1}$ |\n|---|---|---|---|---|\n| Glider A moving through first light gate | 0.147 | 108 | 0.972 | 0.143 |\n| Gliders A and B moving through second light gate | 0.274 | 205 | | |\n\n(i) Calculate the values missing from the table. [4]\n\n(ii) Determine whether the student’s values show that momentum was conserved in this collision. [2]\n\n(c) In the experiment, the student applied a small force with her hand to start glider A moving.\n\nThe student repeated the experiment and calculated the mean values of the time taken to pass through each light gate.\n\nDiscuss how this affected the uncertainty in the calculated values of momentum. [3]\n\n(d) Another student used a stopwatch to measure the time taken for the gliders to travel a known distance.\n\nExplain the advantage of using light gates and a data logger, instead of using a stopwatch. [2]\n\n(Total for Question 3 = 15 marks)",
+    "scheme": "3(a)(i)  Mark 3(a)(i) and (ii) holistically to ensure approach used in 3(a)(i) matches the approach used in 3(a)(ii)\nMeasures length of top and bottom edges, and calculates mean (Accept inclusion of additional measurements taken horizontally)  |  (1)\nLength of card = 0.065 m  |  (1)\nIf neither mark point has been awarded, allow 1 mark for a single length measurement (e.g. top edge, bottom edge, across the middle)\nExample of calculation\nLength of top edge = 6.6 cm\nLength of bottom edge = 6.4 cm\nMean length = (6.6 cm + 6.4 cm)/2 = 6.5 cm\n\n3(a)(ii)  EITHER\nUse of half the range of values if multiple length values measured\nOr use of max distance from the mean if multiple length values measured  |  (1)\n% uncertainty = 1.5% (accept 2%)  |  (1)\nOR\nUse of half ruler resolution if a single length value is measured/shown in 3(a)(i)  |  (1)\n% uncertainty = 0.8%  |  (1)\nAllow e.c.f. from 3(a)(i) for both approaches.\nAccept uncertainty = resolution for MP1, giving an answer of 1.5% or 1.6% for MP2 for this approach (the OR approach).\nExample of calculation (EITHER)\nHalf range = 0.1 cm\n% uncertainty = (0.1 cm / 6.5 cm) × 100%\n% uncertainty = 1.5%\nExample of calculation (OR)\nHalf resolution = 0.05 cm\n% uncertainty = (0.05 cm / 6.4 cm) × 100%\n% uncertainty = 0.78%\n\n3(b)(i)  Use of $v = s/t$  |  (1)\n$v$ = 0.512 (m s⁻¹) to 3 s.f.  |  (1)\nUse of $p = mv$  |  (1)\n$p$ = 0.140 (kg m s⁻¹) to 3 s.f.  |  (1)\nExample of calculation\n$v = s/t = 0.105\\ \\text{m} / 0.205\\ \\text{s} = 0.512\\ \\text{m s}^{-1}$\n$p = mv = 0.274\\ \\text{kg} \\times 0.512\\ \\text{m s}^{-1} = 0.140\\ \\text{kg m s}^{-1}$\n\n3(b)(ii)  Calculates percentage difference between the total momentum before and after  |  (1)\nThe (percentage) difference is small so momentum is conserved\nOr a conclusion consistent with a comparison of student’s values  |  (1)\nExample of calculation\n$\\text{Percentage difference} = \\dfrac{0.143\\ \\text{kg m s}^{-1} - 0.140\\ \\text{kg m s}^{-1}}{0.143\\ \\text{kg m s}^{-1}} \\times 100\\%$\nPercentage difference = 2.1%\n\n3(c)  Different force could be applied each time\nOr the force could be applied for a different time  |  (1)\nThe time/velocity/momentum/acceleration for the moving glider is likely to be different for each repeat  |  (1)\nIncreasing uncertainty (in momentum)  |  (1)\nMP3 dependent on MP1 or MP2 being awarded\n\n3(d)  Light gates and data logger eliminate (human) reaction time\nOr using the stopwatch would include a (human) reaction time  |  (1)\nWhich would reduce the effect of $\\underline{\\text{random}}$ error (in the time)\nOr reducing the uncertainty (in time)  |  (1)",
+    "why": "题干补回题号与题末总分并规范单位写法;评分细则重排错位的两栏内容、修正公式 v=s/t 与 p=mv、删去重复表头,并将原页 3(c) 的笔误“be the different”改为“be different”。"
+   }
+  },
+  "WPH_j22_11_q14": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 4513,
+    "output": 1378,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j22_11_q14",
+    "question": "$^{*}14$ A student of weight 600 N is standing on weighing scales in a lift. The scales are calibrated to give readings in newtons.\n\n<img src=\"imgWPH/fig/WPH_j22_11_q14_01.jpg\" alt=\"Image\" width=\"37%\" />\n\nThe lift moves upwards at constant velocity, then decelerates to rest. As the lift moves, the student looks at the readings on the scales.\n\nExplain the readings on the scales. [6]\n\n(Total for Question 14 = 6 marks)",
+    "scheme": "14  This question assesses a student’s ability to show a coherent and logically structured answer with linkages and fully-sustained reasoning.\nMarks are awarded for indicative content and for how the answer is structured and shows lines of reasoning.\nThe following table shows how the marks should be awarded for indicative content and lines of reasoning.\n\n| IC points | IC mark | Max linkage mark available | Max final mark |\n|---|---|---|---|\n| 6 or more | 4 | 2 | 6 |\n| 5 | 3 | 2 | 5 |\n| 4 | 3 | 1 | 4 |\n| 3 | 2 | 1 | 3 |\n| 2 | 2 | 0 | 2 |\n| 1 | 1 | 0 | 1 |\n| 0 | 0 | 0 | 0 |\n\n| | Marks |\n|---|---|\n| Answer shows a coherent and logical structure with linkages and fully sustained lines of reasoning demonstrated throughout. | 2 |\n| Answer is partially structured with some linkages and lines of reasoning | 1 |\n| Answer has no linkages between points and is unstructured | 0 |\n\nIndicative content:\n• IC1 The force of the lift/scales on the student is the reading on the scales\nOr\nThe reaction/contact force is the reading on the scales\n• IC2 At constant speed, the resultant force on the student is zero\nOr\nWeight/$W$ = Reaction/$R$\n• IC3 At constant speed the reading on the scales would be 600 N.\nOr\nAt rest the reading on the scales would be 600 N\n• IC4 As lift decelerates reaction is less than weight\n• IC5 As the lift decelerates there is a resultant downward force (on the student).\n• IC6 As the lift decelerates the reading on the scales will be less than 600 N (because the upward force on the student is less than his weight)",
+    "why": "题干补上题末总分行；评分细则加题号，两张评分表改为 Markdown 表格，指示内容按要点格式排列。"
+   }
+  },
+  "WPH_o23_11_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1060,
+    "output": 715,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o23_11_q01",
+    "question": "1 A quantity is either a scalar or a vector.\n\nWhich row of the table is correct?\n\n<img src=\"imgWPH/fig/WPH_o23_11_q01_01.jpg\" alt=\"Image\" width=\"7%\" />\n\n| | Scalar | Vector |\n|---|---|---|\n| A | energy | momentum |\n| B | displacement | acceleration |\n| C | time | mass |\n| D | velocity | force |\n\n(Total for Question 1 = 1 mark)",
+    "scheme": null,
+    "why": "补上题号、表格各行的选项字母 A–D 和题末总分行,插图标签原样保留;选择题的 scheme 按要求写 null。"
+   }
+  },
+  "WPH_s22_11_q17": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 5904,
+    "output": 2184,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s22_11_q17",
+    "question": "17 The diagram shows two bumper cars, P and Q, at an amusement park.\n\n<img src=\"imgWPH/fig/WPH_s22_11_q17_01.jpg\" alt=\"Image\" width=\"51%\" />\n\nQ was stationary. P was moving at a speed of $2.10\\,\\text{m s}^{-1}$ towards Q.\n\nP collided with Q. After the collision, P and Q moved off in the same direction. P moved with a speed of $1.15\\,\\text{m s}^{-1}$. Q moved with a speed of $1.57\\,\\text{m s}^{-1}$.\n\n(a) (i) Show that the total mass of Q was about $150\\,\\text{kg}$.\n\ntotal mass of P = $250\\,\\text{kg}$ [3]\n\n(ii) State one assumption you made in your calculation in (a)(i). [1]\n\n(iii) The collision lasted a total time of $1.35\\,\\text{s}$.\n\nCalculate the average horizontal force on Q during the collision. [3]\n\nAverage horizontal force = ………\n\n(b) Explain why P decelerates during the collision. Your answer should make reference to Newton’s laws of motion. [3]\n\n(Total for Question 17 = 10 marks)",
+    "scheme": "17(a)(i)  Use of $p = mv$  |  (1)\nUse of conservation of momentum  |  (1)\n$m = 151$ (kg)  |  (1)\nUse of $F = \\Delta p / \\Delta t$ scores MP1 and MP2\nExample of calculation\n$p = 250\\,\\text{kg} \\times 2.10\\,\\text{m s}^{-1} = 250\\,\\text{kg} \\times 1.15\\,\\text{m s}^{-1} + m \\times 1.57\\,\\text{m s}^{-1} = 525.0\\,\\text{kg m s}^{-1}$\n$m = (525.0 - 287.5)\\,\\text{kg m s}^{-1} \\div 1.57\\,\\text{m s}^{-1}$\n$= 237.5\\,\\text{kg m s}^{-1} \\div 1.57\\,\\text{m s}^{-1} = 151.3\\,\\text{kg}$\n17(a)(ii)  No external horizontal forces acted on either car during the collision.  |  (1)\n17(a)(iii)  Use of $a = \\Delta v / \\Delta t$  |  (1)\nUse of $\\Sigma F = ma$  |  (1)\n$\\Sigma F = 1.76 \\times 10^{2}\\,\\text{N}$ (ecf from (a)(i))  |  (1)\nExample of calculation\naverage acceleration $= 1.57\\,\\text{m s}^{-1} \\div 1.35\\,\\text{s} = 1.16\\,\\text{m s}^{-2}$\n$\\Sigma F = 151.3\\,\\text{kg} \\times 1.16\\,\\text{m s}^{-2} = 1.76 \\times 10^{2}\\,\\text{N}$\n17(b)  P exerts a force on Q so Q exerts a force on P  |  (1)\nDue to N3 forces are equal and opposite in direction  |  (1)\nResultant force on P opposite to direction of motion so according to N2, P decelerates  |  (1)",
+    "why": "题干删去插图后混入的多余“Q”,补上题号、总分行和“Average horizontal force = ………”并调整分值位置;评分细则补上小问标签、公式改为 LaTeX,并将原页算式“(525.0 − 287.5 N s) kg m s⁻¹”中多印的单位“N s”删去。"
+   }
+  },
+  "WPH_s26_14a_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 911,
+    "output": 135,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s26_14a_q01",
+    "question": null,
+    "scheme": null,
+    "why": "无"
+   }
+  },
+  "WPH_s23_11_q02": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 1599,
+    "output": 608,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s23_11_q02",
+    "question": "2  The wind exerts a force of 225 N on a windsurfer. The windsurfer moves a distance of 450 m at an angle of $40^{\\circ}$ to the wind, as shown.\n\n<img src=\"imgWPH/fig/WPH_s23_11_q02_01.jpg\" alt=\"Image\" width=\"47%\" />\n\nWhich of the following expressions gives the work done, in joules, on the windsurfer?\n\nA  $225 \\times 450$\n\nB  $225 \\times 450 \\times \\cos 40^{\\circ}$\n\nC  $225 \\times 450 \\times \\sin 40^{\\circ}$\n\nD  $225 \\times 450 \\times \\tan 40^{\\circ}$\n\n(Total for Question 2 = 1 mark)",
+    "scheme": null,
+    "why": "题干补上了题号 2 和题末的 (Total for Question 2 = 1 mark),插图标签原样保留;选择题评分细则按规定写 null。"
+   }
+  },
+  "WPH_s23_11_q17": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 7253,
+    "output": 1865,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_s23_11_q17",
+    "question": "17 The photograph shows a floating object called a buoy. A long chain attaches the buoy to a very large mass at the bottom of the sea so that the buoy remains stationary.\n\n<img src=\"imgWPH/fig/WPH_s23_11_q17_01.jpg\" alt=\"Image\" width=\"44%\" />\n\n(Source: © EThamPhoto/Alamy Stock Photo)\n\nWater flowing past the buoy causes a horizontal force of 260 N on the buoy.\nThe chain exerts a force $F$ on the buoy at an angle of $33^{\\circ}$ to the vertical as shown.\n\n<img src=\"imgWPH/fig/WPH_s23_11_q17_02.jpg\" alt=\"Image\" width=\"57%\" />\n\n(a) (i) Show that $F$ is about 500 N. [2]\n\n(ii) The buoy floats due to the upthrust from the water.\nThe weight of water displaced by the buoy is 2.9 kN.\n\nDetermine the weight of the buoy. [3]\n\nWeight of buoy = ………\n\n(b) The speed of the water flowing past the buoy increases, so the horizontal force increases. Assume that the weight of water displaced by the buoy does not change.\n\n<img src=\"imgWPH/fig/WPH_s23_11_q17_03.jpg\" alt=\"Image\" width=\"56%\" />\n\nExplain how $F$ and $\\theta$ change when the horizontal force increases. [3]\n\n(Total for Question 17 = 8 marks)",
+    "scheme": "17(a)(i)  Equates horizontal component with force from current  |  (1)\n$F = 480$ (N)  |  (1)\nExample calculation\n$F \\sin 33^{\\circ} = 260\\ \\text{N}$\n$F = 260\\ \\text{N} \\div \\sin 33^{\\circ} = 477\\ \\text{N}$\n\n17(a)(ii)  Resolves vertical component of $F$  |  (1)\nEquates vertical forces  |  (1)\nWeight of buoy = 2500 N (ecf from (a)(i))  |  (1)\nExample calculation\n$477\\ \\text{N} \\cos 33^{\\circ} = 400\\ \\text{N}$\n$400\\ \\text{N} + \\text{Weight of buoy} = 2.9 \\times 10^{3}\\ \\text{N}$\n$\\text{Weight of buoy} = 2900\\ \\text{N} - 400\\ \\text{N} = 2500\\ \\text{N}$\n\n17(b)  EITHER\nHorizontal component of $F$ increases (to maintain equilibrium)\nand\nVertical component of $F$ remains the same (because vertical forces do not change, upthrust and weight are constant)  |  (1)\n$F^{2} = F_{\\text{h}}^{2} + F_{\\text{v}}^{2}$ so $F$ increases [dependent on MP1]  |  (1)\n$\\tan \\theta = F_{\\text{h}}/F_{\\text{v}}$ so $\\theta$ increases [dependent on MP1]  |  (1)\nOR\nHorizontal component of $F$ increases (to maintain equilibrium)\nand\nVertical component of $F$ remains the same (because vertical forces do not change, upthrust and weight are constant)  |  (1)\n$F^{2} = F_{\\text{h}}^{2} + F_{\\text{v}}^{2}$ so $F$ increases [dependent on MP1]\nOr\n$\\tan \\theta = F_{\\text{h}}/F_{\\text{v}}$ so $\\theta$ increases [dependent on MP1]  |  (1)\n$F \\cos \\theta$ is constant so increase in either $F$ or $\\theta$ implies an increase in the other [dependent on MP2]  |  (1)",
+    "why": "题干补上题号、“Weight of buoy = ………”答题行和题末总分,删去重复的“(3)”,公式改用 LaTeX;评分细则补上各小问标签并整理公式排版。"
+   }
+  },
+  "WPH_o24_11_q11": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 3958,
+    "output": 1062,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o24_11_q11",
+    "question": "11 Two forces act on an object. The forces are perpendicular, as shown.\n\n<img src=\"imgWPH/fig/WPH_o24_11_q11_01.jpg\" alt=\"Image\" width=\"21%\" />\n\nNot to scale\n\nDetermine the magnitude of the resultant force using a scaled vector diagram. [2]\n\n<img src=\"imgWPH/fig/WPH_o24_11_q11_02.jpg\" alt=\"Image\" width=\"53%\" />\n\nMagnitude of resultant force = ……… N\n\n(Total for Question 11 = 2 marks)",
+    "scheme": "11  Correct vector triangle with arrows in correct directions.  |  (1)\nResultant force = 2600 (N)\n(allow an answer between 2550 and 2650 N)  |  (1)\nExample\nDiagram: right-angled vector triangle. A horizontal side labelled 1200 N has its arrow pointing to the right; from its right-hand end, a vertical side labelled 2300 N has its arrow pointing downwards; the hypotenuse, labelled Resultant force, runs from the start of the 1200 N vector to the end of the 2300 N vector, with its arrow pointing down and to the right.",
+    "why": "题干补上题号、答题行“Magnitude of resultant force = ……… N”和题末总分,并将 [2] 移到设问句末;评分细则把示例矢量三角形图写成文字。"
+   }
+  },
+  "WPH_o25_11a_q11": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6656,
+    "output": 1397,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o25_11a_q11",
+    "question": "11 A uniform plank of length 4.0 m is pivoted 0.90 m from one end.\nThe weight of the plank is 250 N.\nA person of weight 950 N stands at one end of the plank.\nA person of weight 650 N stands a distance $x$ from the pivot so that the plank is in equilibrium, as shown.\n\n<img src=\"imgWPH/fig/WPH_o25_11a_q11_01.jpg\" alt=\"Image\" width=\"46%\" />\n\n(a) Add to the diagram in the answer book to show the forces acting on the plank. [2]\n\n(b) Calculate the distance $x$. [3]\n\n(Total for Question 11 = 5 marks)",
+    "scheme": "11(a)  Three downward arrows to show the forces of the people and the weight of the plank  |  (1)\nUpward arrow to show reaction force at the pivot  |  (1)\nExample diagram\nDownward arrow at the position of the person at the end of the plank; upward arrow at the pivot; downward arrow at the position of the person a distance $x$ from the pivot; downward arrow at the centre of the plank (to the right of the second person).\n11(b)  Use of moment $= Fx$  |  (1)\nApplication of principle of moments  |  (1)\n$x = 0.89\\ \\mathrm{m}$  |  (1)\nExample calculation\n$950\\ \\mathrm{N} \\times 0.90\\ \\mathrm{m} = \\left(\\dfrac{4.0\\ \\mathrm{m}}{2} - 0.90\\ \\mathrm{m}\\right) \\times 250\\ \\mathrm{N} + x \\times 650\\ \\mathrm{N}$\n$x = \\dfrac{(950\\ \\mathrm{N} \\times 0.90\\ \\mathrm{m}) - (1.10\\ \\mathrm{m} \\times 250\\ \\mathrm{N})}{650\\ \\mathrm{N}}$\n$x = \\dfrac{855\\ \\mathrm{N\\,m} - 275\\ \\mathrm{N\\,m}}{650\\ \\mathrm{N}} = 0.89\\ \\mathrm{m}$",
+    "why": "题干补上题号，把 (b) 的分值 [3] 移回小问末尾并恢复总分行；评分细则按原页重排打散的评分点与算式、用文字说明示例图，并将原页算式中漏写单位的“× 250”补为“× 250 N”（重量单位为 N）。"
+   }
+  },
+  "WPH_j26_14a_q19": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 9340,
+    "output": 2471,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_j26_14a_q19",
+    "question": "19 A digital coulombmeter measures electric charge, as shown in the photograph below.\n\n<img src=\"imgWPH/fig/WPH_j26_14a_q19_01.jpg\" alt=\"Image\" width=\"28%\" />\n\nThe charge the coulombmeter is measuring is stored on a capacitor. A voltmeter inside the coulombmeter measures the potential difference across the capacitor. This value is converted so that the display shows the charge in nanocoulombs.\n\n(a) State why the voltmeter must have a very high resistance. [1]\n\n(b) A coulombmeter is charged. A resistor with resistance $4.6\\,\\text{M}\\Omega$ is placed across the terminals and the capacitor discharges through the resistor. The charge shown on the display is recorded and a graph of charge against time is produced.\n\n<img src=\"imgWPH/fig/WPH_j26_14a_q19_02.jpg\" alt=\"Image\" width=\"53%\" />\n\n(i) Show that, using data from the graph, the capacitance of the capacitor in the coulombmeter is about $9.7 \\times 10^{-7}\\,\\text{F}$. [3]\n\n(ii) Calculate the energy initially stored by the capacitor. [2]\n\n(c) The notes with the coulombmeter state:\n\nThe coulombmeter has a much higher capacitance than the charged objects it is being used with, so effectively all of the charge is transferred to the meter.\n\nExplain why the charge will be transferred to the capacitor with a much higher capacitance. [2]\n\n(d) The data for the graph was obtained by using a video camera to record the coulombmeter display and replaying this frame by frame.\n\nState an advantage of using this method. [1]\n\n(Total for Question 19 = 9 marks)",
+    "scheme": "19(a)  So there would not be a current through the voltmeter\nOr\nSo the capacitor doesn’t discharge  |  (1)\n19(b)(i)  Either\nDetermine time for charge to fall to $1/e$ (37%)  |  (1)\nUse of time for charge to fall $t = RC$,  |  (1)\n$C = 9.78 \\times 10^{-7}$ (F)  |  (1)\nOr\nTake two sets of coordinates from the graph  |  (1)\nUse of $Q = Q_0 e^{-t/RC}$  |  (1)\n$C = 9.66 \\times 10^{-7}$ (F)  |  (1)\nOr\nDetermine time constant, from intercept of tangent at start with x axis\nUse of $t = RC$,\n$C = 9.66 \\times 10^{-7}$ (F)\nExample of calculation\n$55\\,\\text{nC}/e = 20.2\\,\\text{nC}$\ntime at which $Q$ is $20.2\\,\\text{nC} = 4.5\\,\\text{s}$\n$4.5\\,\\text{s} = 4.6 \\times 10^{6}\\,\\Omega \\times C$\n$C = 9.78 \\times 10^{-7}\\,\\text{F}$\n19(b)(ii)  Use of $W = \\frac{1}{2} Q^2/C$  |  (1)\n$W = 1.6 \\times 10^{-9}$ J [ecf from (i)]  |  (1)\nExample of calculation\n$W = \\frac{1}{2} (5.5 \\times 10^{-8}\\,\\text{C})^2 / 9.66 \\times 10^{-7}\\,\\text{F}$\n$= 1.56 \\times 10^{-9}\\,\\text{J}$\n19(c)  (charge will flow from higher to lower $V$,) so p.d. will be equal across both  |  (1)\n$Q = CV$, so, for same $V$, if $C$ greater, $Q$ will be greater\n(dependent on MP1)  |  (1)\n19(d)  To obtain sufficient data points\nOr to be able to measure charge and time simultaneously\nOr can take more readings in given time  |  (1)",
+    "why": "题干补上题号 19 和题末总分；评分细则把混入评分点行的示例计算分离出来并修正“Or”错位和公式排版；原页示例计算写“20.2 nC 对应 4.6 s”，但下一行用 4.5 s，且图像读数和 C = 9.78×10⁻⁷ F（4.5 s ÷ 4.6 MΩ）都表明应为 4.5 s，故改正。"
+   }
+  },
+  "WPH_o24_13_q01": {
+   "model": "claude-sonnet-5-6",
+   "usage": {
+    "input": 6625,
+    "output": 2144,
+    "write": 0,
+    "read": 3598
+   },
+   "answer": {
+    "id": "WPH_o24_13_q01",
+    "question": "1 A student used a steel sphere in an experiment to determine the viscosity of a liquid.\n\n(a) The student used vernier calipers to determine the diameter $d$ of the steel sphere.\n\n(i) The student recorded a single measurement of $d$ as 12.7 mm.\n\nDetermine the percentage uncertainty in this measurement. [2]\n\nPercentage uncertainty = ………\n\n(ii) The student repeated the measurements of $d$ at different orientations and calculated the mean.\n\nExplain another technique she should use to determine an accurate value for $d$. [2]\n\n(iii) Describe how the student should determine a value for the density of steel. [3]\n\n(b) The student placed the steel sphere in a transparent tube filled with the liquid.\nShe arranged the transparent tube as shown.\n\n<img src=\"imgWPH/fig/WPH_o24_13_q01_01.jpg\" alt=\"Image\" width=\"92%\" />\n\nThe student used a stopwatch to measure the time for the steel sphere to travel between the rubber bands.\n\nDescribe how she should ensure that the steel sphere is travelling at terminal velocity between the rubber bands.\n\nYou should include any additional apparatus required. [4]\n\n(c) The student determined the viscosity of the liquid as 0.72 Pa s with a percentage uncertainty of 6%.\n\nThe viscosity of castor oil is 0.65 Pa s.\n\nDeduce whether the liquid could be castor oil. [2]\n\n(Total for Question 1 = 13 marks)",
+    "scheme": "1(a)(i)  Uses percentage uncertainty = half resolution / measurement (× 100%)  |  (1)\nPercentage uncertainty = 0.4% Accept 0.39%, 0.394%  |  (1)\nExample of calculation\nPercentage uncertainty = $\\dfrac{0.05\\ \\text{mm}}{12.7\\ \\text{mm}} \\times 100 = 0.394\\%$\n1(a)(ii)  Check (and correct for) zero error  |  (1)\nTo eliminate $\\underline{\\text{systematic error}}$  |  (1)\nMP2 dependent on MP1\n1(a)(iii)  Use a (mass) balance to obtain the mass  |  (1)\nDivide $d$ by two (to obtain the radius) and calculate the volume using $\\dfrac{4}{3}\\pi r^3$  |  (1)\nCalculate density using $\\rho = \\dfrac{m}{V}$  |  (1)\n1(b)  Use a metre rule to measure distance (travelled by the sphere)  |  (1)\nRecord distance Or time for two regions between the rubber bands  |  (1)\nStart and stop the stopwatch when the same point of the steel sphere passes the band\nOr Ensure measurement (of time) is taken in line with the sphere\nOr Use the lap timer on stopwatch\nOr Repeat with the sphere at the same initial position\nOr Record the motion between the rubber bands and view in slow motion  |  (1)\nRelate measurements to terminal velocity, e.g. travels equal distance in equal time, or velocity is equal in each region  |  (1)\n1(c)  EITHER\nLower limit = 0.68 (Pa s)  |  (1)\nCorrect conclusion comparing calculated lower limit to quoted viscosity of castor oil  |  (1)\nExample of calculation\nLower limit = $0.72\\ \\text{Pa s} \\times (1 - 0.06) = 0.68$ (Pa s)\nThe lower limit is greater than 0.65 (Pa s) so the liquid is not castor oil\nOR\nPercentage difference = 11% [Accept 10%]  |  (1)\nCorrect conclusion comparing calculated %D to 6%  |  (1)",
+    "why": "题干补上题号与总分行,去掉误作标题的“##”,答题行改为“Percentage uncertainty = ………”;评分细则修复分式、体积与密度公式及下限算式;1(c) 原页两个 (1) 错位(一个在结论行、一个单独成行),按评分点内容改为分别标在下限值行和结论行。"
+   }
+  }
+ },
+ "failed": {},
+ "problems": {
+  "WPH_j21_11_q17": [
+   "WPH_j21_11_q17 评分细则:小问标签 ['17(a)', '17(b)'],原页为 []"
+  ],
+  "WPH_j22_11_q14": [
+   "WPH_j22_11_q14 评分细则:小问标签 ['14'],原页为 []"
+  ],
+  "WPH_o25_11a_q11": [
+   "WPH_o25_11a_q11 评分细则:小问标签 ['11(a)', '11(b)'],原页为 ['11(b)']"
+  ],
+  "WPH_o25_11a_q18": [
+   "WPH_o25_11a_q18 评分细则:小问标签 ['18(a)', '18(b)'],原页为 ['18(b)']"
+  ],
+  "WPH_o25_13a_q03": [
+   "WPH_o25_13a_q03 评分细则:小问标签 ['3(a)', '3(b)(i)', '3(b)(ii)', '3(c)'],原页为 ['3(a)', '3(c)']"
+  ],
+  "WPH_s19_11_q12": [
+   "WPH_s19_11_q12 评分细则:12 的分值合计 4,原页为 8"
+  ],
+  "WPH_s21_11_q12": [
+   "WPH_s21_11_q12 评分细则:小问标签 ['12(a)', '12(b)'],原页为 []"
+  ],
+  "WPH_s22_11_q17": [
+   "WPH_s22_11_q17 评分细则:小问标签 ['17(a)(i)', '17(a)(ii)', '17(a)(iii)', '17(b)'],原页为 []"
+  ],
+  "WPH_s22_12_q17": [
+   "WPH_s22_12_q17 评分细则:17(c) 的分值合计 8,原页为 7"
+  ],
+  "WPH_s23_11_q17": [
+   "WPH_s23_11_q17 评分细则:小问标签 ['17(a)(i)', '17(a)(ii)', '17(b)'],原页为 []"
+  ],
+  "WPH_s23_11_q18": [
+   "WPH_s23_11_q18 评分细则:小问标签 ['18'],原页为 []"
+  ]
+ },
+ "spent": 1.1542896
+}
