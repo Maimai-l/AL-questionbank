@@ -23,6 +23,7 @@ import argparse
 import base64
 import collections
 import datetime
+import functools
 import json
 import os
 import random
@@ -86,7 +87,7 @@ EXPLAIN_RULES = r"""你要为一道 {exam} 真题逐个小问写详解，供学�
 
 要求：
 
-- 小问按给出的标签逐个写，标签原样照抄，不增不减；标签为 "" 表示整题只有一问。
+- 每个小问写在它对应的键下，每个键都要写完整；标签为 "" 表示整题只有一问。
 - 以评分细则为准，不写与细则矛盾的答案。细则的数值或符号明显印错时按正确的写，并在 `approach` 末尾说明。
 - 写之前自己算一遍，结果与细则一致后再写。
 - 内容要短而具体，不重复题面。
@@ -101,14 +102,20 @@ def _object(**props):
     return {"type": "object", "additionalProperties": False, "required": list(props), "properties": props}
 
 
-EXPLAIN_SCHEMA = _object(parts={"type": "array", "items": _object(
-    label=TEXT, approach=TEXT, points={"type": "array", "items": _object(mark=TEXT, point=TEXT, why=TEXT)},
+PART = _object(
+    approach=TEXT, points={"type": "array", "items": _object(mark=TEXT, point=TEXT, why=TEXT)},
     pitfalls={"type": "array", "items": TEXT}, answer=TEXT,
-    terms={"type": "array", "items": _object(term=TEXT, wording=TEXT, topic=TEXT)})})
+    terms={"type": "array", "items": _object(term=TEXT, wording=TEXT, topic=TEXT)})
+
+
+def explain_schema(n):
+    """One required key per part: with an array of parts, 18 % of the answers ended after the first."""
+    return {**_object(**{f"part{k}": {"$ref": "#/$defs/part"} for k in range(1, n + 1)}), "$defs": {"part": PART}}
 
 
 # ------------------------------------------------------------ questions and codes
 
+@functools.lru_cache(None)
 def codes(syllabus, component, brief=False):
     """{code: description} a paper's questions may be tagged with."""
     spec = json.load(open(paths.SYLLABUS, encoding="utf-8"))[syllabus]["topics"]
@@ -202,9 +209,8 @@ def explain_request(rows, problems, a):
             f"[评分细则]\n{plain(r['ms']) or '(没有评分细则:按题意写得分点,并在 approach 开头注明「无官方评分细则」)'}\n")
     img = paths.resolve(r["image"])
     images = [("题图", img)] if img else []
-    if len(parts) > 1:                     # the array sometimes ended after the first part
-        text += f"\n`parts` 必须有 {len(parts)} 项，依次为 {labels}；写完最后一项再结束。\n"
-    return EXPLAIN_RULES.format(exam=exam_name(r), table=table, mark_rule=rule), images, text, EXPLAIN_SCHEMA
+    text += "\n输出的键与小问的对应：" + "，".join(f'part{k} = "{p["label"]}"' for k, p in enumerate(parts, 1)) + "。\n"
+    return EXPLAIN_RULES.format(exam=exam_name(r), table=table, mark_rule=rule), images, text, explain_schema(len(parts))
 
 
 BUILD = {"tag": tag_request, "explain": explain_request}
@@ -232,6 +238,21 @@ def build(rows, problems, a):
 
 
 # ------------------------------------------------------------ checks
+
+def tidy(x):
+    """Repairs that need no reading: `\\,^` (KaTeX wants a base for the superscript) and half-width
+    punctuation after a Chinese character, outside formulas and code."""
+    if isinstance(x, dict):
+        return {k: v if k in ("label", "topic") else tidy(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [tidy(v) for v in x]
+    x = re.sub(r"\\,\s*\^", r"\\,{}^", x)
+    out = re.split(r"(\$\$[\s\S]+?\$\$|\$[^$]+\$|`[^`]+`)", x)
+    for k in range(0, len(out), 2):
+        out[k] = re.sub("(?<=[\u4e00-\u9fff」”）])([,:;?]) ?", lambda m: "，：；？"[",:;?".index(m[1])], out[k])
+        out[k] = re.sub("([,:;]) ?(?=[\u4e00-\u9fff「“])", lambda m: "，：；"[",:;".index(m[1])], out[k])
+    return "".join(out)
+
 
 def flatten(ex):
     """Every text of an explanation that is typeset."""
@@ -359,7 +380,7 @@ def submit(a):
         print(f"已提交 {b.id}:{n} 题")
 
 
-def collect(st, entry, api):
+def collect(st, entry, api, rows):
     for res in api.messages.batches.results(entry["id"]):
         ids = entry["groups"][res.custom_id]
         kind = res.result.type
@@ -386,7 +407,8 @@ def collect(st, entry, api):
         if st["task"] == "tag":
             got = {x["id"]: {"parts": x["parts"], "why": x["why"]} for x in ans["questions"]}
         else:
-            got = {ids[0]: ans}
+            labels = explain_batches.labels(rows[ids[0]])
+            got = {ids[0]: tidy({"parts": [{"label": lab, **ans[f"part{k}"]} for k, lab in enumerate(labels, 1)]})}
         for q in ids:
             if q in got:
                 st["results"][q] = got[q]
@@ -408,7 +430,7 @@ def fetch(a):
             b = api.messages.batches.retrieve(entry["id"])
             if b.processing_status != "ended":
                 continue
-            collect(st, entry, api)
+            collect(st, entry, api, {r["id"]: r for r in load({q for g in entry["groups"].values() for q in g})})
             entry["done"] = True
             save(a.run, st)
         if all(b["done"] for b in st["batches"]) or time.time() > until:
@@ -456,7 +478,8 @@ def tag_columns(r, ans, names):
 def apply(a):
     st = state(a.run)
     rows = {r["id"]: r for r in load(set(st["results"]))}
-    good = {i: v for i, v in st["results"].items() if i not in check(st["task"], st["results"], rows)}
+    bad = check(st["task"], st["results"], rows)
+    good = {i: v for i, v in st["results"].items() if i not in bad}
     con = db.connect()
     if st["task"] == "explain":
         upd = [(json.dumps({"parts": v["parts"]}, ensure_ascii=False), i) for i, v in good.items()]

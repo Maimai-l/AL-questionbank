@@ -2661,17 +2661,17 @@
 "parts": [
 {
 "label": "a",
-"approach": "考 principle of moments。dragster 静止,处于 equilibrium,所以对任意一点 $\\Sigma$ moments $=0$。分别以 rear axle 和 front axle 为支点,每次消去一个未知力;也可求出一个后用 $R_1+R_2=W$ 求另一个。",
+"approach": "考 principle of moments。dragster 静止，处于 equilibrium，所以对任意一点 $\\Sigma$ moments $=0$。分别以 rear axle 和 front axle 为支点，每次消去一个未知力；也可求出一个后用 $R_1+R_2=W$ 求另一个。",
 "points": [
 {
 "mark": "1",
 "point": "Use of moment $= Fx$",
-"why": "力矩等于力乘以支点到力作用线的垂直距离,如 $1.23\\times10^4 \\times 1.80$。"
+"why": "力矩等于力乘以支点到力作用线的垂直距离，如 $1.23\\times10^4 \\times 1.80$。"
 },
 {
 "mark": "1",
 "point": "Use of $\\Sigma(\\text{moments}) = 0$",
-"why": "车静止且不转动,顺时针力矩之和等于逆时针力矩之和。"
+"why": "车静止且不转动，顺时针力矩之和等于逆时针力矩之和。"
 },
 {
 "mark": "1",
@@ -2680,9 +2680,9 @@
 }
 ],
 "pitfalls": [
-"力臂用错:以 rear axle 为支点求 $R_1$ 时,weight 的力臂是 $1.80$ m,$R_1$ 的力臂是 $6.00$ m,不是 $4.20$ m。",
-"把 $R_1$ 和 $R_2$ 算反:centre of gravity 靠近 rear axle,所以后轮的 $R_2$ 应较大。",
-"题给的 $1.23\\times10^4$ N 已经是 weight,不要再乘 $g$。"
+"力臂用错：以 rear axle 为支点求 $R_1$ 时，weight 的力臂是 $1.80$ m,$R_1$ 的力臂是 $6.00$ m，不是 $4.20$ m。",
+"把 $R_1$ 和 $R_2$ 算反：centre of gravity 靠近 rear axle，所以后轮的 $R_2$ 应较大。",
+"题给的 $1.23\\times10^4$ N 已经是 weight，不要再乘 $g$。"
 ],
 "answer": "Taking moments about the rear axle:\n\n$$R_1 \\times 6.00\\,\\text{m} = 1.23\\times10^{4}\\,\\text{N} \\times 1.80\\,\\text{m}$$\n\n$$R_1 = 3.69\\times10^{3}\\,\\text{N}$$\n\nTaking moments about the front axle:\n\n$$R_2 \\times 6.00\\,\\text{m} = 1.23\\times10^{4}\\,\\text{N} \\times 4.20\\,\\text{m}$$\n\n$$R_2 = 8.61\\times10^{3}\\,\\text{N}$$\n\nCheck: $R_1 + R_2 = 1.23\\times10^{4}\\,\\text{N}$",
 "terms": [
@@ -2700,22 +2700,22 @@
 },
 {
 "label": "b",
-"approach": "考 Newton's second law $\\Sigma F = ma$。题给的是 weight,要用 $m = W/g$ 求质量;加速度写成 $5.50g$,因此 $g$ 可以直接约掉。本题不考虑起步时的阻力,driving force 即为 resultant force。",
+"approach": "考 Newton's second law $\\Sigma F = ma$。题给的是 weight，要用 $m = W/g$ 求质量；加速度写成 $5.50g$，因此 $g$ 可以直接约掉。本题不考虑起步时的阻力，driving force 即为 resultant force。",
 "points": [
 {
 "mark": "1",
 "point": "Use of $\\Sigma F = ma$",
-"why": "由合力与加速度的关系求力,其中 $m = W/g$。"
+"why": "由合力与加速度的关系求力，其中 $m = W/g$。"
 },
 {
 "mark": "1",
 "point": "$\\Sigma F = 6.77\\times10^{4}$ N",
-"why": "结果等于 $5.50$ 倍的 weight,保留 3 位有效数字并带单位。"
+"why": "结果等于 $5.50$ 倍的 weight，保留 3 位有效数字并带单位。"
 }
 ],
 "pitfalls": [
-"把 $1.23\\times10^4$ N 当作质量代入 $F=ma$,得到大了约 $9.81$ 倍的结果。",
-"把 $5.50g$ 当成 $5.50\\ \\text{m s}^{-2}$,漏掉 $g = 9.81\\ \\text{m s}^{-2}$。"
+"把 $1.23\\times10^4$ N 当作质量代入 $F=ma$，得到大了约 $9.81$ 倍的结果。",
+"把 $5.50g$ 当成 $5.50\\ \\text{m s}^{-2}$，漏掉 $g = 9.81\\ \\text{m s}^{-2}$。"
 ],
 "answer": "$$m = \\frac{W}{g} = \\frac{1.23\\times10^{4}\\,\\text{N}}{9.81\\,\\text{m s}^{-2}} = 1.25\\times10^{3}\\,\\text{kg}$$\n\n$$F = ma = \\frac{1.23\\times10^{4}\\,\\text{N}}{g}\\times 5.50g = 6.77\\times10^{4}\\,\\text{N}$$",
 "terms": [
@@ -2728,22 +2728,22 @@
 },
 {
 "label": "c",
-"approach": "考 power 与 work 的关系。关键条件是 power constant,而加速意味着 velocity 增大。先由 $P = W/t$ 和 $\\Delta W = F\\Delta s$ 得出 $P = Fv$,再说明 $F$ 如何变化。",
+"approach": "考 power 与 work 的关系。关键条件是 power constant，而加速意味着 velocity 增大。先由 $P = W/t$ 和 $\\Delta W = F\\Delta s$ 得出 $P = Fv$，再说明 $F$ 如何变化。",
 "points": [
 {
 "mark": "1",
 "point": "Reference to $P = W/t$ Or $\\Delta W = F\\Delta s$ (leading to $P = Fv$)",
-"why": "解释必须有物理依据,把 power 与 force 联系起来。"
+"why": "解释必须有物理依据，把 power 与 force 联系起来。"
 },
 {
 "mark": "1",
 "point": "Force decreases as velocity increases",
-"why": "$P$ 恒定时 $F = P/v$,车加速使 $v$ 增大,所以 $F$ 减小。"
+"why": "$P$ 恒定时 $F = P/v$，车加速使 $v$ 增大，所以 $F$ 减小。"
 }
 ],
 "pitfalls": [
-"只写 force decreases,没有引用 $P = W/t$、$\\Delta W = F\\Delta s$ 或由它们得出的 $P = Fv$。",
-"只说 force 随时间或随加速而减小,没有指出是因为 velocity 增大。",
+"只写 force decreases，没有引用 $P = W/t$、$\\Delta W = F\\Delta s$ 或由它们得出的 $P = Fv$。",
+"只说 force 随时间或随加速而减小，没有指出是因为 velocity 增大。",
 "认为 power 恒定就表示 force 恒定或 acceleration 恒定。"
 ],
 "answer": "$P = \\dfrac{\\Delta W}{t}$ and $\\Delta W = F\\Delta s$, so $P = \\dfrac{F\\Delta s}{t} = Fv$.\n\nSince the power is constant, $F = \\dfrac{P}{v}$. As the car accelerates its velocity increases, so the force from the engine decreases.",
@@ -3142,12 +3142,12 @@
 "parts": [
 {
 "label": "a",
-"approach": "考 CORE PRACTICAL 7 的电路。题干列出 ammeter、voltmeter 和 variable resistor,另需自己补一个 power supply。先把电源、电流表、可变电阻与 nichrome wire 连成一个串联回路,再把电压表并联在导线两端。",
+"approach": "考 CORE PRACTICAL 7 的电路。题干列出 ammeter、voltmeter 和 variable resistor，另需自己补一个 power supply。先把电源、电流表、可变电阻与 nichrome wire 连成一个串联回路，再把电压表并联在导线两端。",
 "points": [
 {
 "mark": "1",
 "point": "Power supply, ammeter, variable resistor and nichrome wire all in series",
-"why": "同一电流流过各元件,电流表才能测出导线电流,可变电阻才能调节该电流。"
+"why": "同一电流流过各元件，电流表才能测出导线电流，可变电阻才能调节该电流。"
 },
 {
 "mark": "1",
@@ -3156,26 +3156,26 @@
 }
 ],
 "pitfalls": [
-"漏画电源 (cell / battery / d.c. supply),因为题干的元件清单里没有提到它。",
-"电压表并联在电源或「导线加可变电阻」两端,而不是只跨在 nichrome wire 两个端点上。",
-"variable resistor 画成 thermistor 符号或接成与导线并联;正确符号是矩形加一条斜向箭头。"
+"漏画电源 (cell / battery / d.c. supply)，因为题干的元件清单里没有提到它。",
+"电压表并联在电源或「导线加可变电阻」两端，而不是只跨在 nichrome wire 两个端点上。",
+"variable resistor 画成 thermistor 符号或接成与导线并联；正确符号是矩形加一条斜向箭头。"
 ],
-"answer": "电路图的关键特征:\n\n- 一个串联回路:power supply (cell/battery) → ammeter (圆圈内写 A) → variable resistor (矩形加斜箭头) → nichrome wire → 回到电源。\n- voltmeter (圆圈内写 V) 并联在 nichrome wire 的两个端点上。",
+"answer": "电路图的关键特征：\n\n- 一个串联回路：power supply (cell/battery) → ammeter (圆圈内写 A) → variable resistor (矩形加斜箭头) → nichrome wire → 回到电源。\n- voltmeter (圆圈内写 V) 并联在 nichrome wire 的两个端点上。",
 "terms": []
 },
 {
 "label": "b(i)",
-"approach": "考 $R=\\rho l/A$ 与 $R=V/I$。图是过原点的直线,联立得 $V=\\left(\\dfrac{\\rho I}{A}\\right)l$,所以 gradient $=\\rho I/A$。先用大三角形求 gradient,再代入 $I=0.200\\,\\text{A}$ 和给出的 $A$。",
+"approach": "考 $R=\\rho l/A$ 与 $R=V/I$。图是过原点的直线，联立得 $V=\\left(\\dfrac{\\rho I}{A}\\right)l$，所以 gradient $=\\rho I/A$。先用大三角形求 gradient，再代入 $I=0.200\\,\\text{A}$ 和给出的 $A$。",
 "points": [
 {
 "mark": "1",
 "point": "Gradient calculated (4.1 to 4.2 V m⁻¹) OR value of p.d. read off for a corresponding length",
-"why": "从图中取得 $V$ 与 $l$ 的关系,读数误差须在半小格以内。"
+"why": "从图中取得 $V$ 与 $l$ 的关系，读数误差须在半小格以内。"
 },
 {
 "mark": "1",
 "point": "Gradient uses more than half of the graph OR p.d. used > 2.0 V OR length used > 0.5 m",
-"why": "取值范围大,读数的百分误差小。"
+"why": "取值范围大，读数的百分误差小。"
 },
 {
 "mark": "1",
@@ -3189,8 +3189,8 @@
 }
 ],
 "pitfalls": [
-"把 gradient 直接当作 resistivity,或当作 resistance,漏掉 $\\times A/I$。",
-"用靠近原点的小三角形(如只取到 $0.20\\,\\text{m}$),失去取值范围那一分。",
+"把 gradient 直接当作 resistivity，或当作 resistance，漏掉 $\\times A/I$。",
+"用靠近原点的小三角形(如只取到 $0.20\\,\\text{m}$)，失去取值范围那一分。",
 "单位写成 $\\Omega\\,\\text{m}^{-1}$ 或 $\\Omega$;resistivity 的单位是 $\\Omega\\,\\text{m}$。"
 ],
 "answer": "$$\\text{gradient}=\\frac{\\Delta V}{\\Delta l}=\\frac{4.15\\,\\text{V}-0}{1.00\\,\\text{m}-0}=4.15\\,\\text{V m}^{-1}$$\n\n由 $R=\\dfrac{V}{I}$ 和 $R=\\dfrac{\\rho l}{A}$:\n\n$$V=\\frac{\\rho I}{A}\\,l \\quad\\Rightarrow\\quad \\rho=\\frac{\\text{gradient}\\times A}{I}$$\n\n$$\\rho=\\frac{4.15\\,\\text{V m}^{-1}\\times5.31\\times10^{-8}\\,\\text{m}^2}{0.200\\,\\text{A}}=1.1\\times10^{-6}\\,\\Omega\\,\\text{m}$$",
@@ -3204,17 +3204,17 @@
 },
 {
 "label": "b(ii)",
-"approach": "考电功率 $P=VI$。电流始终保持 $0.200\\,\\text{A}$,所以只需从图上读出 $l=0.75\\,\\text{m}$ 时的 $V$,再代入公式。也可以用 (i) 的 $\\rho$ 先求 $R$,再用 $P=I^2R$。",
+"approach": "考电功率 $P=VI$。电流始终保持 $0.200\\,\\text{A}$，所以只需从图上读出 $l=0.75\\,\\text{m}$ 时的 $V$，再代入公式。也可以用 (i) 的 $\\rho$ 先求 $R$，再用 $P=I^2R$。",
 "points": [
 {
 "mark": "1",
 "point": "$V = 3.1\\,\\text{V}$ read from graph",
-"why": "对应题目给定的长度 $0.75\\,\\text{m}$;也可用 (i) 的 $\\rho$ 算出 $V$ 或 $R$。"
+"why": "对应题目给定的长度 $0.75\\,\\text{m}$；也可用 (i) 的 $\\rho$ 算出 $V$ 或 $R$。"
 },
 {
 "mark": "1",
 "point": "Use of $P=VI$",
-"why": "由导线的 p.d. 和电流求功率;$R=V/I$ 接 $P=I^2R$ 也可。"
+"why": "由导线的 p.d. 和电流求功率；$R=V/I$ 接 $P=I^2R$ 也可。"
 },
 {
 "mark": "1",
@@ -3223,11 +3223,11 @@
 }
 ],
 "pitfalls": [
-"横轴读错位置:$0.75\\,\\text{m}$ 在 $0.70$ 与 $0.80$ 正中间,不是 $0.75$ 个大格或 $0.72\\,\\text{m}$。",
-"用了 $1.00\\,\\text{m}$ 处的 p.d. 或其他数据点的 p.d.,没有对应 $0.75\\,\\text{m}$。",
-"用 $P=I^2R$ 时把电流忘记平方,或把 $\\rho$ 当作 $R$ 代入。"
+"横轴读错位置：$0.75\\,\\text{m}$ 在 $0.70$ 与 $0.80$ 正中间，不是 $0.75$ 个大格或 $0.72\\,\\text{m}$。",
+"用了 $1.00\\,\\text{m}$ 处的 p.d. 或其他数据点的 p.d.，没有对应 $0.75\\,\\text{m}$。",
+"用 $P=I^2R$ 时把电流忘记平方，或把 $\\rho$ 当作 $R$ 代入。"
 ],
-"answer": "由图,当 $l=0.75\\,\\text{m}$ 时 $V=3.1\\,\\text{V}$。\n\n$$P=VI=3.1\\,\\text{V}\\times0.200\\,\\text{A}=0.62\\,\\text{W}$$",
+"answer": "由图，当 $l=0.75\\,\\text{m}$ 时 $V=3.1\\,\\text{V}$。\n\n$$P=VI=3.1\\,\\text{V}\\times0.200\\,\\text{A}=0.62\\,\\text{W}$$",
 "terms": [
 {
 "term": "electrical power",
@@ -3242,48 +3242,48 @@
 "parts": [
 {
 "label": "",
-"approach": "考电磁感应(Faraday's law、Lenz's law)与 Newton's third law,是带 * 的 6 分长答题,内容分和逻辑连贯分都要拿。关键条件是 magnet falling(flux 在变化)、copper tube(导体,有闭合回路)和 increased reading(tube 受到额外的向下力)。按「flux 变化 → e.m.f. → current → magnetic field → 对 magnet 的力 → 对 tube 的反作用力」的因果链依次写。",
+"approach": "考电磁感应(Faraday's law、Lenz's law)与 Newton's third law，是带 * 的 6 分长答题，内容分和逻辑连贯分都要拿。关键条件是 magnet falling(flux 在变化)、copper tube(导体，有闭合回路)和 increased reading(tube 受到额外的向下力)。按「flux 变化 → e.m.f. → current → magnetic field → 对 magnet 的力 → 对 tube 的反作用力」的因果链依次写。",
 "points": [
 {
 "mark": "6 个要点共 4 分(要点 1)",
 "point": "There is a change of magnetic flux linked with the copper tube.",
-"why": "magnet 在下落,穿过 tube 各处的 flux 随时间改变,这是感应的起因。"
+"why": "magnet 在下落，穿过 tube 各处的 flux 随时间改变，这是感应的起因。"
 },
 {
 "mark": "6 个要点共 4 分(要点 2)",
 "point": "An e.m.f. is induced (in the tube).",
-"why": "由 Faraday's law,flux linkage 变化产生感应电动势;必须写出 e.m.f.。"
+"why": "由 Faraday's law,flux linkage 变化产生感应电动势；必须写出 e.m.f.。"
 },
 {
 "mark": "6 个要点共 4 分(要点 3)",
 "point": "There is a complete conducting path, so there is a current in the copper.",
-"why": "copper 是导体,管壁构成闭合回路,有 e.m.f. 才能形成电流。"
+"why": "copper 是导体，管壁构成闭合回路，有 e.m.f. 才能形成电流。"
 },
 {
 "mark": "6 个要点共 4 分(要点 4)",
 "point": "The (induced) current produces a magnetic field.",
-"why": "管中的感应电流产生自己的磁场,它与 magnet 相互作用。"
+"why": "管中的感应电流产生自己的磁场，它与 magnet 相互作用。"
 },
 {
 "mark": "6 个要点共 4 分(要点 5)",
 "point": "By Lenz's law, this magnetic field produces a force on the magnet that opposes the motion causing it.",
-"why": "题目研究 Lenz's law,要说明力的方向与 magnet 的运动相反。"
+"why": "题目研究 Lenz's law，要说明力的方向与 magnet 的运动相反。"
 },
 {
 "mark": "6 个要点共 4 分(要点 6)",
 "point": "There is an upward force on the magnet, so there is a downward force on the tube (increasing the reading).",
-"why": "由 Newton's third law,tube 受到等大反向的力,这才解释了读数增大。"
+"why": "由 Newton's third law,tube 受到等大反向的力，这才解释了读数增大。"
 },
 {
 "mark": "2",
 "point": "Coherent, logically structured answer with linked, sustained reasoning.",
-"why": "因果链完整并用 so、therefore 等连接得 2 分,只有部分连接得 1 分,罗列孤立要点得 0 分。内容分对应关系:6 点得 4 分,4 至 5 点得 3 分,2 至 3 点得 2 分,1 点得 1 分。"
+"why": "因果链完整并用 so、therefore 等连接得 2 分，只有部分连接得 1 分，罗列孤立要点得 0 分。内容分对应关系：6 点得 4 分，4 至 5 点得 3 分，2 至 3 点得 2 分，1 点得 1 分。"
 }
 ],
 "pitfalls": [
-"只写 'a current is induced',漏掉 e.m.f. induced,也没有说明铜管提供闭合导电回路。",
-"只写 magnet 受到向上的力就结束,没有用 Newton's third law 说明 tube 受向下的力。",
-"写成铜被 magnet 吸引而使读数增大:copper 不是磁性材料,力来自感应电流的磁场。"
+"只写 'a current is induced'，漏掉 e.m.f. induced，也没有说明铜管提供闭合导电回路。",
+"只写 magnet 受到向上的力就结束，没有用 Newton's third law 说明 tube 受向下的力。",
+"写成铜被 magnet 吸引而使读数增大：copper 不是磁性材料，力来自感应电流的磁场。"
 ],
 "answer": "As the magnet falls, the magnetic flux linked with the copper tube **changes**.\n\nTherefore an **e.m.f. is induced** in the tube (Faraday's law).\n\nThe copper tube is a conductor and provides a **complete conducting path**, so this e.m.f. drives a **current** in the copper.\n\nThis induced current **produces its own magnetic field**, which interacts with the field of the magnet.\n\nBy **Lenz's law**, the direction of the induced current is such that it opposes the change causing it. So the magnetic field exerts an **upward force on the magnet**, opposing its motion.\n\nBy Newton's third law, the magnet therefore exerts an equal **downward force on the tube**. The force meter now supports the weight of the tube plus this downward force, so its reading increases.",
 "terms": [
@@ -3413,33 +3413,33 @@
 "parts": [
 {
 "label": "",
-"approach": "考 efficiency 与 gravitational potential energy。绳长不变,box 沿斜面上移距离 $d$ 时,8.0 kg 砝码也下落 $d$,而 box 竖直只升高 $d\\sin\\theta$。steady speed 说明 kinetic energy 不变,所以比较 box 增加的 GPE(useful output)与砝码减少的 GPE(total input),最后与 90% 比较并下结论。",
+"approach": "考 efficiency 与 gravitational potential energy。绳长不变，box 沿斜面上移距离 $d$ 时，8.0 kg 砝码也下落 $d$，而 box 竖直只升高 $d\\sin\\theta$。steady speed 说明 kinetic energy 不变，所以比较 box 增加的 GPE(useful output)与砝码减少的 GPE(total input)，最后与 90% 比较并下结论。",
 "points": [
 {
 "mark": "1",
 "point": "Use of $\\sin\\theta = \\dfrac{2.0}{15}$ (or $\\theta = 7.7^\\circ$)",
-"why": "box 沿斜面移动,要用斜面的高和长求出竖直升高量(或重力沿斜面的分量)。"
+"why": "box 沿斜面移动，要用斜面的高和长求出竖直升高量(或重力沿斜面的分量)。"
 },
 {
 "mark": "1",
 "point": "Use of $\\Delta W = F\\Delta s$ or $\\Delta E_{grav} = mg\\Delta h$",
-"why": "用来求输入与输出的能量:砝码下落做功,box 获得 GPE。"
+"why": "用来求输入与输出的能量：砝码下落做功，box 获得 GPE。"
 },
 {
 "mark": "1",
 "point": "Use of $\\text{efficiency} = \\dfrac{\\text{useful energy output}}{\\text{total energy input}}\\ (\\times 100\\%)$",
-"why": "题目要判断效率,输出对应 50 kg 的 box,输入对应 8.0 kg 的砝码。"
+"why": "题目要判断效率，输出对应 50 kg 的 box，输入对应 8.0 kg 的砝码。"
 },
 {
 "mark": "1",
 "point": "Efficiency $= 83\\%$ (or $84\\%$), so less than $90\\%$",
-"why": "必须给出数值并明确比较结论;只有前三分全部拿到,才能得这一分。"
+"why": "必须给出数值并明确比较结论；只有前三分全部拿到，才能得这一分。"
 }
 ],
 "pitfalls": [
-"认为 box 竖直升高的距离等于砝码下落的距离,例如两者都用 2.0 m;正确关系是砝码下落 $d$,box 只升高 $d \\times \\frac{2.0}{15}$。",
-"分子分母颠倒:useful output 是 50 kg box 增加的 GPE,total input 是 8.0 kg 砝码减少的 GPE。",
-"只算出 83% 而不写 “less than 90%, so the claim is not correct”,丢掉结论分。"
+"认为 box 竖直升高的距离等于砝码下落的距离，例如两者都用 2.0 m；正确关系是砝码下落 $d$,box 只升高 $d \\times \\frac{2.0}{15}$。",
+"分子分母颠倒：useful output 是 50 kg box 增加的 GPE,total input 是 8.0 kg 砝码减少的 GPE。",
+"只算出 83% 而不写 “less than 90%, so the claim is not correct”，丢掉结论分。"
 ],
 "answer": "$$\\sin\\theta = \\frac{2.0}{15} \\quad (\\theta = 7.7^\\circ)$$\n\nLet the 8.0 kg mass fall 2.0 m. The box then moves 2.0 m up the slope.\n\nVertical height gained by box:\n\n$$\\Delta h = 2.0\\ \\text{m} \\times \\frac{2.0}{15} = 0.267\\ \\text{m}$$\n\nUseful energy output (GPE gained by box):\n\n$$\\Delta E_{grav} = mg\\Delta h = 50\\ \\text{kg} \\times 9.81\\ \\text{N kg}^{-1} \\times 0.267\\ \\text{m} = 131\\ \\text{J}$$\n\nTotal energy input (GPE lost by 8.0 kg mass):\n\n$$\\Delta E_{grav} = 8.0\\ \\text{kg} \\times 9.81\\ \\text{N kg}^{-1} \\times 2.0\\ \\text{m} = 157\\ \\text{J}$$\n\n$$\\text{efficiency} = \\frac{131\\ \\text{J}}{157\\ \\text{J}} \\times 100\\% = 83\\%$$\n\nThe maximum efficiency is 83%, which is less than 90%, so the student's claim is not correct.",
 "terms": [
@@ -3521,7 +3521,7 @@
 "parts": [
 {
 "label": "a",
-"approach": "考 $R=\\rho l/A$。题面给的是 diameter,要先除以 2 得半径,并把 mm、cm 换成 m。这是 show that 题,结果要比 $24\\,\\Omega$ 多至少一位有效数字。",
+"approach": "考 $R=\\rho l/A$。题面给的是 diameter，要先除以 2 得半径，并把 mm、cm 换成 m。这是 show that 题，结果要比 $24\\,\\Omega$ 多至少一位有效数字。",
 "points": [
 {
 "mark": "1",
@@ -3540,8 +3540,8 @@
 }
 ],
 "pitfalls": [
-"把直径 0.181 mm 直接当半径代入 $\\pi r^2$,面积大 4 倍。",
-"最后只写 $R=24\\,\\Omega$,没有先写出 $23.5\\,\\Omega$,丢最后 1 分。",
+"把直径 0.181 mm 直接当半径代入 $\\pi r^2$，面积大 4 倍。",
+"最后只写 $R=24\\,\\Omega$，没有先写出 $23.5\\,\\Omega$，丢最后 1 分。",
 "长度 55.0 cm 或直径的 mm 没有换算成 m。"
 ],
 "answer": "$$A=\\pi r^2=\\pi\\times(0.0905\\times10^{-3}\\,\\text{m})^2=2.57\\times10^{-8}\\,\\text{m}^2$$\n\n$$R=\\frac{\\rho l}{A}=\\frac{1.10\\times10^{-6}\\,\\Omega\\,\\text{m}\\times0.550\\,\\text{m}}{2.57\\times10^{-8}\\,\\text{m}^2}=23.5\\,\\Omega$$\n\n即约 $24\\,\\Omega$。",
@@ -3555,17 +3555,17 @@
 },
 {
 "label": "b",
-"approach": "电池内阻可忽略,电阻两端的 p.d. 由 12.0 V 电源决定,由 $P=V^2/R$ 知总电阻最小时功率最大。两个开关都闭合时两支路并联,总电阻最小。求出总电阻和功率,再与 12 W 比较并下结论。",
+"approach": "电池内阻可忽略，电阻两端的 p.d. 由 12.0 V 电源决定，由 $P=V^2/R$ 知总电阻最小时功率最大。两个开关都闭合时两支路并联，总电阻最小。求出总电阻和功率，再与 12 W 比较并下结论。",
 "points": [
 {
 "mark": "1",
 "point": "Maximum power when total resistance of circuit is lowest",
-"why": "说明为什么取 X、Y 都闭合的情况;直接正确计算该情况也可得分。"
+"why": "说明为什么取 X、Y 都闭合的情况；直接正确计算该情况也可得分。"
 },
 {
 "mark": "1",
 "point": "$\\dfrac{1}{R}=\\dfrac{1}{47}+\\dfrac{1}{23.5}$, $R=15.7\\,\\Omega$",
-"why": "上支路两个电阻串联,再与下支路的一个电阻并联。"
+"why": "上支路两个电阻串联，再与下支路的一个电阻并联。"
 },
 {
 "mark": "1",
@@ -3575,13 +3575,13 @@
 {
 "mark": "1",
 "point": "Maximum power $=9.2\\,\\text{W}$, which is less than $12\\,\\text{W}$, so the student is incorrect",
-"why": "Assess 题必须有数值比较和明确结论;用 $24\\,\\Omega$ 算得 9 W 也可。"
+"why": "Assess 题必须有数值比较和明确结论；用 $24\\,\\Omega$ 算得 9 W 也可。"
 }
 ],
 "pitfalls": [
-"把三个电阻全部当作串联或全部并联,总电阻算错。",
-"只闭合一个开关计算功率,没有找到最大功率的情况。",
-"算出功率后只写数值,不写 student is incorrect。"
+"把三个电阻全部当作串联或全部并联，总电阻算错。",
+"只闭合一个开关计算功率，没有找到最大功率的情况。",
+"算出功率后只写数值，不写 student is incorrect。"
 ],
 "answer": "The p.d. is fixed at 12.0 V, so from $P=V^2/R$ the power is a maximum when the total resistance is lowest. This is when both X and Y are closed.\n\nUpper branch: $R=23.5+23.5=47.0\\,\\Omega$\n\n$$\\frac{1}{R_{\\text{tot}}}=\\frac{1}{47.0\\,\\Omega}+\\frac{1}{23.5\\,\\Omega}\\quad\\Rightarrow\\quad R_{\\text{tot}}=15.7\\,\\Omega$$\n\n$$P=\\frac{V^2}{R_{\\text{tot}}}=\\frac{(12.0\\,\\text{V})^2}{15.7\\,\\Omega}=9.2\\,\\text{W}$$\n\nThe maximum power is less than 12 W, so the student's suggestion is incorrect.",
 "terms": [
@@ -3594,7 +3594,7 @@
 },
 {
 "label": "c(i)",
-"approach": "X 断开、Y 闭合,只有下面一个电阻接在 12.0 V 上。immediately after 表示电阻还在室温,可用 (a) 的 $R$。先求电流,再求 1 s 内通过的电荷,最后除以电子电荷量。",
+"approach": "X 断开、Y 闭合，只有下面一个电阻接在 12.0 V 上。immediately after 表示电阻还在室温，可用 (a) 的 $R$。先求电流，再求 1 s 内通过的电荷，最后除以电子电荷量。",
 "points": [
 {
 "mark": "1",
@@ -3609,14 +3609,14 @@
 {
 "mark": "1",
 "point": "Number of electrons $=3.2\\times10^{18}$",
-"why": "最终结果,不带单位;用 $24\\,\\Omega$ 得 $3.1\\times10^{18}$ 也可。"
+"why": "最终结果，不带单位；用 $24\\,\\Omega$ 得 $3.1\\times10^{18}$ 也可。"
 }
 ],
 "pitfalls": [
-"用了 (b) 中的并联总电阻或两个电阻的串联电阻,而此时只有一个电阻接通。",
-"把电流或电荷量当作电子个数,忘记除以 $1.60\\times10^{-19}\\,\\text{C}$。"
+"用了 (b) 中的并联总电阻或两个电阻的串联电阻，而此时只有一个电阻接通。",
+"把电流或电荷量当作电子个数，忘记除以 $1.60\\times10^{-19}\\,\\text{C}$。"
 ],
-"answer": "$$I=\\frac{V}{R}=\\frac{12.0\\,\\text{V}}{23.5\\,\\Omega}=0.511\\,\\text{A}$$\n\n$t=1.0\\,\\text{s}$ 内:$Q=It=0.511\\,\\text{C}$\n\n$$N=\\frac{Q}{e}=\\frac{0.511\\,\\text{C}}{1.60\\times10^{-19}\\,\\text{C}}=3.2\\times10^{18}$$",
+"answer": "$$I=\\frac{V}{R}=\\frac{12.0\\,\\text{V}}{23.5\\,\\Omega}=0.511\\,\\text{A}$$\n\n$t=1.0\\,\\text{s}$ 内：$Q=It=0.511\\,\\text{C}$\n\n$$N=\\frac{Q}{e}=\\frac{0.511\\,\\text{C}}{1.60\\times10^{-19}\\,\\text{C}}=3.2\\times10^{18}$$",
 "terms": [
 {
 "term": "electric current",
@@ -3627,12 +3627,12 @@
 },
 {
 "label": "c(ii)",
-"approach": "考电流的热效应和金属电阻随温度的变化。按因果链作答:温度升高,电阻增大,在 p.d. 不变时由 $P=V^2/R$ 得功率减小。",
+"approach": "考电流的热效应和金属电阻随温度的变化。按因果链作答：温度升高，电阻增大，在 p.d. 不变时由 $P=V^2/R$ 得功率减小。",
 "points": [
 {
 "mark": "1",
 "point": "Temperature of resistor increases",
-"why": "通电几分钟后,电流使导线发热。"
+"why": "通电几分钟后，电流使导线发热。"
 },
 {
 "mark": "1",
@@ -3641,14 +3641,14 @@
 },
 {
 "mark": "1",
-"point": "$P=V^2/R$ with $V$ constant, so $P$ decreases (或 $P=VI$,并说明 $I$ 减小)",
+"point": "$P=V^2/R$ with $V$ constant, so $P$ decreases (或 $P=VI$，并说明 $I$ 减小)",
 "why": "必须用公式把电阻增大和功率减小联系起来。"
 }
 ],
 "pitfalls": [
-"用 $P=I^2R$ 说 $R$ 增大所以功率变化,却忽略 $I$ 同时减小,无法得出正确结论。",
+"用 $P=I^2R$ 说 $R$ 增大所以功率变化，却忽略 $I$ 同时减小，无法得出正确结论。",
 "用 $P=VI$ 但没有写明 current decreases。",
-"只说导线变热、功率减小,没有写 resistance increases。"
+"只说导线变热、功率减小，没有写 resistance increases。"
 ],
 "answer": "The current heats the wire, so the temperature of the resistor increases.\n\nThe lattice ions vibrate with greater amplitude, so conduction electrons collide with them more frequently and the resistance of the resistor increases.\n\nThe p.d. across the resistor stays constant at 12.0 V, so from $P=V^2/R$ the power dissipated decreases.",
 "terms": []
@@ -3659,7 +3659,7 @@
 "parts": [
 {
 "label": "a",
-"approach": "考 Hooke's law 的表述,只有 1 分。必须写出哪两个量成 proportional 关系:extension 与 (applied) force。",
+"approach": "考 Hooke's law 的表述，只有 1 分。必须写出哪两个量成 proportional 关系：extension 与 (applied) force。",
 "points": [
 {
 "mark": "B1",
@@ -3668,8 +3668,8 @@
 }
 ],
 "pitfalls": [
-"写成 length 与 force 成正比:必须是 extension(伸长量),不是总长度。",
-"只写公式 $F = kx$ 而不说明符号含义,或写成 “extension increases with force”,没有表达 proportional。"
+"写成 length 与 force 成正比：必须是 extension(伸长量)，不是总长度。",
+"只写公式 $F = kx$ 而不说明符号含义，或写成 “extension increases with force”，没有表达 proportional。"
 ],
 "answer": "The extension is directly proportional to the applied force (provided the limit of proportionality is not exceeded).",
 "terms": [
@@ -3682,19 +3682,19 @@
 },
 {
 "label": "b(i)",
-"approach": "Limit of proportionality 是 force–extension 图中直线部分结束的点。从原点沿直线向上,找到图线开始弯曲处。",
+"approach": "Limit of proportionality 是 force–extension 图中直线部分结束的点。从原点沿直线向上，找到图线开始弯曲处。",
 "points": [
 {
 "mark": "A1",
 "point": "P at (60, 5.4)",
-"why": "extension 60 mm 以内图线是过原点的直线,之后开始弯曲。"
+"why": "extension 60 mm 以内图线是过原点的直线，之后开始弯曲。"
 }
 ],
 "pitfalls": [
-"把 P 画在曲线变平处(约 80 mm),那已经不是直线部分。",
-"叉画得偏离图线,或忘记标字母 P。"
+"把 P 画在曲线变平处(约 80 mm)，那已经不是直线部分。",
+"叉画得偏离图线，或忘记标字母 P。"
 ],
-"answer": "在图线上 extension $= 60\\,\\text{mm}$、force $= 5.4\\,\\text{N}$ 处(直线部分的末端)画 ×,标 P。",
+"answer": "在图线上 extension $= 60\\,\\text{mm}$、force $= 5.4\\,\\text{N}$ 处(直线部分的末端)画 ×，标 P。",
 "terms": [
 {
 "term": "limit of proportionality",
@@ -3705,7 +3705,7 @@
 },
 {
 "label": "b(ii)",
-"approach": "题干给出样品在 extension 不超过 80 mm 时表现为 elastic,所以 elastic limit 就在 80 mm 处。直接在图线上读出对应的 force。",
+"approach": "题干给出样品在 extension 不超过 80 mm 时表现为 elastic，所以 elastic limit 就在 80 mm 处。直接在图线上读出对应的 force。",
 "points": [
 {
 "mark": "A1",
@@ -3714,10 +3714,10 @@
 }
 ],
 "pitfalls": [
-"把 E 与 P 画在同一点;elastic limit 不等于 limit of proportionality。",
+"把 E 与 P 画在同一点；elastic limit 不等于 limit of proportionality。",
 "把叉画在 $(80, 6.0)$ 的网格线上而不在图线上。"
 ],
-"answer": "在图线上 extension $= 80\\,\\text{mm}$、force $= 5.9\\,\\text{N}$ 处画 ×,标 E。",
+"answer": "在图线上 extension $= 80\\,\\text{mm}$、force $= 5.9\\,\\text{N}$ 处画 ×，标 E。",
 "terms": [
 {
 "term": "elastic limit",
@@ -3728,12 +3728,12 @@
 },
 {
 "label": "c(i)",
-"approach": "Spring constant 等于 force–extension 图直线部分的 gradient。取点 P $(60\\,\\text{mm}, 5.4\\,\\text{N})$,并把 mm 换成 m。",
+"approach": "Spring constant 等于 force–extension 图直线部分的 gradient。取点 P $(60\\,\\text{mm}, 5.4\\,\\text{N})$，并把 mm 换成 m。",
 "points": [
 {
 "mark": "C1",
 "point": "$k = F/x$ or gradient of straight line section, e.g. $5.4/0.060$",
-"why": "题目限定在 limit of proportionality 以内,只能用直线部分。"
+"why": "题目限定在 limit of proportionality 以内，只能用直线部分。"
 },
 {
 "mark": "A1",
@@ -3742,7 +3742,7 @@
 }
 ],
 "pitfalls": [
-"extension 不换算成 m,得到 $0.090$。",
+"extension 不换算成 m，得到 $0.090$。",
 "用弯曲部分的点(如 X)计算 $F/x$。"
 ],
 "answer": "$$k = \\frac{F}{x} = \\frac{5.4}{0.060} = 90\\,\\text{N m}^{-1}$$",
@@ -3756,7 +3756,7 @@
 },
 {
 "label": "c(ii)",
-"approach": "Young modulus 是 stress 与 strain 之比,可整理为 $E = FL/(Ax) = kL/A$。注意面积 $0.40\\,\\text{mm}^2$ 要换成 $4.0\\times10^{-7}\\,\\text{m}^2$。",
+"approach": "Young modulus 是 stress 与 strain 之比，可整理为 $E = FL/(Ax) = kL/A$。注意面积 $0.40\\,\\text{mm}^2$ 要换成 $4.0\\times10^{-7}\\,\\text{m}^2$。",
 "points": [
 {
 "mark": "C1",
@@ -3766,7 +3766,7 @@
 {
 "mark": "C1",
 "point": "$E = 90 \\times 3.2 / (4.0\\times10^{-7})$ or $(5.4\\times3.2)/(4.0\\times10^{-7}\\times0.060)$",
-"why": "正确代入,且单位已换算为 SI。"
+"why": "正确代入，且单位已换算为 SI。"
 },
 {
 "mark": "A1",
@@ -3775,8 +3775,8 @@
 }
 ],
 "pitfalls": [
-"面积换算错:$1\\,\\text{mm}^2 = 10^{-6}\\,\\text{m}^2$,不是 $10^{-3}\\,\\text{m}^2$。",
-"把 3.2 m 当作 extension,或把 strain 写成 $L/x$。"
+"面积换算错：$1\\,\\text{mm}^2 = 10^{-6}\\,\\text{m}^2$，不是 $10^{-3}\\,\\text{m}^2$。",
+"把 3.2 m 当作 extension，或把 strain 写成 $L/x$。"
 ],
 "answer": "$$E = \\frac{\\text{stress}}{\\text{strain}} = \\frac{F/A}{x/L} = \\frac{kL}{A}$$\n\n$$E = \\frac{90 \\times 3.2}{4.0\\times10^{-7}} = 7.2\\times10^{8}\\,\\text{Pa}$$",
 "terms": [
@@ -3789,12 +3789,12 @@
 },
 {
 "label": "d",
-"approach": "Work done 等于 force–extension 图线下到 X 的面积。图线超过直线部分后不能用 $\\frac12 Fx$,应分段近似或数格子,并写明理由。",
+"approach": "Work done 等于 force–extension 图线下到 X 的面积。图线超过直线部分后不能用 $\\frac12 Fx$，应分段近似或数格子，并写明理由。",
 "points": [
 {
 "mark": "B1",
 "point": "work done = area under graph",
-"why": "题目要求 “Explain your reasoning”,必须明确说出面积的含义。"
+"why": "题目要求 “Explain your reasoning”，必须明确说出面积的含义。"
 },
 {
 "mark": "A1",
@@ -3803,10 +3803,10 @@
 }
 ],
 "pitfalls": [
-"整段用 $\\frac12 \\times 6.8 \\times 0.19 \\approx 0.65\\,\\text{J}$,把曲线当成直线,超出允许范围。",
-"extension 用 mm 计算,得到约 1000 J。"
+"整段用 $\\frac12 \\times 6.8 \\times 0.19 \\approx 0.65\\,\\text{J}$，把曲线当成直线，超出允许范围。",
+"extension 用 mm 计算，得到约 1000 J。"
 ],
-"answer": "The work done is equal to the area under the force–extension graph from zero extension to point X.\n\n把面积分成一个三角形和一个近似矩形($0$ 至 $60\\,\\text{mm}$,以及 $60$ 至 $193\\,\\text{mm}$、平均力约 $6.1\\,\\text{N}$):\n\n$$W \\approx \\tfrac12 \\times 5.4 \\times 0.060 + 6.1 \\times (0.193 - 0.060)$$\n\n$$W \\approx 0.16 + 0.81 = 0.97\\,\\text{J} \\approx 1.0\\,\\text{J}$$",
+"answer": "The work done is equal to the area under the force–extension graph from zero extension to point X.\n\n把面积分成一个三角形和一个近似矩形($0$ 至 $60\\,\\text{mm}$，以及 $60$ 至 $193\\,\\text{mm}$、平均力约 $6.1\\,\\text{N}$):\n\n$$W \\approx \\tfrac12 \\times 5.4 \\times 0.060 + 6.1 \\times (0.193 - 0.060)$$\n\n$$W \\approx 0.16 + 0.81 = 0.97\\,\\text{J} \\approx 1.0\\,\\text{J}$$",
 "terms": [
 {
 "term": "work done in deforming a sample",
@@ -3817,22 +3817,22 @@
 },
 {
 "label": "e",
-"approach": "同种材料、相同初长,Young modulus $E$ 相同,由 $k = EA/L$ 知 $k$ 与面积成正比。先给出解释(M1),再给出结论(A1)。",
+"approach": "同种材料、相同初长，Young modulus $E$ 相同，由 $k = EA/L$ 知 $k$ 与面积成正比。先给出解释(M1)，再给出结论(A1)。",
 "points": [
 {
 "mark": "M1",
 "point": "spring constant is proportional to area (or: smaller extension for the same force / greater force needed for the same extension)",
-"why": "这是比较两个样品的依据,三种说法任选其一。"
+"why": "这是比较两个样品的依据，三种说法任选其一。"
 },
 {
 "mark": "A1",
 "point": "the spring constant of the second sample is greater",
-"why": "题目要求 state,需给出明确的比较结论,且依赖前面的解释。"
+"why": "题目要求 state，需给出明确的比较结论，且依赖前面的解释。"
 }
 ],
 "pitfalls": [
-"只写 “spring constant is greater” 而没有解释,拿不到分。",
-"说 “面积大所以 Young modulus 更大”:Young modulus 只取决于材料。",
+"只写 “spring constant is greater” 而没有解释，拿不到分。",
+"说 “面积大所以 Young modulus 更大”：Young modulus 只取决于材料。",
 "写 “extension is smaller” 却不说明是在相同的 force 下。"
 ],
 "answer": "The spring constant of the second sample is greater.\n\nThe Young modulus $E$ and the initial length $L$ are the same, and $k = \\dfrac{EA}{L}$, so $k$ is proportional to the cross-sectional area $A$. A larger area therefore means that, for the same force, the extension is smaller.",
@@ -3850,12 +3850,12 @@
 "parts": [
 {
 "label": "a",
-"approach": "考 upthrust = weight of fluid displaced 与 density 公式的推导(1.4.23、1.4.24)。这是 show that 题,每一步都要写出来:upthrust 等于排开水的重量,再代入 $W=mg$、$m=\\rho V$ 和圆柱体积。题目中 $r,d$ 用 cm,而 $U$ 用 N,所以必须明确写出 g 到 kg 的换算,说明 1000 的来源。",
+"approach": "考 upthrust = weight of fluid displaced 与 density 公式的推导(1.4.23、1.4.24)。这是 show that 题，每一步都要写出来：upthrust 等于排开水的重量，再代入 $W=mg$、$m=\\rho V$ 和圆柱体积。题目中 $r,d$ 用 cm，而 $U$ 用 N，所以必须明确写出 g 到 kg 的换算，说明 1000 的来源。",
 "points": [
 {
 "mark": "1",
 "point": "upthrust = weight of fluid (water) displaced",
-"why": "这是推导的物理依据,必须用文字或式子明确写出。"
+"why": "这是推导的物理依据，必须用文字或式子明确写出。"
 },
 {
 "mark": "1",
@@ -3865,18 +3865,18 @@
 {
 "mark": "1",
 "point": "$V=Ad$ and $A=\\pi r^2$",
-"why": "题目假设 beaker 是圆柱体,浸入水中的高度为 $d$。"
+"why": "题目假设 beaker 是圆柱体，浸入水中的高度为 $d$。"
 },
 {
 "mark": "1",
 "point": "conversion to SI units, e.g. mass in g ÷ 1000 = mass in kg",
-"why": "$U$ 的单位是 N,质量必须用 kg,这就是分母 1000 的来源。"
+"why": "$U$ 的单位是 N，质量必须用 kg，这就是分母 1000 的来源。"
 }
 ],
 "pitfalls": [
-"直接从 $U=\\rho Vg$ 跳到结果,没有写 upthrust = weight of water displaced。",
-"只在最后式子里写上 1000,没有说明它是把 g 换算成 kg。",
-"把 upthrust 写成等于 beaker 或砝码的体积乘密度,没有指明是排开的水(displaced water)的质量。"
+"直接从 $U=\\rho Vg$ 跳到结果，没有写 upthrust = weight of water displaced。",
+"只在最后式子里写上 1000，没有说明它是把 g 换算成 kg。",
+"把 upthrust 写成等于 beaker 或砝码的体积乘密度，没有指明是排开的水(displaced water)的质量。"
 ],
 "answer": "Upthrust = weight of water displaced\n\n$$U=W=mg$$\n\nMass of water displaced: $m=\\rho V$\n\nThe submerged part of the beaker is a cylinder, so $V=Ad=\\pi r^2 d$ (in $\\text{cm}^3$).\n\n$$m=1\\,\\text{g cm}^{-3}\\times\\pi r^2 d=\\pi r^2 d\\ \\text{(in g)}$$\n\nConvert to kg: $m=\\dfrac{\\pi r^2 d}{1000}\\ \\text{kg}$\n\n$$U=\\frac{\\pi r^2 dg}{1000}$$",
 "terms": [
@@ -3898,35 +3898,35 @@
 "parts": [
 {
 "label": "a",
-"approach": "考查用 oscilloscope 测 time period(时基 time base 的使用)。相邻两个脉冲的间隔就是转一圈的时间,关键是说清“量哪里、怎么换算成时间、怎么减小误差”。按量格数、乘 time per division、多周期取平均的顺序作答。",
+"approach": "考查用 oscilloscope 测 time period(时基 time base 的使用)。相邻两个脉冲的间隔就是转一圈的时间，关键是说清“量哪里、怎么换算成时间、怎么减小误差”。按量格数、乘 time per division、多周期取平均的顺序作答。",
 "points": [
 {
 "mark": "1",
 "point": "Measure the number of divisions (or distance) between the same points on the pulses, e.g. peak to peak (can be shown clearly labelled on the diagram).",
-"why": "必须在相邻或不同脉冲的同一位置之间测量,间隔才是整数个周期。"
+"why": "必须在相邻或不同脉冲的同一位置之间测量，间隔才是整数个周期。"
 },
 {
 "mark": "1",
 "point": "Multiply the number of divisions by the time per division.",
-"why": "屏幕读出的是格数,要用水平时基换算成时间。"
+"why": "屏幕读出的是格数，要用水平时基换算成时间。"
 },
 {
 "mark": "1",
 "point": "Measure between the first and last pulse and divide by 2. OR Measure between successive pulses and calculate a mean.",
-"why": "屏上有三个脉冲(两个周期),利用多个周期可以减小测量的 percentage uncertainty。"
+"why": "屏上有三个脉冲(两个周期)，利用多个周期可以减小测量的 percentage uncertainty。"
 }
 ],
 "pitfalls": [
-"只写 “measure the time between pulses”,没有说明数 divisions 再乘 time per division。",
-"首尾两个脉冲之间除以 3(脉冲数);三个脉冲之间只有 2 个周期,应除以 2。",
-"没有指明同一参考点(如 peak to peak),或把单个脉冲的宽度当成周期。"
+"只写 “measure the time between pulses”，没有说明数 divisions 再乘 time per division。",
+"首尾两个脉冲之间除以 3(脉冲数)；三个脉冲之间只有 2 个周期，应除以 2。",
+"没有指明同一参考点(如 peak to peak)，或把单个脉冲的宽度当成周期。"
 ],
 "answer": "- Measure the number of horizontal divisions from the peak of the first pulse to the peak of the third (last) pulse.\n- Multiply this number of divisions by the time per division (the time base setting) to obtain the time.\n- This time covers two rotations, so divide it by 2 to obtain the time period.",
 "terms": []
 },
 {
 "label": "b",
-"approach": "由 $v=\\omega r$ 和 $T=2\\pi/\\omega$ 求周期,注意半径是直径的一半。屏幕水平方向共 10 格(从图中数出),要看到两个完整脉冲,屏幕显示的总时间须大于一个周期。算出每格所需的最小时间,再与四个档位比较并说明理由。",
+"approach": "由 $v=\\omega r$ 和 $T=2\\pi/\\omega$ 求周期，注意半径是直径的一半。屏幕水平方向共 10 格(从图中数出)，要看到两个完整脉冲，屏幕显示的总时间须大于一个周期。算出每格所需的最小时间，再与四个档位比较并说明理由。",
 "points": [
 {
 "mark": "1",
@@ -3950,9 +3950,9 @@
 }
 ],
 "pitfalls": [
-"把直径 25.4 cm 直接当半径代入,得到 $T$ 为 71.9 ms,或忘记把 cm 换成 m。",
-"认为两个脉冲需要 $2T$ 的时间:两个脉冲之间只相隔一个周期,屏幕时间不必达到 71.8 ms。",
-"只写“选 5 ms”,没有与 3.59 ms 或各档的屏幕总时间作比较。"
+"把直径 25.4 cm 直接当半径代入，得到 $T$ 为 71.9 ms，或忘记把 cm 换成 m。",
+"认为两个脉冲需要 $2T$ 的时间：两个脉冲之间只相隔一个周期，屏幕时间不必达到 71.8 ms。",
+"只写“选 5 ms”，没有与 3.59 ms 或各档的屏幕总时间作比较。"
 ],
 "answer": "$$r=\\frac{25.4\\ \\text{cm}}{2}=0.127\\ \\text{m}$$\n\n$$\\omega=\\frac{v}{r}=\\frac{22.2\\ \\text{m s}^{-1}}{0.127\\ \\text{m}}=175\\ \\text{rad s}^{-1}$$\n\n$$T=\\frac{2\\pi}{\\omega}=\\frac{2\\pi}{175\\ \\text{rad s}^{-1}}=3.59\\times10^{-2}\\ \\text{s}=35.9\\ \\text{ms}$$\n\nThe screen is 10 divisions wide, so to show two pulses each division must be at least $\\dfrac{35.9\\ \\text{ms}}{10}=3.59\\ \\text{ms}$.\n\n1 ms and 2 ms per division are too small (the screen shows only 10 ms or 20 ms, less than one period). 5 ms per division shows 50 ms, which is enough for two complete pulses. 10 ms per division shows 100 ms, which is longer than needed and could show more than two pulses.\n\nTherefore the 5 ms per division setting should be used.",
 "terms": [
@@ -3974,28 +3974,28 @@
 "parts": [
 {
 "label": "a",
-"approach": "考 SHM 的条件:$a = -\\omega^2 x$。题目问 \"how the graph shows\",所以要先指出图线的特征(过原点的直线、负斜率),再说明它的物理含义(大小成正比、方向相反)。",
+"approach": "考 SHM 的条件：$a = -\\omega^2 x$。题目问 \"how the graph shows\"，所以要先指出图线的特征(过原点的直线、负斜率)，再说明它的物理含义(大小成正比、方向相反)。",
 "points": [
 {
 "mark": "1(任选 2 点)",
 "point": "The graph is a straight line through the origin with a negative gradient",
-"why": "描述图线本身的特征,这是从图中得出结论的依据。"
+"why": "描述图线本身的特征，这是从图中得出结论的依据。"
 },
 {
 "mark": "1(任选 2 点)",
 "point": "(Hence) acceleration is proportional to displacement (from the equilibrium position)",
-"why": "过原点的直线说明 $a \\propto x$,是 SHM 的第一个条件。"
+"why": "过原点的直线说明 $a \\propto x$，是 SHM 的第一个条件。"
 },
 {
 "mark": "1(任选 2 点)",
 "point": "(And) acceleration is in the opposite direction to displacement",
-"why": "负斜率说明 $a$ 与 $x$ 符号相反,是 SHM 的第二个条件。"
+"why": "负斜率说明 $a$ 与 $x$ 符号相反，是 SHM 的第二个条件。"
 }
 ],
 "pitfalls": [
-"只写 \"a is proportional to x\",漏掉 \"in the opposite direction\",缺少 SHM 的方向条件。",
-"只写 \"straight line with negative gradient\",漏掉 \"through the origin\",不能说明成正比。",
-"把 \"acceleration is in the opposite direction to displacement\" 写成含糊的 \"the graph is negative\",没有表达出方向关系。"
+"只写 \"a is proportional to x\"，漏掉 \"in the opposite direction\"，缺少 SHM 的方向条件。",
+"只写 \"straight line with negative gradient\"，漏掉 \"through the origin\"，不能说明成正比。",
+"把 \"acceleration is in the opposite direction to displacement\" 写成含糊的 \"the graph is negative\"，没有表达出方向关系。"
 ],
 "answer": "The graph is a straight line through the origin with a negative gradient.\n\nHence the acceleration is proportional to the displacement from the equilibrium position, and is in the opposite direction to the displacement. This is the condition for simple harmonic motion.",
 "terms": [
@@ -4008,12 +4008,12 @@
 },
 {
 "label": "b(i)",
-"approach": "最大动能出现在平衡位置,此时速率最大,$v_{max} = \\omega A$。先由图线斜率求 $\\omega$(斜率 $= -\\omega^2$),振幅从图中读出 $A = 0.04\\,\\text{m}$,再代入 $E_k = \\frac{1}{2}mv^2$。",
+"approach": "最大动能出现在平衡位置，此时速率最大，$v_{max} = \\omega A$。先由图线斜率求 $\\omega$(斜率 $= -\\omega^2$)，振幅从图中读出 $A = 0.04\\,\\text{m}$，再代入 $E_k = \\frac{1}{2}mv^2$。",
 "points": [
 {
 "mark": "1",
 "point": "Read a value of $a$ and the corresponding value of $x$ from the graph, e.g. $x = -0.04\\,\\text{m}$, $a = 0.70\\,\\text{m s}^{-2}$",
-"why": "题目没有直接给出 $\\omega$ 和 $A$,必须从图中取数据。"
+"why": "题目没有直接给出 $\\omega$ 和 $A$，必须从图中取数据。"
 },
 {
 "mark": "1",
@@ -4033,15 +4033,15 @@
 {
 "mark": "1",
 "point": "$E_k = 3.5 \\times 10^{-3}\\,\\text{J}$",
-"why": "最终数值与单位正确。另一种细则认可的解法:读图、$F = ma$、$E_{el} = \\frac{1}{2}Fx$、写明 $E_k = E_{el}$、得出结果,各 1 分。"
+"why": "最终数值与单位正确。另一种细则认可的解法：读图、$F = ma$、$E_{el} = \\frac{1}{2}Fx$、写明 $E_k = E_{el}$、得出结果，各 1 分。"
 }
 ],
 "pitfalls": [
-"把斜率的大小 $17.5$ 直接当作 $\\omega$,忘记开方;应为 $\\omega = \\sqrt{17.5} = 4.18\\,\\text{rad s}^{-1}$。",
-"振幅取成全程 $0.08\\,\\text{m}$;振幅是最大位移 $0.04\\,\\text{m}$。",
-"用 $E = Fx$ 计算而漏掉 $\\frac{1}{2}$;回复力随 $x$ 线性变化,不是恒力。"
+"把斜率的大小 $17.5$ 直接当作 $\\omega$，忘记开方；应为 $\\omega = \\sqrt{17.5} = 4.18\\,\\text{rad s}^{-1}$。",
+"振幅取成全程 $0.08\\,\\text{m}$；振幅是最大位移 $0.04\\,\\text{m}$。",
+"用 $E = Fx$ 计算而漏掉 $\\frac{1}{2}$；回复力随 $x$ 线性变化，不是恒力。"
 ],
-"answer": "由图:$x = -0.040\\,\\text{m}$ 时 $a = 0.70\\,\\text{m s}^{-2}$;$x = 0.040\\,\\text{m}$ 时 $a = -0.70\\,\\text{m s}^{-2}$。\n\n$$\\text{gradient} = \\frac{0.70 - (-0.70)}{-0.040 - 0.040} = -17.5\\,\\text{s}^{-2}$$\n\n$$a = -\\omega^2 x \\Rightarrow \\omega = \\sqrt{17.5} = 4.18\\,\\text{rad s}^{-1}$$\n\n$$v_{max} = \\omega A = 4.18 \\times 0.040 = 0.167\\,\\text{m s}^{-1}$$\n\n$$E_{k,max} = \\frac{1}{2}mv_{max}^2 = \\frac{1}{2} \\times 0.25 \\times 0.167^2 = 3.5 \\times 10^{-3}\\,\\text{J}$$",
+"answer": "由图：$x = -0.040\\,\\text{m}$ 时 $a = 0.70\\,\\text{m s}^{-2}$;$x = 0.040\\,\\text{m}$ 时 $a = -0.70\\,\\text{m s}^{-2}$。\n\n$$\\text{gradient} = \\frac{0.70 - (-0.70)}{-0.040 - 0.040} = -17.5\\,\\text{s}^{-2}$$\n\n$$a = -\\omega^2 x \\Rightarrow \\omega = \\sqrt{17.5} = 4.18\\,\\text{rad s}^{-1}$$\n\n$$v_{max} = \\omega A = 4.18 \\times 0.040 = 0.167\\,\\text{m s}^{-1}$$\n\n$$E_{k,max} = \\frac{1}{2}mv_{max}^2 = \\frac{1}{2} \\times 0.25 \\times 0.167^2 = 3.5 \\times 10^{-3}\\,\\text{J}$$",
 "terms": [
 {
 "term": "maximum speed in simple harmonic motion",
@@ -4057,12 +4057,12 @@
 },
 {
 "label": "b(ii)",
-"approach": "无阻尼 SHM 总能量守恒,$E_k = \\frac{1}{2}m\\omega^2(A^2 - x^2)$,是 $x$ 的二次函数。画开口向下的抛物线,顶点在 $x = 0$,两端在 $x = \\pm A$ 处降为零。",
+"approach": "无阻尼 SHM 总能量守恒，$E_k = \\frac{1}{2}m\\omega^2(A^2 - x^2)$，是 $x$ 的二次函数。画开口向下的抛物线，顶点在 $x = 0$，两端在 $x = \\pm A$ 处降为零。",
 "points": [
 {
 "mark": "1",
 "point": "Parabolic curve with only positive values of kinetic energy",
-"why": "$E_k$ 随 $x^2$ 变化,且动能不能为负。"
+"why": "$E_k$ 随 $x^2$ 变化，且动能不能为负。"
 },
 {
 "mark": "1",
@@ -4071,11 +4071,11 @@
 }
 ],
 "pitfalls": [
-"画成 $E_k$–$t$ 图那样的多峰 $\\sin^2$ 曲线;横轴是位移 $x$,只应有一个最大值。",
-"画成开口向上的抛物线(那是势能的图),或画成两段直线组成的三角形。",
-"曲线延伸到横轴以下,出现负的动能。"
+"画成 $E_k$–$t$ 图那样的多峰 $\\sin^2$ 曲线；横轴是位移 $x$，只应有一个最大值。",
+"画成开口向上的抛物线(那是势能的图)，或画成两段直线组成的三角形。",
+"曲线延伸到横轴以下，出现负的动能。"
 ],
-"answer": "图形关键特征:\n\n- 一条开口向下的光滑抛物线,全部位于 $x$ 轴上方;\n- 只有一个最大值,位于 $x = 0$(纵轴上);\n- 左右对称,在 $x = -A$ 和 $x = +A$($A = 0.04\\,\\text{m}$)处降到零;\n- 曲线不延伸到横轴以下。",
+"answer": "图形关键特征：\n\n- 一条开口向下的光滑抛物线，全部位于 $x$ 轴上方；\n- 只有一个最大值，位于 $x = 0$(纵轴上);\n- 左右对称，在 $x = -A$ 和 $x = +A$($A = 0.04\\,\\text{m}$)处降到零；\n- 曲线不延伸到横轴以下。",
 "terms": [
 {
 "term": "energy in undamped simple harmonic motion",
@@ -4250,22 +4250,22 @@
 "parts": [
 {
 "label": "",
-"approach": "这是 Paper 5 第 1 题的实验设计题,情境是 electromagnetic damping:铜片在磁场中摆动,eddy currents 使它逐渐停下。题面的 “relationship between $t$ and $z$” 决定了自变量是 $z$、因变量是 $t$,式中的 $A$、$B$(以及 $\\rho$)保持不变;指数 $q$ 未知,所以要取对数作直线图。按 变量 → 装置图 → 步骤与测量 → 数据分析 → 安全与附加细节 的顺序写。",
+"approach": "这是 Paper 5 第 1 题的实验设计题，情境是 electromagnetic damping：铜片在磁场中摆动，eddy currents 使它逐渐停下。题面的 “relationship between $t$ and $z$” 决定了自变量是 $z$、因变量是 $t$，式中的 $A$、$B$(以及 $\\rho$)保持不变；指数 $q$ 未知，所以要取对数作直线图。按 变量 → 装置图 → 步骤与测量 → 数据分析 → 安全与附加细节 的顺序写。",
 "points": [
 {
 "mark": "1",
 "point": "$z$ is the independent variable and $t$ is the dependent variable (or: vary $z$ and measure $t$)",
-"why": "题目要检验 $t$ 与 $z$ 的关系,必须明确指出改变谁、测量谁。"
+"why": "题目要检验 $t$ 与 $z$ 的关系，必须明确指出改变谁、测量谁。"
 },
 {
 "mark": "1",
 "point": "keep $B$ and $A$ constant",
-"why": "式中 $B$、$A$ 也影响 $t$,两个都要写出才给分。"
+"why": "式中 $B$、$A$ 也影响 $t$，两个都要写出才给分。"
 },
 {
 "mark": "1",
 "point": "labelled diagram: pin/rod through the hole, supported by a stand, sheet able to oscillate freely, at least one label (copper sheet / hole / clamp stand / rod / pin)",
-"why": "装置必须可行:铜片由针或杆穿过小孔悬挂,能自由摆动。"
+"why": "装置必须可行：铜片由针或杆穿过小孔悬挂，能自由摆动。"
 },
 {
 "mark": "1",
@@ -4275,12 +4275,12 @@
 {
 "mark": "1",
 "point": "use a micrometer to measure $z$",
-"why": "铜片很薄,需要 micrometer 的精度。"
+"why": "铜片很薄，需要 micrometer 的精度。"
 },
 {
 "mark": "1",
 "point": "use a rule to measure lengths and $A=\\text{length}\\times\\text{breadth}$",
-"why": "计算 $K$ 需要 $A$,要同时写出测量工具和算式。"
+"why": "计算 $K$ 需要 $A$，要同时写出测量工具和算式。"
 },
 {
 "mark": "1",
@@ -4295,12 +4295,12 @@
 {
 "mark": "1",
 "point": "$K=AB\\rho\\times10^{y\\text{-intercept}}$ (for $\\ln$ graph: $K=AB\\rho\\, e^{y\\text{-intercept}}$)",
-"why": "由截距 $\\lg\\left(\\frac{K}{AB\\rho}\\right)$ 反解出 $K$,对数底数要与图一致。"
+"why": "由截距 $\\lg\\left(\\frac{K}{AB\\rho}\\right)$ 反解出 $K$，对数底数要与图一致。"
 },
 {
 "mark": "1(D1–D11 任选 6 点)",
 "point": "D1: use a cushion / sand box in case the sheet falls, or wear gloves to protect hands from sharp edges",
-"why": "安全措施要针对本实验的危险:铜片掉落或边缘锋利。"
+"why": "安全措施要针对本实验的危险：铜片掉落或边缘锋利。"
 },
 {
 "mark": "1(任选)",
@@ -4320,7 +4320,7 @@
 {
 "mark": "1(任选)",
 "point": "D5: relationship is valid if a straight line with $y$-intercept $=\\lg\\left(\\frac{K}{AB\\rho}\\right)$ is produced",
-"why": "题目要求 test the relationship,要给出成立的判据。"
+"why": "题目要求 test the relationship，要给出成立的判据。"
 },
 {
 "mark": "1(任选)",
@@ -4335,12 +4335,12 @@
 {
 "mark": "1(任选)",
 "point": "D8: rotate the Hall probe until the reading is maximum (or measure in one direction, reverse the probe, and average)",
-"why": "保证探头平面与磁场垂直,读数才正确。"
+"why": "保证探头平面与磁场垂直，读数才正确。"
 },
 {
 "mark": "1(任选)",
 "point": "D9: draw a method of producing a field perpendicular to the sheet: pair of magnets / horseshoe magnet / pair of coils connected to a d.c. supply",
-"why": "图中要画出磁场是怎样产生的,且方向垂直于铜片面积。"
+"why": "图中要画出磁场是怎样产生的，且方向垂直于铜片面积。"
 },
 {
 "mark": "1(任选)",
@@ -4354,11 +4354,11 @@
 }
 ],
 "pitfalls": [
-"只写 “keep $B$ constant” 而漏掉 $A$,或只说 “use sheets of different thickness” 而不说明测量的是 $t$。",
-"画 $t$ 对 $z$ 或 $t$ 对 $z^q$ 的图:$q$ 未知,后者无法画出;必须画 $\\lg t$ 对 $\\lg z$。",
-"把 $K$ 写成 $10^{y\\text{-intercept}}$,漏乘 $AB\\rho$;或画 $\\ln$ 图却用 $10^{y\\text{-intercept}}$。"
+"只写 “keep $B$ constant” 而漏掉 $A$，或只说 “use sheets of different thickness” 而不说明测量的是 $t$。",
+"画 $t$ 对 $z$ 或 $t$ 对 $z^q$ 的图：$q$ 未知，后者无法画出；必须画 $\\lg t$ 对 $\\lg z$。",
+"把 $K$ 写成 $10^{y\\text{-intercept}}$，漏乘 $AB\\rho$；或画 $\\ln$ 图却用 $10^{y\\text{-intercept}}$。"
 ],
-"answer": "**Diagram(图的关键特征)**\n- 铁架台(clamp stand)夹住一根水平的 rod / pin,穿过铜片(copper sheet)上的小孔,铜片竖直悬挂,能自由摆动。\n- 铜片两侧各放一块磁铁,异名磁极相对(N 对 S),磁场垂直于铜片表面;磁铁不接触铜片。(也可用一对接 d.c. supply 的线圈。)\n- 铜片下方旁边立一根竖直的 fiducial pin 标记释放位置,下面放 cushion。\n- 标注 stand、pin、copper sheet、magnets。\n\n**Variables**\n- Independent variable: thickness $z$. Dependent variable: time $t$.\n- Keep $B$ and area $A$ constant. Use copper sheets of the same length and breadth but different thickness, with the hole in the same position.\n\n**Procedure and measurements**\n1. Measure the length and breadth of each sheet with a rule and calculate $A=\\text{length}\\times\\text{breadth}$.\n2. Measure $z$ with a micrometer at several different positions and find the average.\n3. Measure the mass $m$ of a sheet with a balance and calculate $\\rho=\\dfrac{m}{Az}$.\n4. Before setting up the sheet, measure $B$ with a calibrated Hall probe at the position of the sheet. Rotate the probe until the reading is maximum.\n5. Keep the magnets fixed, so that the distance between the sheet and the poles is constant.\n6. Hang the sheet on the pin. Displace it until its corner lines up with the fiducial pin, so that the initial displacement is always the same.\n7. Release the sheet and start a stop-watch at the same time. Stop it when the sheet becomes stationary.\n8. Repeat for the same sheet and find the average $t$.\n9. Repeat for sheets of different $z$.\n\n**Analysis**\n\n$$\\lg t=q\\lg z+\\lg\\left(\\frac{K}{AB\\rho}\\right)$$\n\n- Plot a graph of $\\lg t$ against $\\lg z$.\n- The relationship is valid if the graph is a straight line with $y$-intercept $=\\lg\\left(\\dfrac{K}{AB\\rho}\\right)$.\n- $q=\\text{gradient}$\n- $K=AB\\rho\\times10^{y\\text{-intercept}}$\n\n**Safety**\n- Wear gloves to protect hands from the sharp edges of the copper sheets.\n- Place a cushion below the sheet in case it falls.",
+"answer": "**Diagram(图的关键特征)**\n- 铁架台(clamp stand)夹住一根水平的 rod / pin，穿过铜片(copper sheet)上的小孔，铜片竖直悬挂，能自由摆动。\n- 铜片两侧各放一块磁铁，异名磁极相对(N 对 S)，磁场垂直于铜片表面；磁铁不接触铜片。(也可用一对接 d.c. supply 的线圈。)\n- 铜片下方旁边立一根竖直的 fiducial pin 标记释放位置，下面放 cushion。\n- 标注 stand、pin、copper sheet、magnets。\n\n**Variables**\n- Independent variable: thickness $z$. Dependent variable: time $t$.\n- Keep $B$ and area $A$ constant. Use copper sheets of the same length and breadth but different thickness, with the hole in the same position.\n\n**Procedure and measurements**\n1. Measure the length and breadth of each sheet with a rule and calculate $A=\\text{length}\\times\\text{breadth}$.\n2. Measure $z$ with a micrometer at several different positions and find the average.\n3. Measure the mass $m$ of a sheet with a balance and calculate $\\rho=\\dfrac{m}{Az}$.\n4. Before setting up the sheet, measure $B$ with a calibrated Hall probe at the position of the sheet. Rotate the probe until the reading is maximum.\n5. Keep the magnets fixed, so that the distance between the sheet and the poles is constant.\n6. Hang the sheet on the pin. Displace it until its corner lines up with the fiducial pin, so that the initial displacement is always the same.\n7. Release the sheet and start a stop-watch at the same time. Stop it when the sheet becomes stationary.\n8. Repeat for the same sheet and find the average $t$.\n9. Repeat for sheets of different $z$.\n\n**Analysis**\n\n$$\\lg t=q\\lg z+\\lg\\left(\\frac{K}{AB\\rho}\\right)$$\n\n- Plot a graph of $\\lg t$ against $\\lg z$.\n- The relationship is valid if the graph is a straight line with $y$-intercept $=\\lg\\left(\\dfrac{K}{AB\\rho}\\right)$.\n- $q=\\text{gradient}$\n- $K=AB\\rho\\times10^{y\\text{-intercept}}$\n\n**Safety**\n- Wear gloves to protect hands from the sharp edges of the copper sheets.\n- Place a cushion below the sheet in case it falls.",
 "terms": [
 {
 "term": "linearising a power law",
@@ -10655,7 +10655,7 @@
 "直接用 $p\\times0.32$，没有减去初始体积 $0.18\\ \\text{m}^3$。",
 "图上 210 °C 处读数不准。纵轴每小格为 $0.01\\ \\text{m}^3$。"
 ],
-"answer": "From the graph, $V=0.18\\ \\text{m}^3$ at $0\\,^{\\circ}\\text{C}$ and $V=0.32\\ \\text{m}^3$ at $210\\,^{\\circ}\\text{C}$.\n\nWork done on the gas at constant pressure $=-p(V_2-V_1)$\n\n$$W=(1.6\\times10^{5})\\times(0.18-0.32)$$\n\n$$W=-2.2\\times10^{4}\\ \\text{J}$$",
+"answer": "From the graph, $V=0.18\\ \\text{m}^3$ at $0\\,{}^{\\circ}\\text{C}$ and $V=0.32\\ \\text{m}^3$ at $210\\,{}^{\\circ}\\text{C}$.\n\nWork done on the gas at constant pressure $=-p(V_2-V_1)$\n\n$$W=(1.6\\times10^{5})\\times(0.18-0.32)$$\n\n$$W=-2.2\\times10^{4}\\ \\text{J}$$",
 "terms": [
 {
 "term": "work done on a gas at constant pressure",
@@ -10684,7 +10684,7 @@
 "体积和温度取自不同状态，例如用 $0.18\\ \\text{m}^3$ 配 $483\\ \\text{K}$。",
 "用 $pV=nRT$ 只算出物质的量 $n$，忘记乘以 $N_A$。"
 ],
-"answer": "At $0\\,^{\\circ}\\text{C}$: $T=273\\ \\text{K}$ and $V=0.18\\ \\text{m}^3$.\n\n$$pV=NkT$$\n\n$$N=\\frac{1.6\\times10^{5}\\times0.18}{1.38\\times10^{-23}\\times273}$$\n\n$$N=7.6\\times10^{24}$$",
+"answer": "At $0\\,{}^{\\circ}\\text{C}$: $T=273\\ \\text{K}$ and $V=0.18\\ \\text{m}^3$.\n\n$$pV=NkT$$\n\n$$N=\\frac{1.6\\times10^{5}\\times0.18}{1.38\\times10^{-23}\\times273}$$\n\n$$N=7.6\\times10^{24}$$",
 "terms": [
 {
 "term": "equation of state of an ideal gas",
@@ -20722,7 +20722,7 @@
 },
 {
 "label": "e",
-"approach": "先把 $-12\\,^{\\circ}\\text{C}$ 换成 $T=261\\,\\text{K}$，再用直线方程求 $\\lg v$，最后取反对数。也可以把 $n$ 和 $\\gamma$ 代回原式。",
+"approach": "先把 $-12\\,{}^{\\circ}\\text{C}$ 换成 $T=261\\,\\text{K}$，再用直线方程求 $\\lg v$，最后取反对数。也可以把 $n$ 和 $\\gamma$ 代回原式。",
 "points": [
 {
 "mark": "A1",
@@ -33858,7 +33858,7 @@
 "points": [
 {
 "mark": "C1",
-"point": "$0\\,^{\\circ}\\text{C}=273\\,\\text{K}$",
+"point": "$0\\,{}^{\\circ}\\text{C}=273\\,\\text{K}$",
 "why": "正比关系只对 thermodynamic temperature 成立。"
 },
 {
@@ -33868,16 +33868,16 @@
 },
 {
 "mark": "A1",
-"point": "$\\theta=236-273=-37\\,^{\\circ}\\text{C}$",
+"point": "$\\theta=236-273=-37\\,{}^{\\circ}\\text{C}$",
 "why": "题目要求用摄氏度表示，需减去 273，结果为负值。"
 }
 ],
 "pitfalls": [
 "直接用 Y 的读数 $7.83/8.69$ 作比值，没有减去 X 的读数 $2.31\\,\\text{cm}$。",
-"在比例式中使用摄氏温度 $0\\,^{\\circ}\\text{C}$，而不是 $273\\,\\text{K}$。",
+"在比例式中使用摄氏温度 $0\\,{}^{\\circ}\\text{C}$，而不是 $273\\,\\text{K}$。",
 "算出 $236\\,\\text{K}$ 后直接作为答案，没有换算成 $^{\\circ}\\text{C}$。"
 ],
-"answer": "Temperature of $0\\,^{\\circ}\\text{C}$ is $273\\,\\text{K}$.\n\nAt $0\\,^{\\circ}\\text{C}$: $\\Delta h_0 = 8.69-2.31 = 6.38\\,\\text{cm}$\n\nAt $\\theta$: $\\Delta h = 7.83-2.31 = 5.52\\,\\text{cm}$\n\nSince $T\\propto\\Delta h$:\n\n$$T = 273\\times\\frac{5.52}{6.38} = 236\\,\\text{K}$$\n\nTherefore\n\n$$\\theta = 236-273 = -37\\,^{\\circ}\\text{C}$$",
+"answer": "Temperature of $0\\,{}^{\\circ}\\text{C}$ is $273\\,\\text{K}$.\n\nAt $0\\,{}^{\\circ}\\text{C}$: $\\Delta h_0 = 8.69-2.31 = 6.38\\,\\text{cm}$\n\nAt $\\theta$: $\\Delta h = 7.83-2.31 = 5.52\\,\\text{cm}$\n\nSince $T\\propto\\Delta h$:\n\n$$T = 273\\times\\frac{5.52}{6.38} = 236\\,\\text{K}$$\n\nTherefore\n\n$$\\theta = 236-273 = -37\\,{}^{\\circ}\\text{C}$$",
 "terms": [
 {
 "term": "celsius and kelvin scales",
@@ -34490,12 +34490,12 @@
 "terms": [
 {
 "term": "alpha decay",
-"wording": "$^{A}_{Z}\\text{X} \\rightarrow \\,^{A-4}_{Z-2}\\text{Y} + \\,^{4}_{2}\\alpha$",
+"wording": "$^{A}_{Z}\\text{X} \\rightarrow \\,{}^{A-4}_{Z-2}\\text{Y} + \\,{}^{4}_{2}\\alpha$",
 "topic": "11.1"
 },
 {
 "term": "beta-minus decay",
-"wording": "$^{A}_{Z}\\text{X} \\rightarrow \\,^{A}_{Z+1}\\text{Y} + \\,^{0}_{-1}\\beta^- + \\bar{\\nu}$",
+"wording": "$^{A}_{Z}\\text{X} \\rightarrow \\,{}^{A}_{Z+1}\\text{Y} + \\,{}^{0}_{-1}\\beta^- + \\bar{\\nu}$",
 "topic": "11.1"
 }
 ]
@@ -36918,7 +36918,7 @@
 },
 {
 "label": "d",
-"approach": "令 $\\frac{1}{2}m\\langle c^2 \\rangle = \\frac{3}{2}kT$，先把 $25\\,^{\\circ}$C 换成开尔文温度，求出 $\\langle c^2 \\rangle$ 后开平方得 r.m.s. speed。",
+"approach": "令 $\\frac{1}{2}m\\langle c^2 \\rangle = \\frac{3}{2}kT$，先把 $25\\,{}^{\\circ}$C 换成开尔文温度，求出 $\\langle c^2 \\rangle$ 后开平方得 r.m.s. speed。",
 "points": [
 {
 "mark": "C1",
@@ -41138,7 +41138,7 @@
 },
 {
 "label": "b(i)",
-"approach": "直接用潜热公式 $q = mL$。水已经处于 $100\\,^\\circ\\text{C}$，不需要再计算升温所需的热量。",
+"approach": "直接用潜热公式 $q = mL$。水已经处于 $100\\,{}^\\circ\\text{C}$，不需要再计算升温所需的热量。",
 "points": [
 {
 "mark": "A1",
@@ -45662,7 +45662,7 @@
 "parts": [
 {
 "label": "a(i)",
-"approach": "考查理想气体状态方程（equation of state）。题目问分子数 $N$，所以直接用 $pV=NkT$；也可以先用 $pV=nRT$ 求 $n$，再乘 $N_A$。代入前必须把 $21\\,^{\\circ}\\mathrm{C}$ 换成 $294\\,\\mathrm{K}$。",
+"approach": "考查理想气体状态方程（equation of state）。题目问分子数 $N$，所以直接用 $pV=NkT$；也可以先用 $pV=nRT$ 求 $n$，再乘 $N_A$。代入前必须把 $21\\,{}^{\\circ}\\mathrm{C}$ 换成 $294\\,\\mathrm{K}$。",
 "points": [
 {
 "mark": "C1",
@@ -45730,7 +45730,7 @@
 },
 {
 "label": "b",
-"approach": "由 $\\frac{1}{2}m\\langle c^2\\rangle=\\frac{3}{2}kT$ 可知 r.m.s. speed $\\propto\\sqrt{T}$。题目说温度“升高了” $84\\,^{\\circ}\\mathrm{C}$，即温度变化为 $84\\,\\mathrm{K}$，新温度是 $294+84=378\\,\\mathrm{K}$。也可以算出新的 r.m.s. speed 再与原值相除。",
+"approach": "由 $\\frac{1}{2}m\\langle c^2\\rangle=\\frac{3}{2}kT$ 可知 r.m.s. speed $\\propto\\sqrt{T}$。题目说温度“升高了” $84\\,{}^{\\circ}\\mathrm{C}$，即温度变化为 $84\\,\\mathrm{K}$，新温度是 $294+84=378\\,\\mathrm{K}$。也可以算出新的 r.m.s. speed 再与原值相除。",
 "points": [
 {
 "mark": "C1",
@@ -45745,7 +45745,7 @@
 ],
 "pitfalls": [
 "用摄氏温度求比值，如 $\\sqrt{105/21}=2.2$。",
-"把新温度当成 $84+273=357\\,\\mathrm{K}$，忽略了 $84\\,^{\\circ}\\mathrm{C}$ 是温度的增加量。",
+"把新温度当成 $84+273=357\\,\\mathrm{K}$，忽略了 $84\\,{}^{\\circ}\\mathrm{C}$ 是温度的增加量。",
 "忘记开方，得到 $378/294=1.3$。"
 ],
 "answer": "$$v_{\\text{r.m.s.}}\\propto\\sqrt{T}$$\n\n$$\\text{ratio}=\\sqrt{\\frac{273+21+84}{273+21}}=\\sqrt{\\frac{378}{294}}$$\n\n$$\\text{ratio}=1.1$$",
@@ -48201,7 +48201,7 @@
 },
 {
 "label": "a(ii)",
-"approach": "用 equation of state $pV = nRT$ 求物质的量。题给温度是 $17\\,^\\circ\\text{C}$，代入前必须换成 kelvin；$p$、$V$ 取初态 A 的值。",
+"approach": "用 equation of state $pV = nRT$ 求物质的量。题给温度是 $17\\,{}^\\circ\\text{C}$，代入前必须换成 kelvin；$p$、$V$ 取初态 A 的值。",
 "points": [
 {
 "mark": "C1",
@@ -48826,7 +48826,7 @@
 },
 {
 "label": "b",
-"approach": "op-amp 在这里作 comparator。先由分压求 $10\\,^\\circ\\text{C}$ 时的 $V^-$，再与 $V^+$ 比较，确定 output 的正负，最后结合 LED 的接法判断是否发光。",
+"approach": "op-amp 在这里作 comparator。先由分压求 $10\\,{}^\\circ\\text{C}$ 时的 $V^-$，再与 $V^+$ 比较，确定 output 的正负，最后结合 LED 的接法判断是否发光。",
 "points": [
 {
 "mark": "B1",
@@ -48854,12 +48854,12 @@
 },
 {
 "label": "c",
-"approach": "LED 状态只有在 $V^-$ 越过 $V^+$ 时才改变。从 Fig. 8.1 读出 $0\\,^\\circ\\text{C}$ 时的电阻（$3.8\\,\\text{k}\\Omega$），再说明温度升高时 $V^-$ 的变化方向，证明两者在 $0\\,^\\circ\\text{C}$ 以上不会相等。",
+"approach": "LED 状态只有在 $V^-$ 越过 $V^+$ 时才改变。从 Fig. 8.1 读出 $0\\,{}^\\circ\\text{C}$ 时的电阻（$3.8\\,\\text{k}\\Omega$），再说明温度升高时 $V^-$ 的变化方向，证明两者在 $0\\,{}^\\circ\\text{C}$ 以上不会相等。",
 "points": [
 {
 "mark": "B1",
-"point": "at $0\\,^\\circ\\text{C}$, $V^- = 1.7\\,\\text{V}$ OR for all temperatures above $0\\,^\\circ\\text{C}$, resistance of thermistor $< 4.2\\,\\text{k}\\Omega$（二者任一）",
-"why": "翻转需要 $R_T = 4.2\\,\\text{k}\\Omega$，而 $0\\,^\\circ\\text{C}$ 以上最大只有约 $3.8\\,\\text{k}\\Omega$。"
+"point": "at $0\\,{}^\\circ\\text{C}$, $V^- = 1.7\\,\\text{V}$ OR for all temperatures above $0\\,{}^\\circ\\text{C}$, resistance of thermistor $< 4.2\\,\\text{k}\\Omega$（二者任一）",
+"why": "翻转需要 $R_T = 4.2\\,\\text{k}\\Omega$，而 $0\\,{}^\\circ\\text{C}$ 以上最大只有约 $3.8\\,\\text{k}\\Omega$。"
 },
 {
 "mark": "B1",
@@ -48871,17 +48871,17 @@
 "只说 thermistor 的电阻随温度减小，没有给出数值依据（$1.7\\,\\text{V}$ 或 $4.2\\,\\text{k}\\Omega$）。",
 "没有写明 $V^-$ always greater than $V^+$，只写 LED 一直不亮。"
 ],
-"answer": "At $0\\,^\\circ\\text{C}$ the thermistor resistance is $3.8\\,\\text{k}\\Omega$, so $V^- = \\dfrac{5.0}{3.8+5.0}\\times 3.0 = 1.7\\,\\text{V}$.\n\nAs the temperature rises above $0\\,^\\circ\\text{C}$, the resistance of the thermistor decreases and so $V^-$ increases. Hence $V^-$ is always greater than $V^+$, the output stays negative and there is no switching of the LED.",
+"answer": "At $0\\,{}^\\circ\\text{C}$ the thermistor resistance is $3.8\\,\\text{k}\\Omega$, so $V^- = \\dfrac{5.0}{3.8+5.0}\\times 3.0 = 1.7\\,\\text{V}$.\n\nAs the temperature rises above $0\\,{}^\\circ\\text{C}$, the resistance of the thermistor decreases and so $V^-$ increases. Hence $V^-$ is always greater than $V^+$, the output stays negative and there is no switching of the LED.",
 "terms": []
 },
 {
 "label": "d",
-"approach": "LED 恰好开关时 $V^- = V^+$。先从 Fig. 8.1 读出 $20\\,^\\circ\\text{C}$ 时 $R_T = 1.8\\,\\text{k}\\Omega$，再令两个分压支路的电阻比相等求 $R$。用电阻比计算可避免舍入误差。",
+"approach": "LED 恰好开关时 $V^- = V^+$。先从 Fig. 8.1 读出 $20\\,{}^\\circ\\text{C}$ 时 $R_T = 1.8\\,\\text{k}\\Omega$，再令两个分压支路的电阻比相等求 $R$。用电阻比计算可避免舍入误差。",
 "points": [
 {
 "mark": "C1",
-"point": "(at $20\\,^\\circ\\text{C}$) $R_T = 1.8\\,\\text{k}\\Omega$",
-"why": "从图线正确读出 $20\\,^\\circ\\text{C}$ 时的电阻。"
+"point": "(at $20\\,{}^\\circ\\text{C}$) $R_T = 1.8\\,\\text{k}\\Omega$",
+"why": "从图线正确读出 $20\\,{}^\\circ\\text{C}$ 时的电阻。"
 },
 {
 "mark": "C1",
@@ -48898,7 +48898,7 @@
 "用舍入后的 $1.6\\,\\text{V}$ 代入分压式，得到 $2.1\\,\\text{k}\\Omega$；应用电阻比或 $1.64\\,\\text{V}$。",
 "比例式写反（如 $2.5/3.0 = R/1.8$），得到 $1.5\\,\\text{k}\\Omega$。"
 ],
-"answer": "At $20\\,^\\circ\\text{C}$, resistance of thermistor $= 1.8\\,\\text{k}\\Omega$.\n\nThe LED switches when $V^- = V^+$, so\n\n$$\\frac{2.5}{3.0} = \\frac{1.8}{R}$$\n\n$$R = 2.2\\,\\text{k}\\Omega$$",
+"answer": "At $20\\,{}^\\circ\\text{C}$, resistance of thermistor $= 1.8\\,\\text{k}\\Omega$.\n\nThe LED switches when $V^- = V^+$, so\n\n$$\\frac{2.5}{3.0} = \\frac{1.8}{R}$$\n\n$$R = 2.2\\,\\text{k}\\Omega$$",
 "terms": []
 }
 ]
@@ -50659,7 +50659,7 @@
 {
 "mark": "B1",
 "point": "kinetic energy of molecules unchanged so temperature unchanged",
-"why": "温度由分子的平均动能决定，动能不变则温度保持在 $100\\,^{\\circ}\\text{C}$。"
+"why": "温度由分子的平均动能决定，动能不变则温度保持在 $100\\,{}^{\\circ}\\text{C}$。"
 }
 ],
 "pitfalls": [
@@ -50667,7 +50667,7 @@
 "写成“internal energy 不变”。汽化时内能是增加的，不变的是分子的 kinetic energy。",
 "只说 temperature 不变，没有把它与分子的 kinetic energy 联系起来。"
 ],
-"answer": "During vaporisation, the separation of the molecules increases.\n\nThe thermal energy supplied by heating is used to increase the potential energy of the molecules (work is done against the intermolecular forces).\n\nThe mean kinetic energy of the molecules does not change, so the temperature remains at $100\\,^{\\circ}\\text{C}$.",
+"answer": "During vaporisation, the separation of the molecules increases.\n\nThe thermal energy supplied by heating is used to increase the potential energy of the molecules (work is done against the intermolecular forces).\n\nThe mean kinetic energy of the molecules does not change, so the temperature remains at $100\\,{}^{\\circ}\\text{C}$.",
 "terms": [
 {
 "term": "internal energy",
@@ -67276,7 +67276,7 @@
 "points": [
 {
 "mark": "A1",
-"point": "$-273.15\\,^{\\circ}\\text{C}$",
+"point": "$-273.15\\,{}^{\\circ}\\text{C}$",
 "why": "绝对零度 $0\\,\\text{K}$ 对应的摄氏温度。"
 }
 ],
@@ -67285,7 +67285,7 @@
 "写成 $0$（那是以 K 为单位的数值）。",
 "只写 $-273$，精度低于细则给出的 $-273.15$。"
 ],
-"answer": "temperature $= -273.15\\,^{\\circ}\\text{C}$",
+"answer": "temperature $= -273.15\\,{}^{\\circ}\\text{C}$",
 "terms": [
 {
 "term": "celsius and kelvin conversion",
@@ -67296,7 +67296,7 @@
 },
 {
 "label": "b(i)",
-"approach": "已知 $p$、$V$、温度，求分子数 $N$，用 $pV = NkT$。代入前先把 $227\\,^{\\circ}\\text{C}$ 换成 $500\\,\\text{K}$。",
+"approach": "已知 $p$、$V$、温度，求分子数 $N$，用 $pV = NkT$。代入前先把 $227\\,{}^{\\circ}\\text{C}$ 换成 $500\\,\\text{K}$。",
 "points": [
 {
 "mark": "C1",
@@ -69707,7 +69707,7 @@
 "terms": [
 {
 "term": "beta-plus decay",
-"wording": "$$^{A}_{Z}\\text{X} \\rightarrow \\, ^{A}_{Z-1}\\text{Y} + \\, ^{0}_{+1}\\beta + \\nu_e$$",
+"wording": "$$^{A}_{Z}\\text{X} \\rightarrow \\,{}^{A}_{Z-1}\\text{Y} + \\,{}^{0}_{+1}\\beta + \\nu_e$$",
 "topic": "11.1"
 }
 ]
@@ -70819,7 +70819,7 @@
 "points": [
 {
 "mark": "B1",
-"point": "(periods are) the same because $T$ is independent of $r$ (可选: because $B$, $q$ and $m$ are unchanged; 或 because both radius and speed have doubled)",
+"point": "(periods are) the same because $T$ is independent of $r$ (可选：because $B$, $q$ and $m$ are unchanged；或 because both radius and speed have doubled)",
 "why": "结论“周期相同”加上任一正确理由才给这一分。"
 }
 ],
@@ -78696,7 +78696,7 @@
 },
 {
 "label": "a(ii)",
-"approach": "用状态方程 $pV = nRT$ 求物质的量。题给温度是 $17\\,^\\circ\\text{C}$，代入前先换成 kelvin，数据取初始状态（点 A）。",
+"approach": "用状态方程 $pV = nRT$ 求物质的量。题给温度是 $17\\,{}^\\circ\\text{C}$，代入前先换成 kelvin，数据取初始状态（点 A）。",
 "points": [
 {
 "mark": "C1",
@@ -79728,7 +79728,7 @@
 "归因于仪器不准或校准错误：题目明确说 accurately calibrated。",
 "只写热敏电阻吸热，没有写水因此降温。"
 ],
-"answer": "The thermistor is initially colder than the water, so it absorbs thermal energy to raise its temperature. This thermal energy is transferred from the water, so the water cools. The thermistor therefore reads the lower equilibrium temperature of $76.8\\,^{\\circ}\\text{C}$.",
+"answer": "The thermistor is initially colder than the water, so it absorbs thermal energy to raise its temperature. This thermal energy is transferred from the water, so the water cools. The thermistor therefore reads the lower equilibrium temperature of $76.8\\,{}^{\\circ}\\text{C}$.",
 "terms": []
 },
 {
@@ -79771,7 +79771,7 @@
 "points": [
 {
 "mark": "B1",
-"point": "use a thermocouple (or a smaller / lower-mass thermistor). Alternative method: warm the thermistor to about $78\\,^{\\circ}\\text{C}$ before immersing it",
+"point": "use a thermocouple (or a smaller / lower-mass thermistor). Alternative method: warm the thermistor to about $78\\,{}^{\\circ}\\text{C}$ before immersing it",
 "why": "给出一种能减小对水温影响的具体做法，几种做法任选其一。"
 },
 {
@@ -93309,7 +93309,7 @@
 {
 "mark": "1（任选 3 点）",
 "point": "no heat loss to the surroundings",
-"why": "末温高于室温 $25\\,^\\circ\\text{C}$，但之后温度不再下降。"
+"why": "末温高于室温 $25\\,{}^\\circ\\text{C}$，但之后温度不再下降。"
 },
 {
 "mark": "1（任选 3 点）",
@@ -93324,12 +93324,12 @@
 {
 "mark": "1（任选 3 点）",
 "point": "temperature change of X = 45 °C",
-"why": "从 $85\\,^\\circ\\text{C}$ 降到 $40\\,^\\circ\\text{C}$。"
+"why": "从 $85\\,{}^\\circ\\text{C}$ 降到 $40\\,{}^\\circ\\text{C}$。"
 },
 {
 "mark": "1（任选 3 点）",
 "point": "temperature change of Y = 15 °C",
-"why": "从 $25\\,^\\circ\\text{C}$ 升到 $40\\,^\\circ\\text{C}$。"
+"why": "从 $25\\,{}^\\circ\\text{C}$ 升到 $40\\,{}^\\circ\\text{C}$。"
 },
 {
 "mark": "1（任选 3 点）",
@@ -93346,7 +93346,7 @@
 "三条都写读数类结论，最多只能得 2 分。",
 "写 specific heat capacity of Y is larger：图像只能比较 heat capacity $mc$，两块质量未知时不能比较 $c$。"
 ],
-"answer": "1. The two blocks end up in thermal equilibrium, both at a final temperature of $40\\,^\\circ\\text{C}$.\n\n2. The heat capacity of block Y is larger than the heat capacity of block X.\n\n3. There is no heat loss to the surroundings.",
+"answer": "1. The two blocks end up in thermal equilibrium, both at a final temperature of $40\\,{}^\\circ\\text{C}$.\n\n2. The heat capacity of block Y is larger than the heat capacity of block X.\n\n3. There is no heat loss to the surroundings.",
 "terms": [
 {
 "term": "thermal equilibrium",
@@ -93361,8 +93361,8 @@
 "points": [
 {
 "mark": "C1",
-"point": "$\\Delta\\theta = 45\\,^\\circ\\text{C}$ for X and $15\\,^\\circ\\text{C}$ for Y",
-"why": "末温为 $40\\,^\\circ\\text{C}$，初温分别为 $85\\,^\\circ\\text{C}$ 和 $25\\,^\\circ\\text{C}$。"
+"point": "$\\Delta\\theta = 45\\,{}^\\circ\\text{C}$ for X and $15\\,{}^\\circ\\text{C}$ for Y",
+"why": "末温为 $40\\,{}^\\circ\\text{C}$，初温分别为 $85\\,{}^\\circ\\text{C}$ 和 $25\\,{}^\\circ\\text{C}$。"
 },
 {
 "mark": "C1",
@@ -93377,7 +93377,7 @@
 ],
 "pitfalls": [
 "把 1.3 乘在 X 一侧（质量比用反），得到错误的 $c$。",
-"直接代入末温 $40\\,^\\circ\\text{C}$ 或初温，而不是温度变化量。",
+"直接代入末温 $40\\,{}^\\circ\\text{C}$ 或初温，而不是温度变化量。",
 "给温度差再加 273：温度变化用 °C 或 K 数值相同。"
 ],
 "answer": "Temperature change: for X, $\\Delta\\theta_X = 85 - 40 = 45\\,\\text{K}$; for Y, $\\Delta\\theta_Y = 40 - 25 = 15\\,\\text{K}$.\n\nThermal energy lost by X = thermal energy gained by Y:\n\n$$m c_X \\Delta\\theta_X = 1.3m \\times c_Y \\Delta\\theta_Y$$\n\n$$m \\times c_X \\times 45 = 1.3m \\times 901 \\times 15$$\n\n$$c_X = 390\\,\\text{J}\\,\\text{kg}^{-1}\\,\\text{K}^{-1}$$",
@@ -94689,7 +94689,7 @@
 },
 {
 "label": "b(i)",
-"approach": "用 density 的定义求质量。题给体积是 $0\\,^\\circ\\text{C}$ 时的值，所以必须配 $0\\,^\\circ\\text{C}$ 时的密度。",
+"approach": "用 density 的定义求质量。题给体积是 $0\\,{}^\\circ\\text{C}$ 时的值，所以必须配 $0\\,{}^\\circ\\text{C}$ 时的密度。",
 "points": [
 {
 "mark": "C1",
@@ -94703,7 +94703,7 @@
 }
 ],
 "pitfalls": [
-"用 $500\\,^\\circ\\text{C}$ 的密度 $2.620\\times10^{3}$ 乘 $0\\,^\\circ\\text{C}$ 的体积。"
+"用 $500\\,{}^\\circ\\text{C}$ 的密度 $2.620\\times10^{3}$ 乘 $0\\,{}^\\circ\\text{C}$ 的体积。"
 ],
 "answer": "$$m = \\rho V = 2.700\\times10^{3}\\times3.612\\times10^{-3} = 9.752\\,\\text{kg}$$",
 "terms": [
@@ -94716,7 +94716,7 @@
 },
 {
 "label": "b(ii)",
-"approach": "加热时质量不变、密度减小。用质量除以 $500\\,^\\circ\\text{C}$ 时的密度。这是 show that 题，必须写出完整的代入式。",
+"approach": "加热时质量不变、密度减小。用质量除以 $500\\,{}^\\circ\\text{C}$ 时的密度。这是 show that 题，必须写出完整的代入式。",
 "points": [
 {
 "mark": "A1",
@@ -95497,7 +95497,7 @@
 "图像读数错误：纵轴每小格是 5 Ω，横轴每小格是 10 °C。",
 "求出 X 两端的 8.5 V 就当作答案，忘记从 9.0 V 中减去。"
 ],
-"answer": "From Fig. 5.2, at $190\\,^{\\circ}\\text{C}$ the resistance of Y $= 25\\ \\Omega$.\n\n$$V_Y = E \\times \\frac{R_Y}{R_X + R_Y} = 9.0 \\times \\frac{25}{450 + 25} = 0.47\\ \\text{V}$$",
+"answer": "From Fig. 5.2, at $190\\,{}^{\\circ}\\text{C}$ the resistance of Y $= 25\\ \\Omega$.\n\n$$V_Y = E \\times \\frac{R_Y}{R_X + R_Y} = 9.0 \\times \\frac{25}{450 + 25} = 0.47\\ \\text{V}$$",
 "terms": [
 {
 "term": "potential divider equation",
@@ -97904,78 +97904,6 @@
 ],
 "9702_m26_22_q02": [
 "小问标签应为 ['a', 'b(i)', 'b(ii)', 'b(iii)', 'c(i)', 'c(ii)'],返回 ['a']"
-],
-"9702_m25_42_q03": [
-"KaTeX 不能渲染 0\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 210\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 0\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'"
-],
-"9702_m26_52_q02": [
-"KaTeX 不能渲染 -12\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'"
-],
-"9702_w25_42_q03": [
-"KaTeX 不能渲染 0\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 0\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 \\theta = 236-273 = -37\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 0\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'"
-],
-"9702_w23_22_q07": [
-"KaTeX 不能渲染 ^{A}_{Z}\\text{X} \\rightarrow \\,^{A-4}_{Z-2}\\text{Y} + \\,^{4}_{2}\\alpha:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 ^{A}_{Z}\\text{X} \\rightarrow \\,^{A}_{Z+1}\\text{Y} + \\,^{0}_{-1}\\beta^- + \\bar{\\n:Got group of unknown type: 'internal'"
-],
-"9702_w21_42_q03": [
-"KaTeX 不能渲染 25\\,^{\\circ}:Got group of unknown type: 'internal'"
-],
-"9702_s22_42_q03": [
-"KaTeX 不能渲染 100\\,^\\circ\\text{C}:Got group of unknown type: 'internal'"
-],
-"9702_m21_42_q02": [
-"KaTeX 不能渲染 21\\,^{\\circ}\\mathrm{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 84\\,^{\\circ}\\mathrm{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 84\\,^{\\circ}\\mathrm{C}:Got group of unknown type: 'internal'"
-],
-"9702_s22_43_q03": [
-"KaTeX 不能渲染 17\\,^\\circ\\text{C}:Got group of unknown type: 'internal'"
-],
-"9702_s21_43_q08": [
-"KaTeX 不能渲染 10\\,^\\circ\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 0\\,^\\circ\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 0\\,^\\circ\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 0\\,^\\circ\\text{C}:Got group of unknown type: 'internal'"
-],
-"9702_w25_43_q02": [
-"KaTeX 不能渲染 100\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 100\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'"
-],
-"9702_s23_42_q02": [
-"KaTeX 不能渲染 = -273.15\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 -273.15\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 227\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'"
-],
-"9702_m22_22_q07": [
-"KaTeX 不能渲染 ^{A}_{Z}\\text{X} \\rightarrow \\, ^{A}_{Z-1}\\text{Y} + \\, ^{0}_{+1}\\beta + \\nu_e:Got group of unknown type: 'internal'"
-],
-"9702_s22_41_q03": [
-"KaTeX 不能渲染 17\\,^\\circ\\text{C}:Got group of unknown type: 'internal'"
-],
-"9702_s26_44_q03": [
-"KaTeX 不能渲染 76.8\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 78\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'"
-],
-"9702_w24_41_q02": [
-"KaTeX 不能渲染 40\\,^\\circ\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 25\\,^\\circ\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 85\\,^\\circ\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 40\\,^\\circ\\text{C}:Got group of unknown type: 'internal'"
-],
-"9702_s25_42_q03": [
-"KaTeX 不能渲染 0\\,^\\circ\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 0\\,^\\circ\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 500\\,^\\circ\\text{C}:Got group of unknown type: 'internal'",
-"KaTeX 不能渲染 0\\,^\\circ\\text{C}:Got group of unknown type: 'internal'"
-],
-"9702_s24_22_q05": [
-"KaTeX 不能渲染 190\\,^{\\circ}\\text{C}:Got group of unknown type: 'internal'"
 ]
 },
 "spent": 14.687247250000011,

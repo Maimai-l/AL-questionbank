@@ -1,22 +1,12 @@
-[
- {
-  "run": "tag-1",
-  "task": "tag",
-  "plan": [],
-  "model": "claude-sonnet-5-6",
-  "effort": "medium",
-  "max_usd": 14
- },
- {
-  "run": "explain-1",
-  "task": "explain",
-  "plan": [
-   "--syllabus",
-   "9702"
-  ],
-  "model": "claude-sonnet-5-6",
-  "effort": "medium",
-  "max_usd": 17,
-  "retry": true
- }
-]
+{
+ "run": "explain-1",
+ "task": "explain",
+ "plan": [
+  "--syllabus",
+  "9702"
+ ],
+ "model": "claude-sonnet-5-6",
+ "effort": "medium",
+ "max_usd": 4,
+ "retry": true
+}
