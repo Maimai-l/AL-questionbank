@@ -5,7 +5,7 @@
 "id": "msgbatch_01Qn8gb83yt9UwsgPeURU7ji",
 "model": "claude-sonnet-5-6",
 "effort": "medium",
-"done": false,
+"done": true,
 "groups": {
 "9702_s24_23_q03": [
 "9702_s24_23_q03"
@@ -66,8 +66,2059 @@
 "created": "2026-12-25T08:41:05"
 }
 ],
-"results": {},
+"results": {
+"9702_w25_51_q02": {
+"parts": [
+{
+"label": "a",
+"approach": "考线性化：把题给方程整理成 $y=mx+c$ 的形式。题目指定 $y=\\lambda$、$x=\\frac{d}{c}$，所以 $c$ 归入横坐标，不出现在 gradient 中。",
+"points": [
+{
+"mark": "1",
+"point": "gradient $=H\\lambda_0$ and y-intercept $=\\lambda_0$",
+"why": "由 $\\lambda=H\\lambda_0\\left(\\frac{d}{c}\\right)+\\lambda_0$ 对照 $y=mx+c$ 得到，两个都对才给这 1 分。"
+}
+],
+"pitfalls": [
+"把 gradient 写成 $\\frac{H\\lambda_0}{c}$：横坐标已经是 $\\frac{d}{c}$，不能再除以 $c$。",
+"把 gradient 写成 $H$：漏掉了两边同乘的 $\\lambda_0$。"
+],
+"answer": "$$\\lambda=H\\lambda_0\\left(\\frac{d}{c}\\right)+\\lambda_0$$\n\ngradient $=H\\lambda_0$\n\ny-intercept $=\\lambda_0$",
+"terms": []
+},
+{
+"label": "b",
+"approach": "考数据处理与 absolute uncertainty。$c$ 的单位是 $\\mathrm{km\\,s^{-1}}$，与 $d$ 的 km 直接相除即得秒。$c$ 视为常数，所以 $\\Delta\\left(\\frac{d}{c}\\right)=\\frac{\\Delta d}{c}$。",
+"points": [
+{
+"mark": "1",
+"point": "$\\frac{d}{c}/10^{15}\\,\\mathrm{s}$: 1.60, 3.47, 4.83, 6.00, 9.50, 12.5",
+"why": "六个值都要算对（1.6 或 1.60 均可，3.47 或 3.467 均可）。"
+},
+{
+"mark": "1",
+"point": "absolute uncertainty $=\\pm 0.40$ for all six values",
+"why": "$0.12\\times10^{21}/(3.00\\times10^{5})=0.40\\times10^{15}\\,\\mathrm{s}$。"
+}
+],
+"pitfalls": [
+"填百分不确定度，而题目要求 absolute uncertainty。",
+"10 的幂处理错，填成 0.16 或 16；应为 $0.48\\times10^{21}/3.00\\times10^{5}=1.6\\times10^{15}\\,\\mathrm{s}$。"
+],
+"answer": "$\\Delta\\left(\\frac{d}{c}\\right)=\\frac{0.12\\times10^{21}}{3.00\\times10^{5}}=0.40\\times10^{15}\\,\\mathrm{s}$\n\n| $\\frac{d}{c}/10^{15}\\,\\mathrm{s}$ | $\\lambda/\\mathrm{nm}$ |\n|---|---|\n| $1.60\\pm0.40$ | 658.4 |\n| $3.47\\pm0.40$ | 661.2 |\n| $4.83\\pm0.40$ | 664.2 |\n| $6.00\\pm0.40$ | 665.7 |\n| $9.50\\pm0.40$ | 672.4 |\n| $12.5\\pm0.40$ | 678.2 |",
+"terms": []
+},
+{
+"label": "c(i)",
+"approach": "考描点与 error bar。两条轴上 1 小格都是 0.2（$x$ 轴单位 $10^{15}\\,\\mathrm{s}$，$y$ 轴单位 nm）。误差只在横向，所以 error bar 是水平的。",
+"points": [
+{
+"mark": "1",
+"point": "six points plotted correctly",
+"why": "误差须在半个小格以内，点的直径小于半个小格。"
+},
+{
+"mark": "1",
+"point": "horizontal error bars in $\\frac{d}{c}$ plotted correctly",
+"why": "六条都要画，左右对称，总长 0.80（即 4 个小格），精确到半个小格以内。"
+}
+],
+"pitfalls": [
+"用很大的圆点描点，直径超过半个小格。",
+"把 error bar 画成竖直方向，或总长只画 0.40（应左右各 0.40）。"
+],
+"answer": "用细小的叉号描出六点：(1.60, 658.4)、(3.47, 661.2)、(4.83, 664.2)、(6.00, 665.7)、(9.50, 672.4)、(12.5, 678.2)。\n\n每点画水平 error bar，左右各 2 个小格（$\\pm0.40$），端点分别为：\n\n- 1.20 到 2.00\n- 3.07 到 3.87\n- 4.43 到 5.23\n- 5.60 到 6.40\n- 9.10 到 9.90\n- 12.1 到 12.9",
+"terms": []
+},
+{
+"label": "c(ii)",
+"approach": "考 line of best fit 与 worst acceptable line。best fit 使各点均匀分布在线两侧；worst line 是仍能穿过全部 error bar 的最陡或最缓直线，画一条即可。",
+"points": [
+{
+"mark": "1",
+"point": "straight line of best fit drawn",
+"why": "须经过 $y=660.0$ 处的 $x=2.5$ 至 $2.9$，以及 $y=676.0$ 处的 $x=11.2$ 至 $11.6$；线宽小于半个小格。"
+},
+{
+"mark": "1",
+"point": "worst acceptable line (steepest or shallowest) passing through all error bars",
+"why": "六条 error bar 必须全部画出，且直线穿过每一条。"
+}
+],
+"pitfalls": [
+"直接连接最上和最下两个数据点作为 best fit，细则明确不接受。",
+"worst line 漏穿某条 error bar，或两条线没有标注。"
+],
+"answer": "- **Best fit**（实线，标 best fit）：大约经过 (2.65, 660.0) 和 (11.40, 676.0)，数据点均匀分布在两侧。\n- **Worst acceptable line**（虚线，标 worst）：取最陡线，经过第一点 error bar 的右端 (2.00, 658.4) 和最后一点 error bar 的左端 (12.10, 678.2)。\n\n也可以取最缓线：经过 (3.07, 661.2) 和 (12.9, 678.2)。",
+"terms": []
+},
+{
+"label": "c(iii)",
+"approach": "考由图求 gradient 及其不确定度。在直线上取相距超过线长一半的两点代入 $\\frac{\\Delta y}{\\Delta x}$，横坐标带上 $10^{15}$。对 worst line 重复一次，两者之差即不确定度。",
+"points": [
+{
+"mark": "1",
+"point": "gradient of best fit from $\\frac{\\Delta y}{\\Delta x}$ with clear substitution",
+"why": "代入过程要写清楚，两点间距须大于所画线长的一半。"
+},
+{
+"mark": "1",
+"point": "uncertainty = gradient of best fit − gradient of worst line (or ½(steepest − shallowest))",
+"why": "worst line 的 gradient 同样要写出代入过程。"
+}
+],
+"pitfalls": [
+"用表中数据点代替直线上的点来算 gradient。",
+"漏掉横坐标的 $10^{15}$，把 gradient 写成 $1.83$ 且单位为 $\\mathrm{nm\\,s^{-1}}$。"
+],
+"answer": "Best fit:\n\n$$\\text{gradient}=\\frac{676.0-660.0}{(11.40-2.65)\\times10^{15}}=1.83\\times10^{-15}\\,\\mathrm{nm\\,s^{-1}}$$\n\nWorst line:\n\n$$\\text{gradient}=\\frac{678.2-658.4}{(12.10-2.00)\\times10^{15}}=1.96\\times10^{-15}\\,\\mathrm{nm\\,s^{-1}}$$\n\nuncertainty $=(1.96-1.83)\\times10^{-15}=0.13\\times10^{-15}\\,\\mathrm{nm\\,s^{-1}}$\n\ngradient $=(1.83\\pm0.13)\\times10^{-15}\\,\\mathrm{nm\\,s^{-1}}$",
+"terms": []
+},
+{
+"label": "c(iv)",
+"approach": "考 y-intercept 及其不确定度。取直线上一点和相应的 gradient 代入 $y=mx+c$，$m$ 与 $x$ 的 10 的幂要一致。图中 $y$ 轴从 658 开始（false origin），只沿用纵轴起点读截距容易出错。",
+"points": [
+{
+"mark": "1",
+"point": "y-intercept from substituting a point on the best-fit line into $y=mx+c$",
+"why": "必须代入计算，$m$、$x$、$y$ 的 10 的幂一致。"
+},
+{
+"mark": "1",
+"point": "uncertainty = y-intercept of best fit − y-intercept of worst line (or ½ difference of the two worst lines)",
+"why": "worst line 的截距也要代入 $y=mx+c$ 求出。"
+}
+],
+"pitfalls": [
+"把直线与图左边缘的交点不加计算就当作结果，或按 false origin 方法处理（细则不接受其 ECF）。",
+"求 worst line 截距时仍用 best fit 的 gradient。"
+],
+"answer": "Best fit，代入 (2.65, 660.0)：\n\n$$c=660.0-(1.83\\times10^{-15})(2.65\\times10^{15})=655.2\\,\\mathrm{nm}$$\n\nWorst line，代入 (2.00, 658.4)：\n\n$$c=658.4-(1.96\\times10^{-15})(2.00\\times10^{15})=654.5\\,\\mathrm{nm}$$\n\nuncertainty $=655.2-654.5=0.7\\,\\mathrm{nm}$\n\ny-intercept $=(655.2\\pm0.7)\\,\\mathrm{nm}$",
+"terms": []
+},
+{
+"label": "d",
+"approach": "用 (a) 的关系：$\\lambda_0$ 等于 y-intercept，$H$ 等于 gradient 除以 $\\lambda_0$。两个量都要带正确单位，gradient 与 $\\lambda_0$ 的长度单位要一致。",
+"points": [
+{
+"mark": "1",
+"point": "$\\lambda_0$ = y-intercept (3 or 4 s.f.), with $H$ to 2, 3 or 4 s.f.",
+"why": "考查由截距得 $\\lambda_0$ 以及有效数字。"
+},
+{
+"mark": "1",
+"point": "$H=\\frac{\\text{gradient}}{\\lambda_0}$, with units: $\\lambda_0$ in m, nm or μm and $H$ in $\\mathrm{s^{-1}}$",
+"why": "考查用 gradient 求 $H$，并要求单位和 10 的幂正确。"
+}
+],
+"pitfalls": [
+"gradient 用 $\\mathrm{nm\\,s^{-1}}$ 而 $\\lambda_0$ 用 m，结果差 $10^{9}$ 倍。",
+"$H$ 漏写单位 $\\mathrm{s^{-1}}$。"
+],
+"answer": "$$\\lambda_0=\\text{y-intercept}=655.2\\,\\mathrm{nm}$$\n\n$$H=\\frac{\\text{gradient}}{\\lambda_0}=\\frac{1.83\\times10^{-15}\\,\\mathrm{nm\\,s^{-1}}}{655.2\\,\\mathrm{nm}}=2.79\\times10^{-18}\\,\\mathrm{s^{-1}}$$",
+"terms": [
+{
+"term": "hubble's law",
+"wording": "The recession speed of a galaxy is (directly) proportional to its distance from the observer: $v=H_0d$",
+"topic": "25.3"
+},
+{
+"term": "redshift",
+"wording": "$\\frac{\\Delta\\lambda}{\\lambda}\\approx\\frac{\\Delta f}{f}\\approx\\frac{v}{c}$",
+"topic": "25.3"
+}
+]
+},
+{
+"label": "e",
+"approach": "考不确定度的合成。$T=\\frac{1}{H}=\\frac{\\lambda_0}{\\text{gradient}}$，所以 $T$ 的百分不确定度等于 $\\lambda_0$ 与 gradient 的百分不确定度之和，也可用最大最小值法。",
+"points": [
+{
+"mark": "1",
+"point": "$T=\\frac{1}{H}$, at least 2 s.f. with correct power of ten",
+"why": "用 (d) 的 $H$ 求出 $T$。"
+},
+{
+"mark": "1",
+"point": "$\\Delta T=\\left(\\frac{\\Delta\\lambda_0}{\\lambda_0}+\\frac{\\Delta\\text{gradient}}{\\text{gradient}}\\right)T$ (or max/min method: $\\Delta T=\\frac{\\max\\lambda_0}{\\min\\text{gradient}}-T$)",
+"why": "必须写出正确的代入过程。"
+}
+],
+"pitfalls": [
+"最大最小值法配错：$\\max T$ 应为 $\\frac{\\max\\lambda_0}{\\min\\text{gradient}}$，而不是两个最大值相除。",
+"只考虑 gradient 或只考虑 $\\lambda_0$ 的不确定度，或把两个 absolute uncertainty 直接相加。"
+],
+"answer": "$$T=\\frac{1}{H}=\\frac{1}{2.79\\times10^{-18}}=3.58\\times10^{17}\\,\\mathrm{s}$$\n\n$$\\Delta T=\\left(\\frac{0.7}{655.2}+\\frac{0.13}{1.83}\\right)\\times3.58\\times10^{17}=0.26\\times10^{17}\\,\\mathrm{s}$$\n\n$$T=(3.6\\pm0.3)\\times10^{17}\\,\\mathrm{s}$$",
+"terms": [
+{
+"term": "combining uncertainties (quotient)",
+"wording": "For $y=\\frac{a}{b}$: $\\frac{\\Delta y}{y}=\\frac{\\Delta a}{a}+\\frac{\\Delta b}{b}$",
+"topic": "1.3"
+}
+]
+}
+]
+},
+"WPH_s21_11_q16": {
+"parts": [
+{
+"label": "a",
+"approach": "考 principle of moments。dragster 静止,处于 equilibrium,所以对任意一点 $\\Sigma$ moments $=0$。分别以 rear axle 和 front axle 为支点,每次消去一个未知力;也可求出一个后用 $R_1+R_2=W$ 求另一个。",
+"points": [
+{
+"mark": "1",
+"point": "Use of moment $= Fx$",
+"why": "力矩等于力乘以支点到力作用线的垂直距离,如 $1.23\\times10^4 \\times 1.80$。"
+},
+{
+"mark": "1",
+"point": "Use of $\\Sigma(\\text{moments}) = 0$",
+"why": "车静止且不转动,顺时针力矩之和等于逆时针力矩之和。"
+},
+{
+"mark": "1",
+"point": "$R_1 = 3.7$ kN and $R_2 = 8.6$ kN",
+"why": "两个数值及单位都正确才得这一分。"
+}
+],
+"pitfalls": [
+"力臂用错:以 rear axle 为支点求 $R_1$ 时,weight 的力臂是 $1.80$ m,$R_1$ 的力臂是 $6.00$ m,不是 $4.20$ m。",
+"把 $R_1$ 和 $R_2$ 算反:centre of gravity 靠近 rear axle,所以后轮的 $R_2$ 应较大。",
+"题给的 $1.23\\times10^4$ N 已经是 weight,不要再乘 $g$。"
+],
+"answer": "Taking moments about the rear axle:\n\n$$R_1 \\times 6.00\\,\\text{m} = 1.23\\times10^{4}\\,\\text{N} \\times 1.80\\,\\text{m}$$\n\n$$R_1 = 3.69\\times10^{3}\\,\\text{N}$$\n\nTaking moments about the front axle:\n\n$$R_2 \\times 6.00\\,\\text{m} = 1.23\\times10^{4}\\,\\text{N} \\times 4.20\\,\\text{m}$$\n\n$$R_2 = 8.61\\times10^{3}\\,\\text{N}$$\n\nCheck: $R_1 + R_2 = 1.23\\times10^{4}\\,\\text{N}$",
+"terms": [
+{
+"term": "moment of a force",
+"wording": "moment = force × perpendicular distance from the pivot to the line of action of the force",
+"topic": "1.3.15"
+},
+{
+"term": "principle of moments",
+"wording": "For a body in equilibrium, the sum of the clockwise moments about any point equals the sum of the anticlockwise moments about that point.",
+"topic": "1.3.16"
+}
+]
+},
+{
+"label": "b",
+"approach": "考 Newton's second law $\\Sigma F = ma$。题给的是 weight,要用 $m = W/g$ 求质量;加速度写成 $5.50g$,因此 $g$ 可以直接约掉。本题不考虑起步时的阻力,driving force 即为 resultant force。",
+"points": [
+{
+"mark": "1",
+"point": "Use of $\\Sigma F = ma$",
+"why": "由合力与加速度的关系求力,其中 $m = W/g$。"
+},
+{
+"mark": "1",
+"point": "$\\Sigma F = 6.77\\times10^{4}$ N",
+"why": "结果等于 $5.50$ 倍的 weight,保留 3 位有效数字并带单位。"
+}
+],
+"pitfalls": [
+"把 $1.23\\times10^4$ N 当作质量代入 $F=ma$,得到大了约 $9.81$ 倍的结果。",
+"把 $5.50g$ 当成 $5.50\\ \\text{m s}^{-2}$,漏掉 $g = 9.81\\ \\text{m s}^{-2}$。"
+],
+"answer": "$$m = \\frac{W}{g} = \\frac{1.23\\times10^{4}\\,\\text{N}}{9.81\\,\\text{m s}^{-2}} = 1.25\\times10^{3}\\,\\text{kg}$$\n\n$$F = ma = \\frac{1.23\\times10^{4}\\,\\text{N}}{g}\\times 5.50g = 6.77\\times10^{4}\\,\\text{N}$$",
+"terms": [
+{
+"term": "newton's second law",
+"wording": "$\\Sigma F = ma$",
+"topic": "1.3.9"
+}
+]
+},
+{
+"label": "c",
+"approach": "考 power 与 work 的关系。关键条件是 power constant,而加速意味着 velocity 增大。先由 $P = W/t$ 和 $\\Delta W = F\\Delta s$ 得出 $P = Fv$,再说明 $F$ 如何变化。",
+"points": [
+{
+"mark": "1",
+"point": "Reference to $P = W/t$ Or $\\Delta W = F\\Delta s$ (leading to $P = Fv$)",
+"why": "解释必须有物理依据,把 power 与 force 联系起来。"
+},
+{
+"mark": "1",
+"point": "Force decreases as velocity increases",
+"why": "$P$ 恒定时 $F = P/v$,车加速使 $v$ 增大,所以 $F$ 减小。"
+}
+],
+"pitfalls": [
+"只写 force decreases,没有引用 $P = W/t$、$\\Delta W = F\\Delta s$ 或由它们得出的 $P = Fv$。",
+"只说 force 随时间或随加速而减小,没有指出是因为 velocity 增大。",
+"认为 power 恒定就表示 force 恒定或 acceleration 恒定。"
+],
+"answer": "$P = \\dfrac{\\Delta W}{t}$ and $\\Delta W = F\\Delta s$, so $P = \\dfrac{F\\Delta s}{t} = Fv$.\n\nSince the power is constant, $F = \\dfrac{P}{v}$. As the car accelerates its velocity increases, so the force from the engine decreases.",
+"terms": [
+{
+"term": "power",
+"wording": "Power is the rate of doing work (rate of energy transfer): $P = \\dfrac{W}{t}$",
+"topic": "1.3.21"
+},
+{
+"term": "work done",
+"wording": "$\\Delta W = F\\Delta s$, where $\\Delta s$ is the displacement in the direction of the force",
+"topic": "1.3.17"
+}
+]
+}
+]
+},
+"9702_s24_43_q10": {
+"parts": [
+{
+"label": "a(i)",
+"approach": "考 luminosity 的定义（25.1 Standard candles）。题目 2 分，对应两个要点：是“总的”量，并且是恒星辐射的 power。",
+"points": [
+{
+"mark": "B1",
+"point": "total power",
+"why": "必须写出 total，表示恒星向所有方向、在所有波长上辐射的全部功率。"
+},
+{
+"mark": "B1",
+"point": "power radiated (by the star)",
+"why": "必须说明这个物理量是恒星辐射出的 power，而不是 energy 或 intensity。"
+}
+],
+"pitfalls": [
+"漏写 total，只写 “power emitted by a star”，会丢一分。",
+"写成 “total energy emitted”，没有体现单位时间。",
+"写成 “power per unit area”，这是 radiant flux intensity，不是 luminosity。"
+],
+"answer": "The luminosity of a star is the **total power** of radiation **emitted (radiated) by the star**.",
+"terms": [
+{
+"term": "luminosity",
+"wording": "the total power of radiation emitted by a star",
+"topic": "25.1"
+}
+]
+},
+{
+"label": "a(ii)",
+"approach": "考用 standard candle 测距离。3 分对应三步：已知什么（luminosity）、测量什么（radiant flux intensity）、用什么公式求距离（inverse square law）。按这个顺序作答。",
+"points": [
+{
+"mark": "B1",
+"point": "standard candle has known luminosity",
+"why": "standard candle 之所以能用来测距，就是因为它的 luminosity $L$ 已知。"
+},
+{
+"mark": "B1",
+"point": "radiant flux intensity measured by observer",
+"why": "观察者能直接测到的是到达其位置处的 radiant flux intensity $F$。"
+},
+{
+"mark": "B1",
+"point": "distance calculated using $F = L / 4\\pi d^2$",
+"why": "由已知的 $L$ 和测得的 $F$ 解出距离 $d$。"
+}
+],
+"pitfalls": [
+"只写 “brightness is measured”，没有用术语 radiant flux intensity。",
+"只写公式而不说明 $L$ 是已知的、$F$ 是由观察者测量的。",
+"公式写错，如写成 $F = L/4\\pi d$ 或 $F = L/d^2$。"
+],
+"answer": "- A standard candle is an object of **known luminosity** $L$.\n- The observer **measures the radiant flux intensity** $F$ of the radiation received from the standard candle.\n- The distance $d$ of the galaxy is calculated using $F = \\dfrac{L}{4\\pi d^2}$, so $d = \\sqrt{\\dfrac{L}{4\\pi F}}$.",
+"terms": [
+{
+"term": "standard candle",
+"wording": "an object of known luminosity",
+"topic": "25.1"
+},
+{
+"term": "inverse square law for radiant flux intensity",
+"wording": "$F = \\dfrac{L}{4\\pi d^2}$",
+"topic": "25.1"
+}
+]
+},
+{
+"label": "b(i)",
+"approach": "题目给出半径和表面温度，用 Stefan–Boltzmann law $L = 4\\pi\\sigma r^2T^4$ 直接计算。峰值波长 501 nm 在本问用不到，它是给 (ii) 用的。题目要求写单位。",
+"points": [
+{
+"mark": "C1",
+"point": "$L = 4\\pi\\sigma r^2 T^4$",
+"why": "写出 Stefan–Boltzmann law 或正确代入数值即可得方法分。"
+},
+{
+"mark": "A1",
+"point": "$L = 3.85\\times10^{26}\\ \\text{W}$",
+"why": "数值与单位都正确才能得分。"
+}
+],
+"pitfalls": [
+"半径忘记平方，或温度忘记取四次方。",
+"把球面积写成 $\\pi r^2$，漏掉因子 4。",
+"单位写成 $\\text{W m}^{-2}$；luminosity 是功率，单位是 W。"
+],
+"answer": "$$L = 4\\pi\\sigma r^2 T^4$$\n\n$$L = 4\\pi\\times 5.67\\times10^{-8}\\times(6.96\\times10^{8})^2\\times 5780^4$$\n\nluminosity $= 3.85\\times10^{26}$，unit：W",
+"terms": [
+{
+"term": "stefan–boltzmann law",
+"wording": "$L = 4\\pi\\sigma r^2 T^4$",
+"topic": "25.2"
+}
+]
+},
+{
+"label": "b(ii)",
+"approach": "考 Wien’s displacement law：$\\lambda_{max}T$ 为常量。以太阳的 501 nm 和 5780 K 作参照，用比例关系求另一颗恒星的温度。",
+"points": [
+{
+"mark": "C1",
+"point": "$\\lambda_{max}T$ = constant",
+"why": "写出 Wien’s displacement law 或 $\\lambda_1T_1=\\lambda_2T_2$ 得方法分。"
+},
+{
+"mark": "A1",
+"point": "$T = (5780\\times501)/624 = 4640\\ \\text{K}$",
+"why": "峰值波长更长，所以温度应低于太阳的 5780 K。"
+}
+],
+"pitfalls": [
+"把比例写反，算成 $5780\\times624/501 \\approx 7200\\ \\text{K}$。",
+"误认为 $T \\propto \\lambda_{max}$，没有意识到两者成反比。"
+],
+"answer": "由 $\\lambda_{max}T = \\text{constant}$：\n\n$$624\\times T = 501\\times 5780$$\n\n$$T = \\frac{5780\\times501}{624} = 4640\\ \\text{K}$$",
+"terms": [
+{
+"term": "wien’s displacement law",
+"wording": "$\\lambda_{max} \\propto \\dfrac{1}{T}$",
+"topic": "25.2"
+}
+]
+}
+]
+},
+"9702_s21_41_q03": {
+"parts": [
+{
+"label": "a",
+"approach": "考 simple harmonic motion 的定义（2 分）。必须分别写出两点：acceleration 与 displacement 的大小关系（正比），以及二者的方向关系（相反）。",
+"points": [
+{
+"mark": "B1",
+"point": "acceleration (directly) proportional to displacement",
+"why": "说明加速度大小与离开 equilibrium position 的位移成正比。"
+},
+{
+"mark": "B1",
+"point": "acceleration is in opposite direction to displacement",
+"why": "说明方向关系，对应 $a=-\\omega^2x$ 中的负号。"
+}
+],
+"pitfalls": [
+"只写 “acceleration proportional to negative displacement” 而没有明确写出 direction 相反，可能丢第二分。",
+"把 acceleration 写成 force 或 velocity，或把 displacement 写成笼统的 distance。"
+],
+"answer": "Simple harmonic motion is motion in which the acceleration is directly proportional to the displacement (from the equilibrium position), and the acceleration is in the opposite direction to the displacement.",
+"terms": [
+{
+"term": "simple harmonic motion",
+"wording": "Motion in which the acceleration is directly proportional to the displacement from a fixed point and is in the opposite direction to the displacement.",
+"topic": "17.1"
+}
+]
+},
+{
+"label": "b",
+"approach": "把题给的 $a=-\\left(\\dfrac{2k}{m}\\right)x$ 与 SHM 标准式 $a=-\\omega^2x$ 对比，得到 $\\omega^2=2k/m$。再用 $\\omega=2\\pi f$ 求频率，代入前把质量换成 kg。",
+"points": [
+{
+"mark": "C1",
+"point": "$\\omega^2=\\dfrac{2k}{m}$ and $\\omega=2\\pi f$",
+"why": "由题给表达式与 $a=-\\omega^2x$ 对比得出，并联系到频率。"
+},
+{
+"mark": "C1",
+"point": "$(2\\pi f)^2=\\dfrac{2\\times130}{0.84}$",
+"why": "正确代入 $k=130\\,\\text{N m}^{-1}$ 和 $m=0.84\\,\\text{kg}$。"
+},
+{
+"mark": "A1",
+"point": "$f=2.8\\,\\text{Hz}$",
+"why": "计算结果正确。"
+}
+],
+"pitfalls": [
+"质量直接代 $840$（单位 g），没有换成 $0.84\\,\\text{kg}$。",
+"把 $\\omega=17.6\\,\\text{rad s}^{-1}$ 当作频率 $f$，忘记除以 $2\\pi$。",
+"漏掉 $2k$ 中的因子 2。"
+],
+"answer": "对比 $a=-\\omega^2x$：\n\n$$\\omega^2=\\frac{2k}{m}\\quad\\text{且}\\quad\\omega=2\\pi f$$\n\n$$(2\\pi f)^2=\\frac{2\\times130}{0.84}=310\\,\\text{s}^{-2}$$\n\n$$\\omega=17.6\\,\\text{rad s}^{-1}$$\n\n$$f=\\frac{17.6}{2\\pi}=2.8\\,\\text{Hz}$$",
+"terms": [
+{
+"term": "defining equation of simple harmonic motion",
+"wording": "$a=-\\omega^2x$, where $\\omega=2\\pi f$",
+"topic": "17.1"
+}
+]
+},
+{
+"label": "c(i)",
+"approach": "题目描述受迫振动中，驱动频率等于系统 natural frequency 时振幅最大，只需写出效应名称。",
+"points": [
+{
+"mark": "B1",
+"point": "resonance",
+"why": "oscillator 的频率等于 trolley 系统的 natural frequency 时振幅达到最大。"
+}
+],
+"pitfalls": [
+"写成 “forced oscillation” 或 “damping”，它们不是产生最大值的效应名称。"
+],
+"answer": "Resonance.",
+"terms": [
+{
+"term": "resonance",
+"wording": "The maximum amplitude of oscillation of a system that occurs when the driving frequency is equal to the natural frequency of the system.",
+"topic": "17.3"
+}
+]
+},
+{
+"label": "c(ii)",
+"approach": "从能量角度解释：oscillator 不断向系统输入能量，但 trolley 的振幅恒定，即能量不增加。因此能量一定在被消耗，说明存在 resistive forces。两步都要写出。",
+"points": [
+{
+"mark": "B1",
+"point": "oscillator supplies energy (continuously)",
+"why": "题目中 oscillator 处于开启状态，持续对系统做功。"
+},
+{
+"mark": "B1",
+"point": "energy of trolley constant so energy must be dissipated (or: without loss of energy the amplitude would continuously increase)",
+"why": "振幅恒定表示振动能量不变，输入的能量必定被阻力耗散；两种说法任选其一。"
+}
+],
+"pitfalls": [
+"只写 “resistive forces cause damping”，没有提到 oscillator 持续提供能量。",
+"写成振幅会逐渐减小：题目说明在给定频率下振幅是恒定的。",
+"只说振幅恒定，没有联系到能量恒定以及能量被 dissipated。"
+],
+"answer": "The oscillator continuously supplies energy to the trolley. Since the amplitude is constant, the energy of the trolley is constant, so energy must be continuously dissipated by work done against resistive forces. (Without this loss of energy, the amplitude would increase continuously.)",
+"terms": []
+}
+]
+},
+"9702_w25_24_q04": {
+"parts": [
+{
+"label": "a",
+"approach": "考 principle of superposition 的定义。2 分分两层：先写条件（waves meet），再写结论（resultant displacement 等于各波 displacement 之和）。",
+"points": [
+{
+"mark": "M1",
+"point": "when two (or more) waves meet (at a point)",
+"why": "叠加的前提是两列或多列波相遇。"
+},
+{
+"mark": "A1",
+"point": "(resultant) displacement equals the sum of the displacements of the separate waves",
+"why": "相加的物理量必须是 displacement，结果是合位移。"
+}
+],
+"pitfalls": [
+"把 displacement 写成 amplitude（“amplitude 等于各振幅之和”），A1 不给分。",
+"只写 “waves add together”，没有说明相加的是 displacement。"
+],
+"answer": "When two or more waves meet at a point, the resultant displacement is equal to the sum of the displacements of the individual waves.",
+"terms": [
+{
+"term": "principle of superposition",
+"wording": "When two or more waves meet at a point, the resultant displacement is the sum of the displacements of the individual waves.",
+"topic": "8.1"
+}
+]
+},
+{
+"label": "b(i)",
+"approach": "考 stationary wave 的形成。题目要求包括 nodes 和 antinodes，所以按三步写：入射波与反射波叠加；antinode 处合振幅最大；node 处合振幅最小或为零。",
+"points": [
+{
+"mark": "B1",
+"point": "the incident and reflected waves superpose",
+"why": "题中铝板反射电磁波，叠加的两列波是 incident wave 和 reflected wave。"
+},
+{
+"mark": "B1",
+"point": "(the waves superpose so that the resultant) amplitude is maximum at an antinode",
+"why": "说明 antinode 的成因和特征。"
+},
+{
+"mark": "B1",
+"point": "(the waves superpose so that the resultant) amplitude is minimum / zero at a node",
+"why": "说明 node 的成因和特征。"
+}
+],
+"pitfalls": [
+"只写 “two waves superpose”，没有指明是 incident wave 和 reflected wave。",
+"只写 “nodes have no displacement / antinodes have maximum displacement”，没有用 amplitude。antinode 的 displacement 随时间变化，并不总是最大。"
+],
+"answer": "The wave reflects at the aluminium sheet, and the incident and reflected waves superpose. These two waves have the same frequency and speed and travel in opposite directions.\n\nAt an antinode, the waves superpose so that the resultant amplitude is a maximum.\n\nAt a node, the waves superpose so that the resultant amplitude is a minimum (zero).",
+"terms": [
+{
+"term": "node",
+"wording": "A point on a stationary wave where the amplitude is minimum (zero).",
+"topic": "8.1"
+},
+{
+"term": "antinode",
+"wording": "A point on a stationary wave where the amplitude is maximum.",
+"topic": "8.1"
+}
+]
+},
+{
+"label": "b(ii)",
+"approach": "考波速公式 $c = f\\lambda$。电磁波在 free space 中的速度为 $3.00 \\times 10^{8}\\ \\text{m s}^{-1}$，题目给出波长，直接求 $f$。",
+"points": [
+{
+"mark": "C1",
+"point": "$c = f\\lambda$",
+"why": "写出波速、频率与波长的关系。"
+},
+{
+"mark": "A1",
+"point": "$f = 3.00 \\times 10^{8} / 0.026 = 1.2 \\times 10^{10}\\ \\text{Hz}$",
+"why": "代入题给波长 0.026 m 得到结果。"
+}
+],
+"pitfalls": [
+"把波速误用为声速（约 $340\\ \\text{m s}^{-1}$），这里是电磁波。",
+"指数算错，例如写成 $1.2 \\times 10^{9}\\ \\text{Hz}$。"
+],
+"answer": "$$c = f\\lambda$$\n\n$$f = \\frac{3.00 \\times 10^{8}}{0.026} = 1.2 \\times 10^{10}\\ \\text{Hz}$$",
+"terms": [
+{
+"term": "wave equation",
+"wording": "$v = f\\lambda$",
+"topic": "7.1"
+}
+]
+},
+{
+"label": "b(iii)",
+"approach": "考电磁波谱各区域的波长范围。波长 0.026 m（2.6 cm）属于 microwave 区域。",
+"points": [
+{
+"mark": "B1",
+"point": "microwave",
+"why": "波长为厘米量级，位于 microwave 区域。"
+}
+],
+"pitfalls": [
+"看到题中有 transmitter 就答 radio wave，没有按波长 2.6 cm 判断。"
+],
+"answer": "Microwave",
+"terms": []
+},
+{
+"label": "b(iv)",
+"approach": "考 stationary wave 的节点间距。相邻两个 node 相距 $\\lambda/2$，因此 node 到相邻 antinode 为 $\\lambda/4$。",
+"points": [
+{
+"mark": "A1",
+"point": "distance $= 0.026 / 4 = 6.5 \\times 10^{-3}\\ \\text{m}$",
+"why": "node 与相邻 antinode 相距四分之一波长。"
+}
+],
+"pitfalls": [
+"用 $\\lambda/2 = 0.013\\ \\text{m}$，那是相邻两个 node（或两个 antinode）之间的距离。"
+],
+"answer": "$$d = \\frac{\\lambda}{4} = \\frac{0.026}{4} = 6.5 \\times 10^{-3}\\ \\text{m}$$",
+"terms": [
+{
+"term": "node–antinode spacing",
+"wording": "$d = \\dfrac{\\lambda}{4}$",
+"topic": "8.1"
+}
+]
+}
+]
+},
+"WPH_j21_12_q19": {
+"parts": [
+{
+"label": "a",
+"approach": "考 CORE PRACTICAL 7 的电路。题干列出 ammeter、voltmeter 和 variable resistor,另需自己补一个 power supply。先把电源、电流表、可变电阻与 nichrome wire 连成一个串联回路,再把电压表并联在导线两端。",
+"points": [
+{
+"mark": "1",
+"point": "Power supply, ammeter, variable resistor and nichrome wire all in series",
+"why": "同一电流流过各元件,电流表才能测出导线电流,可变电阻才能调节该电流。"
+},
+{
+"mark": "1",
+"point": "Voltmeter in parallel across nichrome wire",
+"why": "题目要测的是 nichrome wire 两端的 potential difference。"
+}
+],
+"pitfalls": [
+"漏画电源 (cell / battery / d.c. supply),因为题干的元件清单里没有提到它。",
+"电压表并联在电源或「导线加可变电阻」两端,而不是只跨在 nichrome wire 两个端点上。",
+"variable resistor 画成 thermistor 符号或接成与导线并联;正确符号是矩形加一条斜向箭头。"
+],
+"answer": "电路图的关键特征:\n\n- 一个串联回路:power supply (cell/battery) → ammeter (圆圈内写 A) → variable resistor (矩形加斜箭头) → nichrome wire → 回到电源。\n- voltmeter (圆圈内写 V) 并联在 nichrome wire 的两个端点上。",
+"terms": []
+},
+{
+"label": "b(i)",
+"approach": "考 $R=\\rho l/A$ 与 $R=V/I$。图是过原点的直线,联立得 $V=\\left(\\dfrac{\\rho I}{A}\\right)l$,所以 gradient $=\\rho I/A$。先用大三角形求 gradient,再代入 $I=0.200\\,\\text{A}$ 和给出的 $A$。",
+"points": [
+{
+"mark": "1",
+"point": "Gradient calculated (4.1 to 4.2 V m⁻¹) OR value of p.d. read off for a corresponding length",
+"why": "从图中取得 $V$ 与 $l$ 的关系,读数误差须在半小格以内。"
+},
+{
+"mark": "1",
+"point": "Gradient uses more than half of the graph OR p.d. used > 2.0 V OR length used > 0.5 m",
+"why": "取值范围大,读数的百分误差小。"
+},
+{
+"mark": "1",
+"point": "Use of $R=\\rho l/A$ and $R=V/I$, OR use of $\\rho=\\text{gradient}\\times A/I$",
+"why": "把图线斜率与 resistivity 联系起来。"
+},
+{
+"mark": "1",
+"point": "$\\rho = 1.1\\times10^{-6}\\,\\Omega\\,\\text{m}$",
+"why": "正确的数值和单位。"
+}
+],
+"pitfalls": [
+"把 gradient 直接当作 resistivity,或当作 resistance,漏掉 $\\times A/I$。",
+"用靠近原点的小三角形(如只取到 $0.20\\,\\text{m}$),失去取值范围那一分。",
+"单位写成 $\\Omega\\,\\text{m}^{-1}$ 或 $\\Omega$;resistivity 的单位是 $\\Omega\\,\\text{m}$。"
+],
+"answer": "$$\\text{gradient}=\\frac{\\Delta V}{\\Delta l}=\\frac{4.15\\,\\text{V}-0}{1.00\\,\\text{m}-0}=4.15\\,\\text{V m}^{-1}$$\n\n由 $R=\\dfrac{V}{I}$ 和 $R=\\dfrac{\\rho l}{A}$:\n\n$$V=\\frac{\\rho I}{A}\\,l \\quad\\Rightarrow\\quad \\rho=\\frac{\\text{gradient}\\times A}{I}$$\n\n$$\\rho=\\frac{4.15\\,\\text{V m}^{-1}\\times5.31\\times10^{-8}\\,\\text{m}^2}{0.200\\,\\text{A}}=1.1\\times10^{-6}\\,\\Omega\\,\\text{m}$$",
+"terms": [
+{
+"term": "resistivity equation",
+"wording": "$R=\\dfrac{\\rho l}{A}$",
+"topic": "2.4.71"
+}
+]
+},
+{
+"label": "b(ii)",
+"approach": "考电功率 $P=VI$。电流始终保持 $0.200\\,\\text{A}$,所以只需从图上读出 $l=0.75\\,\\text{m}$ 时的 $V$,再代入公式。也可以用 (i) 的 $\\rho$ 先求 $R$,再用 $P=I^2R$。",
+"points": [
+{
+"mark": "1",
+"point": "$V = 3.1\\,\\text{V}$ read from graph",
+"why": "对应题目给定的长度 $0.75\\,\\text{m}$;也可用 (i) 的 $\\rho$ 算出 $V$ 或 $R$。"
+},
+{
+"mark": "1",
+"point": "Use of $P=VI$",
+"why": "由导线的 p.d. 和电流求功率;$R=V/I$ 接 $P=I^2R$ 也可。"
+},
+{
+"mark": "1",
+"point": "$P = 0.62\\,\\text{W}$",
+"why": "正确的数值和单位。"
+}
+],
+"pitfalls": [
+"横轴读错位置:$0.75\\,\\text{m}$ 在 $0.70$ 与 $0.80$ 正中间,不是 $0.75$ 个大格或 $0.72\\,\\text{m}$。",
+"用了 $1.00\\,\\text{m}$ 处的 p.d. 或其他数据点的 p.d.,没有对应 $0.75\\,\\text{m}$。",
+"用 $P=I^2R$ 时把电流忘记平方,或把 $\\rho$ 当作 $R$ 代入。"
+],
+"answer": "由图,当 $l=0.75\\,\\text{m}$ 时 $V=3.1\\,\\text{V}$。\n\n$$P=VI=3.1\\,\\text{V}\\times0.200\\,\\text{A}=0.62\\,\\text{W}$$",
+"terms": [
+{
+"term": "electrical power",
+"wording": "$P=VI=I^2R=\\dfrac{V^2}{R}$",
+"topic": "2.4.69"
+}
+]
+}
+]
+},
+"WPH_s21_14_q14": {
+"parts": [
+{
+"label": "",
+"approach": "考电磁感应(Faraday's law、Lenz's law)与 Newton's third law,是带 * 的 6 分长答题,内容分和逻辑连贯分都要拿。关键条件是 magnet falling(flux 在变化)、copper tube(导体,有闭合回路)和 increased reading(tube 受到额外的向下力)。按「flux 变化 → e.m.f. → current → magnetic field → 对 magnet 的力 → 对 tube 的反作用力」的因果链依次写。",
+"points": [
+{
+"mark": "6 个要点共 4 分(要点 1)",
+"point": "There is a change of magnetic flux linked with the copper tube.",
+"why": "magnet 在下落,穿过 tube 各处的 flux 随时间改变,这是感应的起因。"
+},
+{
+"mark": "6 个要点共 4 分(要点 2)",
+"point": "An e.m.f. is induced (in the tube).",
+"why": "由 Faraday's law,flux linkage 变化产生感应电动势;必须写出 e.m.f.。"
+},
+{
+"mark": "6 个要点共 4 分(要点 3)",
+"point": "There is a complete conducting path, so there is a current in the copper.",
+"why": "copper 是导体,管壁构成闭合回路,有 e.m.f. 才能形成电流。"
+},
+{
+"mark": "6 个要点共 4 分(要点 4)",
+"point": "The (induced) current produces a magnetic field.",
+"why": "管中的感应电流产生自己的磁场,它与 magnet 相互作用。"
+},
+{
+"mark": "6 个要点共 4 分(要点 5)",
+"point": "By Lenz's law, this magnetic field produces a force on the magnet that opposes the motion causing it.",
+"why": "题目研究 Lenz's law,要说明力的方向与 magnet 的运动相反。"
+},
+{
+"mark": "6 个要点共 4 分(要点 6)",
+"point": "There is an upward force on the magnet, so there is a downward force on the tube (increasing the reading).",
+"why": "由 Newton's third law,tube 受到等大反向的力,这才解释了读数增大。"
+},
+{
+"mark": "2",
+"point": "Coherent, logically structured answer with linked, sustained reasoning.",
+"why": "因果链完整并用 so、therefore 等连接得 2 分,只有部分连接得 1 分,罗列孤立要点得 0 分。内容分对应关系:6 点得 4 分,4 至 5 点得 3 分,2 至 3 点得 2 分,1 点得 1 分。"
+}
+],
+"pitfalls": [
+"只写 'a current is induced',漏掉 e.m.f. induced,也没有说明铜管提供闭合导电回路。",
+"只写 magnet 受到向上的力就结束,没有用 Newton's third law 说明 tube 受向下的力。",
+"写成铜被 magnet 吸引而使读数增大:copper 不是磁性材料,力来自感应电流的磁场。"
+],
+"answer": "As the magnet falls, the magnetic flux linked with the copper tube **changes**.\n\nTherefore an **e.m.f. is induced** in the tube (Faraday's law).\n\nThe copper tube is a conductor and provides a **complete conducting path**, so this e.m.f. drives a **current** in the copper.\n\nThis induced current **produces its own magnetic field**, which interacts with the field of the magnet.\n\nBy **Lenz's law**, the direction of the induced current is such that it opposes the change causing it. So the magnetic field exerts an **upward force on the magnet**, opposing its motion.\n\nBy Newton's third law, the magnet therefore exerts an equal **downward force on the tube**. The force meter now supports the weight of the tube plus this downward force, so its reading increases.",
+"terms": [
+{
+"term": "faraday's law",
+"wording": "The magnitude of the induced e.m.f. is directly proportional to the rate of change of magnetic flux linkage: $\\mathcal{E} = \\dfrac{\\Delta(N\\phi)}{\\Delta t}$",
+"topic": "4.4.110"
+},
+{
+"term": "lenz's law",
+"wording": "The direction of the induced e.m.f. is such as to oppose the change (of flux linkage) that produces it.",
+"topic": "4.4.110"
+}
+]
+}
+]
+},
+"WPH_s23_16_q02": {
+"parts": [
+{
+"label": "a",
+"approach": "考放射源实验的安全操作，题目要求写 two 条。细则明确忽略 PPE、shielding 和 storage，所以只从拿取方式、距离、时间、指向这几方面作答。每条写成一个具体动作。",
+"points": [
+{
+"mark": "1(任选 2 点)",
+"point": "Handle the source with tongs",
+"why": "用长柄夹拿放射源，增大手与源的距离。"
+},
+{
+"mark": "1(任选 2 点)",
+"point": "Do not point the source towards the body / Keep a safe distance from the source / Use the source for as short a time as possible",
+"why": "以上任一条都能减少人体接收的辐射剂量，每条单独算一点。"
+}
+],
+"pitfalls": [
+"写 wear gloves / goggles / lab coat：属于 PPE，细则忽略，不给分。",
+"写 use lead shielding 或 store the source in a lead lined box：屏蔽和储存类答案同样不给分。"
+],
+"answer": "1. Handle the beta source with long tongs.\n2. Do not point the source towards anyone's body.\n\n(Also acceptable: keep a safe distance from the source; use the source for as short a time as possible.)",
+"terms": []
+},
+{
+"label": "b(i)",
+"approach": "考指数关系的线性化。先对 $C=C_0e^{-\\mu x}$ 两边取自然对数，再与 $y=mx+c$ 逐项对比。必须指出 gradient $-\\mu$ 是常数，因此图线应为直线。",
+"points": [
+{
+"mark": "1",
+"point": "$\\ln C=\\ln C_0-\\mu x$",
+"why": "取对数把指数关系化成 $\\ln C$ 与 $x$ 的线性关系。"
+},
+{
+"mark": "1",
+"point": "Compare with $y=mx+c$, where the gradient is $-\\mu$, which is constant",
+"why": "说明若关系成立，图线是斜率恒定的直线；此分依赖第一分。"
+}
+],
+"pitfalls": [
+"漏掉负号，写 gradient 是 $\\mu$。",
+"只写 it is in the form $y=mx+c$ so it is a straight line，没有指明 gradient $=-\\mu$ 且为常数。"
+],
+"answer": "Taking natural logs of $C=C_0e^{-\\mu x}$:\n\n$$\\ln C=-\\mu x+\\ln C_0$$\n\nCompare with $y=mx+c$, with $y=\\ln C$ and $x=x$. The gradient is $-\\mu$, which is constant, and the intercept is $\\ln C_0$. So if the relationship is valid, the graph of $\\ln C$ against $x$ will be a straight line with a negative gradient.",
+"terms": [
+{
+"term": "logarithmic form of exponential absorption",
+"wording": "$\\ln C=\\ln C_0-\\mu x$",
+"topic": "5.4.140"
+}
+]
+},
+{
+"label": "b(ii)",
+"approach": "实验设计题，只需说明如何取得数据。按「测自变量 $x$、测因变量 $C$、控制变量、减小误差和修正」的顺序写。前 4 点为必备，再从重复测厚度、零误差、本底修正中任选 2 点，建议三点全写。",
+"points": [
+{
+"mark": "1",
+"point": "Measure the thickness $x$ with a micrometer",
+"why": "铝片很薄，需要用 micrometer screw gauge。"
+},
+{
+"mark": "1",
+"point": "Record the count (rate) $C$ over a long period of time",
+"why": "放射性衰变是随机的，长时间计数可减小 percentage uncertainty。"
+},
+{
+"mark": "1",
+"point": "Obtain $C$ for at least 5 different values of thickness $x$",
+"why": "检验图线是否为直线需要足够多的数据点。"
+},
+{
+"mark": "1",
+"point": "Keep the distance between source and detector constant",
+"why": "距离改变也会改变 count rate，必须控制。"
+},
+{
+"mark": "1(任选 2 点)",
+"point": "Measure the thickness in several places and calculate a mean",
+"why": "铝片厚度可能不均匀。"
+},
+{
+"mark": "1(任选 2 点)",
+"point": "Check and correct for zero error on the micrometer",
+"why": "消除测厚度时的 systematic error。"
+},
+{
+"mark": "1(任选 2 点)",
+"point": "Record the background count rate and subtract it from $C$",
+"why": "探测器读数包含本底辐射；记录和相减两步都写出才给分。"
+}
+],
+"pitfalls": [
+"只写 use a ruler 或 measure the thickness，没有指明用 micrometer。",
+"只写 measure the background count，没有写从读数中 subtract。",
+"写 repeat readings 却没有说明长时间计数，或没有写明至少 5 个不同厚度。"
+],
+"answer": "1. Check the micrometer for zero error and correct for it.\n2. Use the micrometer to measure the thickness $x$ of the aluminium sheet in several places and calculate the mean.\n3. With the source removed (far away), record the background count over a long time (e.g. 5 minutes) and calculate the background count rate.\n4. Set up the source and G-M tube and keep the distance between them constant throughout.\n5. Place the aluminium sheet between them and record the count over a long time (e.g. 5 minutes), using a counter and stopwatch or averaging the ratemeter reading. Calculate the count rate.\n6. Subtract the background count rate from each measured count rate to obtain $C$.\n7. Repeat for at least 5 different thicknesses of aluminium, measuring each thickness with the micrometer.",
+"terms": [
+{
+"term": "corrected count rate",
+"wording": "corrected count rate = measured count rate − background count rate",
+"topic": "5.4.137"
+}
+]
+}
+]
+},
+"WPH_s19_11_q12": {
+"parts": [
+{
+"label": "",
+"approach": "考 efficiency 与 gravitational potential energy。绳长不变,box 沿斜面上移距离 $d$ 时,8.0 kg 砝码也下落 $d$,而 box 竖直只升高 $d\\sin\\theta$。steady speed 说明 kinetic energy 不变,所以比较 box 增加的 GPE(useful output)与砝码减少的 GPE(total input),最后与 90% 比较并下结论。",
+"points": [
+{
+"mark": "1",
+"point": "Use of $\\sin\\theta = \\dfrac{2.0}{15}$ (or $\\theta = 7.7^\\circ$)",
+"why": "box 沿斜面移动,要用斜面的高和长求出竖直升高量(或重力沿斜面的分量)。"
+},
+{
+"mark": "1",
+"point": "Use of $\\Delta W = F\\Delta s$ or $\\Delta E_{grav} = mg\\Delta h$",
+"why": "用来求输入与输出的能量:砝码下落做功,box 获得 GPE。"
+},
+{
+"mark": "1",
+"point": "Use of $\\text{efficiency} = \\dfrac{\\text{useful energy output}}{\\text{total energy input}}\\ (\\times 100\\%)$",
+"why": "题目要判断效率,输出对应 50 kg 的 box,输入对应 8.0 kg 的砝码。"
+},
+{
+"mark": "1",
+"point": "Efficiency $= 83\\%$ (or $84\\%$), so less than $90\\%$",
+"why": "必须给出数值并明确比较结论;只有前三分全部拿到,才能得这一分。"
+}
+],
+"pitfalls": [
+"认为 box 竖直升高的距离等于砝码下落的距离,例如两者都用 2.0 m;正确关系是砝码下落 $d$,box 只升高 $d \\times \\frac{2.0}{15}$。",
+"分子分母颠倒:useful output 是 50 kg box 增加的 GPE,total input 是 8.0 kg 砝码减少的 GPE。",
+"只算出 83% 而不写 “less than 90%, so the claim is not correct”,丢掉结论分。"
+],
+"answer": "$$\\sin\\theta = \\frac{2.0}{15} \\quad (\\theta = 7.7^\\circ)$$\n\nLet the 8.0 kg mass fall 2.0 m. The box then moves 2.0 m up the slope.\n\nVertical height gained by box:\n\n$$\\Delta h = 2.0\\ \\text{m} \\times \\frac{2.0}{15} = 0.267\\ \\text{m}$$\n\nUseful energy output (GPE gained by box):\n\n$$\\Delta E_{grav} = mg\\Delta h = 50\\ \\text{kg} \\times 9.81\\ \\text{N kg}^{-1} \\times 0.267\\ \\text{m} = 131\\ \\text{J}$$\n\nTotal energy input (GPE lost by 8.0 kg mass):\n\n$$\\Delta E_{grav} = 8.0\\ \\text{kg} \\times 9.81\\ \\text{N kg}^{-1} \\times 2.0\\ \\text{m} = 157\\ \\text{J}$$\n\n$$\\text{efficiency} = \\frac{131\\ \\text{J}}{157\\ \\text{J}} \\times 100\\% = 83\\%$$\n\nThe maximum efficiency is 83%, which is less than 90%, so the student's claim is not correct.",
+"terms": [
+{
+"term": "efficiency",
+"wording": "$\\text{efficiency} = \\dfrac{\\text{useful energy output}}{\\text{total energy input}}$",
+"topic": "1.3.22"
+},
+{
+"term": "change in gravitational potential energy",
+"wording": "$\\Delta E_{grav} = mg\\Delta h$",
+"topic": "1.3.19"
+}
+]
+}
+]
+},
+"WPH_j26_14a_q12": {
+"parts": [
+{
+"label": "a",
+"approach": "考 conservation of linear momentum。DART 与小行星粘在一起，DART 的动量全部用来使合体的速度改变 $0.40\\,\\text{mm s}^{-1}$。先算 DART 的动量，再令它等于合体的动量变化求质量，注意把 mm s⁻¹ 换成 m s⁻¹。",
+"points": [
+{
+"mark": "1",
+"point": "Use of $p = mv$",
+"why": "用题给的 300 kg 和 6250 m s⁻¹ 求 DART 的动量。"
+},
+{
+"mark": "1",
+"point": "Use of conservation of momentum: momentum lost by DART = momentum gained by asteroid",
+"why": "碰撞中系统不受外力，DART 失去的动量等于小行星获得的动量。"
+},
+{
+"mark": "1",
+"point": "$m = 4.7 \\times 10^{9}\\,\\text{kg}$",
+"why": "动量除以速度变化量 $4.0\\times10^{-4}\\,\\text{m s}^{-1}$ 得到合体质量。"
+}
+],
+"pitfalls": [
+"把 $0.40\\,\\text{mm s}^{-1}$ 直接当作 $0.40\\,\\text{m s}^{-1}$ 代入，结果小了 1000 倍。",
+"把 $0.40\\,\\text{mm s}^{-1}$ 当作碰后的速度大小来理解；它是小行星速度的 change。"
+],
+"answer": "Momentum of DART:\n\n$$p = mv = 300\\,\\text{kg} \\times 6250\\,\\text{m s}^{-1} = 1.875 \\times 10^{6}\\,\\text{kg m s}^{-1}$$\n\nBy conservation of momentum, momentum lost by DART = momentum gained by asteroid:\n\n$$M \\Delta v = 1.875 \\times 10^{6}\\,\\text{kg m s}^{-1}$$\n\n$$M = \\frac{1.875 \\times 10^{6}\\,\\text{kg m s}^{-1}}{4.0 \\times 10^{-4}\\,\\text{m s}^{-1}} = 4.7 \\times 10^{9}\\,\\text{kg}$$",
+"terms": [
+{
+"term": "principle of conservation of linear momentum",
+"wording": "The total (linear) momentum of a system remains constant, provided no external (resultant) force acts on it.",
+"topic": "4.3.83"
+}
+]
+},
+{
+"label": "b",
+"approach": "考二维 momentum conservation。关键词是 90°：DART 带来的动量与小行星原动量垂直，两个方向分别守恒。偏转角由垂直方向与原方向的动量（或速度）分量之比给出。",
+"points": [
+{
+"mark": "1",
+"point": "Use of $\\tan\\theta = \\dfrac{\\text{momentum of DART}}{\\text{momentum of asteroid}}$ (or $\\tan\\theta = \\dfrac{\\text{change in velocity of asteroid}}{\\text{original velocity of asteroid}}$)",
+"why": "两个分量互相垂直，构成直角矢量三角形，对边是垂直方向的分量，邻边是原方向的分量。"
+},
+{
+"mark": "1",
+"point": "$\\theta = 0.14^{\\circ}$ (allow ecf from (a))",
+"why": "由 $\\tan\\theta = 2.5\\times10^{-3}$ 得到偏转角。"
+}
+],
+"pitfalls": [
+"$0.40\\,\\text{mm s}^{-1}$ 未换算就除以 $0.16\\,\\text{m s}^{-1}$，得到约 68° 的错误结果。",
+"计算器处于 radian 模式，得到 $2.5\\times10^{-3}$ 却写成角度单位 °。",
+"把比值写反，用 $0.16 / 0.0004$，算出接近 90° 的角。"
+],
+"answer": "The momentum is conserved in two perpendicular directions, so:\n\n$$\\tan\\theta = \\frac{\\Delta v}{u} = \\frac{4.0 \\times 10^{-4}\\,\\text{m s}^{-1}}{0.16\\,\\text{m s}^{-1}} = 2.5 \\times 10^{-3}$$\n\n$$\\theta = 0.14^{\\circ}$$",
+"terms": []
+}
+]
+},
+"WPH_s21_12_q18": {
+"parts": [
+{
+"label": "a",
+"approach": "考 $R=\\rho l/A$。题面给的是 diameter,要先除以 2 得半径,并把 mm、cm 换成 m。这是 show that 题,结果要比 $24\\,\\Omega$ 多至少一位有效数字。",
+"points": [
+{
+"mark": "1",
+"point": "Use of $A=\\pi r^2$",
+"why": "由直径 0.181 mm 求导线的横截面积。"
+},
+{
+"mark": "1",
+"point": "Use of $R=\\rho l/A$",
+"why": "用 resistivity、长度和面积求电阻。"
+},
+{
+"mark": "1",
+"point": "$R=23.5\\,\\Omega$",
+"why": "show that 题必须写出比题给 $24\\,\\Omega$ 更精确的值。"
+}
+],
+"pitfalls": [
+"把直径 0.181 mm 直接当半径代入 $\\pi r^2$,面积大 4 倍。",
+"最后只写 $R=24\\,\\Omega$,没有先写出 $23.5\\,\\Omega$,丢最后 1 分。",
+"长度 55.0 cm 或直径的 mm 没有换算成 m。"
+],
+"answer": "$$A=\\pi r^2=\\pi\\times(0.0905\\times10^{-3}\\,\\text{m})^2=2.57\\times10^{-8}\\,\\text{m}^2$$\n\n$$R=\\frac{\\rho l}{A}=\\frac{1.10\\times10^{-6}\\,\\Omega\\,\\text{m}\\times0.550\\,\\text{m}}{2.57\\times10^{-8}\\,\\text{m}^2}=23.5\\,\\Omega$$\n\n即约 $24\\,\\Omega$。",
+"terms": [
+{
+"term": "resistivity equation",
+"wording": "$R=\\dfrac{\\rho l}{A}$",
+"topic": "2.4.71"
+}
+]
+},
+{
+"label": "b",
+"approach": "电池内阻可忽略,电阻两端的 p.d. 由 12.0 V 电源决定,由 $P=V^2/R$ 知总电阻最小时功率最大。两个开关都闭合时两支路并联,总电阻最小。求出总电阻和功率,再与 12 W 比较并下结论。",
+"points": [
+{
+"mark": "1",
+"point": "Maximum power when total resistance of circuit is lowest",
+"why": "说明为什么取 X、Y 都闭合的情况;直接正确计算该情况也可得分。"
+},
+{
+"mark": "1",
+"point": "$\\dfrac{1}{R}=\\dfrac{1}{47}+\\dfrac{1}{23.5}$, $R=15.7\\,\\Omega$",
+"why": "上支路两个电阻串联,再与下支路的一个电阻并联。"
+},
+{
+"mark": "1",
+"point": "Use of $P=V^2/R$",
+"why": "用电源电压和电阻求功率。"
+},
+{
+"mark": "1",
+"point": "Maximum power $=9.2\\,\\text{W}$, which is less than $12\\,\\text{W}$, so the student is incorrect",
+"why": "Assess 题必须有数值比较和明确结论;用 $24\\,\\Omega$ 算得 9 W 也可。"
+}
+],
+"pitfalls": [
+"把三个电阻全部当作串联或全部并联,总电阻算错。",
+"只闭合一个开关计算功率,没有找到最大功率的情况。",
+"算出功率后只写数值,不写 student is incorrect。"
+],
+"answer": "The p.d. is fixed at 12.0 V, so from $P=V^2/R$ the power is a maximum when the total resistance is lowest. This is when both X and Y are closed.\n\nUpper branch: $R=23.5+23.5=47.0\\,\\Omega$\n\n$$\\frac{1}{R_{\\text{tot}}}=\\frac{1}{47.0\\,\\Omega}+\\frac{1}{23.5\\,\\Omega}\\quad\\Rightarrow\\quad R_{\\text{tot}}=15.7\\,\\Omega$$\n\n$$P=\\frac{V^2}{R_{\\text{tot}}}=\\frac{(12.0\\,\\text{V})^2}{15.7\\,\\Omega}=9.2\\,\\text{W}$$\n\nThe maximum power is less than 12 W, so the student's suggestion is incorrect.",
+"terms": [
+{
+"term": "electrical power",
+"wording": "$P=VI=I^2R=\\dfrac{V^2}{R}$",
+"topic": "2.4.69"
+}
+]
+},
+{
+"label": "c(i)",
+"approach": "X 断开、Y 闭合,只有下面一个电阻接在 12.0 V 上。immediately after 表示电阻还在室温,可用 (a) 的 $R$。先求电流,再求 1 s 内通过的电荷,最后除以电子电荷量。",
+"points": [
+{
+"mark": "1",
+"point": "Use of $R=V/I$ to find $I$ $(=0.511\\,\\text{A})$",
+"why": "单个电阻两端的 p.d. 就是 12.0 V。"
+},
+{
+"mark": "1",
+"point": "Use of $I=Q/t$ and number $=Q/e$",
+"why": "每秒通过的电荷除以一个电子的电荷量。"
+},
+{
+"mark": "1",
+"point": "Number of electrons $=3.2\\times10^{18}$",
+"why": "最终结果,不带单位;用 $24\\,\\Omega$ 得 $3.1\\times10^{18}$ 也可。"
+}
+],
+"pitfalls": [
+"用了 (b) 中的并联总电阻或两个电阻的串联电阻,而此时只有一个电阻接通。",
+"把电流或电荷量当作电子个数,忘记除以 $1.60\\times10^{-19}\\,\\text{C}$。"
+],
+"answer": "$$I=\\frac{V}{R}=\\frac{12.0\\,\\text{V}}{23.5\\,\\Omega}=0.511\\,\\text{A}$$\n\n$t=1.0\\,\\text{s}$ 内:$Q=It=0.511\\,\\text{C}$\n\n$$N=\\frac{Q}{e}=\\frac{0.511\\,\\text{C}}{1.60\\times10^{-19}\\,\\text{C}}=3.2\\times10^{18}$$",
+"terms": [
+{
+"term": "electric current",
+"wording": "$I=\\dfrac{\\Delta Q}{\\Delta t}$",
+"topic": "2.4.64"
+}
+]
+},
+{
+"label": "c(ii)",
+"approach": "考电流的热效应和金属电阻随温度的变化。按因果链作答:温度升高,电阻增大,在 p.d. 不变时由 $P=V^2/R$ 得功率减小。",
+"points": [
+{
+"mark": "1",
+"point": "Temperature of resistor increases",
+"why": "通电几分钟后,电流使导线发热。"
+},
+{
+"mark": "1",
+"point": "Resistance of resistor increases",
+"why": "金属导线的电阻随温度升高而增大。"
+},
+{
+"mark": "1",
+"point": "$P=V^2/R$ with $V$ constant, so $P$ decreases (或 $P=VI$,并说明 $I$ 减小)",
+"why": "必须用公式把电阻增大和功率减小联系起来。"
+}
+],
+"pitfalls": [
+"用 $P=I^2R$ 说 $R$ 增大所以功率变化,却忽略 $I$ 同时减小,无法得出正确结论。",
+"用 $P=VI$ 但没有写明 current decreases。",
+"只说导线变热、功率减小,没有写 resistance increases。"
+],
+"answer": "The current heats the wire, so the temperature of the resistor increases.\n\nThe lattice ions vibrate with greater amplitude, so conduction electrons collide with them more frequently and the resistance of the resistor increases.\n\nThe p.d. across the resistor stays constant at 12.0 V, so from $P=V^2/R$ the power dissipated decreases.",
+"terms": []
+}
+]
+},
+"9702_s24_23_q03": {
+"parts": [
+{
+"label": "a",
+"approach": "考 Hooke's law 的表述,只有 1 分。必须写出哪两个量成 proportional 关系:extension 与 (applied) force。",
+"points": [
+{
+"mark": "B1",
+"point": "extension is proportional to (applied) force",
+"why": "定律的核心是 extension 与 force 成正比。"
+}
+],
+"pitfalls": [
+"写成 length 与 force 成正比:必须是 extension(伸长量),不是总长度。",
+"只写公式 $F = kx$ 而不说明符号含义,或写成 “extension increases with force”,没有表达 proportional。"
+],
+"answer": "The extension is directly proportional to the applied force (provided the limit of proportionality is not exceeded).",
+"terms": [
+{
+"term": "hooke's law",
+"wording": "The extension is proportional to the applied force (provided the limit of proportionality is not exceeded).",
+"topic": "6.1"
+}
+]
+},
+{
+"label": "b(i)",
+"approach": "Limit of proportionality 是 force–extension 图中直线部分结束的点。从原点沿直线向上,找到图线开始弯曲处。",
+"points": [
+{
+"mark": "A1",
+"point": "P at (60, 5.4)",
+"why": "extension 60 mm 以内图线是过原点的直线,之后开始弯曲。"
+}
+],
+"pitfalls": [
+"把 P 画在曲线变平处(约 80 mm),那已经不是直线部分。",
+"叉画得偏离图线,或忘记标字母 P。"
+],
+"answer": "在图线上 extension $= 60\\,\\text{mm}$、force $= 5.4\\,\\text{N}$ 处(直线部分的末端)画 ×,标 P。",
+"terms": [
+{
+"term": "limit of proportionality",
+"wording": "The point beyond which the extension is no longer proportional to the force.",
+"topic": "6.1"
+}
+]
+},
+{
+"label": "b(ii)",
+"approach": "题干给出样品在 extension 不超过 80 mm 时表现为 elastic,所以 elastic limit 就在 80 mm 处。直接在图线上读出对应的 force。",
+"points": [
+{
+"mark": "A1",
+"point": "E at (80, 5.9)",
+"why": "题目条件 “behaves elastically up to an extension of 80 mm” 确定了该点。"
+}
+],
+"pitfalls": [
+"把 E 与 P 画在同一点;elastic limit 不等于 limit of proportionality。",
+"把叉画在 $(80, 6.0)$ 的网格线上而不在图线上。"
+],
+"answer": "在图线上 extension $= 80\\,\\text{mm}$、force $= 5.9\\,\\text{N}$ 处画 ×,标 E。",
+"terms": [
+{
+"term": "elastic limit",
+"wording": "The maximum force (or stress) that can be applied such that the sample still returns to its original length when the force is removed.",
+"topic": "6.2"
+}
+]
+},
+{
+"label": "c(i)",
+"approach": "Spring constant 等于 force–extension 图直线部分的 gradient。取点 P $(60\\,\\text{mm}, 5.4\\,\\text{N})$,并把 mm 换成 m。",
+"points": [
+{
+"mark": "C1",
+"point": "$k = F/x$ or gradient of straight line section, e.g. $5.4/0.060$",
+"why": "题目限定在 limit of proportionality 以内,只能用直线部分。"
+},
+{
+"mark": "A1",
+"point": "$k = 90\\,\\text{N m}^{-1}$",
+"why": "单位换算正确后的结果。"
+}
+],
+"pitfalls": [
+"extension 不换算成 m,得到 $0.090$。",
+"用弯曲部分的点(如 X)计算 $F/x$。"
+],
+"answer": "$$k = \\frac{F}{x} = \\frac{5.4}{0.060} = 90\\,\\text{N m}^{-1}$$",
+"terms": [
+{
+"term": "spring constant",
+"wording": "$k = \\dfrac{F}{x}$ (force per unit extension, within the limit of proportionality)",
+"topic": "6.1"
+}
+]
+},
+{
+"label": "c(ii)",
+"approach": "Young modulus 是 stress 与 strain 之比,可整理为 $E = FL/(Ax) = kL/A$。注意面积 $0.40\\,\\text{mm}^2$ 要换成 $4.0\\times10^{-7}\\,\\text{m}^2$。",
+"points": [
+{
+"mark": "C1",
+"point": "$E = \\sigma/\\varepsilon$ or $FL/Ax$ or $kL/A$",
+"why": "写出 Young modulus 的正确关系式。"
+},
+{
+"mark": "C1",
+"point": "$E = 90 \\times 3.2 / (4.0\\times10^{-7})$ or $(5.4\\times3.2)/(4.0\\times10^{-7}\\times0.060)$",
+"why": "正确代入,且单位已换算为 SI。"
+},
+{
+"mark": "A1",
+"point": "$E = 7.2\\times10^{8}\\,\\text{Pa}$",
+"why": "最终数值正确。"
+}
+],
+"pitfalls": [
+"面积换算错:$1\\,\\text{mm}^2 = 10^{-6}\\,\\text{m}^2$,不是 $10^{-3}\\,\\text{m}^2$。",
+"把 3.2 m 当作 extension,或把 strain 写成 $L/x$。"
+],
+"answer": "$$E = \\frac{\\text{stress}}{\\text{strain}} = \\frac{F/A}{x/L} = \\frac{kL}{A}$$\n\n$$E = \\frac{90 \\times 3.2}{4.0\\times10^{-7}} = 7.2\\times10^{8}\\,\\text{Pa}$$",
+"terms": [
+{
+"term": "young modulus",
+"wording": "$E = \\dfrac{\\text{stress}}{\\text{strain}}$ (within the limit of proportionality)",
+"topic": "6.1"
+}
+]
+},
+{
+"label": "d",
+"approach": "Work done 等于 force–extension 图线下到 X 的面积。图线超过直线部分后不能用 $\\frac12 Fx$,应分段近似或数格子,并写明理由。",
+"points": [
+{
+"mark": "B1",
+"point": "work done = area under graph",
+"why": "题目要求 “Explain your reasoning”,必须明确说出面积的含义。"
+},
+{
+"mark": "A1",
+"point": "work done $= (1.0 \\pm 0.2)\\,\\text{J}$",
+"why": "对面积的估算落在允许范围内。"
+}
+],
+"pitfalls": [
+"整段用 $\\frac12 \\times 6.8 \\times 0.19 \\approx 0.65\\,\\text{J}$,把曲线当成直线,超出允许范围。",
+"extension 用 mm 计算,得到约 1000 J。"
+],
+"answer": "The work done is equal to the area under the force–extension graph from zero extension to point X.\n\n把面积分成一个三角形和一个近似矩形($0$ 至 $60\\,\\text{mm}$,以及 $60$ 至 $193\\,\\text{mm}$、平均力约 $6.1\\,\\text{N}$):\n\n$$W \\approx \\tfrac12 \\times 5.4 \\times 0.060 + 6.1 \\times (0.193 - 0.060)$$\n\n$$W \\approx 0.16 + 0.81 = 0.97\\,\\text{J} \\approx 1.0\\,\\text{J}$$",
+"terms": [
+{
+"term": "work done in deforming a sample",
+"wording": "Work done = area under the force–extension graph",
+"topic": "6.2"
+}
+]
+},
+{
+"label": "e",
+"approach": "同种材料、相同初长,Young modulus $E$ 相同,由 $k = EA/L$ 知 $k$ 与面积成正比。先给出解释(M1),再给出结论(A1)。",
+"points": [
+{
+"mark": "M1",
+"point": "spring constant is proportional to area (or: smaller extension for the same force / greater force needed for the same extension)",
+"why": "这是比较两个样品的依据,三种说法任选其一。"
+},
+{
+"mark": "A1",
+"point": "the spring constant of the second sample is greater",
+"why": "题目要求 state,需给出明确的比较结论,且依赖前面的解释。"
+}
+],
+"pitfalls": [
+"只写 “spring constant is greater” 而没有解释,拿不到分。",
+"说 “面积大所以 Young modulus 更大”:Young modulus 只取决于材料。",
+"写 “extension is smaller” 却不说明是在相同的 force 下。"
+],
+"answer": "The spring constant of the second sample is greater.\n\nThe Young modulus $E$ and the initial length $L$ are the same, and $k = \\dfrac{EA}{L}$, so $k$ is proportional to the cross-sectional area $A$. A larger area therefore means that, for the same force, the extension is smaller.",
+"terms": [
+{
+"term": "spring constant of a wire",
+"wording": "$k = \\dfrac{EA}{L}$",
+"topic": "6.1"
+}
+]
+}
+]
+},
+"WPH_j20_13_q02": {
+"parts": [
+{
+"label": "a",
+"approach": "考 upthrust = weight of fluid displaced 与 density 公式的推导(1.4.23、1.4.24)。这是 show that 题,每一步都要写出来:upthrust 等于排开水的重量,再代入 $W=mg$、$m=\\rho V$ 和圆柱体积。题目中 $r,d$ 用 cm,而 $U$ 用 N,所以必须明确写出 g 到 kg 的换算,说明 1000 的来源。",
+"points": [
+{
+"mark": "1",
+"point": "upthrust = weight of fluid (water) displaced",
+"why": "这是推导的物理依据,必须用文字或式子明确写出。"
+},
+{
+"mark": "1",
+"point": "$W=mg$ and $m=\\rho V$",
+"why": "把排开水的重量用密度和体积表示。"
+},
+{
+"mark": "1",
+"point": "$V=Ad$ and $A=\\pi r^2$",
+"why": "题目假设 beaker 是圆柱体,浸入水中的高度为 $d$。"
+},
+{
+"mark": "1",
+"point": "conversion to SI units, e.g. mass in g ÷ 1000 = mass in kg",
+"why": "$U$ 的单位是 N,质量必须用 kg,这就是分母 1000 的来源。"
+}
+],
+"pitfalls": [
+"直接从 $U=\\rho Vg$ 跳到结果,没有写 upthrust = weight of water displaced。",
+"只在最后式子里写上 1000,没有说明它是把 g 换算成 kg。",
+"把 upthrust 写成等于 beaker 或砝码的体积乘密度,没有指明是排开的水(displaced water)的质量。"
+],
+"answer": "Upthrust = weight of water displaced\n\n$$U=W=mg$$\n\nMass of water displaced: $m=\\rho V$\n\nThe submerged part of the beaker is a cylinder, so $V=Ad=\\pi r^2 d$ (in $\\text{cm}^3$).\n\n$$m=1\\,\\text{g cm}^{-3}\\times\\pi r^2 d=\\pi r^2 d\\ \\text{(in g)}$$\n\nConvert to kg: $m=\\dfrac{\\pi r^2 d}{1000}\\ \\text{kg}$\n\n$$U=\\frac{\\pi r^2 dg}{1000}$$",
+"terms": [
+{
+"term": "upthrust",
+"wording": "upthrust = weight of fluid displaced",
+"topic": "1.4.24"
+},
+{
+"term": "density",
+"wording": "$\\rho=\\dfrac{m}{V}$",
+"topic": "1.4.23"
+}
+]
+}
+]
+},
+"WPH_s21_16_q01": {
+"parts": [
+{
+"label": "a",
+"approach": "考查用 oscilloscope 测 time period(时基 time base 的使用)。相邻两个脉冲的间隔就是转一圈的时间,关键是说清“量哪里、怎么换算成时间、怎么减小误差”。按量格数、乘 time per division、多周期取平均的顺序作答。",
+"points": [
+{
+"mark": "1",
+"point": "Measure the number of divisions (or distance) between the same points on the pulses, e.g. peak to peak (can be shown clearly labelled on the diagram).",
+"why": "必须在相邻或不同脉冲的同一位置之间测量,间隔才是整数个周期。"
+},
+{
+"mark": "1",
+"point": "Multiply the number of divisions by the time per division.",
+"why": "屏幕读出的是格数,要用水平时基换算成时间。"
+},
+{
+"mark": "1",
+"point": "Measure between the first and last pulse and divide by 2. OR Measure between successive pulses and calculate a mean.",
+"why": "屏上有三个脉冲(两个周期),利用多个周期可以减小测量的 percentage uncertainty。"
+}
+],
+"pitfalls": [
+"只写 “measure the time between pulses”,没有说明数 divisions 再乘 time per division。",
+"首尾两个脉冲之间除以 3(脉冲数);三个脉冲之间只有 2 个周期,应除以 2。",
+"没有指明同一参考点(如 peak to peak),或把单个脉冲的宽度当成周期。"
+],
+"answer": "- Measure the number of horizontal divisions from the peak of the first pulse to the peak of the third (last) pulse.\n- Multiply this number of divisions by the time per division (the time base setting) to obtain the time.\n- This time covers two rotations, so divide it by 2 to obtain the time period.",
+"terms": []
+},
+{
+"label": "b",
+"approach": "由 $v=\\omega r$ 和 $T=2\\pi/\\omega$ 求周期,注意半径是直径的一半。屏幕水平方向共 10 格(从图中数出),要看到两个完整脉冲,屏幕显示的总时间须大于一个周期。算出每格所需的最小时间,再与四个档位比较并说明理由。",
+"points": [
+{
+"mark": "1",
+"point": "Use of $T=\\dfrac{2\\pi}{\\omega}$ and $v=\\omega r$",
+"why": "由磁铁的线速度和轮的半径求周期。"
+},
+{
+"mark": "1",
+"point": "$T = 35.9\\ \\text{ms}$ (accept 36 ms)",
+"why": "周期的正确数值。"
+},
+{
+"mark": "1",
+"point": "Minimum time per division $=35.9/10=3.59\\ \\text{ms}$. OR Maximum time on screen for a given scale, e.g. $2\\times10=20\\ \\text{ms}$, $5\\times10=50\\ \\text{ms}$",
+"why": "把周期与 10 格的屏幕宽度联系起来。"
+},
+{
+"mark": "1",
+"point": "Use 5 ms per division, based on a comparison of values (2 ms per division is too small).",
+"why": "结论必须有数值比较作依据。"
+}
+],
+"pitfalls": [
+"把直径 25.4 cm 直接当半径代入,得到 $T$ 为 71.9 ms,或忘记把 cm 换成 m。",
+"认为两个脉冲需要 $2T$ 的时间:两个脉冲之间只相隔一个周期,屏幕时间不必达到 71.8 ms。",
+"只写“选 5 ms”,没有与 3.59 ms 或各档的屏幕总时间作比较。"
+],
+"answer": "$$r=\\frac{25.4\\ \\text{cm}}{2}=0.127\\ \\text{m}$$\n\n$$\\omega=\\frac{v}{r}=\\frac{22.2\\ \\text{m s}^{-1}}{0.127\\ \\text{m}}=175\\ \\text{rad s}^{-1}$$\n\n$$T=\\frac{2\\pi}{\\omega}=\\frac{2\\pi}{175\\ \\text{rad s}^{-1}}=3.59\\times10^{-2}\\ \\text{s}=35.9\\ \\text{ms}$$\n\nThe screen is 10 divisions wide, so to show two pulses each division must be at least $\\dfrac{35.9\\ \\text{ms}}{10}=3.59\\ \\text{ms}$.\n\n1 ms and 2 ms per division are too small (the screen shows only 10 ms or 20 ms, less than one period). 5 ms per division shows 50 ms, which is enough for two complete pulses. 10 ms per division shows 100 ms, which is longer than needed and could show more than two pulses.\n\nTherefore the 5 ms per division setting should be used.",
+"terms": [
+{
+"term": "linear speed and angular velocity",
+"wording": "$v=\\omega r$",
+"topic": "4.3.88"
+},
+{
+"term": "period of circular motion",
+"wording": "$T=\\dfrac{2\\pi}{\\omega}$",
+"topic": "4.3.88"
+}
+]
+}
+]
+},
+"WPH_j25_15_q17": {
+"parts": [
+{
+"label": "a",
+"approach": "考 SHM 的条件:$a = -\\omega^2 x$。题目问 \"how the graph shows\",所以要先指出图线的特征(过原点的直线、负斜率),再说明它的物理含义(大小成正比、方向相反)。",
+"points": [
+{
+"mark": "1(任选 2 点)",
+"point": "The graph is a straight line through the origin with a negative gradient",
+"why": "描述图线本身的特征,这是从图中得出结论的依据。"
+},
+{
+"mark": "1(任选 2 点)",
+"point": "(Hence) acceleration is proportional to displacement (from the equilibrium position)",
+"why": "过原点的直线说明 $a \\propto x$,是 SHM 的第一个条件。"
+},
+{
+"mark": "1(任选 2 点)",
+"point": "(And) acceleration is in the opposite direction to displacement",
+"why": "负斜率说明 $a$ 与 $x$ 符号相反,是 SHM 的第二个条件。"
+}
+],
+"pitfalls": [
+"只写 \"a is proportional to x\",漏掉 \"in the opposite direction\",缺少 SHM 的方向条件。",
+"只写 \"straight line with negative gradient\",漏掉 \"through the origin\",不能说明成正比。",
+"把 \"acceleration is in the opposite direction to displacement\" 写成含糊的 \"the graph is negative\",没有表达出方向关系。"
+],
+"answer": "The graph is a straight line through the origin with a negative gradient.\n\nHence the acceleration is proportional to the displacement from the equilibrium position, and is in the opposite direction to the displacement. This is the condition for simple harmonic motion.",
+"terms": [
+{
+"term": "condition for simple harmonic motion",
+"wording": "The acceleration (or resultant force) is proportional to the displacement from the equilibrium position and is in the opposite direction to the displacement (always towards the equilibrium position): $F = -kx$",
+"topic": "5.5.143"
+}
+]
+},
+{
+"label": "b(i)",
+"approach": "最大动能出现在平衡位置,此时速率最大,$v_{max} = \\omega A$。先由图线斜率求 $\\omega$(斜率 $= -\\omega^2$),振幅从图中读出 $A = 0.04\\,\\text{m}$,再代入 $E_k = \\frac{1}{2}mv^2$。",
+"points": [
+{
+"mark": "1",
+"point": "Read a value of $a$ and the corresponding value of $x$ from the graph, e.g. $x = -0.04\\,\\text{m}$, $a = 0.70\\,\\text{m s}^{-2}$",
+"why": "题目没有直接给出 $\\omega$ 和 $A$,必须从图中取数据。"
+},
+{
+"mark": "1",
+"point": "Use of $a = -\\omega^2 x$ (or gradient $= -\\omega^2$) to find $\\omega$",
+"why": "SHM 的 $a$–$x$ 图线斜率等于 $-\\omega^2$。"
+},
+{
+"mark": "1",
+"point": "Use of $v = \\omega A \\sin\\omega t$ with $\\sin\\omega t = 1$, i.e. $v_{max} = \\omega A$",
+"why": "最大动能对应最大速率。"
+},
+{
+"mark": "1",
+"point": "Use of $E_k = \\frac{1}{2}mv^2$",
+"why": "由最大速率和题给质量 $0.25\\,\\text{kg}$ 求动能。"
+},
+{
+"mark": "1",
+"point": "$E_k = 3.5 \\times 10^{-3}\\,\\text{J}$",
+"why": "最终数值与单位正确。另一种细则认可的解法:读图、$F = ma$、$E_{el} = \\frac{1}{2}Fx$、写明 $E_k = E_{el}$、得出结果,各 1 分。"
+}
+],
+"pitfalls": [
+"把斜率的大小 $17.5$ 直接当作 $\\omega$,忘记开方;应为 $\\omega = \\sqrt{17.5} = 4.18\\,\\text{rad s}^{-1}$。",
+"振幅取成全程 $0.08\\,\\text{m}$;振幅是最大位移 $0.04\\,\\text{m}$。",
+"用 $E = Fx$ 计算而漏掉 $\\frac{1}{2}$;回复力随 $x$ 线性变化,不是恒力。"
+],
+"answer": "由图:$x = -0.040\\,\\text{m}$ 时 $a = 0.70\\,\\text{m s}^{-2}$;$x = 0.040\\,\\text{m}$ 时 $a = -0.70\\,\\text{m s}^{-2}$。\n\n$$\\text{gradient} = \\frac{0.70 - (-0.70)}{-0.040 - 0.040} = -17.5\\,\\text{s}^{-2}$$\n\n$$a = -\\omega^2 x \\Rightarrow \\omega = \\sqrt{17.5} = 4.18\\,\\text{rad s}^{-1}$$\n\n$$v_{max} = \\omega A = 4.18 \\times 0.040 = 0.167\\,\\text{m s}^{-1}$$\n\n$$E_{k,max} = \\frac{1}{2}mv_{max}^2 = \\frac{1}{2} \\times 0.25 \\times 0.167^2 = 3.5 \\times 10^{-3}\\,\\text{J}$$",
+"terms": [
+{
+"term": "maximum speed in simple harmonic motion",
+"wording": "$v_{max} = \\omega A$(在平衡位置)",
+"topic": "5.5.144"
+},
+{
+"term": "acceleration in simple harmonic motion",
+"wording": "$a = -\\omega^2 x$($a$–$x$ 图线的斜率为 $-\\omega^2$)",
+"topic": "5.5.144"
+}
+]
+},
+{
+"label": "b(ii)",
+"approach": "无阻尼 SHM 总能量守恒,$E_k = \\frac{1}{2}m\\omega^2(A^2 - x^2)$,是 $x$ 的二次函数。画开口向下的抛物线,顶点在 $x = 0$,两端在 $x = \\pm A$ 处降为零。",
+"points": [
+{
+"mark": "1",
+"point": "Parabolic curve with only positive values of kinetic energy",
+"why": "$E_k$ 随 $x^2$ 变化,且动能不能为负。"
+},
+{
+"mark": "1",
+"point": "Graph has a single maximum (at $x = 0$)",
+"why": "物体只在平衡位置速率最大。"
+}
+],
+"pitfalls": [
+"画成 $E_k$–$t$ 图那样的多峰 $\\sin^2$ 曲线;横轴是位移 $x$,只应有一个最大值。",
+"画成开口向上的抛物线(那是势能的图),或画成两段直线组成的三角形。",
+"曲线延伸到横轴以下,出现负的动能。"
+],
+"answer": "图形关键特征:\n\n- 一条开口向下的光滑抛物线,全部位于 $x$ 轴上方;\n- 只有一个最大值,位于 $x = 0$(纵轴上);\n- 左右对称,在 $x = -A$ 和 $x = +A$($A = 0.04\\,\\text{m}$)处降到零;\n- 曲线不延伸到横轴以下。",
+"terms": [
+{
+"term": "energy in undamped simple harmonic motion",
+"wording": "Total energy is constant: kinetic energy is maximum at the equilibrium position and zero at maximum displacement, $E_k = \\frac{1}{2}m\\omega^2(A^2 - x^2)$",
+"topic": "5.5.150"
+}
+]
+}
+]
+},
+"WPH_o24_13_q01": {
+"parts": [
+{
+"label": "a(i)",
+"approach": "考单次测量的 percentage uncertainty。关键词是 vernier calipers 和 single measurement：单次读数的不确定度取仪器分度值 (resolution) 的一半。游标卡尺的 resolution 由读数 12.7 mm 可知为 0.1 mm，先求绝对不确定度，再除以测量值。",
+"points": [
+{
+"mark": "1",
+"point": "$\\%U=\\dfrac{\\text{half resolution}}{\\text{measurement}}\\times 100\\%$",
+"why": "单次测量时，不确定度为分度值 0.1 mm 的一半，即 0.05 mm。"
+},
+{
+"mark": "1",
+"point": "$\\%U = 0.4\\%$ (accept 0.39%, 0.394%)",
+"why": "代入 12.7 mm 算出正确的百分数。"
+}
+],
+"pitfalls": [
+"直接用整个 resolution 0.1 mm 计算，得到 0.79%。",
+"漏乘 100%，写成 0.0039 却仍当作百分数。"
+],
+"answer": "Uncertainty = half the resolution $=0.05\\ \\text{mm}$\n\n$$\\%U=\\dfrac{0.05\\ \\text{mm}}{12.7\\ \\text{mm}}\\times 100\\% = 0.39\\%$$\n\nPercentage uncertainty = 0.39% (≈ 0.4%)",
+"terms": [
+{
+"term": "percentage uncertainty (single reading)",
+"wording": "$\\%U=\\dfrac{\\text{half the resolution}}{\\text{measured value}}\\times 100\\%$",
+"topic": "1.4.26"
+}
+]
+},
+{
+"label": "a(ii)",
+"approach": "题目已经做了“不同方向重复测量并取平均”（减小 random error），问的是 another technique 和 accurate，因此要针对 systematic error。Explain 题需要先说做法，再说原因。",
+"points": [
+{
+"mark": "1",
+"point": "Check (and correct for) zero error",
+"why": "这是除重复取平均外，提高准确度所需的操作。"
+},
+{
+"mark": "1",
+"point": "To eliminate systematic error (dependent on first mark)",
+"why": "说明做法的理由；必须出现 systematic error，且第一分拿到后这一分才给。"
+}
+],
+"pitfalls": [
+"再次写 repeat and calculate the mean，题干已经做过，不给分。",
+"只写 to make it more accurate 或 to reduce random error，没有写 systematic error。"
+],
+"answer": "She should close the jaws of the calipers and check for a zero error, then subtract any zero error from each reading. This eliminates a systematic error in the value of $d$.",
+"terms": [
+{
+"term": "zero error",
+"wording": "A non-zero reading on an instrument when the true value is zero; it causes a systematic error.",
+"topic": "1.4.26"
+}
+]
+},
+{
+"label": "a(iii)",
+"approach": "考 density $\\rho=m/V$ 的测定。Describe 题按“测质量、由直径算体积、求密度”三步写，每一步对应 1 分。直径 $d$ 已测得，只缺质量。",
+"points": [
+{
+"mark": "1",
+"point": "Use a (mass) balance to obtain the mass",
+"why": "必须指明测质量所用的仪器。"
+},
+{
+"mark": "1",
+"point": "Divide $d$ by two to get the radius and calculate $V=\\dfrac{4}{3}\\pi r^3$",
+"why": "球的体积要由已测的直径换成半径后计算。"
+},
+{
+"mark": "1",
+"point": "Calculate density using $\\rho=\\dfrac{m}{V}$",
+"why": "由质量和体积得出钢的密度。"
+}
+],
+"pitfalls": [
+"把 $d$ 直接当作 $r$ 代入 $\\dfrac{4}{3}\\pi r^3$。",
+"只写 measure the mass，没有写用 balance。"
+],
+"answer": "- Measure the mass $m$ of the sphere using a (top-pan) balance.\n- Divide the mean diameter $d$ by 2 to get the radius $r$, and calculate the volume using $V=\\dfrac{4}{3}\\pi r^3$.\n- Calculate the density using $\\rho=\\dfrac{m}{V}$.",
+"terms": [
+{
+"term": "density",
+"wording": "$\\rho=\\dfrac{m}{V}$ (mass per unit volume)",
+"topic": "1.4.23"
+}
+]
+},
+{
+"label": "b",
+"approach": "考 CORE PRACTICAL 2 中如何验证 terminal velocity，即速度恒定。思路是在两橡皮筋之间分出两段（加第三条橡皮筋），分别测距离和时间并比较。题目要求写出 additional apparatus（metre rule），还要写一项提高计时准确性的做法。",
+"points": [
+{
+"mark": "1",
+"point": "Use a metre rule to measure the distance travelled by the sphere",
+"why": "题目要求写出额外仪器，距离用米尺测量。"
+},
+{
+"mark": "1",
+"point": "Record distance or time for two regions between the rubber bands",
+"why": "只有一段的数据无法判断速度是否变化。"
+},
+{
+"mark": "1",
+"point": "Start and stop the stopwatch when the same point of the sphere passes each band (or: view in line with the sphere / use lap timer / release from the same initial position / record video and view in slow motion)",
+"why": "任写一种保证计时可靠的技术即可。"
+},
+{
+"mark": "1",
+"point": "Terminal velocity: equal distances in equal times, or velocity equal in each region",
+"why": "把测量结果与判断 terminal velocity 的依据联系起来。"
+}
+],
+"pitfalls": [
+"只测两条橡皮筋之间的一个总时间并算平均速度，无法证明速度恒定。",
+"只写 the sphere reaches terminal velocity before the first band 或 move the first band lower，没有说明如何检验。",
+"测了两段但没有写出结论条件（两段速度相等）。"
+],
+"answer": "- Add a third rubber band between the two, so that there are two regions.\n- Use a metre rule to measure the length of each region (e.g. make the two distances equal).\n- Use the lap timer on the stopwatch to measure the time for each region, starting and stopping as the same point (e.g. the front) of the sphere passes each band, viewing in line with the band.\n- The sphere is at terminal velocity if the velocity (distance ÷ time) is the same in both regions, i.e. equal distances are travelled in equal times.",
+"terms": [
+{
+"term": "terminal velocity",
+"wording": "The constant velocity reached when the resultant force on the object is zero.",
+"topic": "1.4.26"
+}
+]
+},
+{
+"label": "c",
+"approach": "考用 percentage uncertainty 判断实验值与公认值是否一致。可以算实验值的下限与 0.65 Pa s 比较，也可以算 percentage difference 与 6% 比较。Deduce 题必须有计算值、比较和结论。",
+"points": [
+{
+"mark": "1",
+"point": "Lower limit $=0.68$ Pa s (or percentage difference $=11\\%$, accept 10%)",
+"why": "先给出可用于比较的定量结果。"
+},
+{
+"mark": "1",
+"point": "$0.68>0.65$ (or $11\\%>6\\%$), so the liquid is not castor oil",
+"why": "结论必须以计算值的明确比较为依据。"
+}
+],
+"pitfalls": [
+"只写 0.65 is outside the range，没有算出下限 0.68 Pa s。",
+"算出下限后只写 it is not castor oil，没有写出与 0.65 Pa s 的大小比较。"
+],
+"answer": "$$\\text{Lower limit}=0.72\\times(1-0.06)=0.68\\ \\text{Pa s}$$\n\nThe lower limit $0.68\\ \\text{Pa s}$ is greater than the viscosity of castor oil, $0.65\\ \\text{Pa s}$, so the liquid is not castor oil.",
+"terms": [
+{
+"term": "percentage difference",
+"wording": "$\\%D=\\dfrac{|\\text{experimental value}-\\text{accepted value}|}{\\text{accepted value}}\\times 100\\%$",
+"topic": "1.4.26"
+}
+]
+}
+]
+},
+"9702_w22_52_q01": {
+"parts": [
+{
+"label": "",
+"approach": "这是 Paper 5 第 1 题的实验设计题,情境是 electromagnetic damping:铜片在磁场中摆动,eddy currents 使它逐渐停下。题面的 “relationship between $t$ and $z$” 决定了自变量是 $z$、因变量是 $t$,式中的 $A$、$B$(以及 $\\rho$)保持不变;指数 $q$ 未知,所以要取对数作直线图。按 变量 → 装置图 → 步骤与测量 → 数据分析 → 安全与附加细节 的顺序写。",
+"points": [
+{
+"mark": "1",
+"point": "$z$ is the independent variable and $t$ is the dependent variable (or: vary $z$ and measure $t$)",
+"why": "题目要检验 $t$ 与 $z$ 的关系,必须明确指出改变谁、测量谁。"
+},
+{
+"mark": "1",
+"point": "keep $B$ and $A$ constant",
+"why": "式中 $B$、$A$ 也影响 $t$,两个都要写出才给分。"
+},
+{
+"mark": "1",
+"point": "labelled diagram: pin/rod through the hole, supported by a stand, sheet able to oscillate freely, at least one label (copper sheet / hole / clamp stand / rod / pin)",
+"why": "装置必须可行:铜片由针或杆穿过小孔悬挂,能自由摆动。"
+},
+{
+"mark": "1",
+"point": "use a stop-watch / timer to measure $t$ (from release to stopping)",
+"why": "题面定义 $t$ 是从释放到静止的时间。"
+},
+{
+"mark": "1",
+"point": "use a micrometer to measure $z$",
+"why": "铜片很薄,需要 micrometer 的精度。"
+},
+{
+"mark": "1",
+"point": "use a rule to measure lengths and $A=\\text{length}\\times\\text{breadth}$",
+"why": "计算 $K$ 需要 $A$,要同时写出测量工具和算式。"
+},
+{
+"mark": "1",
+"point": "plot a graph of $\\lg t$ against $\\lg z$ (or $\\ln t$ against $\\ln z$)",
+"why": "幂函数关系取对数后成为直线。"
+},
+{
+"mark": "1",
+"point": "$q=\\text{gradient}$",
+"why": "$\\lg t=q\\lg z+\\lg\\left(\\frac{K}{AB\\rho}\\right)$ 中 $\\lg z$ 的系数就是 $q$。"
+},
+{
+"mark": "1",
+"point": "$K=AB\\rho\\times10^{y\\text{-intercept}}$ (for $\\ln$ graph: $K=AB\\rho\\, e^{y\\text{-intercept}}$)",
+"why": "由截距 $\\lg\\left(\\frac{K}{AB\\rho}\\right)$ 反解出 $K$,对数底数要与图一致。"
+},
+{
+"mark": "1(D1–D11 任选 6 点)",
+"point": "D1: use a cushion / sand box in case the sheet falls, or wear gloves to protect hands from sharp edges",
+"why": "安全措施要针对本实验的危险:铜片掉落或边缘锋利。"
+},
+{
+"mark": "1(任选)",
+"point": "D2: keep the distance between the sheet and the magnet poles / coils constant",
+"why": "距离改变会使铜片处的磁场改变。"
+},
+{
+"mark": "1(任选)",
+"point": "D3: keep the initial displacement of the sheet constant",
+"why": "初始位移影响停下所需的时间。"
+},
+{
+"mark": "1(任选)",
+"point": "D4: line up a corner of the sheet with a fiducial marker / vertical pin before release",
+"why": "说明用什么方法保证初始位移相同。"
+},
+{
+"mark": "1(任选)",
+"point": "D5: relationship is valid if a straight line with $y$-intercept $=\\lg\\left(\\frac{K}{AB\\rho}\\right)$ is produced",
+"why": "题目要求 test the relationship,要给出成立的判据。"
+},
+{
+"mark": "1(任选)",
+"point": "D6: measure $z$ at different positions and average",
+"why": "减小铜片厚度不均匀带来的误差。"
+},
+{
+"mark": "1(任选)",
+"point": "D7: measure $B$ using a calibrated Hall probe",
+"why": "计算 $K$ 需要 $B$ 的数值。"
+},
+{
+"mark": "1(任选)",
+"point": "D8: rotate the Hall probe until the reading is maximum (or measure in one direction, reverse the probe, and average)",
+"why": "保证探头平面与磁场垂直,读数才正确。"
+},
+{
+"mark": "1(任选)",
+"point": "D9: draw a method of producing a field perpendicular to the sheet: pair of magnets / horseshoe magnet / pair of coils connected to a d.c. supply",
+"why": "图中要画出磁场是怎样产生的,且方向垂直于铜片面积。"
+},
+{
+"mark": "1(任选)",
+"point": "D10: repeat the experiment for each $z$ and average $t$",
+"why": "减小计时的随机误差。"
+},
+{
+"mark": "1(任选)",
+"point": "D11: measure mass with a balance, volume $=Az$, $\\rho=\\text{mass}/\\text{volume}$",
+"why": "计算 $K$ 需要 $\\rho$。"
+}
+],
+"pitfalls": [
+"只写 “keep $B$ constant” 而漏掉 $A$,或只说 “use sheets of different thickness” 而不说明测量的是 $t$。",
+"画 $t$ 对 $z$ 或 $t$ 对 $z^q$ 的图:$q$ 未知,后者无法画出;必须画 $\\lg t$ 对 $\\lg z$。",
+"把 $K$ 写成 $10^{y\\text{-intercept}}$,漏乘 $AB\\rho$;或画 $\\ln$ 图却用 $10^{y\\text{-intercept}}$。"
+],
+"answer": "**Diagram(图的关键特征)**\n- 铁架台(clamp stand)夹住一根水平的 rod / pin,穿过铜片(copper sheet)上的小孔,铜片竖直悬挂,能自由摆动。\n- 铜片两侧各放一块磁铁,异名磁极相对(N 对 S),磁场垂直于铜片表面;磁铁不接触铜片。(也可用一对接 d.c. supply 的线圈。)\n- 铜片下方旁边立一根竖直的 fiducial pin 标记释放位置,下面放 cushion。\n- 标注 stand、pin、copper sheet、magnets。\n\n**Variables**\n- Independent variable: thickness $z$. Dependent variable: time $t$.\n- Keep $B$ and area $A$ constant. Use copper sheets of the same length and breadth but different thickness, with the hole in the same position.\n\n**Procedure and measurements**\n1. Measure the length and breadth of each sheet with a rule and calculate $A=\\text{length}\\times\\text{breadth}$.\n2. Measure $z$ with a micrometer at several different positions and find the average.\n3. Measure the mass $m$ of a sheet with a balance and calculate $\\rho=\\dfrac{m}{Az}$.\n4. Before setting up the sheet, measure $B$ with a calibrated Hall probe at the position of the sheet. Rotate the probe until the reading is maximum.\n5. Keep the magnets fixed, so that the distance between the sheet and the poles is constant.\n6. Hang the sheet on the pin. Displace it until its corner lines up with the fiducial pin, so that the initial displacement is always the same.\n7. Release the sheet and start a stop-watch at the same time. Stop it when the sheet becomes stationary.\n8. Repeat for the same sheet and find the average $t$.\n9. Repeat for sheets of different $z$.\n\n**Analysis**\n\n$$\\lg t=q\\lg z+\\lg\\left(\\frac{K}{AB\\rho}\\right)$$\n\n- Plot a graph of $\\lg t$ against $\\lg z$.\n- The relationship is valid if the graph is a straight line with $y$-intercept $=\\lg\\left(\\dfrac{K}{AB\\rho}\\right)$.\n- $q=\\text{gradient}$\n- $K=AB\\rho\\times10^{y\\text{-intercept}}$\n\n**Safety**\n- Wear gloves to protect hands from the sharp edges of the copper sheets.\n- Place a cushion below the sheet in case it falls.",
+"terms": [
+{
+"term": "linearising a power law",
+"wording": "$y=kx^{n}\\Rightarrow\\lg y=n\\lg x+\\lg k$ (gradient $=n$, $y$-intercept $=\\lg k$)",
+"topic": "1.3"
+},
+{
+"term": "density",
+"wording": "mass per unit volume, $\\rho=\\dfrac{m}{V}$",
+"topic": "4.3"
+},
+{
+"term": "lenz's law",
+"wording": "The direction of the induced e.m.f. is such that it produces effects that oppose the change causing it.",
+"topic": "20.5"
+}
+]
+}
+]
+},
+"WPH_j24_15_q18": {
+"parts": [
+{
+"label": "a",
+"approach": "考 Wien's law $\\lambda_{\\text{max}}T = 2.898 \\times 10^{-3}\\,\\text{m K}$，即 $T \\propto 1/\\lambda_{\\text{max}}$。题目用 Assess，所以必须先算出温度比（或两个温度），再与网站的“2 倍”比较并下结论。",
+"points": [
+{
+"mark": "1",
+"point": "Use of $\\lambda_{\\text{max}}T = 2.898 \\times 10^{-3}\\,\\text{m K}$",
+"why": "由给出的峰值波长联系表面温度，需用 Wien's law。"
+},
+{
+"mark": "1",
+"point": "$T_A/T_B = 1.76$ (or $T_A = 3410\\,\\text{K}$ and $T_B = 1930\\,\\text{K}$)",
+"why": "两种做法任选其一：直接求温度比，或分别求两颗星的温度。"
+},
+{
+"mark": "1",
+"point": "Compare ratio with 2 (or $T_A$ with $2T_B$) and conclude: statement is not accurate",
+"why": "Assess 要求有数值比较和明确结论。"
+}
+],
+"pitfalls": [
+"只写 “the statement is wrong” 而没有写出 1.76 与 2（或 3410 K 与 3860 K）的比较。",
+"把比例写反成 $T_A/T_B = 850/1500 = 0.57$；温度与 $\\lambda_{\\text{max}}$ 成反比。",
+"求单个温度时没有把 nm 换成 m（$850\\,\\text{nm} = 850 \\times 10^{-9}\\,\\text{m}$）。"
+],
+"answer": "Using Wien's law, $\\lambda_{\\text{max}}T = 2.898 \\times 10^{-3}\\,\\text{m K}$\n\n$$T_A = \\frac{2.898 \\times 10^{-3}\\,\\text{m K}}{850 \\times 10^{-9}\\,\\text{m}} = 3410\\,\\text{K}$$\n\n$$T_B = \\frac{2.898 \\times 10^{-3}\\,\\text{m K}}{1500 \\times 10^{-9}\\,\\text{m}} = 1930\\,\\text{K}$$\n\n$$\\frac{T_A}{T_B} = 1.76$$\n\nThe ratio is 1.76, not 2 ($2T_B = 3860\\,\\text{K}$, which is greater than $T_A$), so the website statement is not accurate.",
+"terms": [
+{
+"term": "wien's law",
+"wording": "$\\lambda_{\\text{max}}T = 2.898 \\times 10^{-3}\\,\\text{m K}$",
+"topic": "5.6.163"
+}
+]
+},
+{
+"label": "b",
+"approach": "考用 standard candle 测天文距离。4 分对应四步，按顺序写：定义（known luminosity）→ 在目标星系中找到它 → 测量地球上接收到的 intensity → 用 inverse square law 求距离。",
+"points": [
+{
+"mark": "1",
+"point": "Standard candles are stellar objects with a known luminosity",
+"why": "说明什么是 standard candle，关键词是 known luminosity。"
+},
+{
+"mark": "1",
+"point": "Locate a standard candle in the galaxy",
+"why": "题目问的是到星系的距离，所以 standard candle 必须位于该星系内。"
+},
+{
+"mark": "1",
+"point": "Measure the intensity of the standard candle (on Earth)",
+"why": "这是唯一需要观测的量。"
+},
+{
+"mark": "1",
+"point": "Use the inverse square law, or $I = \\dfrac{L}{4\\pi d^2}$ with $I$ and $L$ defined, to calculate the distance $d$",
+"why": "由已知的 $L$ 和测得的 $I$ 求 $d$；写公式时须定义符号。"
+}
+],
+"pitfalls": [
+"把 known luminosity 写成 known brightness 或 known intensity；intensity 是要测量的量，随距离改变。",
+"漏写“在该星系中找到一个 standard candle”这一步。",
+"只写公式 $I = L/4\\pi d^2$，没有说明 $I$ 是 intensity、$L$ 是 luminosity。"
+],
+"answer": "A standard candle is a stellar object of known luminosity.\n\nA standard candle is located in the galaxy whose distance is required.\n\nThe intensity of the radiation received from this standard candle is measured on Earth.\n\nThe distance $d$ is then calculated using the inverse square law\n\n$$I = \\frac{L}{4\\pi d^2} \\quad\\Rightarrow\\quad d = \\sqrt{\\frac{L}{4\\pi I}}$$\n\nwhere $I$ is the measured intensity and $L$ is the known luminosity of the standard candle. This is the distance to the galaxy.",
+"terms": [
+{
+"term": "standard candle",
+"wording": "A stellar object of known luminosity",
+"topic": "5.6.166"
+},
+{
+"term": "inverse square law for intensity",
+"wording": "$I = \\dfrac{L}{4\\pi d^2}$, where $L$ is luminosity and $d$ is distance from the source",
+"topic": "5.6.164"
+}
+]
+},
+{
+"label": "c",
+"approach": "考 Hubble's law $v = H_0 d$ 与宇宙年龄 $t \\approx 1/H_0$。先用星系的速度和距离求 $H_0$（单位 $\\text{s}^{-1}$），再取倒数得到秒，最后除以 $3.15 \\times 10^{7}$ 换成年。",
+"points": [
+{
+"mark": "1",
+"point": "Use of $v = H_0 d$",
+"why": "题给退行速度和距离，可求 Hubble constant。"
+},
+{
+"mark": "1",
+"point": "Use of $t = \\dfrac{1}{H_0}$",
+"why": "宇宙年龄约等于 Hubble constant 的倒数。"
+},
+{
+"mark": "1",
+"point": "Conversion from s to year",
+"why": "题目要求以年为单位，需除以 $3.15 \\times 10^{7}$。"
+},
+{
+"mark": "1",
+"point": "$t = 1.37 \\times 10^{10}$ years",
+"why": "最终数值正确。"
+}
+],
+"pitfalls": [
+"换算时乘以 $3.15 \\times 10^{7}$，正确做法是用秒数除以它。",
+"把 $H_0$ 当作年龄直接换算，忘记取倒数。",
+"中间值 $H_0$ 过度舍入为 $2.3 \\times 10^{-18}\\,\\text{s}^{-1}$，导致最终结果偏成 $1.38 \\times 10^{10}$ 年。"
+],
+"answer": "$$H_0 = \\frac{v}{d} = \\frac{2.02 \\times 10^{6}\\,\\text{m s}^{-1}}{8.70 \\times 10^{23}\\,\\text{m}} = 2.32 \\times 10^{-18}\\,\\text{s}^{-1}$$\n\n$$t = \\frac{1}{H_0} = \\frac{1}{2.32 \\times 10^{-18}\\,\\text{s}^{-1}} = 4.31 \\times 10^{17}\\,\\text{s}$$\n\n$$t = \\frac{4.31 \\times 10^{17}\\,\\text{s}}{3.15 \\times 10^{7}\\,\\text{s year}^{-1}} = 1.37 \\times 10^{10}\\,\\text{years}$$\n\nAge of universe $= 1.37 \\times 10^{10}$ years",
+"terms": [
+{
+"term": "hubble's law",
+"wording": "$v = H_0 d$",
+"topic": "5.6.170"
+},
+{
+"term": "age of the universe",
+"wording": "$t = \\dfrac{1}{H_0}$",
+"topic": "5.6.171"
+}
+]
+}
+]
+}
+},
 "failed": {},
-"problems": {},
-"spent": 0
+"problems": {
+"WPH_j20_13_q02": [
+"小问标签应为 ['a', 'b', 'c'],返回 ['a']"
+]
+},
+"spent": 0.3325391999999999,
+"usage": {
+"input": 81167,
+"output": 49664,
+"write": 0,
+"read": 61044
+}
 }
