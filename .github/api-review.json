@@ -1,54 +1,22 @@
 [
  {
-  "run": "tag-trial-haiku",
+  "run": "tag-1",
   "task": "tag",
-  "plan": [
-   "--sample",
-   "8",
-   "--seed",
-   "3"
-  ],
-  "model": "claude-haiku-5-5",
-  "effort": "medium",
-  "max_usd": 1
- },
- {
-  "run": "tag-trial-sonnet",
-  "task": "tag",
-  "plan": [
-   "--sample",
-   "8",
-   "--seed",
-   "3"
-  ],
+  "plan": [],
   "model": "claude-sonnet-5-6",
   "effort": "medium",
-  "max_usd": 1
+  "max_usd": 14
  },
  {
-  "run": "explain-trial-low",
+  "run": "explain-1",
   "task": "explain",
   "plan": [
-   "--sample",
-   "2",
-   "--seed",
-   "3"
-  ],
-  "model": "claude-sonnet-5-6",
-  "effort": "low",
-  "max_usd": 1.5
- },
- {
-  "run": "explain-trial-medium",
-  "task": "explain",
-  "plan": [
-   "--sample",
-   "2",
-   "--seed",
-   "3"
+   "--syllabus",
+   "9702"
   ],
   "model": "claude-sonnet-5-6",
   "effort": "medium",
-  "max_usd": 1.5
+  "max_usd": 17,
+  "retry": true
  }
 ]

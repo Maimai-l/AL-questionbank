@@ -6,7 +6,7 @@
     python3 pipeline/api_tasks.py fetch  RUN [--wait MINUTES]
     python3 pipeline/api_tasks.py apply  RUN [--write]
 
-tag      9702 and WPH past papers, up to 12 questions of one paper type per request, text only.
+tag      9702 and WPH past papers, up to 16 questions of one paper type per request, text only.
          Every part gets a code of syllabus.json (9702 "8.1", WPH "4.4.92"); the question's
          topic is the section with the most marks, its subtopic the code with the most marks there.
 explain  9702 papers 2, 4, 5 and the structured WPH questions, one question per request with its
@@ -40,21 +40,21 @@ from pipeline.text import check_latex, fix_api  # noqa: E402
 
 RUNS = os.path.join(paths.ROOT, "pipeline", "text", "api_runs")
 PAST = re.compile(r"^(?:9702|WPH)_[a-z]\d\d_")
-GROUP = 12
-OUTPUT_GUESS = {"tag": lambda rows: 400 + 120 * len(rows),
-                "explain": lambda rows: 1200 + 450 * (rows[0]["marks"] or 5)}
+GROUP = 16
+OUTPUT_GUESS = {"tag": lambda rows: 400 + 180 * len(rows),
+                "explain": lambda rows: 500 + 250 * (rows[0]["marks"] or 5)}
 
 TAG_RULES = """你要给 {exam} 真题逐个小问判定考纲主题码。
 
-- 每题按给出的「小问」标签逐个判定,标签原样照抄,不增不减;标签为 "" 表示整题只有一问。
-- 每个小问选一个主题码:实际考查的知识点或方法属于哪一条,不按题面出现的词判断。
-  只用来求一个中间量的工具(换算单位、解方程)不算。跨两条时选得分点最多的一条。
-- 实验、误差与数据处理类的小问:考的是测量方法或不确定度的,选对应条目(有的话);否则选实验所研究的物理内容。
-- 主题码只能取下表中的码,原样照抄。
-- `why`:一句中文,不超过 40 字,写判断依据。
-- 每道题都要返回,`id` 原样照抄,顺序与给出的一致。
+- 每题按给出的「小问」标签逐个判定，标签原样照抄，不增不减；标签为 "" 表示整题只有一问。
+- 每个小问选一个主题码：实际考查的知识点或方法属于哪一条，不按题面出现的词判断。
+  只用来求一个中间量的工具（换算单位、解方程）不算。跨两条时选得分点最多的一条。
+- 实验、误差与数据处理类的小问：考的是测量方法或不确定度的，选对应条目（有的话）；否则选实验所研究的物理内容。
+- 主题码只能取下表中的码，原样照抄。小问只用到表外的先修知识时，选整题所考、与它最接近的码。
+- `why`：一句中文，不超过 40 字，写判断依据。
+- 每道题都要返回，`id` 原样照抄，顺序与给出的一致。
 
-主题码:
+主题码：
 {table}
 """
 TAG_SCHEMA = {
@@ -66,31 +66,32 @@ TAG_SCHEMA = {
                     "type": "object", "additionalProperties": False, "required": ["label", "code"],
                     "properties": {"label": {"type": "string"}, "code": {"type": "string"}}}}}}}}}
 
-EXPLAIN_RULES = r"""你要为一道 {exam} 真题逐个小问写详解,供学生自学与背诵。题图已附上;题面文字与题图不一致时以题图为准。
+EXPLAIN_RULES = r"""你要为一道 {exam} 真题逐个小问写详解，供学生自学与背诵。题图已附上；题面文字与题图不一致时以题图为准。
 
-语言:中文;物理术语、关键词保留英文,与评分细则的措辞一致。公式与带单位的量写成 LaTeX,放在 `$...$` 中
-(独立成行的式子用 `$$...$$`,首尾的 `$$` 与公式写在同一行),每个公式都能用 KaTeX 渲染。正文中不用 HTML,不用标题符号。
+语言：中文；物理术语、关键词保留英文，与评分细则的措辞一致。公式与带单位的量写成 LaTeX，放在 `$...$` 中
+(独立成行的式子用 `$$...$$`，首尾的 `$$` 与公式写在同一行)，每个公式都能用 KaTeX 渲染。正文中不用 HTML，不用标题符号。中文句子用全角标点。
 
-每个小问写:
+每个小问写：
 
-1. `approach`:解题思路,2 至 4 句。考哪个知识点,题面的哪些词或条件决定了答法,按什么顺序作答。
-2. `points`:逐个得分点。`mark` 写{mark_rule};`point` 是拿到这一分的最简表述(英文,贴近细则原文)或式子;
-   `why` 用一句中文说明为什么给分、对应题目的哪个条件。细则中几种可选的说法合并为一条,注明可选。
-   几个得分点的分值合计应等于小问分值;细则列出的点多于分值时(任选若干点),在 `mark` 中写明,如 `1(任选 3 点)`。
-3. `pitfalls`:常见失分,1 至 3 条。写具体的错误表述、漏写的条件或算错的步骤,不写「注意审题」这类泛泛的话。
-4. `answer`:完整的参考答案,可以拿满分,Markdown。计算题写出公式、代入、结果与单位,有效数字与细则一致;
-   解释题用英文写成考场上的答案;作图题用文字说明图形的关键特征。
-5. `terms`:需要背诵的定义、定律或公式,0 至 3 个。`term` 是英文名称(小写),`wording` 是细则认可的英文定义或 LaTeX 公式,
+1. `approach`：解题思路，2 至 4 句。考哪个知识点，题面的哪些词或条件决定了答法，按什么顺序作答。
+2. `points`：逐个得分点。`mark` 写{mark_rule}；`point` 是拿到这一分的最简表述（英文，贴近细则原文）或式子；
+   `why` 用一句中文说明为什么给分、对应题目的哪个条件。细则中几种可选的说法合并为一条，注明可选。
+   几个得分点的分值合计应等于小问分值；细则列出的点多于分值时（任选若干点），每个可选点的 `mark` 都写成 `1（任选 3 点）` 的形式；
+   带 `*` 的 6 分题写「6 个要点对应 4 分」的规则时，每个要点的 `mark` 写 `要点（6 个共 4 分）`，条理分单列一条，写 `2（条理）`。
+3. `pitfalls`：常见失分，1 至 3 条。写具体的错误表述、漏写的条件或算错的步骤，不写「注意审题」这类泛泛的话。
+4. `answer`：完整的参考答案，可以拿满分，Markdown。计算题写出公式、代入、结果与单位，有效数字与细则一致；
+   一律用英文写成考场上的答案，连接词也用英文；作图题说明图形的关键特征。
+5. `terms`：需要背诵的定义、定律或公式，0 至 3 个。`term` 是英文名称（小写），`wording` 是细则认可的英文定义或 LaTeX 公式，
    `topic` 只能从下表取码。没有需要记的就写空数组。
 
-要求:
+要求：
 
-- 小问按给出的标签逐个写,标签原样照抄,不增不减;标签为 "" 表示整题只有一问。
-- 以评分细则为准,不写与细则矛盾的答案。细则的数值或符号明显印错时按正确的写,并在 `approach` 末尾说明。
-- 写之前自己算一遍,结果与细则一致后再写。
-- 内容要短而具体,不重复题面。
+- 小问按给出的标签逐个写，标签原样照抄，不增不减；标签为 "" 表示整题只有一问。
+- 以评分细则为准，不写与细则矛盾的答案。细则的数值或符号明显印错时按正确的写，并在 `approach` 末尾说明。
+- 写之前自己算一遍，结果与细则一致后再写。
+- 内容要短而具体，不重复题面。
 
-考纲码:
+考纲码：
 {table}
 """
 TEXT = {"type": "string"}
@@ -201,6 +202,8 @@ def explain_request(rows, problems, a):
             f"[评分细则]\n{plain(r['ms']) or '(没有评分细则:按题意写得分点,并在 approach 开头注明「无官方评分细则」)'}\n")
     img = paths.resolve(r["image"])
     images = [("题图", img)] if img else []
+    if len(parts) > 1:                     # the array sometimes ended after the first part
+        text += f"\n`parts` 必须有 {len(parts)} 项，依次为 {labels}；写完最后一项再结束。\n"
     return EXPLAIN_RULES.format(exam=exam_name(r), table=table, mark_rule=rule), images, text, EXPLAIN_SCHEMA
 
 
