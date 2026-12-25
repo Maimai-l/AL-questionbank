@@ -42,6 +42,8 @@ from pipeline.text import check_latex, fix_api  # noqa: E402
 RUNS = os.path.join(paths.ROOT, "pipeline", "text", "api_runs")
 PAST = re.compile(r"^(?:9702|WPH)_[a-z]\d\d_")
 GROUP = 16
+# parts whose content the paper's own part of the syllabus does not list, tagged by hand: {id: {"codes": {label or "*": code}, "why"}}
+TAG_FIXES = os.path.join(paths.ROOT, "pipeline", "tags", "physics_tag_fixes.json")
 OUTPUT_GUESS = {"tag": lambda rows: 400 + 180 * len(rows),
                 "explain": lambda rows: 500 + 250 * (rows[0]["marks"] or 5)}
 
@@ -465,7 +467,9 @@ def tag_columns(r, ans, names):
         sub[p["code"]] += m
         first.setdefault(sec, k)
         first.setdefault(p["code"], k)
-    top = min(by, key=lambda t: (-by[t], first[t]))
+    # nearly every paper 5 question has uncertainty parts; it goes under the physics it is about
+    main = [t for t in by if t != "1"] if r["syllabus"] == "9702" and r["component"] == "5" else []
+    top = min(main or by, key=lambda t: (-by[t], first[t]))
     code = min((c for c in sub if section(r["syllabus"], c) == top), key=lambda c: (-sub[c], first[c]))
     order = [top] + sorted((t for t in by if t != top), key=lambda t: (-by[t], first[t]))
     subs = [code] + sorted((c for c in sub if c != code), key=lambda c: (-sub[c], first[c]))
@@ -490,6 +494,11 @@ def apply(a):
             for code, v in d["topics"].items():
                 names[syl, code] = v["name"]
                 names[syl, section(syl, code)] = v["component_name"]
+        for i, fix in json.load(open(TAG_FIXES, encoding="utf-8")).items():
+            if i in good:
+                for part in good[i]["parts"]:
+                    part["code"] = fix["codes"].get(part["label"], fix["codes"].get("*", part["code"]))
+                good[i]["why"] = fix["why"]
         upd = [(*tag_columns(rows[i], v, names), i) for i, v in good.items()]
         sql = ("UPDATE questions SET topic = ?, topic_name = ?, topic_all = ?, subtopic = ?, subtopic_name = ?, "
                "topic_parts = ?, topic_note = ?, topic_source = 'model', topic_confident = 1, topic_margin = NULL "
