@@ -2,8 +2,9 @@
 
 Three kinds, by the exam:
 
-  codes   9709 / 9231: every row of the scheme with award codes in its
-          Marks cell ("M1", "A1 B1", "*M1", "DM1", "B2,1,0", "A1FT") gives
+  codes   9709 / 9231 / 9702: every row of the scheme with award codes in its
+          Marks cell ("M1", "A1 B1", "*M1", "DM1", "B2,1,0", "A1FT"; the
+          maths schemes have them at the line end, lib/scheme.py) gives
           one item per code, with the row's answer and guidance. An A or DM
           mark depends on the method mark before it in the same part
           (A on the last M, DM on the last *M), which the page enforces.
@@ -23,6 +24,8 @@ with no scheme at all (the textbook exercises tagged 精选), multiple choice in
 import json
 import re
 
+from lib import scheme
+
 CODE = r"\*?(?:DM|DB|SC ?B|M|A|B|C)\d(?:,\d)*(?:FT|ft)?"
 CODE_CELL = re.compile(rf"(?:{CODE})+")
 CODE_TOKEN = re.compile(CODE)
@@ -34,36 +37,55 @@ def _clean(cell):
 
 def code_items(ms):
     """Award-code items of one part's scheme, in order."""
-    items, pending = [], []
-    for line in (ms or "").splitlines():
-        cells = [c.strip() for c in line.split("|")]
-        at = next((i for i, c in enumerate(cells) if c and CODE_CELL.fullmatch(_clean(c))), None)
+    maths = scheme.is_award_lines(ms)
+    if maths:                           # maths: the codes at the line ends
+        lines = [(x["answer"], [x["answer"], x["code"], x["guide"]]) for x in scheme.award_rows(ms)]
+    else:
+        lines = [(line, [c.strip() for c in line.split("|")]) for line in (ms or "").splitlines()]
+    items, pending, row = [], [], []    # row: the items of the last row with codes
+    for line, cells in lines:
+        if maths:
+            at = 1 if cells[1] else None
+        else:
+            at = next((i for i, c in enumerate(cells) if c and CODE_CELL.fullmatch(_clean(c))), None)
         if at is None:
-            if line.strip():
-                pending.append(line.strip())
+            line = line.strip()
+            if row and not maths and line and not re.match(r"\d+\(|\d+$", line):
+                to = "answer" if scheme.continues_answer(line, 3 if row[0]["guidance"] else 2) else "guidance"
+                for it in row:
+                    it[to] = (it[to] + "\n" + line).strip()
+            elif line:
+                pending.append(line)
             continue
         answer = " ".join(pending + [c for c in cells[:at] if c])
         answer = re.sub(r"^\d+(\([a-z]+\))*\s+", "", answer).strip()
         guidance = " | ".join(c for c in cells[at + 1:] if c)
-        pending = []
-        for tok in CODE_TOKEN.findall(_clean(cells[at])):
-            values = [int(v) for v in re.findall(r"\d", tok.split("FT")[0].split("ft")[0])]
+        pending, row = [], []
+        for tok in scheme.codes(cells[at]) if maths else CODE_TOKEN.findall(_clean(cells[at])):
+            if maths and tok.startswith("SC"):
+                continue                # a special case stands in for the marks above, not beside them
+            values = [int(v) for v in re.findall(r"\d", re.split(r"(?i)(?<=\d)(?:ft?|dep)", tok)[0])]
             kind = re.sub(r"[\d,*]|FT|ft", "", tok).replace(" ", "")
+            if maths:                   # DDM1, dM1, depM1, M1dep and M1FT*
+                letter = re.search(r"[MAB](?=\d)", tok).group()
+                dep = re.match(r"\W*(?:D|d)", tok) or "dep" in tok
+                kind = "D" + letter if dep else letter
             items.append({"code": tok, "kind": kind, "value": values[0],
                           "partial": values[1:] if len(values) > 1 else [],
-                          "star": tok.startswith("*"), "ft": "FT" in tok.upper(),
+                          "star": "*" in tok, "ft": "FT" in tok.upper(),
                           "answer": answer, "guidance": guidance})
+            row.append(items[-1])
     # dependencies: A on the last M, DM / DB on the last *M
     last_m = last_star = None
     for i, it in enumerate(items):
         if it["kind"] == "M":
             last_m = i
-            if it["star"]:
-                last_star = i
         elif it["kind"] == "A" and last_m is not None:
             it["depends"] = last_m
-        elif it["kind"] in ("DM", "DB") and last_star is not None:
+        elif it["kind"] in ("DM", "DB", "DA") and last_star is not None:
             it["depends"] = last_star
+        if it["star"]:                  # *M1, *B1, and *DM1, which itself depends on one
+            last_star = i
     return items
 
 
@@ -122,6 +144,11 @@ def parts(row):
     return out
 
 
+def by_score(got):
+    """True for a part that was marked by a score when its scheme gave no items yet."""
+    return "ticks" not in got and got.get("score") is not None
+
+
 def lost(parts_, marks):
     """The marks an attempt did not get, item by item: [{part, code, kind,
     lost, answer, guidance}]. `marks` is what the page saved for the attempt
@@ -129,7 +156,7 @@ def lost(parts_, marks):
     out = []
     for p in parts_:
         got = (marks or {}).get(p["label"]) or {}
-        if p["kind"] in ("codes", "points"):
+        if p["kind"] in ("codes", "points") and not by_score(got):
             ticks = got.get("ticks") or []
             for i, it in enumerate(p["items"]):
                 t = ticks[i] if i < len(ticks) else None

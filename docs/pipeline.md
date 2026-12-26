@@ -96,7 +96,7 @@ python3 sync.py push -m "<说明>"
 | | `flag_quality.py`、`mark_partial.py` | 写 `q_quality`、`ms_quality` |
 | | `fix_batches.py` | 审校批次的生成、检查、记录与重放，见 [review.md](review.md) |
 | | `fix_api.py` | 把审校批次交给 Claude API（批处理），另需 `pip install anthropic`，见 [review.md](review.md) |
-| | `normalize_text.py` | 机械更正：公式外的 `\$`、9231 的评分码位置、公式外的 LaTeX |
+| | `normalize_text.py` | 机械更正：公式外的 `\$`、公式外的 LaTeX |
 | | `split_parts.py` | 题干与评分细则按小问切开，写 `part_data` |
 | 7 主题 `tags/` | `syllabus.py`、`syllabus_wph.py` | 考纲 PDF 写入 `syllabus.json` |
 | | `retag.py`、`topic_model.py` | 9709、9231、9618：关键词与考纲打分 |
@@ -144,8 +144,11 @@ python3 sync.py push -m "<说明>"
 
 ## 5. 文本格式
 
-- **评分细则的行**：`答案  |  评分代码  |  说明`，列之间是两侧各两个空格的竖线（`lib/scheme.py`）。公式中的竖线不带这样的空格。
-  单元格内换行存为 `<br>`。
+- **9702 评分细则**：每行 `答案  |  评分代码  |  说明`，列之间是两侧各两个空格的竖线。公式中的竖线不带这样的空格。
+  单元格内换行存为 `<br>`。没有竖线的行接在上一行的答案之后；上一行有说明，或该行以 Allow、Ignore、Do not 等开头时，接在说明之后。
+- **9709、9231 评分细则**：评分码写在行末，前面空两格（`$x = 3$  A1`）；说明放在所属评分点之后，每行以 `Guidance:` 开头；
+  没有评分码的行并入下一个评分点的答案；小问以标签开头，最后一行末尾是 `  |  分值`。
+- 三种写法都由 `lib/scheme.py` 与 `manager/bank.scheme_rows` 拆成答案、评分码、说明三列，刷题页、题库管理器、批改页与导出文件共用。
 - **9618 评分细则**：每个小问一块，首行以小问标签开头，块内逐行写评分点、表格与代码，最后一行末尾是 `  |  分值`。
 - **公式定界符**：只用 `$…$` 与 `$$…$$`。公式外的 LaTeX 命令、上标、下标会原样显示，`normalize_text.py` 负责包进公式。
 - **正文中的美元符号**写作 `$\$$`。

@@ -5,7 +5,7 @@
 //   points  9618:详解里的得分点,每点一个,小问合计不超过它的分值。
 //   choice  入学考:选项与答案,选完即判。
 //   score   细则没有可点的分码时,直接填分。
-import { put, h, icon, esc, tex } from "./core.js";
+import { put, h, icon, esc, rich, tex } from "./core.js";
 
 export function marking(onChange) {
   const body = h("div.mark");
@@ -13,8 +13,12 @@ export function marking(onChange) {
   let picks = [];           // 每个小问:{ticks: [value|null]} | {choice} | {score}
 
   function render(question, attempt, ro) {
-    q = question;
     prior = attempt?.marks || {};
+    // 以前按填分保存的小问没有逐项记录,仍按填分显示
+    q = { ...question, parts: question.parts.map((p) => {
+      const got = prior[p.label];
+      return got && !got.ticks && got.score != null && p.kind !== "choice" ? { ...p, kind: "score" } : p;
+    }) };
     readonly = ro;
     picks = q.parts.map((p) => {
       const got = prior[p.label] || {};
@@ -78,8 +82,8 @@ export function marking(onChange) {
     });
     return h("div.mrow", { "data-p": pi, "data-i": ii },
       values.length > 1 ? h("span.chip-vals", chips) : chips[0],
-      h("div.ans", { html: esc(it.answer) }),
-      it.guidance && p.kind !== "points" ? h("div.gd", it.guidance) : null);
+      h("div.ans", { html: rich(it.answer) }),
+      it.guidance && p.kind !== "points" ? h("div.gd", { html: rich(it.guidance) }) : null);
   }
 
   function choice(p, pi) {

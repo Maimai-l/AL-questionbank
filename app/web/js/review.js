@@ -1,5 +1,5 @@
 // 复盘:每道题最近一次判分里没拿到的分,逐个分码列出;左边是失分的构成与主题排行。
-import { put, h, icon, ib, esc, tex, api, paperCode, fmtDate, fmtClock, pct } from "./core.js";
+import { put, h, icon, ib, esc, rich, tex, api, paperCode, fmtDate, fmtClock, pct } from "./core.js";
 
 // 分码的种类:颜色与说明
 const KINDS = {
@@ -107,7 +107,7 @@ export function review(app) {
       h("div.items", items.map((it) => h("div.item",
         h("span.pl", h("span.p", it.part ? `(${it.part})` : ""),
           h("span.chip.lost", it.kind === "choice" ? `→ ${it.code}` : it.code || `−${it.lost}`)),
-        h("div.ans", { html: esc(it.answer || (it.kind === "score" ? "未按分码评分" : "")) }),
+        h("div.ans", { html: rich(it.answer || (it.kind === "score" ? "未按分码评分" : "")) }),
         it.kind === "choice" ? (it.guidance ? h("div.gd", `选了 ${it.guidance}`) : null)
           : it.guidance ? h("div.gd", it.guidance) : null))),
       h("div.act",

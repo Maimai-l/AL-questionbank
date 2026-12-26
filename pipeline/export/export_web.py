@@ -10,6 +10,7 @@ import json, os, sqlite3, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))))
 from lib import db as libdb, paths  # noqa: E402
+from manager import bank  # noqa: E402
 
 FIELDS = ["id", "syllabus", "component", "component_name", "paper", "year",
           "session", "series", "q", "marks", "topic", "topic_name",
@@ -18,6 +19,14 @@ FIELDS = ["id", "syllabus", "component", "component_name", "paper", "year",
           "has_diagram", "image", "q_quality", "ms_quality",
           "topic_source", "topic_margin", "parts", "marks_parts",
           "answer", "qtype", "options"]
+
+
+def scheme(syllabus, ms):
+    """The scheme as rows [part, answer, code, guidance] for the CAIE papers, which the page
+    shows as a table; as text for the others."""
+    if not ms or syllabus not in bank.CIE:
+        return ms
+    return [[x["part"], x["answer"], x["code"], x["guide"]] for x in bank.scheme_rows(ms)] or ms
 
 
 def main(db=paths.DB, out=os.path.join(paths.DATA, "data.js")):
@@ -36,7 +45,7 @@ def main(db=paths.DB, out=os.path.join(paths.DATA, "data.js")):
             "ses": d["session"], "ser": d["series"], "q": d["q"],
             "m": d["marks"], "t": d["topic"], "tn": d["topic_name"],
             "qt": d["question_latex"] or d["question_text"],
-            "ms": ms, "msq": d["ms_quality"], "qq": d["q_quality"],
+            "ms": scheme(d["syllabus"], ms), "msq": d["ms_quality"], "qq": d["q_quality"],
             "dia": d["has_diagram"], "img": d["image"],
             "tsrc": d["topic_source"], "tmar": d["topic_margin"],
             "st": d["subtopic"], "stn": d["subtopic_name"],

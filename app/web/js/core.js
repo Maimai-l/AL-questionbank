@@ -48,6 +48,10 @@ export function put(node, ...kids) {
   return node;
 }
 export const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+/** Escaped text with its pipe tables drawn as tables; a | inside $...$ does not end a cell. */
+export const rich = (s) => esc(s).replace(/(?:^[ \t]*\|.*\|[ \t]*(?:\n|$)){2,}/gm, (t) => `<table class="grid">${t.trim().split("\n")
+  .filter((l) => !/^\s*\|[\s|:-]+\|\s*$/.test(l))
+  .map((l) => `<tr>${l.trim().slice(1, -1).split(/\|(?=(?:[^$]*\$[^$]*\$)*[^$]*$)/).map((c) => `<td>${c.trim()}</td>`).join("")}</tr>`).join("")}</table>`);
 export const svg = (name) => h("span", { html: icon(name), style: { display: "contents" } });
 
 export function ib(name, title, onclick, cls = "") {

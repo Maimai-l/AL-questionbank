@@ -21,6 +21,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from lib import paths  # noqa: E402
+from pipeline.export.question_md import scheme_text  # noqa: E402
 
 DATA = Path(paths.DATA)
 ASSETS = DATA  # images and books/ live in data/
@@ -75,7 +76,7 @@ def main() -> None:
                 images[webp_rel] = source
                 image_link = f"![Question image](images/{webp_rel})\n\n"
             question = row["question_latex"] or row["question_text"] or "_Question text unavailable._"
-            scheme = row["ms_latex"] or row["ms_text"] or "_Mark scheme unavailable._"
+            scheme = scheme_text(row)
             lines += ["---", "", f"## {row['paper']} · {row['session']} · Q{row['q']}", "",
                       f"- ID: `{row['id']}`", f"- Topic: {row['topic_name'] or 'Unclassified'}",
                       f"- Marks: {row['marks'] if row['marks'] is not None else '—'}", "",
