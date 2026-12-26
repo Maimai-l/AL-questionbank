@@ -166,7 +166,8 @@ TASK = """# 题干与评分细则更正批次 {n}
 2. 每块的最后一行末尾写 `  |  分值`(两个空格、竖线、两个空格、原页 Marks 列的数字)。块内其他地方不要出现两侧都带两个空格的竖线;
    表格的空单元格写成 `| |`(中间一个空格)。块以表格或代码结束时,分值单独写一行 `|  3`。
    评分点的编号照原页写(`1 Check …`、`MP1 …`),只有小问标签后面跟两个空格。
-   数学评分细则的评分码(`M1`、`A1`、`B1`、`DM1`、`A1ft` 等)写在该行末尾,前面空两格,不加括号,如 `$x = 3$  A1`;Guidance 另起一行,以 `Guidance:` 开头。
+   数学评分细则的评分码(`M1`、`A1`、`B1`、`DM1`、`A1ft` 等)写在该行末尾,前面空两格,不加括号,如 `$x = 3$  A1`;不要写在行首,后面也不要再写文字。
+   Guidance 另起一行,每一行都以 `Guidance:` 开头,放在所说明的评分点之后。页面按这个格式分成答案、评分码、说明三列,写法不同就无法显示。
 3. 答案中的表格(真值表、追踪表、指针表)写成 Markdown 表格行,放在块内;连线题写出每一条正确的连线(`1NF → There are no repeating groups …`);
    流程图答案按步骤写出。负号写成 `−` 或 `-`,不要写成乱码。
 4. 原页没有的内容不要写。
@@ -407,6 +408,21 @@ def check_scheme(text, marks):
     return problems
 
 
+def check_award_lines(text, marks):
+    """Problems with a 9709 or 9231 scheme: the block format, with the award codes at the line ends
+    (lib/scheme.award_rows reads them). The codes may add up to more than the marks (alternative
+    methods), never to less."""
+    problems = check_scheme(text, marks)
+    for line in scheme.misplaced_codes(text):
+        problems.append(f"评分码不在行末,或后面还有说明:{line[:70]!r}")
+    total = sum(int(d) for row in scheme.award_rows(text) for d in scheme.values(row["code"]))
+    if marks and total < marks:
+        problems.append(f"能识别的评分码合计 {total},题目共 {marks} 分")
+    for label, got, want in scheme.short_parts(text):
+        problems.append(f"小问 {label} 能识别的评分码合计 {got},末行写 {want} 分")
+    return problems
+
+
 WPH_LABEL = re.compile(r"(?m)^(\d+(?:\([a-z]+\))*)\s{2}")
 
 
@@ -551,7 +567,8 @@ def verify_file(path):
             texts[(r["id"], "question_latex")] = q      # checked as shown, whichever column it goes to
         if x.get("scheme"):
             s = x["scheme"].strip() + "\n"
-            check = check_scheme_rows if r["syllabus"] == "9702" else check_scheme
+            check = {"9702": check_scheme_rows, "9709": check_award_lines,
+                     "9231": check_award_lines}.get(r["syllabus"], check_scheme)
             known = check(r[mcol(r)] or "", r["marks"]) if x.get("mechanical") else []
             for p in check_scheme_wph(s, r) if r["syllabus"] == "WPH" else check(s, r["marks"]):
                 if p not in known:

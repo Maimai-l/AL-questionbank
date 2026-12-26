@@ -14,6 +14,8 @@ columns part_data (pipeline/text/split_parts.py), q_quality and ms_quality.
 import json
 import re
 
+from lib import scheme
+
 # A figure kept in the question's text by the OCR (ocr.py --figures, the textbook
 # exercises): <img src="imgWPH/fig/<id>_01.jpg" ...>, the path relative to data/.
 # An export puts the file in its archive and points the link at it (relink).
@@ -54,8 +56,24 @@ def question_text(row):
     return t.strip()
 
 
+def scheme_md(ms):
+    """A maths scheme as a table of its parts, answers, codes and guidance; the others as stored."""
+    if not scheme.is_award_lines(ms):
+        return ms.strip()
+
+    def cell(text):
+        text = re.sub(r"(?m)^\|[\s|:-]+\|\n?", "", text)     # a table inside an answer: its rows only
+        return text.replace("|", "\\|").replace("\n", "<br>")
+    out = ["| Answer | Mark | Guidance |", "|---|---|---|"]
+    for x in scheme.award_rows(ms):
+        if x["part"]:
+            out.append(f"| **{x['part']}** | | |")
+        out.append(f"| {cell(x['answer'])} | {cell(x['code'])} | {cell(x['guide'])} |")
+    return "\n".join(out)
+
+
 def scheme_text(row):
-    return (row["ms_latex"] or row["ms_text"] or NO_MS).strip()
+    return scheme_md(row["ms_latex"] or row["ms_text"] or NO_MS)
 
 
 def parts_of(row):
@@ -84,7 +102,7 @@ def parts_md(row, labels):
             seen.add(letter)
             out.append(p["text"])
         q = f"_本题只取小问 {names}。_\n\n" + "\n\n".join(out)
-    ms = [p["ms"] for p in want if p["ms"]]
+    ms = [scheme_md(p["ms"]) for p in want if p["ms"]]
     if len(ms) < len(want):
         ms = [scheme_text(row)]           # a part's rows were not found: the whole scheme
     return q, "\n\n".join(ms)

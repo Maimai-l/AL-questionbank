@@ -68,6 +68,22 @@ def _e(t):
     return html.escape(t or "", quote=False)
 
 
+_TABLE = re.compile(r"(?:^[ \t]*\|.*\|[ \t]*(?:\n|$)){2,}", re.M)
+
+
+def _cell(t):
+    """A scheme's text, escaped, its pipe tables drawn as tables (a | inside $...$ is no cell border)."""
+    def table(m):
+        trs = []
+        for line in m[0].strip().splitlines():
+            if re.fullmatch(r"\s*\|[\s|:-]+\|\s*", line):
+                continue
+            cells = re.split(r"\|(?=(?:[^$]*\$[^$]*\$)*[^$]*$)", line.strip()[1:-1])
+            trs.append("<tr>" + "".join(f"<td>{c.strip()}</td>" for c in cells) + "</tr>")
+        return f'<table class="grid">{"".join(trs)}</table>'
+    return _TABLE.sub(table, _e(t))
+
+
 def _md(text):
     """Paragraphs and **bold**, as the admissions solutions are written."""
     out = []
@@ -102,8 +118,8 @@ def scheme(s):
             for x in bank.scheme_rows(r["ms_latex"] or r["ms_text"]):
                 if x["part"]:
                     trs.append(f'<tr class="part"><td colspan="3">{_e(x["part"])}</td></tr>')
-                trs.append(f'<tr><td class="code">{_e(x["code"])}</td><td>{_e(x["answer"])}</td>'
-                           f'<td class="guide">{_e(x["guide"])}</td></tr>')
+                trs.append(f'<tr><td class="code">{_e(x["code"])}</td><td>{_cell(x["answer"])}</td>'
+                           f'<td class="guide">{_cell(x["guide"])}</td></tr>')
             body = f'<table>{"".join(trs)}</table>'
         else:
             body = _md(r["ms_latex"] or r["ms_text"])

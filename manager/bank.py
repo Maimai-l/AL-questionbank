@@ -189,9 +189,12 @@ def scheme_rows(ms):
     """Mark-scheme text (rows of `answer  |  marks  |  guidance`, lib/scheme.py) as a
     list of rows. A line that opens a part (`3(b)`) without marks starts a row whose
     answer runs on, line by line, to the line that carries the marks (9618 writes each
-    part so); other lines that are not rows continue the guidance of the row above. A
-    bare number is the part total and is dropped."""
-    out, last, open_row = [], None, False
+    part so); other lines that are not rows continue the answer or the guidance of the row
+    above (scheme.continues_answer). A bare number is the part total and is dropped. The maths schemes, written line by line
+    with the codes at the ends, are read by lib/scheme.award_rows."""
+    if scheme.is_award_lines(ms):
+        return scheme.award_rows(ms)
+    out, last, open_row, width = [], None, False, 0
     for line in (ms or "").splitlines():
         if not line.strip():
             continue
@@ -211,8 +214,10 @@ def scheme_rows(ms):
         if not scheme.is_row(line) and not LABEL.match(line):
             if re.fullmatch(r"\s*\d+\s*", line) or not out:
                 continue
-            out[-1]["guide"] = (out[-1]["guide"] + "\n" + _breaks(line.strip())).strip()
+            to = "answer" if scheme.continues_answer(line, width) and not out[-1]["guide"] else "guide"
+            out[-1][to] = (out[-1][to] + "\n" + _breaks(line.strip())).strip()
             continue
+        width = len(scheme.cells(line))
         cells = [_breaks(c) for c in scheme.cells(line)]
         opens = not scheme.is_row(line)           # a label line without marks yet
         if len(cells) > 1 and CODES.fullmatch(cells[0]) and not CODES.fullmatch(cells[1]):

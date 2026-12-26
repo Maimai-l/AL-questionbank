@@ -67,7 +67,22 @@
   // <img src="imgWPH/fig/..."> relative to data/, served under /q/
   const FIGURE = /(?:<div[^>]*>\s*)?<img\s[^>]*?src="(img\w+\/[^"]+)"[^>]*>(?:\s*<\/div>)?/gi;
 
-  /** Text with $...$ and $$...$$ rendered by KaTeX, and its figures shown. */
+  // a pipe table in a text (truth tables, probability distributions): lines of | a | b |
+  const TABLE = /(?:^[ \t]*\|.*\|[ \t]*(?:\n|$)){2,}/gm;
+
+  /** A pipe table as a table element; a | inside $...$ does not end a cell. */
+  function pipeTable(text) {
+    const table = document.createElement('table');
+    table.className = 'dm-table';
+    for (const line of text.trim().split('\n')) {
+      if (/^\s*\|[\s|:-]+\|\s*$/.test(line)) continue;
+      const tr = table.insertRow();
+      for (const c of line.trim().slice(1, -1).split(/\|(?=(?:[^$]*\$[^$]*\$)*[^$]*$)/)) tr.insertCell().textContent = c.trim();
+    }
+    return table;
+  }
+
+  /** Text with $...$ and $$...$$ rendered by KaTeX, its tables and its figures shown. */
   function Tex({ text, className, tag }) {
     const ref = useRef(null);
     useEffect(() => {
@@ -76,8 +91,16 @@
       const t = text || '';
       el.textContent = '';
       let last = 0;
+      const plain = (s) => {
+        let at = 0;
+        for (const m of s.matchAll(TABLE)) {
+          el.append(document.createTextNode(s.slice(at, m.index).replace(/\n$/, '')), pipeTable(m[0]));
+          at = m.index + m[0].length;
+        }
+        el.append(document.createTextNode(s.slice(at)));
+      };
       for (const m of t.matchAll(FIGURE)) {
-        el.append(document.createTextNode(t.slice(last, m.index)));
+        plain(t.slice(last, m.index));
         const img = document.createElement('img');
         img.src = '/q/' + m[1];
         img.alt = '插图';
@@ -86,7 +109,7 @@
         el.append(img);
         last = m.index + m[0].length;
       }
-      el.append(document.createTextNode(t.slice(last)));
+      plain(t.slice(last));
       const go = () => window.renderMathInElement && window.renderMathInElement(el, {
         delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }],
         throwOnError: false,

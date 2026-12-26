@@ -28,7 +28,7 @@ OK_SINGLES = set("aAIioxynrtkmspqPQRSTABCDEFGHOXYZuvwzcdefghjlb0123456789")
 import os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(
     os.path.abspath(__file__)))))          # 项目根目录
-from lib import paths
+from lib import paths, scheme
 from pipeline.text.clean_encoding import SUSPECT
 BLANK_RUN = re.compile(r"(?:\s*\\n\s*){10,}|\n{10,}")
 DIGIT_RUN = re.compile(r"\d{25,}")
@@ -96,6 +96,8 @@ def classify_ms(text, is_maths):
         return "missing"
     if degenerate(text):
         return "severe"
+    if is_maths and scheme.is_award_lines(text):
+        return "ok"                       # a reviewed scheme: its award codes read line by line
     r = orphan_ratio(text)
     if is_maths:
         eq = text.count("=") + text.count("≡")

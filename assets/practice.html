@@ -58,7 +58,14 @@ select,input[type=text],input[type=number]{width:100%;padding:6px 8px;border:1px
 .qtext{white-space:pre-wrap;font-size:15px;line-height:1.75;overflow-x:auto}
 .ms{font-size:13px;line-height:1.7;background:var(--bg);border:1px solid var(--line);
     border-radius:8px;padding:12px;overflow-x:auto}
-.ms .qtext{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+.ms .qtext{font-size:13px}
+.ms:not(:has(.mst)) .qtext{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mscs .qtext{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.mst{width:100%;border-collapse:collapse}
+.mst td{vertical-align:top;padding:4px 8px;border-top:1px solid var(--line)}
+.mst .mspart td{font-weight:600;border-top:0;padding-top:10px}
+.mst .mscode{white-space:nowrap;font-weight:600;width:1%}
+.mst .msguide{width:34%;opacity:.75}
 table.grid{border-collapse:collapse;margin:10px 0;width:auto;font-size:13px}
 table.grid th,table.grid td{border:1px solid var(--line);padding:4px 10px;text-align:center;
   white-space:nowrap}
@@ -230,7 +237,7 @@ function richText(src){
     const rows = [];
     while (i < lines.length && isRow(lines[i])){
       if (!RULE.test(lines[i]))
-        rows.push(lines[i].trim().replace(/^\||\|$/g, "").split("|").map(c=>c.trim()));
+        rows.push(lines[i].trim().replace(/^\||\|$/g, "").split(/\|(?=(?:[^$]*\$[^$]*\$)*[^$]*$)/).map(c=>c.trim()));
       i++;
     }
     i--;
@@ -254,6 +261,15 @@ function richText(src){
   }
   flush();
   return html;
+}
+
+/* A CAIE mark scheme arrives as rows [part, answer, code, guidance]. */
+function schemeHtml(ms, code){
+  if (!Array.isArray(ms)) return richText(ms);
+  return `<table class="mst${code ? " mscs" : ""}">` + ms.map(([part, ans, code, guide]) =>
+    (part ? `<tr class="mspart"><td colspan="3">${esc(part)}</td></tr>` : "") +
+    `<tr><td class="mscode">${esc(code)}</td><td>${richText(ans)}</td><td class="msguide">${guide ? richText(guide) : ""}</td></tr>`
+  ).join("") + `</table>`;
 }
 
 /* -------------------------------------------------------------- filters --- */
@@ -349,7 +365,7 @@ function cardHtml(q, opts){
         `<span class="mcqmsg"></span></div>` : ""}
     ${q.ms ? `<details class="msbox" ${opts.openMs?"open":""}>
         <summary>显示答案 / Mark scheme${q.msq==="degraded"?"（排版有损，但内容可读）":""}</summary>
-        <div class="ms">${richText(q.ms)}</div>
+        <div class="ms">${schemeHtml(q.ms, q.s === "9618")}</div>
       </details>` : `<p class="noms" style="color:var(--dim);font-size:13px">${CAIE.has(q.s)
         ? "这一题 Cambridge 没有公布 mark scheme。"
         : "本题没有评分细则（来源未附答案），做完对照原题图自评。"}</p>`}

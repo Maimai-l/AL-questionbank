@@ -221,6 +221,26 @@ class PracticePage(unittest.TestCase):
         self.assertEqual(errors, [])
 
     @unittest.skipUnless(READY, "needs Playwright and data/")
+    def test_scheme_table(self):
+        """A maths mark scheme shows as a table: codes, answers and guidance in columns."""
+        from lib import paths
+        if not os.path.exists(os.path.join(paths.DATA, "data.js")):
+            self.skipTest("data.js missing: python3 pipeline/export/build_site.py")
+        ctx = BROWSER.new_context()
+        p = ctx.new_page()
+        errors = []
+        p.on("pageerror", lambda e: errors.append(str(e)))
+        p.goto("file://" + os.path.join(paths.DATA, "practice.html"))
+        p.fill("#fText", "9231_w21_21_q04")
+        card = p.locator(".card[data-id='9231_w21_21_q04']")
+        card.locator("details.msbox summary").click()
+        expect(card.locator(".mst .mscode").first).to_have_text("M1 A1")
+        expect(card.locator(".mst .mspart")).to_have_text(["4(a)", "4(b)"])
+        expect(card.locator(".mst .msguide").first).to_contain_text("Compares with sum")
+        ctx.close()
+        self.assertEqual(errors, [])
+
+    @unittest.skipUnless(READY, "needs Playwright and data/")
     def test_practice_collection_mcq(self):
         """WPH + 标签 WPH Kinematics lists the Kinematics practice questions; a kmcq question
         checks the letter picked against the key."""
