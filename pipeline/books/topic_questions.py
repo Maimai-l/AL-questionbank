@@ -10,7 +10,8 @@ The files (SETS, under data/sources/WPH/<dir>/) are scans printed to PDF without
 text layer, in the layout kinematics_questions.py reads as "ktop": "Q1." in the left
 margin, part labels "(a)", "(i)", marks "(5)" at the right, "(Total for question = n
 marks)" after each question, the footer "Edexcel (IAL) Physics A-level". No year or
-paper is printed and there is no mark scheme.
+paper is printed. A set's mark scheme, where the site has one ("ms"), is kept beside it
+and only read by eye: a question already in the bank has its paper's own scheme.
 
 extract  reads each file's pages once with PaddleOCR keeping the layout boxes
          (kinematics_questions.ocr_job; raw/book_ocr/<dir>/<file>_pages.jsonl, kept)
@@ -23,13 +24,19 @@ extract  reads each file's pages once with PaddleOCR keeping the layout boxes
          (answer lines) and the cross-in-the-box instruction are left out. Multiple
          choice ("A ... D" after a box) keeps its options; the files give no key.
          A question whose words match a WPH question already in the bank (Jaccard >= DUP)
-         is not added again: the set's tags go on that row. Writes
+         is not added again: the set's tags go on that row, and the crop is deleted. Of
+         several matches (a question set again in a later paper, or reprinted in a
+         textbook) match() takes the past paper whose text is closest. Writes
          raw/book_questions/topic/questions.json.
 add      writes the rows (replacing the sets' own), and the tags of the duplicates.
          id WPH_<series>_qNN, one "paper" per file, year = the year the file was
          supplied, tags 精选 + WPH <topic> + the file. Dry run unless --write.
+         Also writes tables/pmt_topics.json: the bank id of every question of every file,
+         in the file's order. sources.py puts it into data/sources/index.json, from which
+         a list narrowed to the file's tag takes its order (lib/db.tag_orders).
 """
 import argparse
+import difflib
 import json
 import os
 import re
@@ -41,6 +48,7 @@ from lib import db, paths  # noqa: E402
 IMG = os.path.join(paths.DATA, "imgWPH")
 WORK = os.path.join(paths.RAW, "book_questions", "topic")
 OUT = os.path.join(WORK, "questions.json")
+TABLE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tables", "pmt_topics.json")
 SUPPLIED = 2026
 DUP = 0.5
 X0, X1 = 50, 566                    # crop width (pt)
@@ -55,6 +63,15 @@ SETS = {
     "hkq": {"dir": "materials", "pdf": "hooke_youngs_pmt_qp.pdf", "added": "2026-12-12",
             "name": "PMT IAL Questions by Topic: Hooke's Law and Young's Modulus",
             "tags": ["精选", "WPH Materials", "PMT IAL Questions by Topic: Hooke's Law and Young's Modulus"]},
+    "difq": {"dir": "waves_light", "pdf": "diffraction_pmt_qp.pdf", "ms": "diffraction_pmt_ms.pdf",
+             "added": "2026-12-30", "name": "PMT IAL Questions by Topic: Diffraction",
+             "tags": ["精选", "WPH Waves and Light", "PMT IAL Questions by Topic: Diffraction"]},
+    "intq": {"dir": "waves_light", "pdf": "intensity_pmt_qp.pdf", "ms": "intensity_pmt_ms.pdf",
+             "added": "2026-12-30", "name": "PMT IAL Questions by Topic: Intensity of Radiation",
+             "tags": ["精选", "WPH Waves and Light", "PMT IAL Questions by Topic: Intensity of Radiation"]},
+    "phoq": {"dir": "waves_light", "pdf": "photons_pmt_qp.pdf", "ms": "photons_pmt_ms.pdf",
+             "added": "2026-12-30", "name": "PMT IAL Questions by Topic: Photons",
+             "tags": ["精选", "WPH Waves and Light", "PMT IAL Questions by Topic: Photons"]},
 }
 QNUM = re.compile(r"^\s*Q(\d{1,2})\.\s*")
 TOTAL = re.compile(r"\(\s*Total\s+for\s+question\s*=\s*(\d+)\s*marks?\s*\)", re.I)
@@ -190,16 +207,40 @@ def words(t):
 
 def bank_wph(skip):
     con = db.connect()
-    return [(i, words(t or l)) for i, t, l in con.execute(
-        "SELECT id, question_text, question_latex FROM questions WHERE syllabus = 'WPH'")
+    return [(i, words(t or l), plain_words(l or t), bool(month), year) for i, t, l, month, year in con.execute(
+        "SELECT id, question_text, question_latex, month, year FROM questions WHERE syllabus = 'WPH'")
         if not any(i.startswith(f"WPH_{s}_") for s in skip)]
+
+
+def plain_words(t):
+    """The text's words and numbers in order, without markup, figures and the total line."""
+    t = re.sub(r"<[^>]+>|\(Total [^)]*\)|\\[a-zA-Z]+|\[\d+\]|\(\d+\)", " ", t or "")
+    return re.findall(r"[a-z]+|\d+(?:\.\d+)?", t.lower())
+
+
+def match(body, bank):
+    """(id, Jaccard score) of the bank question this one repeats, or the closest one. The word
+    sets of a question and its later reuse can be equal (WPH_o19_12_q07 and WPH_o25_12a_q05
+    differ in one option), so among the scores near the best a past paper (month > 0) goes
+    before a textbook row, then the text with the most words in the same order, then, when a
+    question was set again unchanged, the earlier paper: these files were made in 2020."""
+    w, seq = words(body), plain_words(body)
+    scored = [(len(w & b[1]) / max(1, len(w | b[1])), b) for b in bank]
+    top = max((s for s, _ in scored), default=0)
+    near = [(s, b) for s, b in scored if s >= max(top - 0.15, DUP)] or [x for x in scored if x[0] == top][:1]
+    if not near:
+        return None, 0
+    near = [x for x in near if x[1][3]] or near
+    alike = [difflib.SequenceMatcher(None, seq, b[2], False).ratio() for _, b in near]
+    s, b = min((x for x, r in zip(near, alike) if r >= max(alike) - 0.005), key=lambda x: x[1][4])
+    return b[0], s
 
 
 def extract():
     import pymupdf
     from pipeline.books.forces_questions import parts_of
     os.makedirs(os.path.join(IMG, "fig"), exist_ok=True)
-    bank = bank_wph(SETS)
+    bank, con = bank_wph(SETS), db.connect()
     out, problems = [], []
     for series, s in SETS.items():
         doc = pymupdf.open(pdf_of(s))
@@ -220,14 +261,20 @@ def extract():
             if labels and sum(marks) != total:
                 problems.append(f"{qid}: 小问分值合计 {sum(marks)} ≠ {total},只记总分")
                 labels, marks = None, None
-            w = words(body)
-            best = max(bank, key=lambda b: len(w & b[1]) / max(1, len(w | b[1])), default=None)
-            score = len(w & best[1]) / max(1, len(w | best[1])) if best else 0
+            best, score = match(body, bank)
+            dup = best if score >= DUP else None
+            if dup:                      # the bank's own row has its crop and figures
+                os.remove(os.path.join(IMG, qid + ".png"))
+                for f in os.listdir(os.path.join(IMG, "fig")):
+                    if f.startswith(qid + "_"):
+                        os.remove(os.path.join(IMG, "fig", f))
+                have = con.execute("SELECT marks, marks_parts FROM questions WHERE id = ?", (dup,)).fetchone()
+                if have[0] != total or (marks or [total]) != json.loads(have[1] or "[]"):
+                    problems.append(f"{qid}: 分值 {total} {marks} 与 {dup} 的 {have[0]} {have[1]} 不同")
             out.append({"id": qid, "series": series, "q": n, "marks": total, "labels": labels or [],
                         "marks_parts": marks or [total], "text": body, "options": opts,
                         "has_diagram": fig, "pages": pages, "image": f"imgWPH/{qid}.png",
-                        "dup": best[0] if score >= DUP else None, "score": round(score, 2),
-                        "best": best[0] if best else None})
+                        "dup": dup, "score": round(score, 2), "best": best})
         print(f"{series} {s['pdf']}: {len(qs)} 题")
     for p in problems:
         print(" ", p)
@@ -251,7 +298,7 @@ def rows_for(data):
             "paper": f"WPH/{r['series']}", "variant": "", "year": SUPPLIED, "month": 0, "session": s["name"],
             "series": r["series"], "q": r["q"], "parts": json.dumps(r["labels"]) if r["labels"] else None,
             "marks": r["marks"], "marks_parts": json.dumps(r["marks_parts"]),
-            "topic_note": f"出处:{s['pdf']} 第 {r['q']} 题(IAL 真题专题汇编，未注年份卷号，未附评分方案);"
+            "topic_note": f"出处:{s['pdf']} 第 {r['q']} 题(IAL 真题专题汇编，未注年份卷号，{'评分方案见 ' + s['ms'] if s.get('ms') else '未附评分方案'});"
                           f"year 取提供年份 {SUPPLIED}",
             "question_text": plain(r["text"]), "question_latex": r["text"], "q_quality": "ok",
             "image": r["image"], "qp_pdf": s["pdf"], "qp_pages": json.dumps(r["pages"]),
@@ -287,6 +334,14 @@ def add(write):
         con.execute("UPDATE questions SET tags = ? WHERE id = ?",
                     (json.dumps(old + [t for t in tags if t not in old], ensure_ascii=False), qid))
     con.commit()
+    table = [{"series": k, "file": s["pdf"], "tag": s["tags"][-1],
+              "questions": [{"q": r["q"], "id": r["dup"] or r["id"], "marks": r["marks"],
+                             "from": min(r["pages"]) + 1, "to": max(r["pages"]) + 1}
+                            for r in sorted(data["questions"], key=lambda r: r["q"]) if r["series"] == k]}
+             for k, s in SETS.items()]
+    with open(TABLE, "w", encoding="utf-8") as f:
+        json.dump(table, f, ensure_ascii=False, indent=1)
+        f.write("\n")
     print(f"写入 {len(rows)} 题，给 {len(dups)} 道原题加了标签")
 
 

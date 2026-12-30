@@ -111,6 +111,7 @@ def rows(exam):
 def meta():
     """What the condition panel offers for each exam, with counts."""
     con = db.connect()
+    orders = db.tag_orders()
     out = []
     for exam, label in EXAMS:
         comps = con.execute(
@@ -142,7 +143,9 @@ def meta():
                 tags[x] = tags.get(x, 0) + 1
         out.append({
             "exam": exam, "label": label, "cie": exam in CIE, "years": years,
-            "tags": [{"value": t, "label": t, "n": n} for t, n in sorted(tags.items())],
+            # order: a question sheet's tag, {id: place in the sheet}
+            "tags": [{"value": t, "label": t, "n": n, **({"order": orders[t]} if t in orders else {})}
+                     for t, n in sorted(tags.items())],
             "components": [{"value": r["component"], "label": _component_label(exam, r), "n": r["n"]}
                            for r in comps],
             "topics": [{"component": r["component"], "value": r["topic"],

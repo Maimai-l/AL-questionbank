@@ -111,6 +111,9 @@ async def questions(request):
             args).fetchall()
     except Exception:                          # a search the full-text index cannot parse
         rows = []
+    order = db.tag_orders().get(q.get("tag"))
+    if order:                                  # a question sheet's tag: in the sheet's order
+        rows.sort(key=lambda r: order.get(r["id"], len(order) + 1))
     done = store.summary(store.connect())
     status = q.get("status")
     out = []

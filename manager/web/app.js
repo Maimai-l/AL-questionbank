@@ -388,9 +388,12 @@
       return r.month === c.season && r.year % 100 === c.yy && r.paper === c.paper && (!c.q || r.q === c.q);
     };
     const rows = useMemo(() => allRows.filter((r) => (hits && hits.code ? isHit(r) : isHit(r) && passes(r))), [allRows, f, hits]);
+    // one tag ticked that names a question sheet: in the sheet's order
+    const sheet = f.tags.length === 1 && ((meta.tags || []).find((t) => t.value === f.tags[0]) || {}).order;
+    const place = (r) => (sheet && sheet[r.id]) || 9999;
     const view = useMemo(() => rows
-      .slice().sort((a, b) => b.year - a.year || a.month - b.month || a.paper.localeCompare(b.paper) || a.q - b.q)
-      .map((r) => ({ ...r, season: SEASON[r.month] || '', qn: 'Q' + r.q })), [rows]);
+      .slice().sort((a, b) => place(a) - place(b) || b.year - a.year || a.month - b.month || a.paper.localeCompare(b.paper) || a.q - b.q)
+      .map((r) => ({ ...r, season: SEASON[r.month] || '', qn: 'Q' + r.q })), [rows, sheet]);
 
     // by paper: the papers sat that the paper conditions leave, newest first
     const paperPasses = (x, skip) => (skip === 'comps' || !f.comps.length || f.comps.includes(x.component))

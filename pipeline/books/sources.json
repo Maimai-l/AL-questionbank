@@ -120,6 +120,66 @@
    "title": "Hooke's Law and Young's Modulus - Questions by Topic(PMT,Edexcel IAL Physics;7 题均为 WPH11 2019–2020 年真题，题库已有)",
    "ocr": "src_hooke_youngs_pmt_qp",
    "added": "2026-12-12"
+  },
+  {
+   "id": "diffraction_pmt_qp",
+   "exam": "WPH",
+   "dir": "WPH/waves_light",
+   "file": "diffraction_pmt_qp.pdf",
+   "kind": "questions",
+   "title": "Diffraction - Questions by Topic(PMT,Edexcel IAL Physics Unit 2;3 题均为 WPH12 2019–2020 年真题，题库已有)",
+   "ocr": "src_diffraction_pmt_qp",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "diffraction_pmt_ms",
+   "exam": "WPH",
+   "dir": "WPH/waves_light",
+   "file": "diffraction_pmt_ms.pdf",
+   "kind": "questions",
+   "title": "Diffraction - Mark Scheme(PMT,上一份的评分标准)",
+   "ocr": "src_diffraction_pmt_ms",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "intensity_pmt_qp",
+   "exam": "WPH",
+   "dir": "WPH/waves_light",
+   "file": "intensity_pmt_qp.pdf",
+   "kind": "questions",
+   "title": "Intensity of Radiation - Questions by Topic(PMT,Edexcel IAL Physics Unit 2;3 题均为 WPH12 2019–2020 年真题，题库已有)",
+   "ocr": "src_intensity_pmt_qp",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "intensity_pmt_ms",
+   "exam": "WPH",
+   "dir": "WPH/waves_light",
+   "file": "intensity_pmt_ms.pdf",
+   "kind": "questions",
+   "title": "Intensity of Radiation - Mark Scheme(PMT,上一份的评分标准)",
+   "ocr": "src_intensity_pmt_ms",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "photons_pmt_qp",
+   "exam": "WPH",
+   "dir": "WPH/waves_light",
+   "file": "photons_pmt_qp.pdf",
+   "kind": "questions",
+   "title": "Photons - Questions by Topic(PMT,Edexcel IAL Physics Unit 2;5 题均为 WPH12 2019–2020 年真题，题库已有)",
+   "ocr": "src_photons_pmt_qp",
+   "added": "2026-12-30"
+  },
+  {
+   "id": "photons_pmt_ms",
+   "exam": "WPH",
+   "dir": "WPH/waves_light",
+   "file": "photons_pmt_ms.pdf",
+   "kind": "questions",
+   "title": "Photons - Mark Scheme(PMT,上一份的评分标准)",
+   "ocr": "src_photons_pmt_ms",
+   "added": "2026-12-30"
   }
  ]
 }

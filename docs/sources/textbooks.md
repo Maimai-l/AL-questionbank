@@ -74,6 +74,7 @@ python3 qb.py pages edx_ial_phy1 32-33
 | `forces_1_3_2` | Edexcel Force Questions |
 | `kinematics_pmt_questions`、`kinematics_pmt_qp`、`kinematics_mcq` | Kinematics 练习题 |
 | `fluids_pmt_qp`、`density_upthrust_pmt_qp`、`hooke_youngs_pmt_qp` | PMT 专题汇编 |
+| `diffraction_pmt_qp`、`intensity_pmt_qp`、`photons_pmt_qp`（评分标准为 `…_pmt_ms`） | PMT 专题汇编 |
 
 加入新材料：
 

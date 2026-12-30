@@ -94,9 +94,16 @@ python3 pipeline/books/forces_questions.py add --write
 ```bash
 python3 -I pipeline/books/topic_questions.py extract
 python3 pipeline/books/topic_questions.py add --write
+python3 pipeline/books/sources.py sections
 ```
 
-三份共 15 题全部是库中已有的 WPH11 真题，只加标签。以后同类文件照此处理，匹配不上的才作为新题入库。
+- 六份共 26 题全部是库中已有的真题，只加标签：Fluids、Density and Upthrust、Hooke's Law 三份 15 题在 WPH11，
+  Diffraction、Intensity of Radiation、Photons 三份 11 题在 WPH12。以后同类文件照此处理，匹配不上的才作为新题入库。
+- 同一题在后来的卷中重出时，取文字最接近的一卷；文字相同时取较早的一卷。
+- `add --write` 把每份的题号与题目 id 写入 `pipeline/books/tables/pmt_topics.json`，`sources.py sections` 再写入
+  `data/sources/index.json`。按来源标签筛选时，`qb.py find --tag`、数据管理页、刷题页与 `/api/questions` 都按原件的题序排列；
+  练习工作台的总览仍按卷分组。
+- 有评分标准 PDF 的，一并放入同一目录，逐题与库中的评分细则对照。
 
 ### CIE Mechanics 练习册
 

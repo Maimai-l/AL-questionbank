@@ -61,6 +61,11 @@ def main(db=paths.DB, out=os.path.join(paths.DATA, "data.js")):
         f.write("window.QB=")
         json.dump(rows, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
+        # tags that name a question sheet: {tag: [ids in the sheet's order]}
+        f.write("window.TAGORDER=")
+        json.dump({t: list(o) for t, o in libdb.tag_orders().items()}, f, ensure_ascii=False,
+                  separators=(",", ":"))
+        f.write(";\n")
         # the prerequisite graph rides along so the stats view can say whether
         # a weak topic is the problem or merely downstream of one
         pre = {}

@@ -315,7 +315,9 @@ function hash(s){ let h=2166136261; for(let i=0;i<s.length;i++){h^=s.charCodeAt(
 let SEED = 1;
 function pool(){
   const out = QB.filter(match);
+  const sheet = (window.TAGORDER || {})[F.tag];           // the tag names a question sheet: its own order
   if (F.shuffle) out.sort((a,b)=>hash(a.id+SEED)-hash(b.id+SEED));
+  else if (sheet) out.sort((a,b)=> sheet.indexOf(a.id)-sheet.indexOf(b.id));
   else out.sort((a,b)=> a.s.localeCompare(b.s)||a.ser.localeCompare(b.ser)||a.p.localeCompare(b.p)||a.q-b.q);
   return out;
 }
@@ -666,6 +668,7 @@ $("fComp").addEventListener("change", ()=>{refreshDependent(); apply();});
   const s = $("fSyl").value, t = $("fTag").value;
   const sel = QB.filter(q => (!s || q.s===s) && (!t || (q.tg || []).includes(t)));
   if (sel.length && ((t && sel.some(q => !q.ms)) || (s && !sel.some(q => q.ms)))) $("fMs").checked = false;
+  if (id === "fTag" && (window.TAGORDER || {})[t]) $("fShuffle").checked = false;   // shown in the sheet's order
   refreshDependent(); apply();
 }));
 ["fTopic","fState","fMs","fClean","fDia","fShuffle"].forEach(id => $(id).addEventListener("change", apply));

@@ -55,6 +55,21 @@ def tags_of(value):
     return [str(t) for t in v] if isinstance(v, list) else []
 
 
+def tag_orders():
+    """{tag: {question id: place}} for the tags that name a question sheet made of past-paper
+    questions (the PMT topic files): the sheet's own order, from data/sources/index.json. A
+    list narrowed to such a tag is shown in it, not by year and paper."""
+    import json
+    import os
+    path = os.path.join(paths.DATA, "sources", "index.json")
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        idx = json.load(f)["sources"]
+    return {e["tag"]: {s["qid"]: n for n, s in enumerate(e["sections"], 1) if s.get("qid")}
+            for e in idx if e.get("tag")}
+
+
 def tag_clause(con, tag):
     """SQL condition and argument for "has this tag", or ("0", []) without the column."""
     if not has_column(con, "questions", "tags"):
