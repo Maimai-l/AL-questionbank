@@ -1,0 +1,226 @@
+[
+ {
+  "series": "fluq",
+  "file": "fluids_pmt_qp.pdf",
+  "tag": "PMT IAL Questions by Topic: Fluids",
+  "questions": [
+   {
+    "q": 1,
+    "id": "WPH_o19_11_q15",
+    "marks": 16,
+    "from": 1,
+    "to": 2
+   },
+   {
+    "q": 2,
+    "id": "WPH_s19_11_q05",
+    "marks": 1,
+    "from": 3,
+    "to": 3
+   },
+   {
+    "q": 3,
+    "id": "WPH_j20_11_q12",
+    "marks": 6,
+    "from": 3,
+    "to": 4
+   },
+   {
+    "q": 4,
+    "id": "WPH_j19_11_q03",
+    "marks": 1,
+    "from": 4,
+    "to": 4
+   }
+  ]
+ },
+ {
+  "series": "dupq",
+  "file": "density_upthrust_pmt_qp.pdf",
+  "tag": "PMT IAL Questions by Topic: Density and Upthrust",
+  "questions": [
+   {
+    "q": 1,
+    "id": "WPH_j19_11_q14",
+    "marks": 6,
+    "from": 1,
+    "to": 2
+   },
+   {
+    "q": 2,
+    "id": "WPH_j19_11_q10",
+    "marks": 1,
+    "from": 3,
+    "to": 3
+   },
+   {
+    "q": 3,
+    "id": "WPH_o19_11_q14",
+    "marks": 11,
+    "from": 4,
+    "to": 6
+   },
+   {
+    "q": 4,
+    "id": "WPH_s19_11_q03",
+    "marks": 1,
+    "from": 6,
+    "to": 6
+   }
+  ]
+ },
+ {
+  "series": "hkq",
+  "file": "hooke_youngs_pmt_qp.pdf",
+  "tag": "PMT IAL Questions by Topic: Hooke's Law and Young's Modulus",
+  "questions": [
+   {
+    "q": 1,
+    "id": "WPH_j19_11_q17",
+    "marks": 10,
+    "from": 1,
+    "to": 2
+   },
+   {
+    "q": 2,
+    "id": "WPH_o19_11_q16",
+    "marks": 11,
+    "from": 3,
+    "to": 5
+   },
+   {
+    "q": 3,
+    "id": "WPH_j20_11_q18",
+    "marks": 9,
+    "from": 6,
+    "to": 7
+   },
+   {
+    "q": 4,
+    "id": "WPH_s19_11_q17",
+    "marks": 13,
+    "from": 7,
+    "to": 10
+   },
+   {
+    "q": 5,
+    "id": "WPH_j19_11_q07",
+    "marks": 1,
+    "from": 10,
+    "to": 10
+   },
+   {
+    "q": 6,
+    "id": "WPH_j20_11_q09",
+    "marks": 1,
+    "from": 10,
+    "to": 11
+   },
+   {
+    "q": 7,
+    "id": "WPH_j20_11_q17",
+    "marks": 9,
+    "from": 11,
+    "to": 12
+   }
+  ]
+ },
+ {
+  "series": "difq",
+  "file": "diffraction_pmt_qp.pdf",
+  "tag": "PMT IAL Questions by Topic: Diffraction",
+  "questions": [
+   {
+    "q": 1,
+    "id": "WPH_j20_12_q09",
+    "marks": 1,
+    "from": 1,
+    "to": 1
+   },
+   {
+    "q": 2,
+    "id": "WPH_o19_12_q10",
+    "marks": 1,
+    "from": 1,
+    "to": 1
+   },
+   {
+    "q": 3,
+    "id": "WPH_j20_12_q16",
+    "marks": 5,
+    "from": 2,
+    "to": 3
+   }
+  ]
+ },
+ {
+  "series": "intq",
+  "file": "intensity_pmt_qp.pdf",
+  "tag": "PMT IAL Questions by Topic: Intensity of Radiation",
+  "questions": [
+   {
+    "q": 1,
+    "id": "WPH_s19_12_q13",
+    "marks": 6,
+    "from": 1,
+    "to": 1
+   },
+   {
+    "q": 2,
+    "id": "WPH_o19_12_q07",
+    "marks": 1,
+    "from": 2,
+    "to": 2
+   },
+   {
+    "q": 3,
+    "id": "WPH_j20_12_q12",
+    "marks": 6,
+    "from": 2,
+    "to": 3
+   }
+  ]
+ },
+ {
+  "series": "phoq",
+  "file": "photons_pmt_qp.pdf",
+  "tag": "PMT IAL Questions by Topic: Photons",
+  "questions": [
+   {
+    "q": 1,
+    "id": "WPH_s19_12_q14",
+    "marks": 6,
+    "from": 1,
+    "to": 1
+   },
+   {
+    "q": 2,
+    "id": "WPH_o19_12_q11",
+    "marks": 3,
+    "from": 2,
+    "to": 2
+   },
+   {
+    "q": 3,
+    "id": "WPH_s19_12_q16",
+    "marks": 9,
+    "from": 3,
+    "to": 4
+   },
+   {
+    "q": 4,
+    "id": "WPH_j20_12_q14",
+    "marks": 10,
+    "from": 4,
+    "to": 6
+   },
+   {
+    "q": 5,
+    "id": "WPH_j20_12_q06",
+    "marks": 1,
+    "from": 6,
+    "to": 6
+   }
+  ]
+ }
+]

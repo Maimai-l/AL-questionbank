@@ -14,6 +14,7 @@
 | `qualifications.pearson.com` | WPH 考纲、试卷、评分方案、考官报告 | `fetch/fetch_pearson.py` |
 | `l639t95u5a-dsn.algolia.net` | Pearson 官网检索页的服务，按规格代码列出全部真题文件，使用页面内置的公开只读 key | `fetch_pearson.py list` |
 | `edephy.alevelclouds.com` | WPH 2026 年一月、六月的试卷与评分方案（官网需登录）。请求需带浏览器 User-Agent；没有考官报告 | `fetch_pearson.py mirror` |
+| `pmt.physicsandmathstutor.com` | PMT 专题汇编与评分标准（`…/Topic-Qs/Edexcel-IAL/`），手动下载，请求需带浏览器 User-Agent | `books/topic_questions.py` 的输入 |
 | `paddleocr.aistudio-app.com` | PaddleOCR-VL 接口，全部 OCR 依赖它 | `ocr/*.py`、`books/ocr_book_pages.py` |
 | `*.bcebos.com` | OCR 结果与插图的下载地址 | 同上 |
 | `github.com`、`*.githubusercontent.com` | 推送代码与数据；教材 PDF（release）；复习页的字体 | `git`、`explain/concept_pages.py` |
@@ -32,7 +33,7 @@
 |---|---|
 | `bestexamhelp.com` | CAIE 试卷与评分细则 |
 | `www.exampaperspractice.co.uk` | WPH 2026 年的试卷与评分方案 |
-| `papafy.com`、`pmt.physicsandmathstutor.com`、`www.physicsandmathstutor.com` | Edexcel 资料 |
+| `papafy.com`、`www.physicsandmathstutor.com` | Edexcel 资料 |
 
 ## CAIE 下载命令
 

@@ -156313,7 +156313,7 @@
 },
 {
 "label": "c",
-"approach": "考查 diffraction grating 方程 $n\\lambda = d\\sin\\theta$。$s$ 和 $D$ 构成直角三角形，先用 $\\tan\\theta = s/D$ 求角度，再取 $n = 1$（first-order）求 $d$。最后把 $1/d$ 换成每 mm 的线数，与 300 比较并写出结论。",
+"approach": "考查 diffraction grating 方程 $n\\lambda = d\\sin\\theta$。$s$ 和 $D$ 构成直角三角形，先用 $\\tan\\theta = s/D$ 求角度，再取 $n = 1$（first-order）求 $d$。最后把 $1/d$ 换成每 mm 的线数，与 300 比较并写出结论。评分方案的算例取 $\\theta = 10.2^\\circ$，写作 $d = 3.33 \\times 10^{-6}\\,\\text{m}$；用未舍入的 $\\theta$ 计算是 $3.32 \\times 10^{-6}\\,\\text{m}$，两者只差末位。",
 "points": [
 {
 "mark": "1",
@@ -174760,7 +174760,7 @@
 },
 {
 "label": "c(ii)",
-"approach": "考查 photoelectric equation 与 stopping potential。电流刚变为 0 说明能量最大的电子也恰好被阻止，所以 $\\frac{1}{2}mv^2_{\\max} = eV$，其中 $V = 3.59\\,\\text{V}$。依次算 photon energy 和最大动能，再相减得 $\\Phi$。",
+"approach": "考查 photoelectric equation 与 stopping potential。电流刚变为 0 说明能量最大的电子也恰好被阻止，所以 $\\frac{1}{2}mv^2_{\\max} = eV$，其中 $V = 3.59\\,\\text{V}$。依次算 photon energy 和最大动能，再相减得 $\\Phi$。评分方案用舍入后的 $1.33 \\times 10^{-18}$ 与 $5.74 \\times 10^{-19}$ 相减，答案写作 $7.6 \\times 10^{-19}\\,\\text{J}$；按未舍入的值计算是 $7.5 \\times 10^{-19}\\,\\text{J}$，两者只差末位。",
 "points": [
 {
 "mark": "1",
@@ -174779,7 +174779,7 @@
 },
 {
 "mark": "1",
-"point": "$\\Phi = 7.5 \\times 10^{-19}\\,\\text{J}$",
+"point": "$\\Phi = 7.6 \\times 10^{-19}\\,\\text{J}$",
 "why": "最终数值正确，单位为题目要求的 J。"
 }
 ],
@@ -174788,7 +174788,7 @@
 "把方程写成 $\\Phi = hf + eV$，符号错误。",
 "用 eV 为单位算出约 4.7 后直接填在以 J 为单位的答案线上。"
 ],
-"answer": "Photon energy:\n\n$$E = hf = 6.63 \\times 10^{-34}\\,\\text{J s} \\times 2.00 \\times 10^{15}\\,\\text{Hz} = 1.33 \\times 10^{-18}\\,\\text{J}$$\n\nMaximum kinetic energy of the photoelectrons:\n\n$$\\tfrac{1}{2}mv^2_{\\max} = eV = 1.60 \\times 10^{-19}\\,\\text{C} \\times 3.59\\,\\text{V} = 5.74 \\times 10^{-19}\\,\\text{J}$$\n\nUsing $hf = \\Phi + \\frac{1}{2}mv^2_{\\max}$:\n\n$$\\Phi = 1.33 \\times 10^{-18}\\,\\text{J} - 5.74 \\times 10^{-19}\\,\\text{J} = 7.5 \\times 10^{-19}\\,\\text{J}$$",
+"answer": "Photon energy:\n\n$$E = hf = 6.63 \\times 10^{-34}\\,\\text{J s} \\times 2.00 \\times 10^{15}\\,\\text{Hz} = 1.33 \\times 10^{-18}\\,\\text{J}$$\n\nMaximum kinetic energy of the photoelectrons:\n\n$$\\tfrac{1}{2}mv^2_{\\max} = eV = 1.60 \\times 10^{-19}\\,\\text{C} \\times 3.59\\,\\text{V} = 5.74 \\times 10^{-19}\\,\\text{J}$$\n\nUsing $hf = \\Phi + \\frac{1}{2}mv^2_{\\max}$:\n\n$$\\Phi = 1.326 \\times 10^{-18}\\,\\text{J} - 5.744 \\times 10^{-19}\\,\\text{J} = 7.5 \\times 10^{-19}\\,\\text{J}$$",
 "terms": [
 {
 "term": "photoelectric equation",

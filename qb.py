@@ -21,7 +21,7 @@ import argparse, json, os, sqlite3, sys
 from lib import paths
 
 from lib import source_pages as qbank  # the same page commands as the claude.ai skill, reading data/
-from lib.db import connect, tag_clause, tags_of
+from lib.db import connect, tag_clause, tag_orders, tags_of
 
 DB = paths.DB
 
@@ -93,7 +93,12 @@ def do_find(a):
         sql += " AND ms_latex IS NOT NULL"
     if a.clean:
         sql += " AND q_quality = 'ok' AND ms_quality IN ('ok','degraded')"
-    if not a.text:
+    order = {} if a.text else tag_orders().get(getattr(a, "tag", None), {})
+    if order:                                # a question sheet's tag: in the sheet's order
+        sql += (" ORDER BY CASE id " + " ".join("WHEN ? THEN ?" for _ in order)
+                + " ELSE 9999 END, year DESC, month DESC, q")
+        args += [x for kv in order.items() for x in kv]
+    elif not a.text:
         sql += " ORDER BY year DESC, month DESC, q"
     sql += f" LIMIT {int(a.n)}"
     return [dict(r) for r in con().execute(sql, args)]

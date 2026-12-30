@@ -2,6 +2,7 @@
 """Source material under data/sources/, readable page by page (qb.py / qbank.py pages).
 
     python3 -I pipeline/books/sources.py build [--id ID ...] [--no-images]
+    python3 pipeline/books/sources.py sections
     python3 pipeline/books/sources.py check
 
 The sources are listed in pipeline/books/sources.json: revision notes, a scanned
@@ -16,6 +17,9 @@ one `build` writes, under data/sources/<dir>/:
 and the list of all of them, with each source's sections (chapter, section,
 exam practice, checkpoint, worked example; for question sheets the bank ids on
 each page), to data/sources/index.json. Paths inside are relative to data/.
+
+`sections` only rewrites the sections and tag of the PMT topic files in index.json, after
+topic_questions.py add; it needs no OCR cache.
 
 Page text is PaddleOCR markdown (pipeline/books/ocr_book_pages.py, kept under
 raw/book_ocr/<ocr>/pages/). For a source with "book" the body pages come from
@@ -252,8 +256,20 @@ def notes_sections(s, texts, pdf):
     return sort_sections(out)
 
 
+def topic_table(s):
+    """The entry of tables/pmt_topics.json (topic_questions.py) for this file, or None."""
+    for t in json.load(open(os.path.join(HERE, "tables", "pmt_topics.json"), encoding="utf-8")):
+        if t["file"] == s.get("file"):
+            return t
+
+
 def question_sections(s):
-    """The bank's questions cut from this PDF, with their pages."""
+    """The bank's questions cut from this PDF, or for a PMT topic file the bank's questions it
+    reprints, in the file's order, with their pages."""
+    table = topic_table(s)
+    if table:
+        return [span(s, "question", f"第 {q['q']} 题", q["from"], q["to"], qid=q["id"], marks=q["marks"])
+                for q in table["questions"]]
     con = sqlite3.connect(paths.DB)
     rows = con.execute("SELECT id, q, marks, qp_pages FROM questions WHERE qp_pdf = ? ORDER BY id",
                        (s["file"],)).fetchall()
@@ -312,6 +328,8 @@ def build_one(s, images=True):
     })
     if s.get("book"):
         entry["textbook"] = s["book"]
+    if topic_table(s):
+        entry["tag"] = topic_table(s)["tag"]       # lib/db.tag_orders
     missing = [p["pdf"] for p in pages if not os.path.exists(os.path.join(paths.DATA, p["image"]))]
     print(f"{s['id']}: {n} 页，有文本 {n - len(entry['no_text'])} 页，分节 {len(secs)} 个"
           + (f",缺页图 {len(missing)} 张" if missing else ""))
@@ -328,10 +346,25 @@ def build(ids=None, images=True):
                 out.append(old[s["id"]])
             continue
         out.append(build_one(s, images))
+    write_index(out)
+
+
+def write_index(out):
     with open(INDEX, "w", encoding="utf-8") as f:
         json.dump({"doc": "原始材料按页索引，由 pipeline/books/sources.py 生成;路径相对 data/",
                    "sources": out}, f, ensure_ascii=False, indent=1)
     print(f"-> {rel(INDEX)}  ({len(out)} 份)")
+
+
+def sections():
+    out = json.load(open(INDEX, encoding="utf-8"))["sources"]
+    by_id = {s["id"]: s for s in conf()}
+    for e in out:
+        s = by_id.get(e["id"], {})
+        if topic_table(s):
+            e["sections"], e["tag"] = question_sections(s), topic_table(s)["tag"]
+            print(f"{e['id']}: {len(e['sections'])} 题")
+    write_index(out)
 
 
 def check():
@@ -356,12 +389,14 @@ def check():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["build", "check"])
+    ap.add_argument("cmd", choices=["build", "sections", "check"])
     ap.add_argument("--id", action="append", help="只重建这几份(其余沿用 index.json 里的)")
     ap.add_argument("--no-images", action="store_true", help="不重画页图")
     a = ap.parse_args()
     if a.cmd == "build":
         build(a.id, not a.no_images)
+    elif a.cmd == "sections":
+        sections()
     else:
         sys.exit(1 if check() else 0)
 

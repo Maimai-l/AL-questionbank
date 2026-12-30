@@ -58,7 +58,9 @@ def setUpModule():
     PW = sync_playwright().start()
     exe = os.environ.get("QB_CHROMIUM")
     try:
-        BROWSER = PW.chromium.launch(executable_path=exe) if exe else PW.chromium.launch()
+        # the full Chromium: the headless shell launched by default has no PDF viewer, so a tab
+        # that opens a PDF (test_find_a_paper) never finishes loading
+        BROWSER = PW.chromium.launch(executable_path=exe) if exe else PW.chromium.launch(channel="chromium")
     except Exception:
         if not os.path.exists("/opt/pw-browsers/chromium"):
             raise
@@ -182,8 +184,36 @@ class QueryByTag(Page):
         expect(p.locator(".detail .noms")).to_contain_text("本题没有评分细则")
 
 
+    def test_question_sheet_order(self):
+        """Ticking the tag of a PMT topic file lists its questions in the file's order."""
+        p = self.page
+        self.go("query")
+        p.locator(".dm-cond .select").first.click()
+        p.get_by_role("option", name="WPH Edexcel Physics · 精选").click()
+        p.locator(".dm-cond label.check", has_text="Questions by Topic: Photons").click()
+        expect(p.locator(".headline")).to_have_text("5 题")
+        self.assertEqual(p.locator("table tbody tr[data-k]").evaluate_all("x => x.map(r => r.dataset.k)"), PHOTONS)
+
+
+PHOTONS = ["WPH_s19_12_q14", "WPH_o19_12_q11", "WPH_s19_12_q16", "WPH_j20_12_q14", "WPH_j20_12_q06"]
+
+
 class PracticePage(unittest.TestCase):
     """data/practice.html (the offline page, built by build_site.py) opened from disk."""
+
+    @unittest.skipUnless(READY, "needs Playwright and data/")
+    def test_question_sheet_order(self):
+        """Choosing the tag of a PMT topic file turns shuffling off and goes in the file's order."""
+        from lib import paths
+        if not os.path.exists(os.path.join(paths.DATA, "data.js")):
+            self.skipTest("data.js missing: python3 pipeline/export/build_site.py")
+        ctx = BROWSER.new_context()
+        p = ctx.new_page()
+        p.goto("file://" + os.path.join(paths.DATA, "practice.html"))
+        p.select_option("#fTag", "PMT IAL Questions by Topic: Photons")
+        expect(p.locator("#fShuffle")).not_to_be_checked()
+        self.assertEqual(p.evaluate("LIST.map(q => q.id)"), PHOTONS)
+        ctx.close()
 
     @unittest.skipUnless(READY, "needs Playwright and data/")
     def test_tag_and_no_scheme(self):

@@ -14,7 +14,7 @@ import unittest
 import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from support import HAVE_DATA, paths, questions  # noqa: E402
+from support import HAVE_DATA, ROOT, paths, questions  # noqa: E402
 
 NEED = unittest.skipUnless(HAVE_DATA, "needs data/ (python3 sync.py pull)")
 
@@ -574,6 +574,27 @@ class PracticeServer(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(r.status, 200)
         review = await self.get("/api/review?syllabus=WPH")
         self.assertTrue(review["history"])
+
+    async def test_question_sheet_order(self):
+        """A tag that names a PMT topic file lists the file's questions in the file's order: in
+        the practice server, in qb.py find and in the data manager's tag list."""
+        import subprocess
+        from lib import db
+        from manager import bank
+        tag = "PMT IAL Questions by Topic: Photons"
+        want = ["WPH_s19_12_q14", "WPH_o19_12_q11", "WPH_s19_12_q16", "WPH_j20_12_q14", "WPH_j20_12_q06"]
+        for t, order in db.tag_orders().items():
+            cond, args = db.tag_clause(db.connect(), t)
+            have = {r[0] for r in db.connect().execute(f"SELECT id FROM questions WHERE {cond}", args)}
+            self.assertEqual(have, set(order), t)
+        rows = await self.get("/api/questions?syllabus=WPH&tag=" + tag)
+        self.assertEqual([r["id"] for r in rows], want)
+        out = subprocess.run([sys.executable, os.path.join(ROOT, "qb.py"), "find", "--tag", tag, "--json"],
+                             capture_output=True, text=True, check=True).stdout
+        self.assertEqual([r["id"] for r in json.loads(out)], want)
+        wph = next(m for m in bank.meta() if m["exam"] == "WPH")
+        order = next(t for t in wph["tags"] if t["value"] == tag)["order"]
+        self.assertEqual(sorted(order, key=order.get), want)
 
     async def test_practice_collections(self):
         """The Kinematics practice PDFs (series kpmt / ktop / kmcq, tag WPH Kinematics): the tag
