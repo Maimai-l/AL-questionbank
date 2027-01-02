@@ -1,10 +1,9 @@
 """Read-only views of the bank for the data manager (docs/data-manager.md, F1 and F2)."""
+import functools
 import json
 import os
 import re
-import sqlite3
 import struct
-import threading
 import unicodedata
 
 from lib import db, paths, scheme
@@ -36,10 +35,22 @@ def paper_code(r):
     return f'{r["paper"]}/{r["year"]}'
 
 
+def sat(r):
+    """True for a paper that was sat, False for practice material (a textbook's chapter, a
+    workbook, a practice collection) kept in the same table."""
+    return bool(re.fullmatch(r"[msw]\d\d" if r["syllabus"] in CIE else r"[jso]\d\d", r["series"] or ""))
+
+
+def component_of(r):
+    """The component a question is filtered by. In WPH the practice material numbers its
+    chapters, which are not the exam's units 1-6: all of it is one choice, wb (练习题)."""
+    return str(r["component"]) if r["syllabus"] in CIE or sat(r) else "wb"
+
+
 SYMBOL = {"alpha": "α", "beta": "β", "gamma": "γ", "delta": "δ", "theta": "θ", "lambda": "λ", "mu": "μ",
           "pi": "π", "sigma": "σ", "phi": "φ", "omega": "ω", "Delta": "Δ", "Sigma": "Σ", "times": "×",
           "div": "÷", "pm": "±", "leq": "≤", "le": "≤", "geq": "≥", "ge": "≥", "neq": "≠", "ne": "≠",
-          "infty": "∞", "circ": "°", "cdot": "·", "approx": "≈", "to": "→", "rightarrow": "→", "int": "∫"}
+          "infty": "∞", "circ": "°", "cdot": "·", "approx": "≈", "leqslant": "≤", "geqslant": "≥", "equiv": "≡", "to": "→", "rightarrow": "→", "int": "∫"}
 
 
 def stem(text, n=120):
@@ -47,6 +58,8 @@ def stem(text, n=120):
     number, and with the TeX written out (fractions as a/b, symbols as characters)."""
     t = unicodedata.normalize("NFKC", text or "").replace("$", "")
     t = t.replace("^{\\circ}", "°").replace("^\\circ", "°")
+    t = re.sub(r"\\[,;:! ]", " ", t)          # thin spaces
+    t = re.sub(r"([\^_])\{([^{}]{1,4})\}", r"\1\2", t)     # x^{3}: no braces left inside a fraction's
     for _ in range(3):
         t = re.sub(r"\\[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}", r"(\1)/(\2)", t)
         t = re.sub(r"\\sqrt\s*\{([^{}]*)\}", r"√(\1)", t)
@@ -114,23 +127,27 @@ def meta():
     orders = db.tag_orders()
     out = []
     for exam, label in EXAMS:
-        comps = con.execute(
-            "SELECT component, component_name, COUNT(*) n FROM questions WHERE syllabus = ? "
-            "GROUP BY component ORDER BY component", (exam,)).fetchall()
+        comps = {}
+        for r in con.execute("SELECT syllabus, component, series, COUNT(*) n FROM questions WHERE syllabus = ? "
+                             "GROUP BY component, series", (exam,)):
+            comps[component_of(r)] = comps.get(component_of(r), 0) + r["n"]
         topics = con.execute(
             "SELECT component, topic, topic_name, COUNT(*) n FROM questions WHERE syllabus = ? "
             "AND topic IS NOT NULL GROUP BY component, topic ORDER BY topic", (exam,)).fetchall()
         years = [r[0] for r in con.execute(
             "SELECT DISTINCT year FROM questions WHERE syllabus = ? ORDER BY year", (exam,))]
-        # each paper sat, newest first: the query page's 按试卷
-        # each paper sat: its code, the question that opens its PDFs, and which PDFs are here
+        # each paper, newest first (the page 试卷): its code, the question that opens its PDFs, and
+        # which PDFs are here; sat false for practice material, with its source and title
         papers = {}
-        for r in con.execute("SELECT syllabus, component, paper, series, year, month, COUNT(*) n, MIN(q) q, "
-                             "qp_pdf, ms_pdf FROM questions WHERE syllabus = ? GROUP BY paper, series", (exam,)):
+        for r in con.execute("SELECT syllabus, component, component_name, paper, series, year, month, COUNT(*) n, "
+                             f"MIN(q) q, qp_pdf, ms_pdf, {db.tags_column(con)} FROM questions WHERE syllabus = ? "
+                             "GROUP BY paper, series", (exam,)):
             x = papers.setdefault(paper_code(r), {
                 "code": paper_code(r), "component": str(r["component"]), "year": r["year"],
                 "month": MONTH.get(r["series"][0], r["month"]) if exam in CIE else r["month"],
                 "variant": r["paper"].split("/")[-1][-1:] if exam in CIE else "", "n": 0, "q": r["q"],
+                "part": r["paper"].split("/")[-1], "sat": sat(r),
+                **({} if sat(r) else {"source": (db.tags_of(r["tags"])[1:2] or [""])[0], "title": r["component_name"]}),
                 "qid": None, "qp": bool(_pdf(r["qp_pdf"])), "ms": bool(_pdf(r["ms_pdf"]))})
             x["n"] += r["n"]                 # an admissions paper is one code for its year
             if r["q"] <= x["q"] or x["qid"] is None:
@@ -146,8 +163,8 @@ def meta():
             # order: a question sheet's tag, {id: place in the sheet}
             "tags": [{"value": t, "label": t, "n": n, **({"order": orders[t]} if t in orders else {})}
                      for t, n in sorted(tags.items())],
-            "components": [{"value": r["component"], "label": _component_label(exam, r), "n": r["n"]}
-                           for r in comps],
+            "components": [{"value": c, "label": _component_label(exam, c), "n": n}
+                           for c, n in sorted(comps.items())],
             "topics": [{"component": r["component"], "value": r["topic"],
                         "label": f'{r["topic"]} {r["topic_name"]}', "n": r["n"]} for r in topics],
             "papers": sorted(papers.values(), key=lambda x: (-x["year"], -x["month"], x["code"])),
@@ -155,10 +172,8 @@ def meta():
     return out
 
 
-def _component_label(exam, r):
-    if exam in CIE:
-        return f'Paper {r["component"]}'
-    return r["component_name"].split(" (")[0]
+def _component_label(exam, c):
+    return f"Paper {c}" if exam in CIE else "练习题" if c == "wb" else f"Unit {c}"
 
 
 # ------------------------------------------------------------------ one question
@@ -287,78 +302,21 @@ def ms_pdf(r):
     return _pdf(r["ms_pdf"])
 
 
-_vocab = (None, [])
-_vocab_lock = threading.Lock()
+ANSWERS = re.compile(r"Question\s*(Number)?\s*(Answer|Scheme|Acceptable|Key|Marks)", re.I)
 
 
-def _words():
-    """Every word of the indexed text with the form the index stores it in (porter):
-    [(integration, integr), ...]; built once per database file."""
-    global _vocab
-    with _vocab_lock:
-        stamp = os.path.getmtime(paths.DB)
-        if _vocab[0] != stamp:
-            m = sqlite3.connect(":memory:")
-            m.execute("CREATE VIRTUAL TABLE w USING fts5(t, tokenize='unicode61')")
-            m.execute("CREATE VIRTUAL TABLE wv USING fts5vocab(w, 'row')")
-            m.executemany("INSERT INTO w VALUES (?)", ((" ".join(x or "" for x in r),) for r in
-                                                       db.connect().execute("SELECT question_text, ms_text, topic_name FROM q_fts")))
-            words = [r[0] for r in m.execute("SELECT term FROM wv")]
-            m.execute("CREATE VIRTUAL TABLE s USING fts5(t, tokenize='porter unicode61')")
-            m.execute("CREATE VIRTUAL TABLE sv USING fts5vocab(s, 'instance')")
-            m.executemany("INSERT INTO s(rowid, t) VALUES (?, ?)", enumerate(words))
-            stems = dict(m.execute("SELECT doc, term FROM sv"))
-            _vocab = (stamp, [(w, stems.get(i, w)) for i, w in enumerate(words)])
-        return _vocab[1]
+@functools.lru_cache(maxsize=256)
+def _pdf_info(path, stamp, start):
+    import pymupdf
+    with pymupdf.open(path) as d:
+        if start is None:                    # a mark scheme: past the general marking notes, to its first table
+            start = next((n for n in range(min(12, d.page_count)) if ANSWERS.search(d[n].get_text())), 0)
+        return {"pages": d.page_count, "start": min(start, d.page_count - 1)}
 
 
-def _shorter_stems(prefix):
-    """Words that reach stored forms shorter than a typed beginning: integrat begins
-    integration, stored as integr, which "integrat"* does not reach. The query takes a
-    whole word for each such form (integrate), as FTS5 stems query words too."""
-    p = prefix.lower()
-    out = {}
-    for w, st in _words():
-        if w.startswith(p) and w != p and not st.startswith(p) and st not in out:
-            out[st] = w
-    return sorted(out.values())[:20]
-
-
-def fts_query(text):
-    """What the search box holds as an FTS5 query: every word must occur (as a word or
-    the start of one), "quoted words" as a phrase, OR between two terms for either.
-    A word with punctuation in it (x-axis, 10.5) is its parts in a row, as the index's
-    tokenizer splits it, so punctuation never reaches FTS5 as syntax."""
-    terms = []
-    for phrase, word in re.findall(r'"([^"]*)"?|(\S+)', text):
-        if phrase:
-            words = re.findall(r"\w+", phrase)
-            if words:
-                terms.append('"' + " ".join(words) + '"')
-        elif word == "OR":
-            if terms and terms[-1] != "OR":
-                terms.append("OR")
-        else:
-            words = re.findall(r"\w+", word)     # x-axis, 10.5: the parts in a row
-            extra = _shorter_stems(words[0]) if len(words) == 1 and len(words[0]) >= 3 else []
-            if extra:
-                terms.append("(" + " OR ".join([f'"{words[0]}"*'] + [f'"{x}"' for x in extra]) + ")")
-            elif words:
-                terms.append('"' + " ".join(words) + '"*')
-    while terms and terms[-1] == "OR":
-        terms.pop()
-    return " ".join(terms)
-
-
-def search(exam, text):
-    """Question ids of one exam whose text, mark scheme or topic name matches."""
-    query = fts_query(text)
-    if not query:
-        return []
-    con = db.connect()
-    return [r[0] for r in con.execute(
-        "SELECT q.id FROM questions q JOIN q_fts f ON f.id = q.id "
-        "WHERE q.syllabus = ? AND q_fts MATCH ?", (exam, query))]
+def pdf_info(path, start=None):
+    """A PDF's page count and the page to show first (from 0)."""
+    return _pdf_info(path, os.path.getmtime(path), start)
 
 
 def exists(ids):

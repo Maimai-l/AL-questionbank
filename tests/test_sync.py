@@ -3,7 +3,7 @@ branch as a worktree, as on the user's machines.
 
     python3 -m unittest tests.test_sync
 """
-import os, shutil, subprocess, sys, tempfile, unittest
+import json, os, shutil, subprocess, sys, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GIT = shutil.which("git")
@@ -136,6 +136,55 @@ class SyncTest(unittest.TestCase):
         os.remove(hook)
         self.sync("push", "-m", "v2")
         self.assertEqual(self.git("show", "data:caie.db", cwd=self.up), "v2")
+
+    def auto(self):
+        """One check of the data manager (manager/update.py), run in the clone."""
+        for name in ("lib/__init__.py", "lib/paths.py", "manager/__init__.py", "manager/update.py"):
+            src, dst = os.path.join(ROOT, name), os.path.join(self.down, name)
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            if os.path.exists(src):
+                shutil.copy(src, dst)
+        code = "import json; from manager import update; c = update.run(log=lambda s: None); print(json.dumps([c, update.info()]))"
+        return json.loads(run(sys.executable, "-c", code, cwd=self.down, env=self.env).stdout.splitlines()[-1])
+
+    def db(self):
+        with open(os.path.join(self.down, "data", "caie.db")) as f:
+            return f.read()
+
+    def test_automatic_update(self):
+        """The running data manager takes a new version; it leaves alone data/ that is up to
+        date, has local changes, or is kept at a tag; without the remote it says so."""
+        self.sync("pull")
+        self.assertEqual(self.auto()[0], False)
+        self.new_data("v2")
+        changed, info = self.auto()
+        self.assertEqual((changed, self.db(), info["phase"], info["error"]), (True, "v2", "idle", None))
+        self.new_data("v3")
+        self.write(os.path.join(self.down, "data"), "caie.db", "mine")
+        changed, info = self.auto()
+        self.assertEqual((changed, self.db()), (False, "mine"))
+        self.assertIn("本地改动", info["error"])
+        self.sync("pull", "--force")
+        self.git("remote", "set-url", "origin", os.path.join(self.tmp, "gone"), cwd=self.down)
+        changed, info = self.auto()
+        self.assertEqual((changed, self.db()), (False, "v3"))
+        self.assertIn("连接中断", info["error"])
+
+    def test_automatic_update_keeps_a_pinned_version(self):
+        """pull --ref keeps data/ at the tag; a plain pull follows the newest again. The machine
+        that made the tag goes on following."""
+        self.sync("pull")
+        self.sync("pin", "stable")
+        self.new_data("v2")
+        self.assertEqual((self.auto()[0], self.db()), (True, "v2"))
+        self.sync("pull", "--ref", "stable")
+        changed, info = self.auto()
+        self.assertEqual((changed, info["pinned"], self.db()), (False, "data-stable", "v1"))
+        # a clone pulled before the choice was recorded: known by the tag
+        self.git("config", "--local", "--unset", "sync.dataref", cwd=self.down)
+        self.assertEqual(self.auto()[1]["pinned"], "data-stable")
+        self.sync("pull")
+        self.assertEqual((self.auto()[1]["pinned"], self.db()), (None, "v2"))
 
     def test_push_replaces_the_single_commit(self):
         self.sync("pull")

@@ -1,5 +1,5 @@
 /* 题库数据管理 (docs/data-manager.md). React without a build step: h = createElement.
-   Pages: #/query, #/search, #/sets/<id>[/board/<board>], #/templates/<id>, #/templates/flows[/<id>], #/flows/<id>, #/settings. */
+   Pages: #/papers, #/questions[/<keywords>], #/sets/<id>[/board/<board>], #/templates/<id>, #/templates/flows[/<id>], #/flows/<id>, #/settings. */
 (function () {
   'use strict';
   const { useState, useEffect, useMemo, useRef, useCallback } = React;
@@ -54,9 +54,9 @@
   addEventListener('resize', () => openMenus().forEach(placeMenu));
 
   function useHash() {
-    const [hash, setHash] = useState(location.hash || '#/query');
+    const [hash, setHash] = useState(location.hash || '#/papers');
     useEffect(() => {
-      const on = () => setHash(location.hash || '#/query');
+      const on = () => setHash(location.hash || '#/papers');
       addEventListener('hashchange', on);
       return () => removeEventListener('hashchange', on);
     }, []);
@@ -126,16 +126,6 @@
       const bits = p.split(/\*\*(.+?)\*\*/g);
       return h('p', { key: i }, bits.map((b, j) => (j % 2 ? h('b', { key: j }, b) : h(Tex, { key: j, text: b }))));
     }));
-  }
-
-  /** "s23 12 q5", "9709/12/M/J/23 Q5", "m24 12" as a filter on the rows; null if not a code. */
-  function parseCode(q) {
-    const s = q.toLowerCase().replace(/\s+/g, ' ').trim();
-    let m = s.match(/^([msw])\s?(\d{2})\s+(\d{2})(?:\s+q?(\d{1,2}))?$/);
-    if (m) return { season: { m: 3, s: 6, w: 11 }[m[1]], yy: +m[2], paper: m[3], q: m[4] ? +m[4] : null };
-    m = s.match(/^\d{4}\/(\d{2})\/(f\/m|m\/j|o\/n)\/(\d{2})(?:\s+q?(\d{1,2}))?$/);
-    if (m) return { season: { 'f/m': 3, 'm/j': 6, 'o/n': 11 }[m[2]], yy: +m[3], paper: m[1], q: m[4] ? +m[4] : null };
-    return null;
   }
 
   // A pencil, drawn like the design system's line icons (its sprite has none).
@@ -299,26 +289,9 @@
           })))));
   }
 
-  // ------------------------------------------------------------------ name rule (docs 7.5)
+  // ------------------------------------------------------------------ conditions
 
-  function queryName(meta, f) {
-    const comps = meta.components.filter((c) => f.comps.includes(String(c.value))).map((c) => c.label);
-    const topics = meta.topics.filter((t) => f.topics.includes(t.value)).map((t) => t.label);
-    const what = [...new Set(topics)].join('、') || comps.join('、');
-    const years = f.from === f.to ? String(f.from) : `${f.from}-${f.to}`;
-    return [meta.exam, what, years].filter(Boolean).join(' ');
-  }
-
-  function wholePaper(rows, allRows) {
-    if (!rows.length) return null;
-    const code = rows[0].code;
-    if (!rows.every((r) => r.code === code)) return null;
-    return allRows.filter((r) => r.code === code).length === rows.length ? code : null;
-  }
-
-  // ------------------------------------------------------------------ query page
-
-  /** A condition where nothing picked sets no limit (the search page): the title with 不限,
+  /** A condition where nothing picked sets no limit: the title with 不限,
       or 清除 once something is picked; each choice with its count. */
   function FreeFacet({ title, items, picked, onChange, grid, line }) {
     const toggle = (v) => onChange(picked.includes(v) ? picked.filter((x) => x !== v) : picked.concat([v]));
@@ -331,208 +304,356 @@
         h('span', { className: 'fx-n' }, i.n)))));
   }
 
+  // ------------------------------------------------------------------ the bank on the page
 
-
-  function QueryPage({ metas, sets, reloadSets, toast }) {
-    const [exam, setExam] = useState('9709');
-    const [mode, setMode] = useState('q');                 // the table: q 按题目, p 按试卷
-    // the field above the table: by question it searches as one types (after a pause), a
-    // paper code finds that paper or question; by paper every word must be in the code
-    const [text, setText] = useState('');
-    const [search, setSearch] = useState('');
-    useEffect(() => { const t = setTimeout(() => setSearch(text.trim()), 250); return () => clearTimeout(t); }, [text]);
-    const clearSearch = () => { setText(''); setSearch(''); };
-    const meta = metas.find((m) => m.exam === exam);
-    // every condition starts with nothing picked, which sets no limit
-    const blank = (m) => ({ comps: [], seasons: [], variants: [], topics: [], tasks: [], tags: [], from: m.years[0], to: m.years[m.years.length - 1] });
-    const [rowsByExam, setRowsByExam] = useState({});
-    const [f, setF] = useState(() => blank(meta));
-    const set = (k) => (v) => setF((o) => ({ ...o, [k]: v }));
-    const [hits, setHits] = useState(null);
-    const [selected, setSelected] = useState([]);
-    const [focus, setFocus] = useState(null);
-    const [adding, setAdding] = useState(false);
-    const allRows = rowsByExam[exam] || [];
-
+  // every question of an exam, asked once per exam until the bank is updated (useBank)
+  let examRows = {};
+  const getRows = (exam) => (examRows[exam] || (examRows[exam] = api('/api/questions?exam=' + exam).catch((e) => { delete examRows[exam]; throw e; })));
+  function useRows(exam) {
+    const [got, setGot] = useState({});
     useEffect(() => {
-      // the first list is drawn once the loader has finished (index.html, dmBoot.after)
-      if (!rowsByExam[exam]) api('/api/questions?exam=' + exam).then((r) => afterBoot(() => setRowsByExam((o) => ({ ...o, [exam]: r }))));
-    }, [exam]);
-    useEffect(() => {
-      if (!search || mode === 'p') { setHits(null); return; }
-      const code = parseCode(search);
-      if (code) { setHits({ code }); return; }
+      if (!exam) return undefined;
       let live = true;
-      api(`/api/search?exam=${exam}&q=${encodeURIComponent(search)}`).then((ids) => { if (live) setHits({ ids: new Set(ids) }); });
+      getRows(exam).then((rows) => { if (live) setGot({ exam, rows }); }).catch(() => {});
       return () => { live = false; };
-    }, [search, exam, mode]);
-
-    const changeExam = (v) => { setExam(v); setF(blank(metas.find((m) => m.exam === v))); setSelected([]); setFocus(null); };
-    const changeMode = (v) => { setMode(v); setSelected([]); setFocus(null); clearSearch(); };
-
-    const variantOf = (r) => (meta.cie ? String(r.paper).slice(-1) : '');
-    // the conditions on a question; skip leaves one out, for the counts beside its choices
-    const passes = (r, skip) => (skip === 'comps' || !f.comps.length || f.comps.includes(String(r.component)))
-      && (skip === 'seasons' || !f.seasons.length || f.seasons.includes(r.month))
-      && (skip === 'variants' || !f.variants.length || f.variants.includes(variantOf(r)))
-      && r.year >= f.from && r.year <= f.to
-      && (skip === 'topics' || !f.topics.length || f.topics.includes(r.topic))
-      && (skip === 'tasks' || !f.tasks.length || !r.tasks.length || r.tasks.some((t) => f.tasks.includes(t)))
-      && (skip === 'tags' || !f.tags.length || (r.tags || []).some((t) => f.tags.includes(t)));
-    // A paper code (s23 12 q5, 9709/12/M/J/23) finds that paper or question whatever the
-    // conditions on the left; words narrow the questions the conditions select.
-    const isHit = (r) => {
-      if (!hits) return true;
-      if (hits.ids) return hits.ids.has(r.id);
-      const c = hits.code;
-      return r.month === c.season && r.year % 100 === c.yy && r.paper === c.paper && (!c.q || r.q === c.q);
-    };
-    const rows = useMemo(() => allRows.filter((r) => (hits && hits.code ? isHit(r) : isHit(r) && passes(r))), [allRows, f, hits]);
-    // one tag ticked that names a question sheet: in the sheet's order
-    const sheet = f.tags.length === 1 && ((meta.tags || []).find((t) => t.value === f.tags[0]) || {}).order;
-    const place = (r) => (sheet && sheet[r.id]) || 9999;
-    const view = useMemo(() => rows
-      .slice().sort((a, b) => place(a) - place(b) || b.year - a.year || a.month - b.month || a.paper.localeCompare(b.paper) || a.q - b.q)
-      .map((r) => ({ ...r, season: SEASON[r.month] || '', qn: 'Q' + r.q })), [rows, sheet]);
-
-    // by paper: the papers sat that the paper conditions leave, newest first
-    const paperPasses = (x, skip) => (skip === 'comps' || !f.comps.length || f.comps.includes(x.component))
-      && (skip === 'seasons' || !f.seasons.length || f.seasons.includes(x.month))
-      && (skip === 'variants' || !f.variants.length || f.variants.includes(x.variant))
-      && x.year >= f.from && x.year <= f.to;
-    const words = search.toLowerCase().split(/\s+/).filter(Boolean);
-    const named = (x) => words.every((w) => x.code.toLowerCase().includes(w));
-    const compLabel = Object.fromEntries(meta.components.map((c) => [String(c.value), c.label]));
-    const paperView = useMemo(() => (meta.papers || []).filter((x) => paperPasses(x) && named(x))
-      .map((x) => ({ ...x, season: SEASON[x.month] || '', comp: compLabel[x.component] || x.component })), [meta, f, search]);
-
-    useEffect(() => { if (hits && hits.code && rows.length === 1) setFocus(rows[0].id); }, [hits, rows]);
-
-    // counts beside the choices: what each would leave, its own condition aside
-    const count = (k, key) => {
-      const n = {};
-      if (mode === 'p') (meta.papers || []).forEach((x) => { if (paperPasses(x, k) && named(x)) n[x[key]] = (n[x[key]] || 0) + 1; });
-      else allRows.forEach((r) => {
-        if (!isHit(r) || !passes(r, k)) return;
-        const v = key === 'variant' ? variantOf(r) : r[key];
-        (Array.isArray(v) ? v : [v]).forEach((x) => { n[x] = (n[x] || 0) + 1; });
-      });
-      return n;
-    };
-    const items = (k, key, list) => { const n = count(k, key); return list.map((i) => ({ ...i, n: n[i.value] || 0, zero: !n[i.value] })); };
-
-    // the selection and the panel on the right only hold what the table shows
-    const shownKeys = mode === 'p' ? paperView.map((x) => x.code) : view.map((r) => r.id);
-    useEffect(() => {
-      const shown = new Set(shownKeys);
-      setSelected((s) => (s.every((id) => shown.has(id)) ? s : s.filter((id) => shown.has(id))));
-      setFocus((q) => (q && !shown.has(q) ? null : q));
-    }, [shownKeys.join()]);
-    const picked = mode === 'p' ? allRows.filter((r) => selected.includes(r.code)) : view.filter((r) => selected.includes(r.id));
-    const pickedPapers = mode === 'p' ? paperView.filter((x) => selected.includes(x.code)) : [];
-
-    const comp = (v) => String(v);
-    const compItems = items('comps', 'component', meta.components.map((c) => ({ value: comp(c.value), label: c.label })))
-      .map((i) => ({ ...i, value: i.value }));
-    const topicList = [];
-    meta.topics.filter((t) => !f.comps.length || f.comps.includes(comp(t.component)))
-      .forEach((t) => { if (!topicList.some((x) => x.value === t.value)) topicList.push({ value: t.value, label: t.label }); });
-    const topicItems = mode === 'q' ? items('topics', 'topic', topicList) : [];
-    const taskList = [...new Set(allRows.flatMap((r) => r.tasks))]
-      .sort((a, b) => Object.keys(TASK).indexOf(a) - Object.keys(TASK).indexOf(b)).map((t) => ({ value: t, label: TASK[t] || t }));
-    const taskItems = mode === 'q' ? items('tasks', 'tasks', taskList) : [];
-    // tags (精选 and the source): the questions' tags column, only where some question has one
-    const tagItems = mode === 'q' ? items('tags', 'tags', (meta.tags || []).map((t) => ({ value: t.value, label: t.label }))) : [];
-    const years = meta.years.map((y) => ({ value: String(y), label: String(y) }));
-    const exams = metas.map((m) => ({ value: m.exam, label: m.label }));
-    const one = pickedPapers.length === 1 ? pickedPapers[0] : null;
-    const name = mode === 'p'
-      ? (one ? one.code : queryName(meta, f))
-      : (wholePaper(picked, allRows) || queryName(meta, f));
-
-    return h('div', { className: 'dm-row' },
-      h('aside', { className: 'dm-cond', 'aria-label': '查询条件' },
-        h(E.Select, { label: '考试', options: exams, value: exam, onChange: changeExam }),
-        h(FreeFacet, { title: '试卷', items: compItems, picked: f.comps, onChange: set('comps'), grid: meta.components.length > 2 }),
-        meta.cie ? h(FreeFacet, { title: '考季', line: true, picked: f.seasons, onChange: set('seasons'),
-          items: items('seasons', 'month', SEASONS.map(([v, label]) => ({ value: v, label }))) }) : null,
-        meta.cie ? h(FreeFacet, { title: '变体', line: true, picked: f.variants, onChange: set('variants'),
-          items: items('variants', 'variant', ['1', '2', '3'].map((v) => ({ value: v, label: v }))) }) : null,
-        h('section', { className: 'sec' },
-          h('div', { className: 'fx-head' }, h('span', { className: 'sec-t' }, '年份')),
-          h('div', { className: 'years' },
-            h(E.Select, { ariaLabel: '起始年份', size: 'sm', options: years, value: String(f.from), onChange: (v) => setF({ ...f, from: +v, to: Math.max(+v, f.to) }) }),
-            h('span', null, '至'),
-            h(E.Select, { ariaLabel: '结束年份', size: 'sm', options: years, value: String(f.to), onChange: (v) => setF({ ...f, to: +v, from: Math.min(+v, f.from) }) }))),
-        topicItems.length ? h(FreeFacet, { title: '主题', items: topicItems, picked: f.topics, onChange: set('topics') }) : null,
-        taskItems.length ? h(FreeFacet, { title: '小问类型', items: taskItems, picked: f.tasks, onChange: set('tasks') }) : null,
-        tagItems.length ? h(FreeFacet, { title: '标签', items: tagItems, picked: f.tags, onChange: set('tags') }) : null),
-      h('main', { className: 'dm-results' },
-        h('div', { className: 'headline' },
-          h('span', null, mode === 'p' ? `${paperView.length} 份试卷` : `${view.length} 题`)),
-        h('div', { className: 'selbar' },
-          h(E.SegmentedControl, { ariaLabel: '列出', value: mode, onChange: changeMode,
-            options: [{ value: 'q', label: '按题目' }, { value: 'p', label: '按试卷' }] }),
-          h('div', { className: 'q-search' },
-            h(E.TextField, { 'aria-label': mode === 'p' ? '查找试卷' : '搜索题目', placeholder: mode === 'p' ? '卷号或年份，如 32 24' : '搜索',
-              icon: 'i-search', size: 'sm', value: text,
-              onChange: (e) => setText(e.target.value), onKeyDown: (e) => { if (e.key === 'Escape') clearSearch(); } }),
-            text ? h(E.IconButton, { icon: 'i-close', label: '清除搜索', variant: 'ghost', size: 'sm', onClick: clearSearch }) : null),
-          h('div', { className: 'dm-meta', style: { flexGrow: 1, justifyContent: 'flex-end' } },
-            mode === 'p' ? h('span', null, '已选 ', h('b', null, pickedPapers.length), ' 份') : h('span', null, '已选 ', h('b', null, picked.length), ' 题')),
-          h(E.Button, { variant: 'primary', size: 'sm', icon: 'i-plus', disabled: !picked.length, onClick: () => setAdding(true) }, '加入题组')),
-        h('div', { className: 'dm-tablebox' },
-          !allRows.length ? h(E.Loading, { label: '正在读取题目' })
-          : mode === 'p' ? h(SelTable, {
-            ariaLabel: '试卷', rows: paperView, rowKey: 'code', selected, onSelectedChange: setSelected, onActivate: setFocus, minWidth: 560,
-            columns: [
-              { key: 'code', label: '试卷代码', kind: 'id' },
-              { key: 'year', label: '年份', kind: 'id', width: 96 },
-              { key: 'season', label: '考季', kind: 'id', width: 72, sortValue: (x) => x.month },
-              { key: 'comp', label: '试卷', kind: 'id', width: 96 },
-              { key: 'variant', label: '变体', kind: 'id', width: 64 },
-              { key: 'n', label: '题数', kind: 'number', width: 72 },
-            ].filter((c) => c.key === 'code' || c.kind !== 'id' || paperView.length < 2 || paperView.some((x) => x[c.key] !== paperView[0][c.key])),
-          })
-          : h(SelTable, {
-            ariaLabel: '题目', rows: view, selected, onSelectedChange: setSelected, onActivate: setFocus, minWidth: 560,
-            // a column whose value is the same in every row is left out (docs/ui-text.md 4.3)
-            columns: [
-              { key: 'year', label: '年份', kind: 'id', width: 96 },
-              { key: 'season', label: '考季', kind: 'id', width: 72, sortValue: (r) => r.month },
-              { key: 'paper', label: '卷号', kind: 'id', width: 64 },
-              { key: 'qn', label: '题号', kind: 'id', width: 64, sortValue: (r) => r.q },
-              { key: 'stem', label: '题干', kind: 'text', sortable: false },
-            ].filter((c) => c.kind !== 'id' || c.key === 'qn' || view.length < 2 || view.some((r) => r[c.key] !== view[0][c.key])),
-          }),
-          allRows.length && !(mode === 'p' ? paperView : view).length
-            ? h(E.EmptyState, { icon: 'i-search', title: mode === 'p' ? '没有符合条件的试卷' : '没有符合条件的题目' }) : null)),
-      mode === 'p' ? h(PaperPanel, { paper: paperView.find((x) => x.code === focus), rows: allRows,
-        topics: Object.fromEntries(meta.topics.map((t) => [t.value, t.label])) })
-        : h(Detail, { qid: focus }),
-      adding ? h(AddDialog, {
-        sets, toast, ids: picked.length ? picked.map((r) => r.id) : (focus && mode === 'q' ? [focus] : []),
-        name, source: (mode === 'p' && one) || wholePaper(picked, allRows) ? 'paper' : 'query',
-        onClose: () => setAdding(false), onDone: () => { setAdding(false); reloadSets(); },
-      }) : null);
+    }, [exam]);
+    return got.exam === exam ? got.rows : null;
   }
 
-  /** The panel on the right of the table by paper: the paper picked, its two PDFs and its
-      questions. Adding it to a set is the toolbar's 加入题组, for the papers picked. */
-  function PaperPanel({ paper, rows, topics }) {
-    if (!paper) return h('aside', { className: 'detail' },
-      h('div', { className: 'detail-body' }, h(E.EmptyState, { icon: 'i-doc', title: '未选择试卷' })));
-    const qs = rows.filter((r) => r.code === paper.code).sort((a, b) => a.q - b.q);
-    return h('aside', { className: 'detail' },
+  /** A page's state that outlives the page: going to a set and back finds it as it was. */
+  const kept = {};
+  function useKept(key, first) {
+    const [v, setV] = useState(() => (key in kept ? kept[key] : typeof first === 'function' ? first() : first));
+    useEffect(() => { kept[key] = v; }, [v]);
+    return [v, setV];
+  }
+  const stored = (key, other) => { try { const v = JSON.parse(localStorage.getItem(key)); return v == null ? other : v; } catch (e) { return other; } };
+  const store = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} };
+
+  // ------------------------------------------------------------------ papers page
+
+  const SITTING = { 1: 'Jan', 3: 'F/M', 6: 'M/J', 10: 'Oct', 11: 'O/N' };
+  const sitting = (m, month) => (month === 6 && !m.cie ? 'Jun' : SITTING[month] || '');
+  const examName = (m) => m.label.replace(m.exam, '').replace(/ · .*/, '').trim();
+  // the paper within its component: 32 is variant 2, 11a the 1A paper of unit 11
+  const variantOf = (m, p) => (m.cie ? p.variant : p.part.replace(/^\d+/, ''));
+
+  const EXAM_WORDS = { 9709: '9709', math: '9709', maths: '9709', 数学: '9709', 9231: '9231', fm: '9231', fmath: '9231', 进数: '9231', 进阶数学: '9231',
+    9618: '9618', cs: '9618', 计算机: '9618', 9702: '9702', phy: '9702', physics: '9702', 物理: '9702', wph: 'WPH', edexcel: 'WPH', ial: 'WPH' };
+  const SEASON_LETTER = { m: [3], s: [6], w: [11], j: [1], o: [10, 11] };
+  const SEASON_WORD = { fsm: [3], feb: [3], mar: [3], march: [3], 春季: [3], msj: [6], mj: [6], may: [6], jun: [6], june: [6], summer: [6], 夏季: [6],
+    osn: [11], on: [11], nov: [11], winter: [11], 冬季: [11], oct: [10, 11], jan: [1] };
+
+  /** What a person types for a paper, in any order and with any separators: 32 w24, 9709/32/O/N/24 Q5,
+      m/j 23 p3, phy 42 s25, 9709_w24_qp_32.pdf. Two bare two-digit numbers are the paper and the
+      year, the paper first if both readings exist. Null when a word in it is none of these. */
+  function readPaper(text) {
+    const s = text.toLowerCase().replace(/\.pdf$/, '').replace(/f\/m/g, ' fsm ').replace(/m\/j/g, ' msj ').replace(/o\/n/g, ' osn ')
+      .replace(/([\u4e00-\u9fff]+)/g, ' $1 ');
+    const c = { nums: [] };
+    const words = s.split(/[\s/,_\-]+/).filter((w) => w && !['qp', 'ms', 'paper', 'unit', '卷', '年'].includes(w));
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      const typing = i === words.length - 1 && !/\s$/.test(text);      // the last word may be half typed
+      let m;
+      if (EXAM_WORDS[w]) c.exam = EXAM_WORDS[w];
+      else if ((m = w.match(/^wph(\d\d[a-z]?)$/))) { c.exam = 'WPH'; c.part = m[1]; }
+      else if ((m = w.match(/^([mswjo])(\d\d)$/))) { c.months = SEASON_LETTER[m[1]]; c.yy = +m[2]; }
+      else if ((m = w.match(/^([a-z]{2,6}|[\u4e00-\u9fff]{2})(\d\d)?$/)) && SEASON_WORD[m[1]]) { c.months = SEASON_WORD[m[1]]; if (m[2]) c.yy = +m[2]; }
+      else if ((m = w.match(/^20(\d\d)$/))) c.yy = +m[1];
+      else if ((m = w.match(/^[pu](\d)$/))) c.comp = m[1];
+      else if ((m = w.match(/^p(\d\d[a-z]?)$/))) c.part = m[1];
+      else if ((m = w.match(/^v(\d)$/))) c.variant = m[1];
+      else if ((m = w.match(/^q(\d{1,2})$/))) c.q = +m[1];
+      else if (/^\d\d?[a-z]?$/.test(w)) {
+        const paper = c.part || c.comp || c.nums.length;
+        if (paper && (c.yy !== undefined || c.nums.length > 1) && /^\d+$/.test(w)) c.q = +w;
+        else if (w.length === 1) c.comp = w;
+        else c.nums.push(w);
+      } else if (typing && (/^[mswjopuvq]\d?$/.test(w) || /^(20\d?|\d{3})$/.test(w)
+        || Object.keys(EXAM_WORDS).concat(Object.keys(SEASON_WORD)).some((x) => x.startsWith(w)))) {
+        if (/^[mswjo]/.test(w) && SEASON_LETTER[w[0]] && w.length < 3) { c.months = SEASON_LETTER[w[0]]; if (w[1]) c.decade = +w[1]; }
+      } else return null;
+    }
+    return c;
+  }
+
+  /** How well a paper fits what was typed: 0 is best, null is not at all. */
+  function fitPaper(p, c) {
+    const yy = p.year % 100;
+    const part = (x) => (p.part === x ? 0 : p.part.replace(/[a-z]$/, '') === x ? 0.5 : null);
+    if (c.months && !c.months.includes(p.month) || c.yy !== undefined && c.yy !== yy || c.decade !== undefined && Math.floor(yy / 10) !== c.decade
+      || c.comp && c.comp !== p.component || c.variant && c.variant !== p.variant) return null;
+    let score = c.part ? part(c.part) : 0;
+    if (score === null) return null;
+    const [a, b] = c.nums;
+    const is = (n) => +n === yy && /^\d+$/.test(n);
+    if (b) {
+      if (part(a) !== null && is(b)) return score + part(a);
+      return part(b) !== null && is(a) ? score + 1 + part(b) : null;
+    }
+    if (a) {
+      if (part(a) !== null && !c.part) return score + part(a);
+      return c.yy === undefined && is(a) ? score + 1 : null;
+    }
+    return score;
+  }
+
+  const RECENT_PAPERS = 'dm-papers-recent';
+  const LAST_PAPERS = 'dm-papers-at';
+
+  /** The question ids of a paper, or of a practice sheet in its own order. */
+  const idsOf = (paper, rows) => paper.ids || (rows || []).filter((r) => r.code === paper.code).sort((a, b) => a.q - b.q).map((r) => r.id);
+  const prefixOf = (paper) => (paper.ids ? null : paper.qid.replace(/q\d+[a-z]?$/, ''));
+  /** The set that is exactly this paper, if one was made. */
+  const setOf = (paper, sets) => sets.find((s) => s.count === paper.n && (paper.ids ? paper.ids.every((q, i) => s.items[i] === q)
+    : s.items.every((q) => q.startsWith(prefixOf(paper)))));
+
+  /** The first page: one paper, as fast as possible. Typing its code in the box, or picking
+      exam, paper and then the sitting in the table of years, shows it on the right with its
+      PDFs; Enter in the box opens the question paper. */
+  function PapersPage({ metas, sets, reloadSets, toast }) {
+    const [at, setAt] = useKept('papers.at', () => {
+      const v = stored(LAST_PAPERS, {});
+      const m = metas.find((x) => x.exam === v.exam) || metas[0];
+      return { exam: m.exam, comp: m.components.some((c) => c.value === v.comp) || v.comp === 'wb' ? v.comp : m.components[0].value };
+    });
+    const [sel, setSel] = useKept('papers.sel', () => stored(RECENT_PAPERS, []).slice(0, 1));   // the papers picked, by code; first the one opened last
+    const [text, setText] = useKept('papers.text', '');
+    const [qid, setQid] = useKept('papers.qid', null);    // a question opened in the panel
+    const [recent, setRecent] = useState(() => stored(RECENT_PAPERS, []));
+    const [adding, setAdding] = useState(false);
+    const box = useRef(null), grid = useRef(null);
+    useEffect(() => { store(LAST_PAPERS, at); }, [at]);
+    useEffect(() => {
+      const focus = () => { const i = box.current && box.current.querySelector('input'); if (i) { i.focus(); i.select(); } };
+      focus();
+      addEventListener('dm-find', focus);
+      return () => removeEventListener('dm-find', focus);
+    }, []);
+
+    const meta = metas.find((m) => m.exam === at.exam);
+    // practice material: workbook chapters and collections, and the sheets that tags name
+    const sheets = useMemo(() => Object.fromEntries(metas.map((m) => [m.exam, m.papers.filter((p) => !p.sat)
+      .map((p) => ({ ...p, name: `${m.exam} ${p.title}` }))
+      .concat(m.tags.filter((t) => t.order).map((t) => {
+        const [source, title] = t.label.split(/: (.+)/);
+        return { code: t.value, sat: false, source, title: title || t.label, name: `${m.exam} ${title || t.label}`, n: t.n,
+          ids: Object.keys(t.order).sort((a, b) => t.order[a] - t.order[b]) };
+      })).sort((a, b) => a.source.localeCompare(b.source) || (+a.component || 0) - (+b.component || 0))])), [metas]);
+    const byCode = useMemo(() => {
+      const all = {};
+      metas.forEach((m) => m.papers.filter((p) => p.sat).concat(sheets[m.exam]).forEach((p) => { all[p.code] = { ...p, exam: m.exam, cie: m.cie }; }));
+      return all;
+    }, [metas]);
+    const papers = Object.values(byCode).filter((p) => p.exam === at.exam && p.sat);
+    const topics = useMemo(() => Object.fromEntries(metas.map((m) => [m.exam, Object.fromEntries(m.topics.map((t) => [t.value, t.label]))])), [metas]);
+
+    // what is typed, and the papers it fits, the best first: the paper number before the year,
+    // the exam and the paper on screen before the others, then the newest
+    const wanted = useMemo(() => (text.trim() ? readPaper(text) : null), [text]);
+    const from = useRef(at);                              // where the page was before the typing began
+    if (!text.trim()) from.current = at;
+    const hits = useMemo(() => {
+      if (!wanted) return [];
+      const near = (p) => (p.exam === from.current.exam ? 0 : 2) + (p.component === from.current.comp ? 0 : 1);
+      const order = (p) => metas.findIndex((m) => m.exam === p.exam);
+      return Object.values(byCode).filter((p) => p.sat && (!wanted.exam || p.exam === wanted.exam))
+        .map((p) => [fitPaper(p, wanted), p]).filter(([s]) => s !== null)
+        .sort((a, b) => a[0] - b[0] || near(a[1]) - near(b[1]) || order(a[1]) - order(b[1]) || b[1].year - a[1].year || b[1].month - a[1].month || a[1].code.localeCompare(b[1].code))
+        .map(([, p]) => p);
+    }, [wanted, byCode]);
+    const hit = useMemo(() => new Set(hits.map((p) => p.code)), [hits]);
+    const searching = !!text.trim();
+    const show = (p) => { setAt({ exam: p.exam, comp: p.sat ? p.component : 'wb' }); setSel([p.code]); setQid(null); };
+    useEffect(() => {                                      // once per text: coming back to the page keeps what was picked since
+      if (kept['papers.done'] === text) return;
+      kept['papers.done'] = text;
+      if (!hits.length || !searching) return;
+      if (sel.length === 1 && hits[0].code === sel[0] && !wanted.q) return;
+      show(hits[0]);
+      if (wanted.q) { const p = hits[0]; getRows(p.exam).then((rows) => { const r = rows.find((x) => x.code === p.code && x.q === wanted.q); setQid(r ? r.id : null); }); }
+    }, [hits]);
+
+    const used = (p) => {                                  // kept among 最近打开 when something is done with it
+      const list = [p.code].concat(recent.filter((c) => c !== p.code)).slice(0, 6);
+      setRecent(list); store(RECENT_PAPERS, list);
+    };
+    const openPdf = (p, kind, page) => { used(p); openTab(`/paper/${p.qid}${kind === 'ms' ? '?kind=ms' : ''}${page ? '#page=' + page : ''}`); };
+
+    const pick = (p, e) => {
+      if (e && (e.metaKey || e.ctrlKey || e.shiftKey)) { setSel(sel.includes(p.code) ? sel.filter((c) => c !== p.code) : sel.concat(p.code)); setQid(null); }
+      else show(p);
+    };
+    // another paper of the exam: the same sitting stays picked
+    const changeComp = (comp) => {
+      const cur = sel.length === 1 && byCode[sel[0]];
+      const same = cur && cur.sat && comp !== 'wb' && papers.find((p) => p.component === comp && p.year === cur.year && p.month === cur.month && variantOf(meta, p) === variantOf(meta, cur));
+      setAt({ ...at, comp });
+      if (sel.length < 2) { setSel(same ? [same.code] : []); setQid(null); }
+    };
+    const changeExam = (m) => {
+      setAt({ exam: m.exam, comp: m.papers.some((p) => p.sat && p.component === at.comp) ? at.comp : m.components[0].value });
+      if (sel.length < 2) { setSel([]); setQid(null); }
+    };
+
+    const key = (e) => {
+      if (e.key === 'Escape') { setText(''); return; }
+      if (e.key === 'Enter') {
+        if (hits.length && byCode[sel[0]] && byCode[sel[0]].qp) openPdf(byCode[sel[0]], 'qp');
+        else if (searching && !hits.length) toQuestions();
+      }
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && hits.length) {
+        e.preventDefault();
+        const i = hits.findIndex((p) => p.code === sel[0]);
+        show(hits[(i + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length]);
+      }
+    };
+    const toQuestions = () => { location.hash = '#/questions/' + encodeURIComponent(text.trim()); };
+
+    // the table: a row per year, a group of columns per sitting, one for each variant the exam has
+    const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => b - a);
+    const groups = [...new Set(papers.map((p) => p.month))].sort((a, b) => a - b)
+      .map((month) => ({ month, variants: [...new Set(papers.filter((p) => p.month === month && (meta.cie || p.component === at.comp)).map((p) => variantOf(meta, p)))].sort() }))
+      .filter((g) => g.variants.length);
+    const at_ = {};
+    papers.filter((p) => p.component === at.comp).forEach((p) => { at_[[p.year, p.month, variantOf(meta, p)]] = p; });
+    const inSets = useMemo(() => new Set(Object.values(byCode).filter((p) => setOf(p, sets)).map((p) => p.code)), [byCode, sets]);
+    const move = (e) => {                                  // arrow keys over the table
+      const d = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
+      if (!d || !e.target.dataset.r) return;
+      e.preventDefault();
+      let r = +e.target.dataset.r, c = +e.target.dataset.c;
+      for (let i = 0; i < 20; i++) {
+        r += d[0]; c += d[1];
+        const next = grid.current.querySelector(`[data-r="${r}"][data-c="${c}"]`);
+        if (next) { next.focus(); pick(byCode[next.dataset.k]); return; }
+      }
+    };
+    const width = `72px ${groups.map((g) => `repeat(${g.variants.length}, minmax(0, 1fr))`).join(' 16px ')}`;
+    const comps = meta.components.filter((c) => c.value !== 'wb' && papers.some((p) => p.component === c.value))
+      .concat(sheets[at.exam].length ? [{ value: 'wb', label: '练习题' }] : []);
+    const count = (f) => (searching && wanted ? hits.filter(f).length : undefined);
+    const chosen = sel.map((c) => byCode[c]).filter(Boolean);
+    const one = chosen.length === 1 ? chosen[0] : null;
+
+    return h('div', { className: 'dm-row' },
+      h('main', { className: 'pf' },
+        h('div', { className: 'pf-find', ref: box },
+          h(E.Icon, { name: 'i-search' }),
+          h('input', { type: 'text', 'aria-label': '试卷代码', placeholder: '试卷代码，如 32 w24', value: text, spellCheck: false, autoComplete: 'off',
+            onChange: (e) => setText(e.target.value), onKeyDown: key }),
+          searching && wanted ? h('span', { className: 'pf-n', role: 'status' }, `${hits.length} 份`) : null,
+          searching ? h(E.IconButton, { icon: 'i-close', label: '清除', variant: 'ghost', size: 'sm', onClick: () => { setText(''); box.current.querySelector('input').focus(); } }) : null),
+        recent.some((c) => byCode[c]) ? h('div', { className: 'pf-recent' }, h('span', null, '最近打开'),
+          recent.filter((c) => byCode[c]).map((c) => h('button', { key: c, type: 'button', 'aria-pressed': sel.includes(c), onClick: () => show(byCode[c]) },
+            byCode[c].sat ? c : byCode[c].title))) : null,
+        h('div', { className: 'pf-exams', role: 'tablist', 'aria-label': '考试' }, metas.map((m) => h('button', { key: m.exam, type: 'button', role: 'tab',
+          'aria-selected': m.exam === at.exam, onClick: () => changeExam(m) },
+          h('b', null, m.exam), h('span', null, examName(m)),
+          count((p) => p.exam === m.exam) ? h('i', null, count((p) => p.exam === m.exam)) : null))),
+        h('div', { className: 'pf-comps' },
+          h(E.Tabs, { variant: 'line', ariaLabel: '试卷', value: at.comp, onChange: changeComp,
+            items: comps.map((c) => ({ value: c.value, label: c.label, count: c.value === 'wb' ? undefined : count((p) => p.exam === at.exam && p.component === c.value) || undefined })) })),
+        searching && !hits.length ? h('div', { className: 'pf-none' }, h(E.EmptyState, { icon: 'i-search', title: '没有符合条件的试卷' }),
+          h(E.Button, { variant: 'primary', size: 'md', onClick: toQuestions }, '搜索题目'))
+        : at.comp === 'wb' ? h('div', { className: 'pf-sheets' }, [...new Set(sheets[at.exam].map((p) => p.source))].map((src) => h('section', { key: src },
+          h('h2', null, src),
+          h('div', null, sheets[at.exam].filter((p) => p.source === src).map((p) => h('button', { key: p.code, type: 'button', 'aria-pressed': sel.includes(p.code), onClick: (e) => pick(byCode[p.code], e) },
+            h('span', null, p.title), h('i', null, `${p.n} 题`)))))))
+        : h('div', { className: 'pf-grid', ref: grid, style: { '--rows': years.length }, role: 'group', 'aria-label': `${at.exam} 试卷`, onKeyDown: move, key: at.exam + at.comp },
+          h('div', { className: 'pf-row pf-head', style: { gridTemplateColumns: width } }, h('span'),
+            groups.map((g, i) => [i ? h('span', { key: 's' + i }) : null,
+              h('span', { key: g.month, style: { gridColumn: `span ${g.variants.length}` } }, sitting(meta, g.month))])),
+          years.map((y, r) => {
+            let c = -1;
+            return h('div', { className: 'pf-row', key: y, style: { gridTemplateColumns: width } }, h('b', { className: 'pf-y' }, y),
+              groups.map((g, i) => [i ? h('span', { key: 's' + i }) : null, g.variants.map((v) => {
+                const p = at_[[y, g.month, v]];
+                c += 1;
+                if (!p) return h('span', { key: g.month + v, className: 'pf-gap' });
+                const on = sel.includes(p.code);
+                return h('button', { key: g.month + v, type: 'button', className: 'pf-c' + (searching && wanted && !hit.has(p.code) ? ' is-out' : '') + (inSets.has(p.code) ? ' has-set' : ''),
+                  'data-r': r, 'data-c': c, 'data-k': p.code, 'aria-pressed': on, 'aria-label': p.code + (inSets.has(p.code) ? '，已建题组' : ''), title: p.code,
+                  onClick: (e) => pick(p, e), onDoubleClick: () => openPdf(p, 'qp') }, p.part);
+              })]));
+          }),
+          papers.some((p) => p.component === at.comp && inSets.has(p.code)) ? h('p', { className: 'pf-key' }, h('i'), '已建题组') : null)),
+      qid ? h(Detail, { qid, onBack: () => setQid(null) })
+        : h(PaperPanel, { paper: one, several: chosen.length > 1 ? chosen : null, sets, reloadSets, toast, openPdf, used, topics,
+          onQuestion: setQid, onRemove: (c) => setSel(sel.filter((x) => x !== c)), onAdd: () => setAdding(true) }),
+      adding ? h(AddPapers, { papers: chosen, sets, toast, onClose: () => setAdding(false), onDone: () => { setAdding(false); reloadSets(); } }) : null);
+  }
+
+  /** 加入题组 for whole papers: their questions are read first, then the usual dialog. */
+  function AddPapers({ papers, sets, toast, onClose, onDone }) {
+    const [ids, setIds] = useState(null);
+    useEffect(() => { Promise.all(papers.map((p) => getRows(p.exam).then((rows) => idsOf(p, rows)))).then((x) => setIds(x.flat())).catch((e) => { toast('error', e.message); onClose(); }); }, []);
+    if (!ids) return null;
+    return h(AddDialog, { sets, toast, ids, name: papers.length === 1 ? papers[0].name || papers[0].code : papers.map((p) => p.name || p.code).join('、').slice(0, 120),
+      source: papers.length === 1 ? 'paper' : 'query', onClose, onDone });
+  }
+
+  /** The panel on the right of the papers page: the paper picked, what can be done with it, and
+      its pages to read at once: the question paper from Question 1, the mark scheme from its
+      first answer. With several picked, their list and 加入题组. */
+  function PaperPanel({ paper, several, sets, reloadSets, toast, openPdf, used, topics, onQuestion, onRemove, onAdd }) {
+    const [tab, setTab] = useKept('papers.tab', 'qp');
+    const [info, setInfo] = useState(null);
+    const [busy, setBusy] = useState(false);
+    const body = useRef(null);
+    const rows = useRows(paper && paper.exam);
+    useEffect(() => {
+      setInfo(null);
+      if (!paper || !(paper.qp || paper.ms)) return undefined;
+      let live = true;
+      const t = setTimeout(() => api('/api/paper/' + paper.qid).then((i) => { if (live) setInfo({ ...i, code: paper.code }); }).catch(() => {}), 120);
+      return () => { live = false; clearTimeout(t); };
+    }, [paper && paper.code]);
+    const has = { qp: !!(paper && paper.qp), ms: !!(paper && paper.ms), q: true };
+    const on = has[tab] ? tab : has.qp ? 'qp' : 'q';
+    const doc = info && paper && info.code === paper.code ? info[on] : null;
+    useEffect(() => {
+      const el = body.current;
+      if (!el) return;
+      const first = doc && el.querySelector(`[data-page="${doc.start}"]`);
+      el.scrollTop = first ? first.offsetTop - 16 : 0;
+    }, [doc, on, paper && paper.code]);
+    if (several) return h('aside', { className: 'detail pp' },
+      h('div', { className: 'detail-head' }, h('h2', { className: 'pp-code' }, `${several.length} 份试卷`),
+        h('div', { className: 'pp-acts' }, h(E.Button, { variant: 'primary', size: 'md', icon: 'i-plus', onClick: onAdd }, '加入题组'))),
+      h('div', { className: 'pp-body' }, h('ol', { className: 'pp-list' }, several.map((p) => h('li', { key: p.code }, h('span', null, p.name || p.code),
+        h(E.IconButton, { icon: 'i-close', label: '移出 ' + (p.name || p.code), variant: 'ghost', size: 'sm', onClick: () => onRemove(p.code) }))))));
+    if (!paper) return h('aside', { className: 'detail is-wide' }, h('div', { className: 'detail-body' }, h(E.EmptyState, { icon: 'i-doc', title: '未选择试卷' })));
+    const made = setOf(paper, sets);
+    const qs = rows ? (paper.ids ? paper.ids.map((id) => rows.find((r) => r.id === id)).filter(Boolean) : rows.filter((r) => r.code === paper.code).sort((a, b) => a.q - b.q)) : null;
+    // the paper's own set, made when there is none, and straight to its board
+    const write = () => {
+      setBusy(true);
+      getRows(paper.exam).then((all) => made || send('POST', '/api/sets', { name: paper.name || paper.code, items: idsOf(paper, all), source: 'paper' }))
+        .then((s) => send('POST', `/api/sets/${s.id}/board`).then((b) => Promise.resolve(reloadSets()).then(() => { used(paper); location.hash = `#/sets/${s.id}/board/${b.id}`; })))
+        .catch((e) => { setBusy(false); reloadSets(); toast('error', e.message); });
+    };
+    return h('aside', { className: 'detail pp', 'aria-label': paper.code },
       h('div', { className: 'detail-head' },
-        h('div', { className: 'detail-title' }, h('h2', null, h('span', null, paper.code))),
-        h('div', { className: 'dm-meta' }, h('span', null, h('b', null, paper.n), ' 题')),
-        h('div', { className: 'detail-acts' },
-          h(E.Button, { variant: 'secondary', size: 'sm', disabled: !paper.qp, onClick: () => openTab(`/paper/${paper.qid}`) }, '打开原卷'),
-          h(E.Button, { variant: 'secondary', size: 'sm', disabled: !paper.ms, onClick: () => openTab(`/paper/${paper.qid}?kind=ms`) }, '打开评分细则'))),
-      h('div', { className: 'detail-body' },
-        h('ol', { className: 'pp-qs' }, qs.map((r) => h('li', { key: r.id },
-          h('span', { className: 'pp-q' }, 'Q' + r.q), h('span', { className: 'pp-t' }, r.topic ? topics[r.topic] || r.topic : r.stem))))));
+        h('h2', { className: 'pp-code' + (paper.sat ? '' : ' is-text') }, paper.sat ? paper.code : paper.title),
+        h('div', { className: 'dm-meta' }, h('span', null, h('b', null, paper.n), ' 题'),
+          made ? h('a', { className: 'pp-set', href: '#/sets/' + made.id }, '打开题组') : null),
+        h('div', { className: 'pp-acts' },
+          paper.sat ? h(E.Button, { variant: 'primary', size: 'md', disabled: !paper.qp, onClick: () => openPdf(paper, 'qp') }, '打开原卷') : null,
+          paper.sat ? h(E.Button, { variant: 'primary', size: 'md', disabled: !paper.ms, onClick: () => openPdf(paper, 'ms') }, '打开评分细则') : null),
+        h('div', { className: 'pp-more' },
+          h(E.Button, { variant: 'secondary', size: 'sm', loading: busy, disabled: busy, onClick: write }, '打开白板'),
+          h(E.Button, { variant: 'secondary', size: 'sm', onClick: () => { used(paper); onAdd(); } }, '加入题组'),
+          paper.qp ? h(E.Button, { variant: 'secondary', size: 'sm', onClick: () => { used(paper); download(`/paper/${paper.qid}?download=1`); } }, '下载原卷') : null),
+        h(E.Tabs, { variant: 'line', ariaLabel: '试卷内容', value: on, onChange: setTab, items: [
+          ...(paper.sat ? [{ value: 'qp', label: '原卷', disabled: !has.qp }, { value: 'ms', label: '评分细则', disabled: !has.ms }] : []), { value: 'q', label: '题目' }] })),
+      h('div', { className: 'pp-body' + (on === 'q' ? '' : ' is-pages'), ref: body, key: paper.code + on },
+        on === 'q' ? (!qs ? h(E.Loading, null) : h('ol', { className: 'pp-qs' }, qs.map((r) => h('li', { key: r.id }, h('button', { type: 'button', onClick: () => onQuestion(r.id) },
+          h('span', { className: 'pp-q' }, 'Q' + r.q), h('span', { className: 'pp-t' }, r.topic ? (topics[paper.exam] || {})[r.topic] || r.topic : r.stem))))))
+          : !doc ? h(E.Loading, null)
+          : Array.from({ length: doc.pages }, (_, n) => h('button', { key: n, type: 'button', className: 'pp-page', 'data-page': n, 'aria-label': `打开第 ${n + 1} 页`, onClick: () => openPdf(paper, on, n + 1) },
+            h('img', { loading: 'lazy', src: `/paper/${paper.qid}/${on}/${n}.png`, alt: '' })))));
   }
 
   function AddDialog({ sets, ids, name, source, onClose, onDone, toast }) {
@@ -552,7 +673,7 @@
         target === 'new' ? h(E.TextField, { label: '名称', value: title, onChange: (e) => setTitle(e.target.value) }) : null));
   }
 
-  // ------------------------------------------------------------------ search page
+  // ------------------------------------------------------------------ questions page
 
   /** Marks every match of the patterns in the element's text, formulas left out. */
   function markWords(root, patterns) {
@@ -627,82 +748,32 @@
       words(f.any).join(' OR '), ...words(f.none).map((w) => '-' + w.replace(/^-/, ''))].filter(Boolean).join(' ');
   }
 
-  /** Several of many choices in a narrow column, the field as tall as the others: the chosen
-      ones are pills inside it, by their short name (9709 1.1, the full name on hover); two
-      fit, past two the first one and +n. The menu (the design system's .dd .menu) has the
-      full names. */
-  function MultiPick({ options, value, onChange, placeholder, short, ariaLabel, filter }) {
-    const [open, setOpen] = useState(false);
-    const [find, setFind] = useState('');           // the filter field of a long list: every word must occur
-    useEffect(() => {
-      if (!open) { setFind(''); return; }
-      const f = ref.current && ref.current.querySelector('.mpick-find input');
-      if (f) f.focus();                              // the menu opens ready for typing
-    }, [open]);
-    const words = find.toLowerCase().split(/\s+/).filter(Boolean);
-    const shown = words.length ? options.filter((o) => words.every((w) => o.label.toLowerCase().includes(w))) : options;
-    const ref = useRef(null);
-    useEffect(() => {
-      if (!open) return undefined;
-      const away = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
-      const key = (e) => { if (e.key === 'Escape') setOpen(false); };
-      document.addEventListener('pointerdown', away);
-      document.addEventListener('keydown', key);
-      return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', key); };
-    }, [open]);
-    const label = (v) => (options.find((o) => o.value === v) || { label: v }).label;
-    const flip = (v) => onChange(value.includes(v) ? value.filter((x) => x !== v) : value.concat([v]));
-    const fit = value.length <= 2 ? 2 : 1;     // two pills fit the column's field; past two, one and +n
-    const rest = value.length - fit;
-    return h('div', { ref, className: 'dd mpick' },
-      h('div', { className: 'input input--sm select' + (value.length ? ' has-pills' : ''), role: 'combobox', tabIndex: 0, 'aria-expanded': open, 'aria-label': ariaLabel,
-        onClick: (e) => { if (!e.target.closest('.rm')) setOpen(!open); },
-        onKeyDown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setOpen(!open); } } },
-        value.length ? h('span', { className: 'pills' },
-          value.slice(0, fit).map((v) => h('span', { key: v, className: 'tag tag--sm', title: label(v) }, short(v),
-            h('button', { type: 'button', className: 'rm', 'aria-label': '移除 ' + label(v), onClick: () => flip(v) }, h(E.Icon, { name: 'i-close' })))),
-          rest > 0 ? h('span', { className: 'tag tag--sm', title: value.slice(fit).map(label).join('\n') }, `+${rest}`) : null)
-          : h('span', { className: 'val ph' }, placeholder),
-        h(E.Icon, { name: 'i-tri-d', className: 'tri' })),
-      h('div', { className: 'menu', role: 'listbox', 'aria-multiselectable': 'true', hidden: !open },
-        filter ? h('div', { className: 'mpick-find' }, h(E.TextField, { 'aria-label': filter, placeholder: filter, size: 'sm', icon: 'i-search',
-          value: find, onChange: (e) => setFind(e.target.value) })) : null,
-        shown.map((o) => h('button', { key: o.value, type: 'button', className: 'menu-item', role: 'option',
-          'aria-selected': value.includes(o.value), onClick: () => flip(o.value) }, o.label,
-          o.meta ? h('span', { className: 'mpick-meta' }, o.meta) : null, h(E.Icon, { name: 'i-check', className: 'ok' })))));
-  }
-
   const FIELDS_AT = [['stem', '题干'], ['ms', '评分细则'], ['ex', '详解'], ['topic', '主题名']];
   const FIELD_NAME = Object.fromEntries(FIELDS_AT);
   const RECENT = 'dm-search-recent';
   const EXAM_KEY = 'dm-search-exam';
   const SEASONS = [[3, 'F/M'], [6, 'M/J'], [11, 'O/N']];
-  const recentList = () => { try { return JSON.parse(localStorage.getItem(RECENT)) || []; } catch (e) { return []; } };
+  const recentList = () => stored(RECENT, []);
 
-  /** The search page (docs/data-manager.md, 搜索): every exam at once; the left column is
-      the advanced search, the box above the results its keywords. */
-  function SearchPage({ metas, sets, reloadSets, toast }) {
+  /** The page 题目 (docs/data-manager.md, F1b): questions by topic, by words, or both. Without
+      keywords the questions are a table; with them, a list with the text around each match.
+      The left column has the conditions used most, the others under 更多条件; the keyword
+      fields there and the box above the results are one query. */
+  function QuestionsPage({ metas, sets, reloadSets, toast, given }) {
     const allExams = metas.map((m) => m.exam);
     const allYears = [...new Set(metas.flatMap((m) => m.years))].sort();
-    const [text, setText] = useState('');
-    const [q, setQ] = useState('');                       // the text searched (after a pause)
+    const [text, setText] = useKept('q.text', '');
+    const [q, setQ] = useState(text.trim());             // the text searched (after a pause)
     // one exam at a time, the one used last (first 9709); 全部考试 (*) is a choice, not the default
-    const [exam, setExamState] = useState(() => { try { const e = localStorage.getItem(EXAM_KEY); if (e === '*' || allExams.includes(e)) return e; } catch (e) {} return allExams[0]; });
-    const setExam = (e) => { setExamState(e); try { localStorage.setItem(EXAM_KEY, e); } catch (x) {} };
-    const exams = new Set(exam === '*' ? allExams : [exam]);
+    const [exam, setExamState] = useState(() => { const e = stored(EXAM_KEY, ''); return e === '*' || allExams.includes(e) ? e : allExams[0]; });
     const examMeta = metas.find((m) => m.exam === exam);
     const cie = !!(examMeta && examMeta.cie);
-    const [topics, setTopics] = useState([]);
     const yearsOf = (e) => (e === '*' ? allYears : (metas.find((m) => m.exam === e) || { years: allYears }).years);
-    const [years, setYears] = useState(() => { const y = yearsOf(exam); return [y[0], y[y.length - 1]]; });
-    const [cols, setCols] = useState([]);                // where the keywords are looked for; none: everywhere
-    const [more, setMore] = useState(false);
-    // nothing picked: no limit
-    const [comps, setComps] = useState([]);
-    const [seasons, setSeasons] = useState([]);
-    const [variants, setVariants] = useState([]);
-    const [tasks, setTasks] = useState([]);
-    const [expl, setExpl] = useState('any');
+    const blank = (e) => { const y = yearsOf(e); return { comps: [], topics: [], seasons: [], variants: [], tasks: [], tags: [], cols: [], expl: 'any', from: y[0], to: y[y.length - 1] }; };
+    const [f, setF] = useKept('q.conds', () => blank(exam));       // nothing picked: no limit
+    const set = (k) => (v) => setF((o) => ({ ...o, [k]: v }));
+    const setExam = (e) => { setExamState(e); store(EXAM_KEY, e); setF(blank(e)); };
+    const [more, setMore] = useKept('q.more', false);
     const [sort, setSort] = useState('rel');
     const [res, setRes] = useState(null);
     const [busy, setBusy] = useState(false);
@@ -710,150 +781,154 @@
     const [focus, setFocus] = useState(null);
     const [adding, setAdding] = useState(false);
     const [recent, setRecent] = useState(recentList);
+    const [asking, setAsking] = useState(false);         // the box is focused and empty: the recent searches
 
+    useEffect(() => { if (given) { setText(given); setQ(given); location.replace('#/questions'); } }, [given]);
     useEffect(() => { const t = setTimeout(() => setQ(text.trim()), 250); return () => clearTimeout(t); }, [text]);
-    const conds = { q, exam, topics, from: years[0], to: years[1], cols: cols.length ? cols : null, comps, seasons, variants, tasks: tasks.length ? tasks : null, expl, sort };
+    const conds = { ...f, q, exam, sort, limit: q ? 200 : exam === '*' ? 500 : 4000 };
     const key = JSON.stringify(conds);
-    // a search runs with keywords, or with a condition that narrows (paper, topic, …); with
-    // neither the page shows the recent searches
-    const span = yearsOf(exam);
-    const narrowed = !!(topics.length || comps.length || seasons.length || variants.length
-      || years[0] !== span[0] || years[1] !== span[span.length - 1]);
-    const active = !!q || narrowed;
     useEffect(() => {
-      if (!active) { setRes(null); return undefined; }
       let live = true;
       setBusy(true);
-      send('POST', '/api/find', conds).then((r) => { if (live) { setRes(r); setBusy(false); } })
+      // the first list is drawn once the loader has finished (index.html, dmBoot.after)
+      send('POST', '/api/find', conds).then((r) => afterBoot(() => { if (live) { setRes({ ...r, q }); setBusy(false); } }))
         .catch((e) => { if (live) { setBusy(false); toast('error', e.message); } });
       return () => { live = false; };
     }, [key]);
-    useEffect(() => { setSelected([]); }, [key]);
-    useEffect(() => { setFocus(res && res.rows.length ? res.rows[0].id : null); }, [res]);
+    useEffect(() => {                                     // the selection and the panel hold only what is listed
+      if (!res) return;
+      const listed = new Set(res.rows.map((r) => r.id));
+      setSelected((s) => s.filter((id) => listed.has(id)));
+      setFocus((id) => (id && listed.has(id) ? id : res.q && res.rows.length ? res.rows[0].id : null));
+    }, [res]);
 
     // a search is kept in 最近搜索 when it is used: Enter, a result opened, 加入题组
     const want = useRef(null);
     const keep = (query, n) => {
       const list = [{ q: query, n }].concat(recentList().filter((x) => x.q !== query)).slice(0, 8);
-      setRecent(list);
-      try { localStorage.setItem(RECENT, JSON.stringify(list)); } catch (e) {}
+      setRecent(list); store(RECENT, list);
     };
     const remember = () => {
       const now = text.trim();
       if (!now) return;
-      if (res && q === now && !busy) keep(now, res.total); else want.current = now;
+      if (res && res.q === now && !busy) keep(now, res.total); else want.current = now;
     };
-    useEffect(() => { if (res && !busy && want.current === q) { want.current = null; keep(q, res.total); } }, [res, busy]);
+    useEffect(() => { if (res && !busy && want.current === res.q) { want.current = null; keep(res.q, res.total); } }, [res, busy]);
     const kw = readQuery(text);
     const setKw = (k, v) => setText(writeQuery({ ...kw, [k]: v }));
 
-    // the topics of the chosen exams; a topic stays chosen only while its exam is
-    const topicOptions = metas.filter((m) => exams.has(m.exam)).flatMap((m) => {
-      const seen = new Set();
-      return m.topics.filter((t) => !seen.has(t.value) && seen.add(t.value))
-        .map((t) => ({ value: `${m.exam}:${t.value}`, label: exam === '*' ? `${m.exam} · ${t.label}` : t.label }));
-    });
-    useEffect(() => {
-      setTopics((ts) => ts.filter((t) => exams.has(t.split(':')[0])));
-      if (!cie) { setSeasons([]); setVariants([]); }
-      const y = yearsOf(exam);
-      setYears([y[0], y[y.length - 1]]);
-    }, [exam]);
-    // the papers of the chosen exams; a number named differently by two exams takes the CIE name (Paper 1)
-    const compNames = new Map();
-    metas.filter((m) => exams.has(m.exam)).sort((a, b) => b.cie - a.cie)
-      .forEach((m) => m.components.forEach((c) => { if (!compNames.has(c.value)) compNames.set(c.value, c.label); }));
-    const compOptions = [...compNames.entries()]
-      .sort((a, b) => String(a[0]).localeCompare(String(b[0]), undefined, { numeric: true }));
-    const taskOptions = Object.keys((res && res.tasks) || {}).sort((a, b) => Object.keys(TASK).indexOf(a) - Object.keys(TASK).indexOf(b));
+    const n = (k, v) => ((res && res.facets[k]) || {})[String(v)] || 0;
+    const items = (k, list) => list.map((i) => ({ ...i, n: res ? n(k, i.value) : '', zero: !!res && !n(k, i.value) }));
+    // a long list shows only the choices that would leave something, and the ones picked
+    const some = (k, list) => items(k, list).filter((i) => i.n || f[k].includes(i.value));
+    const topics = [];
+    (examMeta ? [examMeta] : []).forEach((m) => m.topics.forEach((t) => {
+      const value = `${m.exam}:${t.value}`;
+      if (!topics.some((x) => x.value === value)) topics.push({ value, label: t.label });
+    }));
+    const topicItems = some('topics', topics);
+    const tags = some('tags', examMeta ? examMeta.tags : []);
+    const tasks = some('tasks', Object.keys(TASK).map((t) => ({ value: t, label: TASK[t] })));
     const yearOpts = yearsOf(exam).map((y) => ({ value: String(y), label: String(y) }));
-    const counts = (res && res.counts) || {};
-    const facet = (k) => (res && res.facets && res.facets[k]) || {};
-    const papers = facet('comps');
-    const n = (k, v) => (res ? facet(k)[String(v)] || 0 : '');
-    const zero = (k, v) => !!res && !facet(k)[String(v)];
-    const rows = (res && res.rows) || [];
-    const picked = rows.filter((r) => selected.includes(r.id));
-    const moreSet = tasks.length > 0 || expl !== 'any';
+    const clear = { ...blank(exam), ...(examMeta ? {} : { comps: [] }) };
+    const narrowed = JSON.stringify(f) !== JSON.stringify(clear);
+    const moreSet = ['seasons', 'variants', 'tasks', 'tags', 'cols'].filter((k) => f[k].length).length + (f.expl !== 'any' ? 1 : 0);
 
+    const rows = useMemo(() => ((res && res.rows) || []).map((r) => ({ ...r, season: SITTING[r.month] && !(r.month === 6 && r.exam === 'WPH') ? SITTING[r.month] : r.month === 6 ? 'Jun' : '', qn: 'Q' + r.q,
+      about: r.topic ? `${r.topic} ${r.topic_name}` : '' })), [res]);
+    const table = res && !res.q;
+    const picked = rows.filter((r) => selected.includes(r.id));
+    const names = f.topics.map((t) => (topics.find((x) => x.value === t) || { label: t }).label);
+    const codes = new Set(picked.map((r) => r.code));
+    const whole = codes.size === 1 && metas.some((m) => m.papers.some((p) => p.sat && p.code === picked[0].code && p.n === picked.length)) ? picked[0].code : null;
+    const years = f.from === f.to ? String(f.from) : `${f.from}-${f.to}`;
+    const name = whole || q || [exam === '*' ? '全部' : exam, names.join('、') || f.tags.join('、')
+      || f.comps.map((c) => ((examMeta && examMeta.components.find((x) => x.value === c)) || { label: c }).label).join('、'), years].filter(Boolean).join(' ');
+
+    const pickActs = h('div', { className: 'pick-acts' }, h('div', { className: 'dm-meta' }, h('span', null, '已选 ', h('b', null, picked.length), ' 题')),
+      h(E.Button, { variant: 'primary', size: 'sm', icon: 'i-plus', disabled: !picked.length, onClick: () => { remember(); setAdding(true); } }, '加入题组'));
     const head = (t, extra) => h('div', { className: 'fx-head' }, h('span', { className: 'sec-t' }, t), extra || null);
     const field = (label, k) => h('div', { className: 'kw' }, h('label', null, label),
       h(E.TextField, { 'aria-label': label, size: 'sm', value: kw[k], onChange: (e) => setKw(k, e.target.value),
         onKeyDown: (e) => { if (e.key === 'Enter') remember(); } }));
-    const allOn = exams.size === allExams.length;
     return h('div', { className: 'dm-row' },
-      h('aside', { className: 'dm-cond sp-left', 'aria-label': '高级搜索' },
+      h('aside', { className: 'dm-cond sp-left', 'aria-label': '查找条件' },
         h(E.Select, { label: '考试', value: exam, onChange: setExam,
           options: metas.map((m) => ({ value: m.exam, label: m.label })).concat([{ value: '*', label: '全部考试' }]) }),
-        h(FreeFacet, { title: '试卷', grid: true, picked: comps, onChange: setComps,
-          items: compOptions.map(([v, label]) => ({ value: v, label, n: n('comps', v), zero: zero('comps', v) })) }),
-        cie ? h(FreeFacet, { title: '考季', line: true, picked: seasons, onChange: setSeasons,
-          items: SEASONS.map(([v, label]) => ({ value: v, label, n: n('seasons', v), zero: zero('seasons', v) })) }) : null,
-        cie ? h(FreeFacet, { title: '变体', line: true, picked: variants, onChange: setVariants,
-          items: ['1', '2', '3'].map((v) => ({ value: v, label: v, n: n('variants', v), zero: zero('variants', v) })) }) : null,
+        examMeta ? h(FreeFacet, { title: '试卷', grid: true, picked: f.comps, onChange: set('comps'), items: items('comps', examMeta.components) }) : null,
         h('section', { className: 'sec' }, head('年份'),
           h('div', { className: 'years' },
-            h(E.Select, { ariaLabel: '起始年份', size: 'sm', options: yearOpts, value: String(years[0]), onChange: (v) => setYears([+v, Math.max(+v, years[1])]) }),
+            h(E.Select, { ariaLabel: '起始年份', size: 'sm', options: yearOpts, value: String(f.from), onChange: (v) => setF({ ...f, from: +v, to: Math.max(+v, f.to) }) }),
             h('span', null, '至'),
-            h(E.Select, { ariaLabel: '结束年份', size: 'sm', options: yearOpts, value: String(years[1]), onChange: (v) => setYears([Math.min(+v, years[0]), +v]) }))),
-        h('section', { className: 'sec' }, head('主题'),
-          h(MultiPick, { ariaLabel: '主题', placeholder: '全部主题', options: topicOptions, value: topics, onChange: setTopics,
-            filter: topicOptions.length > 12 ? '输入主题码或名称' : null, short: (v) => (exam === '*' ? v.replace(':', ' ') : v.split(':')[1]) })),
-        h('hr', { className: 'sp-hr' }),
-        h('section', { className: 'sec' }, head('关键词'),
-          field('包含全部词语', 'all'), field('包含完整短语', 'phrase'), field('包含任一词语', 'any'), field('不包含词语', 'none')),
-        h(FreeFacet, { title: '查找位置', grid: true, picked: cols, onChange: setCols,
-          items: FIELDS_AT.map(([k, label]) => ({ value: k, label, n: '' })) }),
+            h(E.Select, { ariaLabel: '结束年份', size: 'sm', options: yearOpts, value: String(f.to), onChange: (v) => setF({ ...f, to: +v, from: Math.min(+v, f.from) }) }))),
+        topicItems.length ? h(FreeFacet, { title: '主题', picked: f.topics, onChange: set('topics'), items: topicItems }) : null,
         h('hr', { className: 'sp-hr' }),
         h('section', { className: 'sec' },
           h('button', { type: 'button', className: 'more-h', 'aria-expanded': more, onClick: () => setMore(!more) },
             h(E.Icon, { name: more ? 'i-chev-d' : 'i-chev-r', size: 'sm' }), h('span', null, '更多条件'),
-            more ? null : h('span', { className: 'more-s' }, moreSet ? '已设置' : '不限')),
-          more && taskOptions.length ? h(FreeFacet, { title: '小问类型', grid: true, picked: tasks, onChange: setTasks,
-            items: taskOptions.map((t) => ({ value: t, label: TASK[t] || t, n: res.tasks[t] || 0, zero: !res.tasks[t] })) }) : null,
-          more ? h(E.Select, { label: '详解', size: 'sm', value: expl, onChange: setExpl,
-            options: [{ value: 'any', label: '不限' }, { value: 'y', label: '有详解' }, { value: 'n', label: '无详解' }] }) : null)),
+            more ? null : h('span', { className: 'more-s' }, moreSet ? `已设置 ${moreSet} 项` : '不限'))),
+        more ? h(React.Fragment, null,
+          cie ? h(FreeFacet, { title: '考季', line: true, picked: f.seasons, onChange: set('seasons'), items: items('seasons', SEASONS.map(([value, label]) => ({ value, label }))) }) : null,
+          cie ? h(FreeFacet, { title: '变体', line: true, picked: f.variants, onChange: set('variants'),
+            items: some('variants', ['1', '2', '3', '4', '5'].map((v) => ({ value: v, label: v }))) }) : null,
+          tasks.length ? h(FreeFacet, { title: '小问类型', grid: true, picked: f.tasks, onChange: set('tasks'), items: tasks }) : null,
+          tags.length ? h(FreeFacet, { title: '标签', picked: f.tags, onChange: set('tags'), items: tags }) : null,
+          h(E.Select, { label: '详解', size: 'sm', value: f.expl, onChange: set('expl'),
+            options: [{ value: 'any', label: '不限' }, { value: 'y', label: '有详解' }, { value: 'n', label: '无详解' }] }),
+          h('section', { className: 'sec' }, head('关键词'),
+            field('包含全部词语', 'all'), field('包含完整短语', 'phrase'), field('包含任一词语', 'any'), field('不包含词语', 'none')),
+          h(FreeFacet, { title: '查找位置', grid: true, picked: f.cols, onChange: set('cols'),
+            items: FIELDS_AT.map(([k, label]) => ({ value: k, label, n: '' })) })) : null),
       h('main', { className: 'sp-main' },
-        h('div', { className: 'sp-box' },
-          h(E.TextField, { 'aria-label': '搜索', placeholder: '搜索', icon: 'i-search', value: text, onChange: (e) => setText(e.target.value),
-            onKeyDown: (e) => { if (e.key === 'Escape') setText(''); if (e.key === 'Enter') remember(); } }),
-          text ? h(E.IconButton, { icon: 'i-close', label: '清除搜索', variant: 'ghost', size: 'sm', onClick: () => setText('') }) : null),
-        !active ? h('div', { className: 'sp-recent' },
-          recent.length ? h('h3', null, '最近搜索') : null,
-          recent.length ? recent.map((x) => h('button', { type: 'button', className: 'rec', key: x.q, onClick: () => setText(x.q) },
-            h(E.Icon, { name: 'i-search', size: 'sm' }), h('span', null, x.q), h('span', null, `${x.n} 题`)))
-            : h(E.EmptyState, { icon: 'i-search', title: '未搜索' }))
-        : !res ? h(E.Loading, null)
-        : h(React.Fragment, null,
-          h('div', { className: 'headline' + (busy ? ' is-busy' : '') }, h('span', null, `${res.total} 题`)),
-          h('div', { className: 'selbar' },
+        h('div', { className: 'sp-box', onFocus: (e) => { if (e.target.matches('input')) setAsking(true); }, onBlur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setAsking(false); } },
+          h(E.TextField, { 'aria-label': '搜索题目', placeholder: '关键词，如 integration "by parts"', icon: 'i-search', size: 'lg', value: text, onChange: (e) => setText(e.target.value),
+            onKeyDown: (e) => { if (e.key === 'Escape') setText(''); if (e.key === 'Enter') { remember(); e.target.blur(); } } }),
+          text ? h(E.IconButton, { icon: 'i-close', label: '清除搜索', variant: 'ghost', size: 'sm', onClick: () => setText('') }) : null,
+          asking && !text && recent.length ? h('div', { className: 'sp-recent' }, h('h3', null, '最近搜索'),
+            recent.map((x) => h('button', { type: 'button', className: 'rec', key: x.q, onClick: () => { setText(x.q); setAsking(false); } },
+              h(E.Icon, { name: 'i-search', size: 'sm' }), h('span', null, x.q), h('span', null, `${x.n} 题`)))) : null),
+        !res ? h(E.Loading, { label: '正在读取题目' }) : h(React.Fragment, null,
+          h('div', { className: 'headline' + (busy ? ' is-busy' : '') }, h('span', null, `${res.total} 题`),
+            narrowed ? h('button', { type: 'button', className: 'fx-clear', onClick: () => setF(blank(exam)) }, '清除全部条件') : null,
+            table ? pickActs : null),
+          table ? null : h('div', { className: 'selbar' },
             h(E.Checkbox, { checked: rows.length > 0 && picked.length === rows.length, indeterminate: picked.length > 0 && picked.length < rows.length,
               onChange: () => setSelected(picked.length === rows.length ? [] : rows.map((r) => r.id)) }, '全选'),
-            q ? h(E.SegmentedControl, { ariaLabel: '排序', value: sort, onChange: setSort, options: [{ value: 'rel', label: '相关度' }, { value: 'year', label: '年份' }] }) : null,
-            h('div', { className: 'dm-meta', style: { flexGrow: 1, justifyContent: 'flex-end' } },
-              h('span', null, '已选 ', h('b', null, picked.length), ' 题')),
-            h(E.Button, { variant: 'primary', size: 'sm', icon: 'i-plus', disabled: !picked.length, onClick: () => { remember(); setAdding(true); } }, '加入题组')),
-          rows.length ? h('div', { className: 'sp-list' },
+            h(E.SegmentedControl, { ariaLabel: '排序', value: sort, onChange: setSort, options: [{ value: 'rel', label: '相关度' }, { value: 'year', label: '年份' }] }),
+            pickActs),
+          !rows.length ? h(E.EmptyState, { icon: 'i-search', title: '没有符合条件的题目' })
+          : table ? h('div', { className: 'dm-tablebox' }, h(SelTable, {
+            ariaLabel: '题目', rows, selected, onSelectedChange: setSelected, onActivate: setFocus, minWidth: 560,
+            // a column whose value is the same in every row is left out (docs/ui-text.md 4.3)
+            columns: [
+              { key: 'exam', label: '考试', kind: 'id', width: 80 },
+              { key: 'year', label: '年份', kind: 'id', width: 80 },
+              { key: 'season', label: '考季', kind: 'id', width: 64, sortValue: (r) => r.month },
+              { key: 'paper', label: '卷号', kind: 'id', width: 56 },
+              { key: 'qn', label: '题号', kind: 'id', width: 56, sortValue: (r) => r.q },
+              { key: 'about', label: '主题', kind: 'text', width: 144 },
+              { key: 'stem', label: '题干', kind: 'text', sortable: false },
+            ].filter((c) => ['qn', 'stem'].includes(c.key) || rows.length < 2 || rows.some((r) => r[c.key] !== rows[0][c.key])) }))
+          : h('div', { className: 'sp-list' },
             rows.map((r) => h('div', { key: r.id, className: 'hit' + (r.id === focus ? ' is-focus' : ''), onClick: (e) => { if (!e.target.closest('.check')) { setFocus(r.id); remember(); } } },
-              h(E.Checkbox, { checked: selected.includes(r.id), ariaLabel: `选择 ${r.code} Q${r.q}`,
+              h(E.Checkbox, { checked: selected.includes(r.id), 'aria-label': `选择 ${r.code} Q${r.q}`,
                 onChange: () => setSelected(selected.includes(r.id) ? selected.filter((x) => x !== r.id) : selected.concat([r.id])) }),
               h('div', { className: 'hit-h' }, h('span', { className: 'hit-code' }, `${r.code} Q${r.q}`),
                 r.topic ? h('span', { className: 'hit-meta' }, `${r.topic} ${r.topic_name}`) : null),
               r.snippets.length ? h('dl', { className: 'hit-s' }, r.snippets.map(([c, t]) => [
-                h('dt', { key: c + 'k' }, FIELD_NAME[c]), h(Snippet, { key: c + 'v', text: t })])) : null)),
-            res.total > rows.length ? h('p', { className: 'empty-note sp-more' }, `仅列出前 ${rows.length} 题`) : null)
-            : h(E.EmptyState, { icon: 'i-search', title: '没有符合条件的题目' }))),
+                h('dt', { key: c + 'k' }, FIELD_NAME[c]), h(Snippet, { key: c + 'v', text: t })])) : null))),
+          rows.length && res.total > rows.length ? h('p', { className: 'empty-note sp-more' }, `仅列出前 ${rows.length} 题`) : null)),
       h(Detail, { qid: focus, marks: res && res.terms }),
       adding ? h(AddDialog, {
-        sets, toast, ids: picked.map((r) => r.id), source: 'query',
-        name: q || ([exam === '*' ? '全部' : exam, comps.map((c) => 'P' + c).join('、'), `${years[0]}-${years[1]}`].filter(Boolean).join(' ')),
+        sets, toast, ids: picked.map((r) => r.id), source: whole ? 'paper' : 'query', name,
         onClose: () => setAdding(false), onDone: () => { setAdding(false); reloadSets(); },
       }) : null);
   }
 
   // ------------------------------------------------------------------ detail panel
 
-  function Detail({ qid, marks }) {
+  function Detail({ qid, marks, onBack }) {
+    const cls = 'detail' + (onBack ? ' is-wide' : '');      // beside the papers, as wide as the paper's panel
     const [d, setD] = useState(null);
     const [tab, setTab] = useState('ms');
     const body = useRef(null);
@@ -864,16 +939,17 @@
       const t = setTimeout(() => { if (body.current) markWords(body.current, marks); }, 50);
       return () => clearTimeout(t);
     }, [d, tab, marks && marks.join('|')]);
-    if (!qid) return h('aside', { className: 'detail' },
+    if (!qid) return h('aside', { className: cls },
       h('div', { className: 'detail-body' }, h(E.EmptyState, { icon: 'i-list', title: '未选择题目' })));
-    if (!d) return h('aside', { className: 'detail' }, h('div', { className: 'detail-body' }, h(E.Loading, null)));
+    if (!d) return h('aside', { className: cls }, h('div', { className: 'detail-body' }, h(E.Loading, null)));
     const img = d.image;
     const hasEx = d.explanation && d.explanation.parts && d.explanation.parts.length;
     const tabs = [{ value: 'ms', label: d.scheme ? '评分细则' : '答案与解析' }, { value: 'text', label: '题干文字' },
       { value: 'ex', label: '详解', disabled: !hasEx }];
-    return h('aside', { className: 'detail' },
+    return h('aside', { className: cls },
       h('div', { className: 'detail-head' },
         h('div', { className: 'detail-title' },
+          onBack ? h(E.IconButton, { icon: 'i-chev-l', label: '返回试卷', variant: 'ghost', size: 'sm', onClick: onBack }) : null,
           h('h2', null, h('span', null, d.code), h('span', null, 'Q' + d.q))),
         h('div', { className: 'tags' },
           d.topic ? h(E.Tag, { size: 'sm' }, `${d.topic} ${d.topic_name}`) : null,
@@ -1004,7 +1080,7 @@
 
     useEffect(() => {
       const exams = [...new Set(s.items.map((q) => (/^(\d{4}|[A-Z]{2,5})_/.test(q) ? q.split('_')[0] : q.split('-')[0])))];
-      Promise.all(exams.map((e) => api('/api/questions?exam=' + e))).then((lists) => {
+      Promise.all(exams.map(getRows)).then((lists) => {
         const by = {};
         lists.flat().forEach((r) => { by[r.id] = r; });
         setRows(by);
@@ -1939,7 +2015,7 @@
 
   /** Settings: the options on the left, a practice paper of the first set that has
       questions on the right, redrawn as the footer options change. */
-  function SettingsPage({ sets }) {
+  function SettingsPage({ sets, bank }) {
     const [o, setO] = useState(null);
     const [shown, setShown] = useState(null);           // {bits, pages}: the preview on screen
     useEffect(() => { api('/api/settings').then(setO); }, []);
@@ -1975,7 +2051,14 @@
           box('footer_name', '题组名称'), box('footer_code', '试卷代码与题号'), box('footer_page', '页码')),
         h('fieldset', { className: 'opt-group ex' }, h('legend', null, '配色'),
           h(E.SegmentedControl, { ariaLabel: '配色', value: o.theme, onChange: (v) => put('theme', v),
-            options: [{ value: 'system', label: '自动' }, { value: 'light', label: '浅色' }, { value: 'dark', label: '深色' }] }))),
+            options: [{ value: 'system', label: '自动' }, { value: 'light', label: '浅色' }, { value: 'dark', label: '深色' }] })),
+        bank.managed ? h('fieldset', { className: 'opt-group ex st-bank' }, h('legend', null, '题库'),
+          h('dl', null, h('dt', null, '当前版本'), h('dd', null, bank.date), bank.checked ? [h('dt', { key: 't' }, '上次检查'), h('dd', { key: 'd' }, bank.checked)] : null),
+          bank.pinned ? h('p', { className: 'empty-note' }, `固定在 ${bank.pinned}`) : h(React.Fragment, null,
+            box('auto_update', '自动更新题库'),
+            h('div', null, h(E.Button, { variant: 'secondary', size: 'sm', icon: 'i-refresh', loading: bank.phase !== 'idle', disabled: bank.phase !== 'idle', onClick: bank.check },
+              { idle: '检查更新', checking: '正在检查更新', downloading: '正在下载题库', replacing: '正在更新题库' }[bank.phase]))),
+          bank.error ? h('p', { className: 'fl-err', role: 'alert' }, bank.error) : null) : null),
       h('section', { className: 'st-preview' },
         h('h2', { className: 'fs-lead st-title' }, '练习卷预览'),
         !sample ? h(E.EmptyState, { icon: 'i-list', title: '没有题组' })
@@ -1998,6 +2081,30 @@
 
   // ------------------------------------------------------------------ shell
 
+  /** The bank's version and its updates (manager/update.py), asked every minute, and every
+      second while an update runs. onChange() when a new version is in place, whoever put it
+      there (the server itself, or sync.py in a terminal). */
+  function useBank(onChange, toast) {
+    const [b, setB] = useState({ phase: 'idle' });
+    const [gen, setGen] = useState(0);             // the pages that list the bank start afresh with each version
+    const seen = useRef(null);
+    const take = useCallback((n) => {
+      // while the files are replaced the version is between two: wait for the end
+      if (n.phase !== 'replacing') {
+        if (seen.current && seen.current !== n.version) { onChange(); setGen((g) => g + 1); toast('success', '题库已更新'); }
+        seen.current = n.version;
+      }
+      setB(n);
+    }, []);
+    const ask = useCallback(() => api('/api/bank').then(take).catch(() => {}), []);
+    useEffect(() => { ask(); }, []);
+    useEffect(() => {
+      const t = setInterval(() => { if (!document.hidden) ask(); }, b.phase === 'idle' ? 60000 : 1000);
+      return () => clearInterval(t);
+    }, [b.phase]);
+    return { ...b, gen, check: () => api('/api/bank', { method: 'POST' }).then(take).catch((e) => toast('error', e.message)) };
+  }
+
   function App() {
     const hash = useHash();
     const toast = E.useToast();
@@ -2011,11 +2118,25 @@
     const reloadTemplates = useCallback(() => api('/api/templates').then(setTemplates), []);
     useEffect(() => { api('/api/meta').then(setMetas); reloadSets(); reloadTemplates(); api('/api/settings').then((o) => applyTheme(o.theme)); }, []);
 
-    const PAGES = ['query', 'search', 'sets', 'templates', 'flows', 'settings'];
-    const page = hash.split('/')[1] || 'query';
+    const PAGES = ['papers', 'questions', 'sets', 'templates', 'flows', 'settings'];
+    const page = hash.split('/')[1] || 'papers';
     const [, , arg, sub, subArg] = hash.split('/');
-    // an address that names no page goes to the query page
-    useEffect(() => { if (!PAGES.includes(page)) location.replace('#/query'); }, [page]);
+    // an address that names no page goes to the first page; the former query and search pages
+    // are the questions page
+    useEffect(() => { if (!PAGES.includes(page)) location.replace(['query', 'search'].includes(page) ? '#/questions' : '#/papers'); }, [page]);
+    const bank = useBank(useCallback(() => { examRows = {}; api('/api/meta').then(setMetas); reloadSets(); }, []), toast);
+    // / or Cmd/Ctrl-K, anywhere outside a field: the box that finds a paper
+    useEffect(() => {
+      const on = (e) => {
+        const k = (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k';
+        if (!k && (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea, [contenteditable]'))) return;
+        if (document.querySelector('[role="dialog"]')) return;
+        e.preventDefault();
+        if (location.hash.startsWith('#/papers') || !location.hash) dispatchEvent(new Event('dm-find')); else location.hash = '#/papers';
+      };
+      addEventListener('keydown', on);
+      return () => removeEventListener('keydown', on);
+    }, []);
     // a set's address with an unknown part (the former practice paper and export pages) goes to the set
     useEffect(() => { if (page === 'sets' && sub && sub !== 'board') location.replace('#/sets/' + arg); }, [page, sub]);
     // The sidebar opens when the pointer rests on it (not when it passes over), and
@@ -2032,12 +2153,12 @@
     const navFocus = (e) => { if (e.target.matches(':focus-visible')) setNavOpen(true); };
     const navBlur = (e) => { if (!e.currentTarget.contains(e.relatedTarget)) navClose(); };
     const nav = [
-      { value: 'query', label: '查询', icon: 'i-filter', href: '#/query' },
-      { value: 'search', label: '搜索', icon: 'i-search', href: '#/search' },
+      { value: 'papers', label: '试卷', icon: 'i-doc', href: '#/papers' },
+      { value: 'questions', label: '题目', icon: 'i-search', href: '#/questions' },
       { value: 'sets', label: '题组', icon: 'i-list', href: '#/sets' },
-      { value: 'templates', label: '模板', icon: 'i-doc', href: '#/templates' },
+      { value: 'templates', label: '模板', icon: 'i-box', href: '#/templates' },
     ];
-    const titles = { query: '查询', search: '搜索', sets: '题组', templates: '模板', settings: '设置' };
+    const titles = { papers: '试卷', questions: '题目', sets: '题组', templates: '模板', settings: '设置' };
     const cur = page === 'sets' ? sets.find((x) => x.id === arg) : null;
     let body;
     if (!metas) body = null;
@@ -2048,12 +2169,12 @@
     else if (page === 'flows') body = templates.length ? h(FlowPage, { key: arg, fid: arg, templates, sets, reloadSets, toast, onTitle: setFlowTitle }) : h(E.Loading, null);
     else if (page === 'templates') {
       body = templates.length ? h(TemplatesPage, { templates, current: arg, reloadTemplates, sets, toast }) : h(E.Loading, null);
-    } else if (page === 'settings') body = h('div', { className: 'dm-row' }, h(SettingsPage, { sets }));
-    else if (page === 'query') body = h(QueryPage, { metas, sets, reloadSets, toast });
-    else if (page === 'search') body = h(SearchPage, { metas, sets, reloadSets, toast });
+    } else if (page === 'settings') body = h('div', { className: 'dm-row' }, h(SettingsPage, { sets, bank }));
+    else if (page === 'papers') body = h(PapersPage, { key: bank.gen, metas, sets, reloadSets, toast });
+    else if (page === 'questions') body = h(QuestionsPage, { key: bank.gen, metas, sets, reloadSets, toast, given: arg ? decodeURIComponent(arg) : '' });
     else body = null;
     const SUB = { board: '白板' };
-    const title = page === 'sets' && SUB[sub] ? SUB[sub] : page === 'flows' ? (flowTitle || '批量生成') : (titles[page] || '查询');
+    const title = page === 'sets' && SUB[sub] ? SUB[sub] : page === 'flows' ? (flowTitle || '批量生成') : (titles[page] || '试卷');
     // the browser tab names the page and, on a set's pages, the set
     useEffect(() => {
       document.title = page === 'sets' && cur ? (sub ? `${cur.name} ${title}` : cur.name) : title;

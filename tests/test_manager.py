@@ -104,7 +104,8 @@ class QueryPage(Api):
         for exam in exams:
             rows = await self.json("GET", f"/api/questions?exam={exam}")
             self.assertTrue(rows, exam)
-            await self.json("GET", f"/api/search?exam={exam}&q=the")
+            found = await self.json("POST", "/api/find", {"exam": exam, "limit": 4000})
+            self.assertEqual({r["id"] for r in found["rows"]}, {r["id"] for r in rows}, exam)
 
     async def test_question_detail(self):
         """A question's panel: its text, images, mark scheme and original paper."""
@@ -134,9 +135,30 @@ class QueryPage(Api):
             self.assertTrue((await r.read()).startswith(b"%PDF"))
         d = await self.json("GET", f"/api/question/{p['qid']}")
         self.assertTrue(d["paper_pdf"] and d["ms_pdf"])
+        r = await self.call("GET", f"/paper/{p['qid']}?kind=ms&download=1")
+        self.assertIn("9709-32-O-N-24%20", r.headers["Content-Disposition"])
+        # its pages: the questions begin after the cover, the answers after the marking notes
+        info = await self.json("GET", f"/api/paper/{p['qid']}")
+        for kind in ("qp", "ms"):
+            self.assertTrue(0 < info[kind]["start"] < info[kind]["pages"], info)
+            r = await self.call("GET", f"/paper/{p['qid']}/{kind}/{info[kind]['start']}.png")
+            self.assertTrue((await r.read()).startswith(b"\x89PNG"))
+            await self.call("GET", f"/paper/{p['qid']}/{kind}/{info[kind]['pages']}.png", status=404)
         none = "9702_s26_21_q01"                # no site has the scheme of 9702/21 June 2026
         self.assertFalse((await self.json("GET", f"/api/question/{none}"))["ms_pdf"])
         await self.call("GET", f"/paper/{none}?kind=ms", status=404)
+        self.assertIsNone((await self.json("GET", f"/api/paper/{none}"))["ms"])
+
+    async def test_practice_material_is_apart(self):
+        """What was not sat as a paper (workbooks, textbook chapters, collections) is marked so,
+        with its source and title; in WPH it is a choice of its own, not one of the units."""
+        for m in await self.json("GET", "/api/meta"):
+            for x in m["papers"]:
+                self.assertTrue(x["sat"] or x["source"] and x["title"], x)
+                self.assertTrue(not x["sat"] or x["qp"], x)
+        r = await self.json("POST", "/api/find", {"exam": "WPH", "comps": ["wb"]})
+        self.assertEqual(r["facets"]["comps"]["wb"], r["total"])
+        self.assertEqual(set(r["facets"]["comps"]), {"1", "2", "3", "4", "5", "6", "wb"})
 
     async def test_wph_papers(self):
         """Edexcel IAL papers (pipeline/split/wph_papers.py): each sitting its own paper, with
@@ -226,6 +248,19 @@ class SearchPage(Api):
         r = await self.find(exam="9709", comps=["3"], seasons=[11])
         self.assertGreater(r["facets"]["comps"]["1"], 0)
         self.assertEqual(sum(r["facets"]["variants"].values()), r["total"])
+        t = await self.find(exam="9709", comps=["3"], topics=["9709:3.5"])
+        self.assertEqual(t["facets"]["topics"]["9709:3.5"], t["total"])
+        self.assertGreater(t["facets"]["topics"]["9709:3.7"], 0)
+        self.assertNotIn("9709:1.8", t["facets"]["topics"])
+
+    async def test_tags(self):
+        """A tag's count is what picking it leaves; a question sheet's tag lists the sheet's order."""
+        from lib import db
+        r = await self.find(exam="WPH")
+        for tag, order in list(db.tag_orders().items())[:3]:
+            got = await self.find(exam="WPH", tags=[tag])
+            self.assertEqual(got["total"], r["facets"]["tags"][tag])
+            self.assertEqual([x["id"] for x in got["rows"]], sorted(order, key=order.get))
 
 
 @NEED

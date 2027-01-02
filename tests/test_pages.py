@@ -121,39 +121,238 @@ class Page(unittest.TestCase):
         expect(self.page.locator(".toast--success").last).to_be_visible()
 
 
-class QueryPage(Page):
-    def test_pick_and_add(self):
-        """Narrow the table, open a question, pick two, add them to a new set, then search."""
+class PapersPage(Page):
+    """The first page: one paper, typed or picked, on the right at once."""
+    def setUp(self):
+        super().setUp()
+        self.box = self.page.get_by_label("试卷代码")
+        self.code = self.page.locator(".pp-code")
+
+    def paper(self, code):
+        return self.page.locator(f".pf-c[data-k='{code}']")
+
+    def test_typed(self):
+        """The box has the focus; each way of writing a code finds its paper, in any exam;
+        Enter opens the question paper, and the paper is then among 最近打开."""
         p = self.page
-        self.go("query")
-        rows = p.locator("table tbody tr[data-k]")
+        self.go("papers")
+        expect(self.box).to_be_focused()
+        for text, code in (("32 w24", "9709/32/O/N/24"), ("32 24", "9709/32/O/N/24"), ("9709/12/M/J/23", "9709/12/M/J/23"),
+                           ("p4 m/j 22 v2", "9709/42/M/J/22"), ("phy 42 s25", "9702/42/M/J/25"),
+                           ("9618_w23_ms_21.pdf", "9618/21/O/N/23"), ("33 s24 9709", "9709/33/M/J/24"),
+                           ("wph12 jan 23", "WPH/12/Jan/23"), ("w24 9231 12", "9231/12/O/N/24")):
+            self.box.fill(text)
+            expect(self.code).to_have_text(code)
+            expect(self.paper(code)).to_have_attribute("aria-pressed", "true")
+            self.box.fill("")
+        self.box.fill("32 w24")
+        expect(self.code).to_have_text(re.compile("/32/O/N/24$"))
+        with self.ctx.expect_page() as tab:
+            self.box.press("Enter")
+        self.assertRegex(tab.value.url, r"/paper/\d+_w24_32_q01$")
+        tab.value.close()
+        expect(p.locator(".pf-recent button").first).to_contain_text("/32/O/N/24")
+
+    def test_picked(self):
+        """Exam, paper, sitting: three clicks; another paper keeps the sitting; the PDFs open
+        and their pages show; a question opens in the panel and goes back; Cmd-click takes
+        several papers, which go into one set."""
+        from manager import bank, sets
+        p = self.page
+        self.go("papers")
+        p.get_by_role("tab", name="9709").click()
+        p.get_by_role("tab", name="Paper 1", exact=True).click()
+        self.paper("9709/12/O/N/24").click()
+        p.get_by_role("tab", name="Paper 3", exact=True).click()
+        expect(self.code).to_have_text("9709/32/O/N/24")
+        for label in ("打开原卷", "打开评分细则"):
+            with self.ctx.expect_page() as tab:
+                self.button(label).click()
+            tab.value.wait_for_load_state()
+            self.assertIn("/paper/", tab.value.url)
+            tab.value.close()
+        for tab in ("原卷", "评分细则"):
+            p.locator(".pp").get_by_role("tab", name=tab).click()
+            page = p.locator(".pp-page[data-page='1'] img")
+            page.scroll_into_view_if_needed()
+            expect(page).to_have_js_property("complete", True)
+            self.assertGreater(page.evaluate("i => i.naturalWidth"), 0)
+        with p.expect_download() as d:
+            self.button("下载原卷").click()
+        self.assertEqual(d.value.suggested_filename, "9709-32-O-N-24.pdf")
+        p.locator(".pp").get_by_role("tab", name="题目").click()
+        n = sum(r["code"] == "9709/32/O/N/24" for r in bank.rows("9709"))
+        expect(p.locator(".pp-qs li")).to_have_count(n)
+        p.locator(".pp-qs button").nth(2).click()
+        expect(p.locator(".detail .qimg").first).to_be_visible()
+        expect(p.locator(".detail h2")).to_contain_text("Q3")
+        self.button("返回试卷").click()
+        self.paper("9709/33/O/N/24").click(modifiers=["ControlOrMeta"])
+        expect(self.code).to_have_text("2 份试卷")
+        self.button("加入题组").click()
+        dlg = p.get_by_role("dialog")
+        dlg.get_by_label("名称").fill("测试 两份试卷")
+        dlg.get_by_role("button", name="加入题组").click()
+        self.toast_ok()
+        made = next(x for x in sets.all_sets() if x["name"] == "测试 两份试卷")
+        self.assertEqual({q.rsplit("_", 1)[0] for q in made["items"]}, {"9709_w24_32", "9709_w24_33"})
+        self.assertEqual(made["items"][:n], [f"9709_w24_32_q{i:02d}" for i in range(1, n + 1)])
+
+    def test_keyboard(self):
+        """Up and down in the box go through what fits; arrow keys move over the table; / comes
+        back to the box from another page."""
+        p = self.page
+        self.go("papers")
+        p.get_by_role("tab", name="9709").click()
+        self.box.fill("32 m/j")
+        expect(self.code).to_have_text("9709/32/M/J/26")
+        self.box.press("ArrowDown")
+        expect(self.code).to_have_text("9709/32/M/J/25")
+        self.paper("9709/32/M/J/25").focus()
+        p.keyboard.press("ArrowRight")
+        expect(self.code).to_have_text("9709/33/M/J/25")
+        p.keyboard.press("ArrowDown")
+        expect(self.code).to_have_text("9709/33/M/J/24")
+        self.go("sets")
+        p.keyboard.press("/")
+        expect(self.box).to_be_focused()
+        expect(self.code).to_have_text("9709/33/M/J/24")          # the page is as it was left
+
+    def test_board(self):
+        """打开白板 makes the paper's set once and opens its board; the paper is then marked."""
+        from manager import sets
+        p = self.page
+        self.go("papers")
+        self.box.fill("9709 61 w23")
+        expect(self.code).to_have_text("9709/61/O/N/23")
+        for _ in range(2):
+            self.button("打开白板").click()
+            p.wait_for_url(re.compile("/board/"))
+            self.go("papers")
+            expect(self.code).to_have_text("9709/61/O/N/23")
+        expect(self.paper("9709/61/O/N/23")).to_have_class(re.compile("has-set"))
+        self.assertEqual(sum(s["name"] == "9709/61/O/N/23" for s in sets.all_sets()), 1)
+
+    def test_practice_material(self):
+        """练习题: a textbook's chapters, and a PMT sheet in the sheet's order."""
+        p = self.page
+        self.go("papers")
+        p.get_by_role("tab", name="WPH").click()
+        p.get_by_role("tab", name="练习题").click()
+        p.locator(".pf-sheets button", has_text="Photons").click()
+        expect(p.locator(".pp-qs li")).to_have_count(len(PHOTONS))
+        self.button("加入题组").click()
+        p.get_by_role("dialog").get_by_role("button", name="加入题组").click()
+        self.toast_ok()
+        from manager import sets
+        self.assertEqual(next(s for s in sets.all_sets() if s["name"] == "WPH Photons")["items"], PHOTONS)
+
+    def test_words_go_to_questions(self):
+        """Something that is no paper code: Enter searches the questions for it."""
+        p = self.page
+        self.go("papers")
+        self.box.fill("partial fractions")
+        expect(p.locator(".pf-none")).to_contain_text("没有符合条件的试卷")
+        self.box.press("Enter")
+        expect(p.get_by_label("搜索题目")).to_have_value("partial fractions")
+        expect(p.locator(".hit").first).to_be_visible()
+
+
+class QuestionsPage(Page):
+    def pick_exam(self, name):
+        self.page.locator(".dm-cond .select").first.click()
+        self.page.get_by_role("option", name=name).click()
+
+    def test_pick_and_add(self):
+        """Narrow the table by paper and topic, open a question, pick two, add them to a set;
+        another exam is remembered."""
+        p = self.page
+        self.go("query")                                           # the former address
+        rows, head = p.locator("table tbody tr[data-k]"), p.locator(".headline > span")
         expect(rows.first).to_be_visible()
-        head = p.locator(".headline")
+        expect(p.locator(".dm-cond input[type=checkbox]:checked")).to_have_count(0)
         one = head.inner_text()
-        p.locator(".dm-cond label.check", has_text="Paper 3").click()   # Paper 1 and 3
+        p.locator(".dm-cond label.check", has_text="Paper 3").click()
         expect(head).not_to_have_text(one)
-        total = head.inner_text()
+        paper3 = head.inner_text()
+        p.locator(".dm-cond label.check", has_text="3.5 Integration").click()
+        expect(head).not_to_have_text(paper3)
         rows.nth(0).click()
         expect(p.locator(".detail .qimg").first).to_be_visible()
         rows.nth(1).click(modifiers=["Shift"])
-        expect(p.locator(".selbar b")).to_have_text("2")
+        expect(p.locator(".pick-acts b")).to_have_text("2")
         self.button("加入题组").click()
         dlg = p.get_by_role("dialog")
-        dlg.get_by_label("名称").fill("测试 查询页")
+        expect(dlg.get_by_label("名称")).to_have_value(re.compile("^9709 3.5 Integration "))
+        dlg.get_by_label("名称").fill("测试 题目页")
         dlg.get_by_role("button", name="加入题组").click()
         self.toast_ok()
         from manager import sets
-        self.assertEqual([len(s["items"]) for s in sets.all_sets() if s["name"] == "测试 查询页"], [2])
-        p.get_by_label("搜索题目").fill("integration")
-        expect(head).not_to_have_text(total)
-        p.locator(".dm-cond .select").first.click()
-        p.get_by_role("option", name="9618 Computer Science").click()
-        expect(head).not_to_have_text(total)
-        expect(rows.first).to_be_visible()
+        self.assertEqual([len(s["items"]) for s in sets.all_sets() if s["name"] == "测试 题目页"], [2])
+        self.button("清除全部条件").click()
+        expect(head).to_have_text(one)
+        self.pick_exam("9618 Computer Science")
+        expect(head).not_to_have_text(one)
+        self.go("sets")
+        self.go("questions")
+        expect(p.locator(".dm-cond .select").first).to_contain_text("9618")
 
+    def test_one_paper_by_conditions(self):
+        """Paper 3, O/N, variant 2 and 2024 pick one paper sat; 清除 lifts a condition."""
+        from manager import bank
+        p = self.page
+        self.go("questions")
+        left, head = p.locator(".sp-left"), p.locator(".headline > span")
+        left.locator("label.check", has_text="Paper 3").click()
+        left.locator(".more-h").click()
+        left.locator("label.check", has_text="O/N").click()
+        left.locator(".sec", has_text="变体").locator("label.check", has_text="2").click()
+        for name in ("起始年份", "结束年份"):
+            left.get_by_label(name).click()
+            p.get_by_role("option", name="2024").click()
+        n = sum(r["code"] == "9709/32/O/N/24" for r in bank.rows("9709"))
+        expect(head).to_have_text(f"{n} 题")
+        p.locator("table .tbl-all").click()
+        self.button("加入题组").click()
+        expect(p.get_by_role("dialog").get_by_label("名称")).to_have_value("9709/32/O/N/24")
+        p.keyboard.press("Escape")
+        left.locator(".sec", has_text="考季").get_by_role("button", name="清除").click()
+        expect(left.locator(".sec", has_text="考季")).to_contain_text("不限")
+        expect(head).not_to_have_text(f"{n} 题")
 
+    def test_keywords(self):
+        """Keywords list the questions with their matches; conditions narrow them; the fields
+        on the left and the box are one query; the search is kept among the recent ones."""
+        p = self.page
+        self.go("search")                                          # the former address
+        box = p.get_by_label("搜索题目")
+        box.fill("integration")
+        box.press("Enter")
+        hits, head = p.locator(".hit"), p.locator(".headline > span")
+        expect(hits.first.locator("mark").first).to_be_visible()
+        n = head.inner_text()
+        p.locator(".sp-left label.check", has_text="Paper 3").click()
+        expect(head).not_to_have_text(n)
+        p.locator(".selbar").get_by_text("年份", exact=True).click()
+        p.locator(".more-h").click()
+        p.get_by_label("包含完整短语").fill("by parts")
+        expect(box).to_have_value('integration "by parts"')
+        expect(hits.first).to_be_visible()
+        hits.first.click()
+        expect(p.locator(".detail .qimg").first).to_be_visible()
+        hits.first.locator("label.check").click()
+        self.button("加入题组").click()
+        dlg = p.get_by_role("dialog")
+        dlg.get_by_label("名称").fill("测试 关键词")
+        dlg.get_by_role("button", name="加入题组").click()
+        self.toast_ok()
+        box.fill("")
+        expect(p.locator("table tbody tr[data-k]").first).to_be_visible()
+        p.locator(".sp-recent .rec", has_text="by parts").click()
+        expect(box).to_have_value('integration "by parts"')
+        box.fill("9709/32/O/N/24")
+        expect(hits.first).to_contain_text("9709/32/O/N/24 Q")
 
-class QueryByTag(Page):
     def test_tag_facet(self):
         """WPH: the 标签 facet lists 精选 with its count; ticking it keeps those questions, and
         one of them opens in the panel without a mark scheme."""
@@ -162,16 +361,14 @@ class QueryByTag(Page):
         cond, args = db.tag_clause(con, "精选")
         n = con.execute(f"SELECT COUNT(*) FROM questions WHERE syllabus = 'WPH' AND {cond}", args).fetchone()[0]
         p = self.page
-        self.go("query")
-        rows = p.locator("table tbody tr[data-k]")
-        expect(rows.first).to_be_visible()
-        expect(p.locator(".dm-cond .sec", has_text="标签")).to_have_count(1)      # 9709: the paper 4 chapter tags
-        p.locator(".dm-cond .select").first.click()
-        p.get_by_role("option", name="WPH Edexcel Physics · 精选").click()
+        self.go("questions")
+        expect(p.locator("table tbody tr[data-k]").first).to_be_visible()
+        p.locator(".more-h").click()
+        self.pick_exam("WPH Edexcel Physics · 精选")
         tag = p.locator(".dm-cond label.check", has_text="精选")
         expect(tag).to_be_visible()
         tag.click()
-        expect(p.locator(".headline")).to_have_text(f"{n} 题")
+        expect(p.locator(".headline > span")).to_have_text(f"{n} 题")
         qid = con.execute("SELECT id FROM questions WHERE syllabus = 'WPH' AND "
                           "question_latex LIKE '%<img src=\"imgWPH/fig/%' ORDER BY id LIMIT 1").fetchone()[0]
         p.locator(f"table tbody tr[data-k='{qid}']").click()
@@ -183,15 +380,14 @@ class QueryByTag(Page):
         p.get_by_role("tab", name="答案与解析").click()
         expect(p.locator(".detail .noms")).to_contain_text("本题没有评分细则")
 
-
     def test_question_sheet_order(self):
         """Ticking the tag of a PMT topic file lists its questions in the file's order."""
         p = self.page
-        self.go("query")
-        p.locator(".dm-cond .select").first.click()
-        p.get_by_role("option", name="WPH Edexcel Physics · 精选").click()
+        self.go("questions")
+        p.locator(".more-h").click()
+        self.pick_exam("WPH Edexcel Physics · 精选")
         p.locator(".dm-cond label.check", has_text="Questions by Topic: Photons").click()
-        expect(p.locator(".headline")).to_have_text("5 题")
+        expect(p.locator(".headline > span")).to_have_text("5 题")
         self.assertEqual(p.locator("table tbody tr[data-k]").evaluate_all("x => x.map(r => r.dataset.k)"), PHOTONS)
 
 
@@ -297,110 +493,6 @@ class PracticePage(unittest.TestCase):
         expect(card.locator(".mcqmsg")).to_contain_text("对了")
         ctx.close()
         self.assertEqual(errors, [])
-
-
-class QueryByPaper(Page):
-    def test_find_a_paper(self):
-        """按试卷: typing 32 24 leaves the 2024 Paper 3 variant 2 papers; the one picked shows
-        its questions and opens its question paper and mark scheme; 加入题组 adds it whole."""
-        from manager import bank, sets
-        p = self.page
-        self.go("query")
-        expect(p.locator(".dm-cond input[type=checkbox]:checked")).to_have_count(0)
-        p.locator(".selbar").get_by_text("按试卷", exact=True).click()
-        p.get_by_label("查找试卷").fill("32 24")
-        rows = p.locator("table tbody tr[data-k]")
-        expect(rows).to_have_count(3)
-        p.locator("table tbody tr[data-k='9709/32/O/N/24']").click()
-        n = sum(r["code"] == "9709/32/O/N/24" for r in bank.rows("9709"))
-        expect(p.locator(".pp-qs li")).to_have_count(n)
-        for label in ("打开原卷", "打开评分细则"):
-            with self.ctx.expect_page() as tab:
-                self.button(label).click()
-            tab.value.wait_for_load_state()
-            self.assertIn("/paper/", tab.value.url)
-            tab.value.close()
-        self.button("加入题组").click()
-        dlg = p.get_by_role("dialog")
-        expect(dlg.get_by_label("名称")).to_have_value("9709/32/O/N/24")
-        dlg.get_by_role("button", name="加入题组").click()
-        self.toast_ok()
-        made = [x for x in sets.all_sets() if x["name"] == "9709/32/O/N/24"]
-        self.assertEqual([len(x["items"]) for x in made], [n])
-
-
-class SearchPage(Page):
-    def test_defaults(self):
-        """One exam to start with (9709 the first time); papers, seasons and variants set no
-        limit; nothing listed until something is searched for."""
-        p = self.page
-        self.go("search")
-        left = p.locator(".sp-left")
-        expect(left.locator(".select").first).to_contain_text("9709")
-        expect(left.locator("input[type=checkbox]:checked")).to_have_count(0)
-        expect(left.locator(".sec", has_text="试卷").first).to_contain_text("不限")
-        expect(p.locator(".hit")).to_have_count(0)
-
-    def test_paper_without_keywords(self):
-        """Paper 3, O/N, variant 2 and 2024 pick one paper sat: its questions are listed with no
-        keywords; 清除 lifts a condition."""
-        from manager import bank
-        p = self.page
-        self.go("search")
-        left, head = p.locator(".sp-left"), p.locator(".sp-main .headline")
-        left.locator("label.check", has_text="Paper 3").click()
-        left.locator("label.check", has_text="O/N").click()
-        expect(p.locator(".hit").first).to_be_visible()
-        left.locator(".sec", has_text="变体").locator("label.check", has_text="2").click()
-        for name in ("起始年份", "结束年份"):
-            left.get_by_label(name).click()
-            p.get_by_role("option", name="2024").click()
-        n = sum(r["code"] == "9709/32/O/N/24" for r in bank.rows("9709"))
-        expect(head).to_have_text(f"{n} 题")
-        left.locator(".sec", has_text="考季").get_by_role("button", name="清除").click()
-        expect(left.locator(".sec", has_text="考季")).to_contain_text("不限")
-
-    def test_search_narrow_and_add(self):
-        """Keywords, then the conditions on the left, a result opened, picked and added to a
-        set; the search is kept among the recent ones; another exam is remembered."""
-        p = self.page
-        self.go("search")
-        p.locator(".sp-box input").fill("integration")
-        p.locator(".sp-box input").press("Enter")
-        hits, head = p.locator(".hit"), p.locator(".sp-main .headline")
-        expect(hits.first).to_be_visible()
-        n = head.inner_text()
-        p.locator(".sp-left label.check", has_text="Paper 3").click()
-        expect(head).not_to_have_text(n)
-        p.locator(".sp-left .mpick .select").click()
-        p.keyboard.type("3.5")
-        p.locator(".sp-left .mpick .menu-item").first.click()
-        p.mouse.click(1000, 40)
-        expect(p.locator(".sp-left .mpick .tag").first).to_be_visible()
-        p.locator(".sp-left .more-h").click()
-        p.locator(".sp-main .selbar").get_by_text("年份", exact=True).click()
-        hits.first.click()
-        expect(p.locator(".detail .qimg").first).to_be_visible()
-        hits.first.locator("label.check").click()
-        self.button("加入题组").click()
-        dlg = p.get_by_role("dialog")
-        dlg.get_by_label("名称").fill("测试 搜索页")
-        dlg.get_by_role("button", name="加入题组").click()
-        self.toast_ok()
-        p.locator(".sp-box input").fill("")
-        p.locator(".sp-left .mpick .rm").first.click()
-        p.locator(".sp-left").get_by_role("button", name="清除").first.click()
-        expect(p.locator(".sp-recent .rec").first).to_be_visible()
-        p.locator(".sp-left .select").first.click()
-        p.get_by_role("option", name="9618 Computer Science").click()
-        self.go("search")
-        expect(p.locator(".sp-left .select").first).to_contain_text("9618")
-
-    def test_paper_code(self):
-        p = self.page
-        self.go("search")
-        p.locator(".sp-box input").fill("9709/32/O/N/24")
-        expect(p.locator(".hit").first).to_be_visible()
 
 
 class SetsPage(Page):
@@ -525,6 +617,29 @@ class SettingsPage(Page):
         p.locator(".dm-col, main").get_by_text("深色", exact=True).click()
         expect(p.locator("html")).to_have_attribute("data-theme", "dark")
         eventually(lambda: settings.load()["theme"] == "dark")
+
+    def test_bank_update(self):
+        """检查更新 follows an update to its end: the page says so and lists the new bank; 自动更新
+        can be turned off. (The update itself: test_sync.py.)"""
+        from unittest import mock
+        from manager import settings, update
+        state = {"phase": "idle", "error": None, "checked": None, "managed": True, "version": "a", "date": "2026-01-01 08:00", "pinned": None}
+        p = self.page
+        with mock.patch.object(update, "info", lambda: dict(state)), \
+                mock.patch.object(update, "run", lambda: state.update(phase="downloading")):
+            p.reload()
+            self.go("settings")
+            group = p.locator(".st-bank")
+            expect(group).to_contain_text("2026-01-01 08:00")
+            self.button("检查更新").click()
+            expect(group).to_contain_text("正在下载题库")
+            with p.expect_response("**/api/meta"):
+                state.update(phase="idle", version="b", date="2026-02-02 08:00", checked="2026-02-02 09:00")
+            self.toast_ok()
+            expect(group).to_contain_text("2026-02-02 08:00")
+            expect(self.button("检查更新")).to_be_enabled()
+            group.locator("label.check", has_text="自动更新题库").click()
+            eventually(lambda: settings.load()["auto_update"] is False)
 
 
 

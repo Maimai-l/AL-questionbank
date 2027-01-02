@@ -43,6 +43,9 @@ python3 sync.py pin NAME        # 给 data/ 当前版本打标签 data-NAME 并�
 python3 sync.py pull --ref NAME # 取回标签 data-NAME 的那一版;update 同样可加 --ref
 ```
 
+数据管理页运行期间会定时做与 `pull` 相同的事(`manager/update.py`),`data/` 有本地改动或固定在标签时不做。`pull` 把是否固定
+记在本机 git 配置 `sync.dataref` 中(标签名,或为空)。
+
 `data` 分支只保留一个提交,旧版本只有打了标签才会保留。稳定分支的用法见 [guide.md](guide.md) 第 7 节。
 
 `push` 使用 `--force-with-lease`,并在推送前检查远程版本是否仍是上次 `pull` 的
