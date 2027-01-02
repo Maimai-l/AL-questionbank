@@ -631,7 +631,8 @@
     const write = () => {
       setBusy(true);
       getRows(paper.exam).then((all) => made || send('POST', '/api/sets', { name: paper.name || paper.code, items: idsOf(paper, all), source: 'paper' }))
-        .then((s) => send('POST', `/api/sets/${s.id}/board`).then((b) => Promise.resolve(reloadSets()).then(() => { used(paper); location.hash = `#/sets/${s.id}/board/${b.id}`; })))
+        .then((s) => send('POST', `/api/sets/${s.id}/board`).then((b) => Promise.resolve(reloadSets()).then(() => { used(paper); location.hash = `#/sets/${s.id}/board/${b.id}`;
+          setBusy(false); })))                             // going back at once keeps this page: the button works again
         .catch((e) => { setBusy(false); reloadSets(); toast('error', e.message); });
     };
     return h('aside', { className: 'detail pp', 'aria-label': paper.code },
