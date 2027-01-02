@@ -20,6 +20,7 @@ DATA = os.path.join(ROOT, "data")
 BRANCH = "data"
 REMOTE = "origin"
 MARK = "caie.db"          # every data commit has it at the root (lib/paths.py DB)
+PIN = "sync.dataref"      # git config of this clone: the tag data/ is kept at, empty for the newest
 MAX_FILE = 100 * 2**20    # GitHub refuses a push with a larger file
 
 
@@ -75,6 +76,33 @@ def tag(name):
     return name if name.startswith("data-") else f"data-{name}"
 
 
+def pinned():
+    """The tag data/ is kept at (pull --ref), or None when it follows the newest version.
+    pull records the choice in this clone's git configuration; a clone pulled before that
+    was recorded counts as pinned when its data commit has a data- tag."""
+    r = subprocess.run(["git", "config", "--local", "--get", PIN], cwd=ROOT, text=True, stdout=subprocess.PIPE)
+    if r.returncode == 0:
+        return r.stdout.strip() or None
+    if not is_worktree():
+        return None
+    return next(iter(git("tag", "--points-at", "HEAD", "--list", "data-*", cwd=DATA, capture=True).split()), None)
+
+
+def newest():
+    """The commit of the data branch on GitHub, asked without fetching anything."""
+    r = subprocess.run(["git", "ls-remote", REMOTE, f"refs/heads/{BRANCH}"], cwd=ROOT, text=True,
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
+    if r.returncode or not r.stdout.strip():
+        raise OSError(r.stderr.strip() or f"{REMOTE} has no {BRANCH} branch")
+    return r.stdout.split()[0]
+
+
+def reset_to(target):
+    """data/ becomes the target commit; uncommitted changes are lost (callers check dirty())."""
+    git("reset", "-q", "--hard", target, cwd=DATA)
+    git("clean", "-qfd", cwd=DATA)
+
+
 def pull(force=False, gc=False, auto=True, ref=None):
     fetch_branch(BRANCH)
     target = f"{REMOTE}/{BRANCH}"
@@ -93,8 +121,8 @@ def pull(force=False, gc=False, auto=True, ref=None):
         if dirty() and not force:
             sys.exit("data/ 里有未提交的改动,pull 会覆盖它们。\n"
                      "确认不要这些改动就加 --force;要保留就先 push。")
-        git("reset", "--hard", target, cwd=DATA)
-        git("clean", "-fd", cwd=DATA)
+        reset_to(target)
+    git("config", "--local", PIN, target if ref else "")
     if gc:
         # 每次 push 都覆盖旧版本,旧对象只剩 reflog 引用;清掉它们释放磁盘
         git("reflog", "expire", "--expire=now", "--all")
@@ -137,6 +165,8 @@ def pin(name):
     t = tag(name)
     git("tag", "-f", t, "HEAD", cwd=DATA)
     git("push", "-f", REMOTE, f"refs/tags/{t}", cwd=DATA)
+    if subprocess.run(["git", "config", "--local", "--get", PIN], cwd=ROOT, stdout=subprocess.DEVNULL).returncode:
+        git("config", "--local", PIN, "")     # this machine made the tag, it still follows the newest version
     print(f"已打标签 {t}: {git('log', '-1', '--format=%h %s', cwd=DATA, capture=True)}")
     print(f"之后用 python3 sync.py pull --ref {name} 取回这一版")
 

@@ -1,4 +1,4 @@
-"""The search page (docs/data-manager.md, 搜索): a full-text index of every exam's questions
+"""The page 题目 (docs/data-manager.md, F1b): a full-text index of every exam's questions
 with its own columns, kept in paths.WORK/search.db and rebuilt when the bank changes.
 
 Columns: stem (the question text), ms (the mark scheme), both as LaTeX where there is some, ex (the
@@ -20,11 +20,11 @@ import re
 import sqlite3
 import threading
 
-from lib import paths
+from lib import db, paths
 from manager import bank
 
 INDEX = os.path.join(paths.WORK, "search.db")
-VERSION = 3                              # part of the stamp: raise when the index changes
+VERSION = 4                              # part of the stamp: raise when the index changes
 COLS = ["stem", "ms", "ex", "topic"]
 _lock = threading.Lock()
 _ready = None                            # the stamp of the index this process checked
@@ -58,21 +58,23 @@ def _build(path):
     con.executescript("""
         CREATE VIRTUAL TABLE f USING fts5(stem, ms, ex, topic, tokenize='unicode61');
         CREATE TABLE docs(rowid INTEGER PRIMARY KEY, id TEXT, exam TEXT, code TEXT, component TEXT, paper TEXT,
-                          year INT, month INT, q INT, marks INT, topic TEXT, topic_name TEXT, tasks TEXT, expl INT);
+                          year INT, month INT, q INT, marks INT, topic TEXT, topic_name TEXT, tasks TEXT, expl INT, tags TEXT, lead TEXT);
         CREATE TABLE words(w TEXT PRIMARY KEY, st TEXT);
         CREATE TABLE meta(stamp TEXT);
     """)
     text = {r["id"]: r for r in src.execute(
         "SELECT id, COALESCE(NULLIF(question_latex, ''), question_text) AS stem, "
         "COALESCE(NULLIF(ms_latex, ''), ms_text) AS ms_text, explanation, topic_name FROM questions")}
+    comp = {r["id"]: bank.component_of(r) for r in src.execute("SELECT id, syllabus, component, series FROM questions")}
     n = 0
     for exam, _ in bank.EXAMS:
         for r in bank.rows(exam):
             t = text[r["id"]]
             n += 1
-            con.execute("INSERT INTO docs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                        (n, r["id"], exam, r["code"], str(r["component"]), r["paper"], r["year"], r["month"], r["q"],
-                         r["marks"], r["topic"] or "", t["topic_name"] or "", json.dumps(r["tasks"]), int(r["explanation"])))
+            con.execute("INSERT INTO docs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        (n, r["id"], exam, r["code"], comp[r["id"]], r["paper"], r["year"], r["month"], r["q"],
+                         r["marks"], r["topic"] or "", t["topic_name"] or "", json.dumps(r["tasks"]), int(r["explanation"]),
+                         json.dumps(r["tags"], ensure_ascii=False), r["stem"]))
             con.execute("INSERT INTO f(rowid, stem, ms, ex, topic) VALUES (?,?,?,?,?)",
                         (n, t["stem"] or "", t["ms_text"] or "", _explanation(t["explanation"]), t["topic_name"] or ""))
     # every word with its porter stem: the forms of a typed word (words)
@@ -277,19 +279,38 @@ def _lead(text, width=160):
     return text[:end].strip(" ·") + ("…" if end < len(text) else "")
 
 
-# conditions with a count beside each choice: (request key, record field). Each count is
-# taken with every other condition applied, not its own, so a choice shows what it would add.
-FACETS = (("comps", "component"), ("seasons", "month"), ("variants", "variant"))
+# conditions with a count beside each choice: request key -> the values a record has for it.
+# Each count is taken with every other condition applied, not its own, so a choice shows
+# what it would add.
+FACETS = {
+    "comps": lambda r: [r["component"]],
+    "seasons": lambda r: [str(r["month"])],
+    "variants": lambda r: [r["variant"]],
+    "topics": lambda r: [f'{r["exam"]}:{r["topic"]}'],
+    "tasks": lambda r: r["tasks"],
+    "tags": lambda r: r["tags"],
+}
+LIMIT = 4000                             # the most rows a request may ask for (the largest exam has 3119)
 
 
-def find(p, limit=200):
-    """The page's search: p = {q, exam ("9709", or "*" for every exam), topics ["9709:3.5"],
-    from, to, comps, seasons [3, 6, 11], variants ["1", "2", "3"], cols, tasks,
-    expl ("any" | "y" | "n"), sort ("rel" | "year")}; a list where p has none
+def _passes(r, key, want, narrowed):
+    """One condition on one record. A topic narrows its own exam only; a question whose
+    parts have no task type is not left out by one."""
+    have = FACETS[key](r)
+    if key == "topics" and r["exam"] not in narrowed or key == "tasks" and not have:
+        return True
+    return any(v in want for v in have)
+
+
+def find(p):
+    """The page 题目: p = {q, exam ("9709", or "*" for every exam), topics ["9709:3.5"],
+    from, to, comps, seasons [3, 6, 11], variants ["1", "2", "3"], cols, tasks, tags,
+    expl ("any" | "y" | "n"), sort ("rel" | "year"), limit (200)}; a list where p has none
     of a condition, or null, sets no limit. Keywords are optional: without them the matches
-    are the questions the other conditions leave, by year. Returns the count, the matches
-    per exam and per choice of each condition above, the tasks of the matches, the first
-    `limit` rows with their snippets, and the terms to mark."""
+    are the questions the other conditions leave, by year, or in the order of the question
+    sheet when the one tag picked names one. Returns the count, the matches per exam and
+    per choice of each condition (facets), the first `limit` rows (the first 200 with
+    snippets) and the terms to mark."""
     con = connect()
     text = (p.get("q") or "").strip()
     code = paper_code(text)
@@ -309,7 +330,7 @@ def find(p, limit=200):
         if text:
             pos, neg = fts(con, text)
             if not pos and not neg:
-                return {"total": 0, "counts": {}, "facets": {}, "tasks": {}, "rows": [], "terms": []}
+                return {"total": 0, "counts": {}, "facets": {}, "rows": [], "terms": []}
         cols = [c for c in p.get("cols") or COLS if c in COLS] or COLS
         scope = (lambda e: e) if len(cols) == len(COLS) else (lambda e: "{" + " ".join(cols) + "} : (" + e + ")")
         if pos:
@@ -331,19 +352,8 @@ def find(p, limit=200):
     rows = [dict(r) for r in con.execute(sql, args)]
     cie = {e for e, _ in bank.EXAMS if e in bank.CIE}
     for r in rows:
-        r["tasks"] = json.loads(r["tasks"])
+        r["tasks"], r["tags"] = json.loads(r["tasks"]), json.loads(r["tags"])
         r["variant"] = r["paper"][-1:] if r["exam"] in cie else ""
-    if not code and p.get("topics"):         # a topic narrows its own exam only
-        chosen = set(p["topics"])
-        narrowed = {t.split(":")[0] for t in chosen}
-        rows = [r for r in rows if r["exam"] not in narrowed or f'{r["exam"]}:{r["topic"]}' in chosen]
-    task_counts = {}
-    for r in rows:
-        for t in r["tasks"]:
-            task_counts[t] = task_counts.get(t, 0) + 1
-    if not code and p.get("tasks") is not None:
-        want = set(p["tasks"])
-        rows = [r for r in rows if not r["tasks"] or want & set(r["tasks"])]
     counts = {}
     for r in rows:
         counts[r["exam"]] = counts.get(r["exam"], 0) + 1
@@ -353,22 +363,31 @@ def find(p, limit=200):
     if (not code or not code[0]) and exam not in (None, "*"):
         keep = {exam} if isinstance(exam, str) else set(exam)
         rows = [r for r in rows if r["exam"] in keep]
-    wants = {} if code else {k: {str(v) for v in p[k]} for k, _ in FACETS if p.get(k)}
-    passes = lambda r, skip=None: all(str(r[f]) in wants[k] for k, f in FACETS if k in wants and k != skip)
-    facets = {}
-    for k, f in FACETS:
-        n = facets[k] = {}
-        for r in rows:
-            if passes(r, k):
-                n[str(r[f])] = n.get(str(r[f]), 0) + 1
-    rows = [r for r in rows if passes(r)]
+    # with a paper code the other conditions do not apply
+    wants = {} if code else {k: {str(v) for v in p[k]} for k in FACETS if p.get(k)}
+    narrowed = {t.split(":")[0] for t in wants.get("topics", ())}
+    facets = {k: {} for k in FACETS}
+    left = []
+    for r in rows:
+        out = [k for k in wants if not _passes(r, k, wants[k], narrowed)]   # the conditions it fails
+        if not out:
+            left.append(r)
+        if len(out) < 2:
+            for k in out or FACETS:
+                for v in FACETS[k](r):
+                    facets[k][v] = facets[k].get(v, 0) + 1
+    rows = left
     if p.get("sort") == "year" or not pos:
-        rows.sort(key=lambda r: (-r["year"], -r["month"], r["code"], r["q"]))
+        sheet = {}                           # one tag picked that names a question sheet: its order
+        if not pos and len(wants.get("tags", ())) == 1:
+            sheet = db.tag_orders().get(next(iter(wants["tags"])), {})
+        rows.sort(key=lambda r: (sheet.get(r["id"], 9999), -r["year"], -r["month"], r["code"], r["q"]))
     else:
         rows.sort(key=lambda r: (r["score"], -r["year"], r["code"], r["q"]))
-    page = rows[:limit]
+    limit = p.get("limit")
+    page = rows[:min(LIMIT, max(1, limit)) if isinstance(limit, int) else 200]
     snips = {}
-    ids = [r["rowid"] for r in page]
+    ids = [r["rowid"] for r in page[:200]]
     if pos and page:
         expr = args[where.index("f MATCH ?")]
         for h in con.execute(
@@ -382,6 +401,6 @@ def find(p, limit=200):
             lead = _lead(stem)
             snips[rowid] = [["stem", lead]] if lead else []
     out = [{"id": r["id"], "exam": r["exam"], "code": r["code"], "q": r["q"], "year": r["year"],
-            "topic": r["topic"], "topic_name": r["topic_name"], "snippets": snips.get(r["rowid"], [])} for r in page]
-    return {"total": len(rows), "counts": counts, "facets": facets, "papers": facets["comps"], "tasks": task_counts,
+            "month": r["month"], "paper": r["paper"], "stem": r["lead"], "topic": r["topic"], "topic_name": r["topic_name"], "snippets": snips.get(r["rowid"], [])} for r in page]
+    return {"total": len(rows), "counts": counts, "facets": facets,
             "rows": out, "terms": terms(con, text) if pos else []}

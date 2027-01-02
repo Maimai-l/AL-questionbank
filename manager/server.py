@@ -10,11 +10,14 @@ sets, templates, flows, boards and outputs live in paths.WORK.
   /board/                the writing page's own files (manager/web/board/)
   /vendor/               KaTeX (assets/vendor/)
   /q/<imgdir>/<file>     question crops from data/
-  /paper/<qid>[?kind=ms] the original question paper PDF (opened at the question's page), or its mark scheme
+  /paper/<qid>[?kind=ms] the original question paper PDF (opened at the question's page), or its mark
+                         scheme; &download=1 to save it
+  /api/paper/<qid>       both PDFs' page counts and the page where the questions or the answers begin
+  /paper/<qid>/<kind>/<n>.png   a page of one of them (kind qp or ms)
+  /api/bank              GET the bank's version and how its update stands; POST: check now (manager/update.py)
   /api/meta              exams, papers, topics, years with counts
   /api/questions?exam=   every question of one exam (the query filters in the page)
-  /api/search?exam=&q=   ids whose text or mark scheme matches (the query page)
-  /api/find              POST the search page's conditions: matches with snippets (manager/search.py)
+  /api/find              POST the page 题目's conditions: matches, counts, snippets (manager/search.py)
   /api/question/<id>     one question: images, mark scheme rows, text, explanation
   /api/sets              GET list, POST create {name, items, source}
   /api/sets/<id>         GET, PATCH {name, items, add}, DELETE
@@ -23,7 +26,7 @@ sets, templates, flows, boards and outputs live in paths.WORK.
   /api/sets/<id>/paper   {pages}: the practice paper (F4), built on demand
   /api/sets/<id>/paper/<n>.png  a page of it
   /doc/<id>/scheme, /doc/<id>/explanation   reading documents (F6); ?download=1 to save
-  /api/settings          GET, PUT {footer_*, theme, space}
+  /api/settings          GET, PUT {footer_*, theme, space, auto_update}
   /api/settings/preview/<key>[/<n>.png]    the settings page's preview: footer options and 版面 ("1013")
   /api/templates         GET list, POST create {name, settings, body}
   /api/templates/<id>    PUT {name, settings, body}, DELETE (built-in ones are read-only)
@@ -44,6 +47,7 @@ sets, templates, flows, boards and outputs live in paths.WORK.
   /ipad                  the iPad shell's page: the writing page following the current board, or a wait
   /ws, /inksync/         ink sync and its front end (manager/vendor/inksync, from white-board)
 """
+import json
 import os
 import re
 
@@ -54,13 +58,14 @@ import asyncio
 import threading
 import urllib.parse
 
-from manager import __version__, bank, board, docs, export, flow, paper, sets, settings, templates
-from manager import search as search_page   # the module; search() below is the query page's handler
+from manager import __version__, bank, board, docs, export, flow, paper, sets, settings, templates, update
+from manager import search as search_page
 from manager.vendor.inksync import DefaultPolicy, FileStorage, Hub, mount, serve_sdk
 from manager.vendor.inksync.netinfo import advertise
 
 WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
 HUB = web.AppKey("hub", Hub)
+TASKS = web.AppKey("tasks", set)            # checks for a new bank started from the page
 
 
 class BoardPolicy(DefaultPolicy):
@@ -88,11 +93,6 @@ async def meta(request):
 
 async def questions(request):
     return web.json_response(bank.rows(request.query.get("exam", "9709")))
-
-
-async def search(request):
-    q = request.query
-    return web.json_response(bank.search(q.get("exam", "9709"), q.get("q", "")))
 
 
 async def find(request):
@@ -474,16 +474,62 @@ async def image(request):
     return web.FileResponse(path, headers={"Cache-Control": "max-age=86400"})
 
 
-async def original(request):
-    """The question's paper as a PDF: the original question paper, or with ?kind=ms its mark
-    scheme (剑桥考试)."""
+def _original(request, kind):
+    """(the question's record, its paper's PDF or mark scheme PDF); 404 when it is not here."""
     from lib import db
     r = db.connect().execute("SELECT * FROM questions WHERE id = ?",
                              (request.match_info["qid"],)).fetchone()
-    p = (bank.ms_pdf if request.query.get("kind") == "ms" else bank.paper_pdf)(r) if r else None
+    p = (bank.ms_pdf if kind == "ms" else bank.paper_pdf)(r) if r else None
     if not p:
         raise web.HTTPNotFound()
-    return web.FileResponse(p, headers={"Content-Type": "application/pdf"})
+    return r, p
+
+
+async def original(request):
+    """The question's paper as a PDF: the original question paper, or with ?kind=ms its mark
+    scheme."""
+    kind = request.query.get("kind")
+    r, p = _original(request, kind)
+    headers = {"Content-Type": "application/pdf"}
+    if request.query.get("download"):
+        name = bank.paper_code(r).replace("/", "-") + (" 评分细则" if kind == "ms" else "") + ".pdf"
+        headers["Content-Disposition"] = "attachment; filename*=UTF-8''" + urllib.parse.quote(name)
+    return web.FileResponse(p, headers=headers)
+
+
+async def original_info(request):
+    """{qp: {pages, start}, ms: {pages, start}}, null for a PDF that is not here; start is the
+    page where the questions, or the answers after the general marking notes, begin."""
+    def one(kind):
+        try:
+            r, p = _original(request, kind)
+        except web.HTTPNotFound:
+            return None
+        return bank.pdf_info(p, (json.loads(r["qp_pages"] or "[]") or [0])[0] if kind == "qp" else None)
+    run = asyncio.get_running_loop().run_in_executor
+    return web.json_response({"qp": await run(None, one, "qp"), "ms": await run(None, one, "ms")})
+
+
+async def original_page(request):
+    _, p = _original(request, request.match_info["kind"])
+    n = int(request.match_info["n"])
+    run = asyncio.get_running_loop().run_in_executor
+    if not 0 <= n < await run(None, paper.page_count, p):
+        raise web.HTTPNotFound()
+    return web.Response(body=await run(None, paper.page_png, p, n, 900), content_type="image/png",
+                        headers={"Cache-Control": "max-age=3600"})
+
+
+async def bank_info(request):
+    return web.json_response(await asyncio.get_running_loop().run_in_executor(None, update.info))
+
+
+async def bank_update(request):
+    """Check for a new version now. Answers at once; the page follows GET /api/bank."""
+    request.app[TASKS].add(t := asyncio.get_running_loop().run_in_executor(None, update.run))
+    t.add_done_callback(request.app[TASKS].discard)
+    await asyncio.sleep(0.05)                # it has begun: the answer says so
+    return await bank_info(request)
 
 
 async def index(request):
@@ -503,16 +549,36 @@ async def revalidate(request, handler):
     return resp
 
 
+@web.middleware
+async def hold(request, handler):
+    """While an update replaces the files of data/, requests that may read them wait."""
+    if request.path.startswith(("/api/", "/q/", "/paper/", "/doc/")) and request.path != "/api/bank":
+        while update.replacing:
+            await asyncio.sleep(0.1)
+    return await handler(request)
+
+
 async def watch_bank(app):
-    """Every minute: when the bank changed, run the automatic flows (flow.auto_run), once
-    per bank version. First the searches' word list and index are built."""
+    """Every update.EVERY seconds: fetch a new version of the bank (update.run), when the
+    settings say so. Every minute: when the bank changed, here or by sync.py, run the
+    automatic flows (flow.auto_run), once per bank version. First the search index is built."""
+    async def follow():
+        run = asyncio.get_running_loop().run_in_executor
+        await asyncio.sleep(update.FIRST)
+        while True:
+            try:
+                if settings.load()["auto_update"] and await run(None, update.run):
+                    await run(None, search_page.connect)     # the new index, before the next search
+            except Exception as e:           # the page keeps working when a check fails
+                print(f"题库无法更新：{e}")
+            await asyncio.sleep(update.EVERY)
+
     async def loop():
         run, tried = asyncio.get_running_loop().run_in_executor, None
-        # The query page's word list and the search page's index, ready before the first
-        # search (both are also built on first use). A few seconds after start, so that this
+        # The search index, ready before the first search (it is also built on first use).
+        # A few seconds after start, so that this
         # work, which holds the interpreter, does not slow the first page's own requests.
         await asyncio.sleep(5)
-        await run(None, bank._words)
         await run(None, search_page.connect)
         while True:
             try:
@@ -525,18 +591,19 @@ async def watch_bank(app):
             except Exception as e:           # the page keeps working when a run fails
                 print(f"自动流程未运行：{e}")
             await asyncio.sleep(60)
-    task = asyncio.create_task(loop())
+    tasks = [asyncio.create_task(loop()), asyncio.create_task(follow())]
     yield
-    task.cancel()
+    for t in tasks:
+        t.cancel()
 
 
 def make_app():
-    app = web.Application(middlewares=[revalidate])
+    app = web.Application(middlewares=[revalidate, hold])
+    app[TASKS] = set()
     app.cleanup_ctx.append(watch_bank)
     app.router.add_get("/", index)
     app.router.add_get("/api/meta", meta)
     app.router.add_get("/api/questions", questions)
-    app.router.add_get("/api/search", search)
     app.router.add_get(r"/api/question/{qid}", question)
     app.router.add_post("/api/find", find)
     app.router.add_get("/api/sets", set_list)
@@ -578,6 +645,10 @@ def make_app():
     app.router.add_get(r"/api/settings/preview/{bits}/{n:\d+}.png", settings_preview_page)
     app.router.add_get(r"/q/{path:.+}", image)
     app.router.add_get(r"/paper/{qid}", original)
+    app.router.add_get(r"/api/paper/{qid}", original_info)
+    app.router.add_get(r"/paper/{qid}/{kind:qp|ms}/{n:\d+}.png", original_page)
+    app.router.add_get("/api/bank", bank_info)
+    app.router.add_post("/api/bank", bank_update)
     app.router.add_static("/static/", WEB)
     app.router.add_static("/vendor/", os.path.join(paths.ASSETS, "vendor"))
     app.router.add_static("/board/", os.path.join(WEB, "board"))

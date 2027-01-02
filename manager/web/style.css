@@ -303,6 +303,7 @@ body { margin: 0; background: var(--color-bg-page); color: var(--color-text-prim
 .sp-box > .input { font-size: 15px; }
 .sp-main .headline { margin-bottom: 0; }
 .headline.is-busy { opacity: .5; }
+.pick-acts { display: flex; align-items: center; gap: var(--sib); margin-left: auto; align-self: center; }
 .sp-list { flex-grow: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; border-top: 1px solid var(--color-border-subtle); }
 .hit { display: grid; grid-template-columns: 24px minmax(0, 1fr); column-gap: var(--sub); row-gap: var(--txt); padding: var(--sib) var(--sub); border-bottom: 1px solid var(--color-border-subtle); cursor: pointer; }
 .hit:hover { background: var(--color-state-hover); }
@@ -316,25 +317,15 @@ body { margin: 0; background: var(--color-bg-page); color: var(--color-text-prim
 .hit-s dd { margin: 0; color: var(--color-text-primary); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .sp-more { padding: var(--sib) var(--sub); }
 .sp-main mark, .detail mark { background: #fffa00; color: #191919; padding: 0 2px; border-radius: 2px; }
-.sp-recent { display: flex; flex-direction: column; gap: var(--el); }
-.sp-recent h3 { margin: 0; font: 500 13px/1.4 var(--font-medium); color: var(--color-text-secondary); }
-.sp-recent .rec { display: flex; align-items: center; gap: var(--sub); height: 36px; padding: 0 var(--sub); border: 0; border-bottom: 1px solid var(--color-border-subtle);
-  background: none; color: var(--color-text-primary); font: 14px var(--font-body); text-align: left; cursor: pointer; }
-.sp-recent .rec:hover { background: var(--color-state-hover); }
+/* the recent searches, under the box while it is focused and empty */
+.sp-box { position: relative; }
+.sp-recent { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 4px); padding: var(--sub) 0 var(--el); background: var(--color-bg-raised); border-radius: var(--radius-md); box-shadow: var(--shadow-lg); }
+.sp-recent h3 { margin: 0; padding: 0 var(--sib) var(--el); font: 500 12px/1.4 var(--font-medium); color: var(--color-text-secondary); }
+.sp-recent .rec { display: flex; align-items: center; gap: var(--sub); width: 100%; height: 36px; padding: 0 var(--sib); border: 0; background: none; color: var(--color-text-primary); font: 14px var(--font-body); text-align: left; cursor: pointer; }
+.sp-recent .rec:hover, .sp-recent .rec:focus-visible { background: var(--color-state-hover); outline: none; }
 .sp-recent .rec span:last-child { margin-left: auto; font-size: 12px; color: var(--color-text-tertiary); }
 /* a long topic name wraps inside its menu item instead of over the next one */
 .dd .menu .menu-item { flex-shrink: 0; height: auto; min-height: 32px; line-height: 1.4; padding-top: 6px; padding-bottom: 6px; }
-
-/* MultiPick: the chosen ones as pills inside the field, on one line; the field is 32 high
-   whether or not any are chosen, and each pill sits 4 px from its edge all round, so the
-   pill's ends follow the field's (radius 16 outside, 12 inside) */
-.mpick { width: 100%; }
-.mpick .select { --h: 32px; height: 32px; }
-.mpick .select.has-pills { padding-left: 3px; }
-.mpick .pills { flex: 1; min-width: 0; display: flex; gap: var(--txt); overflow: hidden; white-space: nowrap; }
-.mpick .pills .tag { flex: none; height: 24px; padding: 0 8px; border-radius: var(--radius-full); }
-.mpick .pills .tag .rm { border-radius: 50%; }
-.mpick .menu { right: auto; width: max(100%, 400px); }
 
 /* 版面: four segments in a row, filled up to the step chosen */
 .space-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--txt); }
@@ -351,13 +342,99 @@ body { margin: 0; background: var(--color-bg-page); color: var(--color-text-prim
 .fx-line { display: flex; flex-wrap: wrap; column-gap: var(--sib); }
 .fx-line .fx-row { flex: 0 0 auto; }
 .fx-list .fx-row .check { flex: 1; min-width: 0; align-items: flex-start; line-height: 1.4; }   /* a long topic name wraps */
-/* MultiPick: a filter field above a long list; a count beside each choice */
-.mpick-find { position: sticky; top: 0; z-index: 1; padding: var(--el); background: var(--color-bg-raised); border-bottom: 1px solid var(--color-border-subtle); }
-.mpick-meta { margin-left: auto; padding-left: var(--el); font-size: 12px; color: var(--color-text-tertiary); white-space: nowrap; }
-
 /* the panel on the right: a paper's or a question's PDFs; a paper's questions */
 .detail-acts { display: flex; flex-wrap: wrap; gap: var(--el); }
-.pp-qs { list-style: none; margin: 0; padding: 0; }
-.pp-qs li { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: var(--el); min-height: 32px; align-items: center; border-bottom: 1px solid var(--color-border-subtle); font-size: 13px; }
-.pp-q { font-family: var(--font-medium); }
+
+/* papers page: the box that takes a paper's code, the exams, and the table of years. The
+   code typed, the years and the exams are the page's large type; the paper picked is the
+   only filled yellow on it. */
+.pf { flex: 1 1 0; min-width: 0; overflow-y: auto; padding: var(--pad); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--sib); }
+.pf > * { flex: none; }
+.pf-find { display: flex; align-items: center; gap: var(--sub); height: 64px; box-sizing: border-box; border-bottom: 2px solid var(--color-border-strong); }
+.pf-find > .ic { width: 24px; height: 24px; color: var(--color-text-tertiary); }
+.pf-find:focus-within > .ic { color: var(--color-text-primary); }
+.pf-find input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: none; color: var(--color-text-primary); font: 32px/1 var(--font-tech); letter-spacing: -.01em; caret-color: var(--color-text-primary); }
+:root:not([data-theme="light"]) .pf-find input { caret-color: var(--color-accent); }
+.pf-find input::placeholder { color: var(--color-text-disabled); font-family: var(--font-tech), var(--font-body); opacity: 1; }
+.pf-n { font-size: 13px; color: var(--color-text-secondary); white-space: nowrap; }
+.pf-recent { display: flex; align-items: center; flex-wrap: wrap; gap: var(--el); font-size: 12px; color: var(--color-text-tertiary); }
+.pf-recent span { margin-right: var(--txt); }
+.pf-recent button { height: 24px; max-width: 200px; padding: 0 10px; border: 0; border-radius: var(--radius-sm); background: var(--color-bg-surface); color: var(--color-text-secondary); font: 12px var(--font-tech), var(--font-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.pf-recent button:hover, .pf-recent button[aria-pressed="true"] { background: var(--color-bg-muted); color: var(--color-text-primary); }
+.pf-exams { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: var(--el); background: var(--color-bg-surface); border-radius: var(--radius-md); overflow: hidden; }
+.pf-exams button { position: relative; display: flex; flex-direction: column; justify-content: center; gap: var(--txt); height: 80px; padding: 0 var(--sib); border: 0; background: none; color: var(--color-text-secondary); text-align: left; cursor: pointer; transition: background-color var(--duration-base) ease, color var(--duration-base) ease; }
+.pf-exams button::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--color-accent); transform: scaleY(0); transition: transform var(--duration-base) ease; }
+.pf-exams button::after { content: ""; position: absolute; inset: 0; background: url(ds/textures/wave-bg.png) right -24px center / auto 220% no-repeat; opacity: 0; pointer-events: none; transition: opacity var(--duration-slow) ease; }
+.pf-exams b { font: 700 24px/1 var(--font-bold); font-variant-numeric: tabular-nums; }
+.pf-exams span { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pf-exams i { position: absolute; top: var(--sub); right: var(--sub); font: 12px/1 var(--font-tech); }
+.pf-exams button:hover { color: var(--color-text-primary); background: var(--color-state-hover); }
+.pf-exams button[aria-selected="true"] { background: var(--color-bg-emphasis); color: var(--color-text-on-emphasis); }
+.pf-exams button[aria-selected="true"]::before { transform: none; }
+.pf-exams button[aria-selected="true"]::after { opacity: .5; }
+.pf { --cell: var(--color-bg-surface); --cell-h: var(--color-bg-muted); }
+:root[data-theme="light"] .pf { --cell: #f2f2f2; --cell-h: #e6e6e6; }
+.pf-grid { display: flex; flex-direction: column; gap: var(--txt); }
+.pf-row { display: grid; column-gap: var(--txt); align-items: stretch; }
+.pf-head { height: 24px; align-items: center; font: 12px var(--font-tech); color: var(--color-text-tertiary); }
+.pf-y { display: flex; align-items: center; font: 20px/1 var(--font-numeric); font-weight: 400; color: var(--color-text-secondary); }
+.pf-row:hover > .pf-y, .pf-row:has([aria-pressed="true"]) > .pf-y { color: var(--color-text-primary); }
+/* the rows share the height of the window, within what reads as one table */
+.pf-c, .pf-gap { height: clamp(40px, calc((100vh - 432px) / var(--rows) - 4px), 64px); box-sizing: border-box; border-radius: var(--radius-sm); }
+.pf-c { position: relative; min-width: 0; padding: 0; border: 0; background: var(--cell); color: var(--color-text-primary); font: 17px var(--font-tech); cursor: pointer; transition: background-color var(--duration-base) ease, opacity var(--duration-base) ease; }
+.pf-c:hover { background: var(--cell-h); }
+/* the paper picked: yellow, with the corner cut like the mark in the sidebar */
+.pf-c[aria-pressed="true"] { background: var(--color-accent); color: var(--color-text-on-accent); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%); }
+.pf-c.is-out:not([aria-pressed="true"]) { opacity: .36; }
+.pf-gap { background: repeating-linear-gradient(135deg, transparent 0 5px, var(--color-border-subtle) 5px 6px); opacity: .5; }
+.pf-c.has-set::after, .pf-key i { content: ""; position: absolute; left: 6px; top: 6px; width: 8px; height: 8px; background: currentColor; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.pf-key { display: flex; align-items: center; gap: var(--el); margin: var(--el) 0 0; font-size: 12px; color: var(--color-text-tertiary); }
+.pf-key i { position: static; }
+.pf-find input:focus-visible { outline: none; }
+.pf-c:focus-visible, .pf-exams button:focus-visible, .pf-sheets button:focus-visible, .pf-recent button:focus-visible, .pp-page:focus-visible, .pp-qs button:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: -2px; }
+.pf-c[aria-pressed="true"]:focus-visible { outline-color: var(--color-text-on-accent); outline-offset: -4px; }
+.pf-none { display: flex; flex-direction: column; gap: var(--sib); align-items: center; }
+.pf-none > .empty { align-self: stretch; }
+.pf-sheets { display: flex; flex-direction: column; gap: var(--head); }
+.pf-sheets h2 { margin: 0 0 var(--sub); font: 500 13px/1.4 var(--font-medium); color: var(--color-text-secondary); }
+.pf-sheets section > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--txt); }
+.pf-sheets button { display: flex; align-items: center; gap: var(--sib); min-height: 40px; padding: var(--el) var(--sib); border: 0; border-radius: var(--radius-sm); background: var(--cell); color: var(--color-text-primary); font: 14px/1.4 var(--font-body); text-align: left; cursor: pointer; }
+.pf-sheets button:hover { background: var(--cell-h); }
+.pf-sheets button[aria-pressed="true"] { background: var(--color-accent); color: var(--color-text-on-accent); }
+.pf-sheets button span { flex: 1; }
+.pf-sheets i { font-style: normal; font-size: 12px; opacity: .65; white-space: nowrap; }
+
+/* the paper picked: its code, what can be done with it, and its pages */
+.pp, .detail.is-wide { width: 456px; }
+.pp { overflow: hidden; }
+.pp .detail-head { flex: none; padding-bottom: 0; gap: var(--sub); }
+.pp-code { margin: 0; font: 28px/1.1 var(--font-tech); letter-spacing: -.01em; overflow-wrap: anywhere; }
+.pp-code.is-text { font: 500 20px/1.35 var(--font-medium); letter-spacing: 0; }
+.pp-set { color: var(--color-text-primary); }
+.pp-acts { display: flex; gap: var(--el); }
+.pp-acts .btn { flex: 1 1 0; }
+.pp-acts:empty { display: none; }
+.pp-more { display: flex; gap: var(--el); }
+.pp-more .btn--secondary, .detail-acts .btn--secondary { flex: 1 1 0; min-width: 0; padding: 0 var(--el); }
+/* secondary actions beside each other: a quiet fill, so that they read as buttons */
+.pp-more .btn--secondary, .detail-acts .btn--secondary, .st-bank .btn--secondary { --btn-bg: var(--color-bg-muted); --btn-bg-h: var(--color-state-pressed); --btn-bg-a: var(--color-state-pressed); }
+.pp .tabs { margin-top: var(--txt); }
+.pp-body { position: relative; flex: 1 1 0; min-height: 0; overflow-y: auto; padding: var(--sib) var(--pad) var(--pad); }
+.pp-body.is-pages { display: flex; flex-direction: column; gap: var(--el); padding: var(--sib); background: var(--color-bg-muted); }
+.pp-page { flex: none; display: block; width: 100%; aspect-ratio: 595 / 842; padding: 0; border: 0; background: #ffffff; cursor: zoom-in; }
+.pp-page img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pp-qs, .pp-list { list-style: none; margin: 0; padding: 0; }
+.pp-qs li { border-bottom: 1px solid var(--color-border-subtle); }
+.pp-qs button { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: var(--el); width: 100%; min-height: 40px; padding: 0; align-items: center; border: 0; background: none; color: inherit; font: 13px var(--font-body); text-align: left; cursor: pointer; }
+.pp-qs button:hover .pp-t { color: var(--color-text-primary); }
+.pp-q { font-family: var(--font-tech); }
 .pp-t { color: var(--color-text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pp-list li { display: flex; align-items: center; justify-content: space-between; min-height: 40px; border-bottom: 1px solid var(--color-border-subtle); font: 14px var(--font-tech), var(--font-body); }
+@media (max-width: 1366px) { .pp, .detail.is-wide { width: 384px; } .pp-code { font-size: 24px; } }
+
+/* settings: the bank's version and its updates */
+.st-bank dl { display: grid; grid-template-columns: auto 1fr; gap: var(--txt) var(--sib); margin: 0 0 var(--txt); font-size: 13px; }
+.st-bank dt { color: var(--color-text-secondary); }
+.st-bank dd { margin: 0; font-family: var(--font-tech); }
+.st-bank p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .pf-c, .pf-exams button, .pf-exams button::before, .pf-exams button::after { transition: none; } }

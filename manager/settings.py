@@ -12,6 +12,7 @@ DEFAULTS = {
     "footer_code": True,        #         paper code and question number
     "footer_page": True,        #         page number
     "theme": "system",          # system | light | dark
+    "auto_update": True,        # fetch a new version of the bank by itself (manager/update.py)
     "space": 3,                 # the practice paper's answer space by default, 0 (紧凑) to 3 (宽松, the original): paper.SPACE
 }
 
